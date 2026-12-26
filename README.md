@@ -1,13 +1,125 @@
 # Simple Log Viewer
 
-A VS Code extension that makes log files easier to read. It is being built and isn't ready to install yet.
+Colours log files, shows their dates in one format, follows them as they grow, and hides secrets while you share your screen.
 
-Planned for the first release:
+![A log file with coloured levels, dates in ISO format and an error with its stack trace](images/screenshots/log.png)
 
-- recognises common log types and colours dates, levels, errors and more
-- shows dates in one standard format, without changing the file
-- follows a growing file, and shows terminal colour codes as colours
-- hides passwords, tokens and keys while you share your screen
+It never changes your files. It only changes how they look in the editor.
+
+## Features
+
+- **Knows common logs:** syslog, JSON lines, web server access logs, Log4j and Logback, Python, Kubernetes, Windows and any log with ISO dates.
+- **Colours** levels, dates, exceptions, stack traces, numbers, quoted text, GUIDs, links and IP addresses, plus your own patterns.
+- **One date format:** dates are shown as ISO 8601, or the format you choose. Point at a date to see how it is written.
+- **Tail mode** keeps the end of a growing file in view.
+- **Terminal colours:** colour codes are shown as colours, and the codes are hidden.
+- **Links:** `src/orders.js:4:11` opens that file at that line.
+- **Hide secrets:** covers passwords, tokens and keys in any file. Click one to show it.
+
+## Use it
+
+Open a log file. The status bar shows what kind of log it is, how dates are shown, and whether tail mode is on. Click any of these to change it.
+
+Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated as logs. So are plain text files whose first lines clearly are one. For anything else, run **Choose Log Type**.
+
+| To | Do this |
+| --- | --- |
+| Choose the kind of log, or say it isn't one | **Choose Log Type**, or click the type in the status bar |
+| Switch between standard dates and dates as written | **Toggle Standard Dates** |
+| Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab |
+| Follow a growing file | **Toggle Tail Mode**. Scroll up to pause, and to the bottom to go on. |
+| See how much time some lines cover | Select them. The status bar shows it. |
+| Go to an error | **Next Error** (F8) and **Previous Error** (Shift+F8) |
+| Open a file named in the log | Ctrl+click it, or Cmd+click on a Mac |
+| Hide passwords, tokens and keys | **Toggle Hide Secrets** |
+| Show or hide one value | Click it, or run **Show or Hide Value at Cursor** |
+| Hide everything you have shown | **Hide All Shown Values Again** |
+
+All commands are in the Command Palette under **Simple Log Viewer**.
+
+![Terminal colour codes shown as colours](images/screenshots/colours.png)
+
+## Dates
+
+A date is only changed when it can be read for certain. These are shown as written, and pointing at one says why:
+
+- **`03/04/2026`** could be April or March. Other dates in the same file, such as `25/04/2026`, usually settle it. If none do, set `simpleLogViewer.dateOrder`.
+- **`Mar 4 17:06:07`** has no year, which is normal in syslog and Kubernetes logs. Turn on `simpleLogViewer.guessYear` to work it out from when the file was last changed.
+- **`17:06:07 CST 2026`** names a time zone that could mean several.
+
+Dates without a time, times without seconds, and years with two digits are left alone. A date that doesn't say its time zone is never shifted to another one.
+
+## Hide secrets
+
+![A settings file and a log with their secrets covered](images/screenshots/secrets.png)
+
+Turn it on before you share your screen. A bright **Secrets hidden** item stays in the status bar while it is on. It stays on, in every window, until you turn it off.
+
+It covers the values of names such as `password`, `token` and `api_key`, private keys, connection strings, credentials in links, `Authorization` and `Cookie` headers, JSON Web Tokens, the key formats of common services, and long random-looking text. When it can't be sure, it hides. So hashes and trace IDs are often covered too.
+
+A value you clicked is covered again when you click it again, edit it, or leave its tab.
+
+**It is a screen cover, not protection.** Please know its limits:
+
+- **It can miss a secret.** It can't know a password that nothing marks as one, such as one in a sentence, in another language, in a picture, or in a short option such as `-p`. An unquoted value with spaces may be covered only in part. Names of people and card numbers aren't covered.
+- **New text can show for a moment.** VS Code draws a file first and asks extensions second, so a secret can be on screen for a moment when you open a file, switch to it, type or paste it. In tests on one Mac that was up to 0.15 seconds. When VS Code starts it takes longer. Open your files first, then share your screen. Text you scroll to, and lines added to the end of a file, are covered before they are drawn.
+- **Only text editors are covered.** Search results, the Find box, peek windows, the outline, suggestions while typing, the terminal, previews, notebook output, file names and other extensions can still show a secret.
+- **The text is still there.** Copying, saving and screen readers get the real text. The size of the cover shows how long a value is.
+- **Files over 50 MB can't be covered.** VS Code keeps them from extensions. The status bar then warns **Secrets NOT hidden here**.
+
+While it is on, VS Code's own setting `editor.minimap.renderCharacters` is switched off, because small letters in the minimap could be read. Your value is put back afterwards.
+
+## Settings
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `simpleLogViewer.filePatterns` | `*.log` and similar | File names that are treated as logs |
+| `simpleLogViewer.highlight` | `true` | Colours the parts of a log |
+| `simpleLogViewer.colors` | `{}` | Your own colours, as hex or a theme colour |
+| `simpleLogViewer.customHighlights` | `[]` | Your own patterns to highlight |
+| `simpleLogViewer.standardDates` | `true` | Shows dates in the standard format |
+| `simpleLogViewer.dateFormat` | `iso` | The standard format: four ready-made ones, or your own |
+| `simpleLogViewer.customDateFormat` | `YYYY-MM-DD HH:mm:ss` | Your own format |
+| `simpleLogViewer.timeZone` | `asWritten` | Shows dates as written, in local time or in UTC |
+| `simpleLogViewer.dateOrder` | `auto` | How to read `03/04/2026` |
+| `simpleLogViewer.guessYear` | `false` | Works out a missing year from the file's last change |
+| `simpleLogViewer.hideSecrets` | `false` | Hides secrets. The toggle changes this setting. |
+| `simpleLogViewer.hideEmails` | `false` | Hides email addresses too |
+| `simpleLogViewer.hideIpAddresses` | `false` | Hides IP addresses too |
+| `simpleLogViewer.hidePatterns` | `[]` | Your own patterns to hide |
+
+The four `hide` settings are only read from your user settings, so a folder can't turn hiding off.
+
+```json
+"simpleLogViewer.colors": { "error": "#ff5555", "date": "charts.blue" },
+"simpleLogViewer.customHighlights": [
+  { "pattern": "order-\\d+", "style": "bold", "color": "charts.purple" }
+],
+"simpleLogViewer.hidePatterns": [
+  { "pattern": "CUST-\\d+" }
+]
+```
+
+Styles are `normal`, `bold`, `italic`, `underline` and `strikethrough`. Patterns are JavaScript regular expressions. One that takes over a tenth of a second is stopped: a highlight is switched off, and for a hide pattern everything stays covered until you fix it. All colours are also theme colours, named like `simpleLogViewer.error`.
+
+## Limits
+
+- VS Code doesn't share files over 50 MB with extensions, so nothing here works in them.
+- In large files only the part near the screen is read. While secrets are hidden, lines you jump to are blank until they have been read.
+- Only the first 5,000 characters of a line are coloured. The first 10,000 are checked for secrets, and the rest of that line is hidden.
+- A copy with standard dates can have up to 20 million characters.
+- Relative paths are looked up in the open folders. Network paths are never opened.
+- Tail mode relies on VS Code reloading the file, which it doesn't do while the file has unsaved edits.
+- No network use and no telemetry.
+
+## Develop
+
+```bash
+npm install
+npm test
+```
+
+Press **F5** to try it on the files in `examples`. `npm run package` builds the `.vsix`. [How it works](docs/architecture.md) has a map of the code.
 
 ## Licence
 

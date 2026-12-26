@@ -1,0 +1,600 @@
+{
+  "name": "simple-log-viewer",
+  "displayName": "Simple Log Viewer",
+  "description": "Colours log files, shows their dates in one format, follows them as they grow, and hides secrets while you share your screen.",
+  "version": "0.1.0",
+  "publisher": "knowlesy",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/knowlesy/vscode-logfiles"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "log",
+    "logs",
+    "log viewer",
+    "highlight",
+    "tail",
+    "timestamp",
+    "ansi",
+    "hide secrets",
+    "redact",
+    "screen sharing"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage",
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In a folder you haven't trusted, the folder's own patterns for file names and highlights are ignored. Settings for hiding secrets always come from your user settings.",
+      "restrictedConfigurations": [
+        "simpleLogViewer.filePatterns",
+        "simpleLogViewer.customHighlights",
+        "simpleLogViewer.hideSecrets",
+        "simpleLogViewer.hideEmails",
+        "simpleLogViewer.hideIpAddresses",
+        "simpleLogViewer.hidePatterns"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Links to files only work for files on disk."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "simpleLogViewer.chooseLogType",
+        "title": "Choose Log Type",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.toggleStandardDates",
+        "title": "Toggle Standard Dates",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.openConvertedCopy",
+        "title": "Open Copy with Standard Dates",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.toggleTail",
+        "title": "Toggle Tail Mode",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.toggleHideSecrets",
+        "title": "Toggle Hide Secrets",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.toggleValueAtCursor",
+        "title": "Show or Hide Value at Cursor",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.hideShownValues",
+        "title": "Hide All Shown Values Again",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.nextError",
+        "title": "Next Error",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.previousError",
+        "title": "Previous Error",
+        "category": "Simple Log Viewer"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "simpleLogViewer.toggleStandardDates",
+          "when": "simpleLogViewer.isLog"
+        },
+        {
+          "command": "simpleLogViewer.openConvertedCopy",
+          "when": "simpleLogViewer.isLog"
+        },
+        {
+          "command": "simpleLogViewer.toggleTail",
+          "when": "simpleLogViewer.isLog"
+        },
+        {
+          "command": "simpleLogViewer.nextError",
+          "when": "simpleLogViewer.isLog"
+        },
+        {
+          "command": "simpleLogViewer.previousError",
+          "when": "simpleLogViewer.isLog"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "simpleLogViewer.nextError",
+        "key": "f8",
+        "when": "editorTextFocus && simpleLogViewer.isLog"
+      },
+      {
+        "command": "simpleLogViewer.previousError",
+        "key": "shift+f8",
+        "when": "editorTextFocus && simpleLogViewer.isLog"
+      }
+    ],
+    "colors": [
+      {
+        "id": "simpleLogViewer.trace",
+        "description": "Trace and verbose levels in logs.",
+        "defaults": {
+          "dark": "#9d9d9d",
+          "light": "#6b6b6b",
+          "highContrast": "#c8c8c8",
+          "highContrastLight": "#515151"
+        }
+      },
+      {
+        "id": "simpleLogViewer.debug",
+        "description": "Debug level in logs.",
+        "defaults": {
+          "dark": "#7fb8e6",
+          "light": "#0b63a5",
+          "highContrast": "#9cdcfe",
+          "highContrastLight": "#003f7d"
+        }
+      },
+      {
+        "id": "simpleLogViewer.info",
+        "description": "Info and notice levels in logs.",
+        "defaults": {
+          "dark": "#6fc3a1",
+          "light": "#1a7447",
+          "highContrast": "#7ee0b8",
+          "highContrastLight": "#0b5c33"
+        }
+      },
+      {
+        "id": "simpleLogViewer.warning",
+        "description": "Warning level in logs.",
+        "defaults": {
+          "dark": "#e2b340",
+          "light": "#855700",
+          "highContrast": "#ffd54f",
+          "highContrastLight": "#6b4500"
+        }
+      },
+      {
+        "id": "simpleLogViewer.error",
+        "description": "Error level in logs.",
+        "defaults": {
+          "dark": "#f48771",
+          "light": "#b3261e",
+          "highContrast": "#ff9d8a",
+          "highContrastLight": "#8f1410"
+        }
+      },
+      {
+        "id": "simpleLogViewer.fatal",
+        "description": "Fatal and critical levels in logs.",
+        "defaults": {
+          "dark": "#ff7b9c",
+          "light": "#a0005a",
+          "highContrast": "#ff9ab5",
+          "highContrastLight": "#7d0046"
+        }
+      },
+      {
+        "id": "simpleLogViewer.date",
+        "description": "Dates and times in logs.",
+        "defaults": {
+          "dark": "#8fb8dc",
+          "light": "#2b5c8a",
+          "highContrast": "#b5dcff",
+          "highContrastLight": "#123f66"
+        }
+      },
+      {
+        "id": "simpleLogViewer.exception",
+        "description": "Exception and error names in logs.",
+        "defaults": {
+          "dark": "#e98fb0",
+          "light": "#a1256b",
+          "highContrast": "#ffb0cf",
+          "highContrastLight": "#7a1450"
+        }
+      },
+      {
+        "id": "simpleLogViewer.stackTrace",
+        "description": "Stack trace lines in logs.",
+        "defaults": {
+          "dark": "#a3a3a3",
+          "light": "#636363",
+          "highContrast": "#d0d0d0",
+          "highContrastLight": "#474747"
+        }
+      },
+      {
+        "id": "simpleLogViewer.number",
+        "description": "Numbers in logs.",
+        "defaults": {
+          "dark": "#b5cea8",
+          "light": "#2f6f33",
+          "highContrast": "#c9e6ba",
+          "highContrastLight": "#1e5222"
+        }
+      },
+      {
+        "id": "simpleLogViewer.string",
+        "description": "Quoted text in logs.",
+        "defaults": {
+          "dark": "#ce9178",
+          "light": "#a03616",
+          "highContrast": "#efb59c",
+          "highContrastLight": "#7a250b"
+        }
+      },
+      {
+        "id": "simpleLogViewer.guid",
+        "description": "GUIDs in logs.",
+        "defaults": {
+          "dark": "#c3a6ff",
+          "light": "#6f42c1",
+          "highContrast": "#d9c7ff",
+          "highContrastLight": "#512b96"
+        }
+      },
+      {
+        "id": "simpleLogViewer.url",
+        "description": "Links in logs.",
+        "defaults": {
+          "dark": "#4daafc",
+          "light": "#005fb8",
+          "highContrast": "#7cc4ff",
+          "highContrastLight": "#00417f"
+        }
+      },
+      {
+        "id": "simpleLogViewer.ip",
+        "description": "IP addresses in logs.",
+        "defaults": {
+          "dark": "#4ec9b0",
+          "light": "#0b7285",
+          "highContrast": "#76ead2",
+          "highContrastLight": "#075160"
+        }
+      },
+      {
+        "id": "simpleLogViewer.hiddenBackground",
+        "description": "The block over a hidden value.",
+        "defaults": {
+          "dark": "#5a5a5a",
+          "light": "#c4c4c4",
+          "highContrast": "#5a5a5a",
+          "highContrastLight": "#c4c4c4"
+        }
+      },
+      {
+        "id": "simpleLogViewer.hiddenBorder",
+        "description": "The line around a hidden value.",
+        "defaults": {
+          "dark": "#8a8a8a",
+          "light": "#767676",
+          "highContrast": "contrastBorder",
+          "highContrastLight": "contrastBorder"
+        }
+      }
+    ],
+    "configuration": [
+      {
+        "title": "Logs",
+        "order": 1,
+        "properties": {
+          "simpleLogViewer.filePatterns": {
+            "order": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "default": [
+              "*.log",
+              "*.log.[0-9]*",
+              "*.log-[0-9]*",
+              "*.log.old",
+              "*.out",
+              "*.err",
+              "syslog",
+              "syslog.[0-9]*"
+            ],
+            "description": "File names that are treated as logs. * stands for any text. Plain text files with other names are also treated as logs when their first lines clearly are."
+          },
+          "simpleLogViewer.highlight": {
+            "order": 2,
+            "type": "boolean",
+            "default": true,
+            "description": "Colour dates, levels, errors, numbers, links and other parts of logs."
+          },
+          "simpleLogViewer.colors": {
+            "order": 3,
+            "type": "object",
+            "default": {},
+            "additionalProperties": false,
+            "markdownDescription": "Your own colours for the parts of a log. Use a hex colour, such as `#ff8800`, or the ID of a [theme colour](https://code.visualstudio.com/api/references/theme-color), such as `charts.red`. Parts you leave out keep their default, which suits dark, light and high contrast themes.",
+            "properties": {
+              "trace": {
+                "type": "string",
+                "description": "Trace and verbose levels."
+              },
+              "debug": {
+                "type": "string",
+                "description": "Debug level."
+              },
+              "info": {
+                "type": "string",
+                "description": "Info and notice levels."
+              },
+              "warning": {
+                "type": "string",
+                "description": "Warning level."
+              },
+              "error": {
+                "type": "string",
+                "description": "Error level."
+              },
+              "fatal": {
+                "type": "string",
+                "description": "Fatal and critical levels."
+              },
+              "date": {
+                "type": "string",
+                "description": "Dates and times."
+              },
+              "exception": {
+                "type": "string",
+                "description": "Exception and error names."
+              },
+              "stackTrace": {
+                "type": "string",
+                "description": "Stack trace lines."
+              },
+              "number": {
+                "type": "string",
+                "description": "Numbers."
+              },
+              "string": {
+                "type": "string",
+                "description": "Quoted text."
+              },
+              "guid": {
+                "type": "string",
+                "description": "GUIDs."
+              },
+              "url": {
+                "type": "string",
+                "description": "Links."
+              },
+              "ip": {
+                "type": "string",
+                "description": "IP addresses."
+              }
+            }
+          },
+          "simpleLogViewer.customHighlights": {
+            "order": 4,
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "object",
+              "required": [
+                "pattern"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "pattern": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "description": "A regular expression (JavaScript)."
+                },
+                "ignoreCase": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Match capital and small letters alike."
+                },
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "normal",
+                    "bold",
+                    "italic",
+                    "underline",
+                    "strikethrough"
+                  ],
+                  "default": "normal",
+                  "description": "How the text looks."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "A hex colour or the ID of a theme colour. Leave it out to keep the text's colour."
+                }
+              }
+            },
+            "markdownDescription": "Your own patterns to highlight in logs. For example: `{ \"pattern\": \"order-\\\\d+\", \"style\": \"bold\", \"color\": \"charts.purple\" }`"
+          }
+        }
+      },
+      {
+        "title": "Dates",
+        "order": 2,
+        "properties": {
+          "simpleLogViewer.standardDates": {
+            "order": 1,
+            "type": "boolean",
+            "default": true,
+            "description": "Show dates in logs in one standard format. The file is not changed, and pointing at a date shows how it is written."
+          },
+          "simpleLogViewer.dateFormat": {
+            "order": 2,
+            "type": "string",
+            "default": "iso",
+            "enum": [
+              "iso",
+              "isoWithSpace",
+              "dayMonthYear",
+              "monthDayYear",
+              "custom"
+            ],
+            "enumItemLabels": [
+              "ISO 8601",
+              "ISO with a space",
+              "Day Month Year",
+              "Month Day, Year",
+              "Custom"
+            ],
+            "enumDescriptions": [
+              "2026-03-04T17:06:07.250Z",
+              "2026-03-04 17:06:07.250 Z",
+              "04 Mar 2026 17:06:07.250 Z",
+              "Mar 04, 2026 05:06:07.250 PM Z",
+              "Uses the custom date format below."
+            ],
+            "description": "The format dates are shown in."
+          },
+          "simpleLogViewer.customDateFormat": {
+            "order": 3,
+            "type": "string",
+            "maxLength": 100,
+            "default": "YYYY-MM-DD HH:mm:ss",
+            "markdownDescription": "The format to use when `#simpleLogViewer.dateFormat#` is Custom. Use `YYYY`, `MM`, `MMM` (Mar), `DD`, `HH` (24-hour), `hh` (12-hour), `A` (AM or PM), `mm`, `ss`, `SSS` (milliseconds), `F` (the fraction as written, with its dot) and `Z` (time zone). Put other words in [square brackets]."
+          },
+          "simpleLogViewer.timeZone": {
+            "order": 4,
+            "type": "string",
+            "default": "asWritten",
+            "enum": [
+              "asWritten",
+              "local",
+              "utc"
+            ],
+            "enumItemLabels": [
+              "As written",
+              "Local time",
+              "UTC"
+            ],
+            "enumDescriptions": [
+              "Keep each date's own time zone.",
+              "Shift dates to this computer's time zone.",
+              "Shift dates to UTC."
+            ],
+            "description": "The time zone dates are shown in. A date that doesn't say its time zone is never shifted."
+          },
+          "simpleLogViewer.dateOrder": {
+            "order": 5,
+            "type": "string",
+            "default": "auto",
+            "enum": [
+              "auto",
+              "dayFirst",
+              "monthFirst"
+            ],
+            "enumItemLabels": [
+              "Work it out",
+              "Day first",
+              "Month first"
+            ],
+            "enumDescriptions": [
+              "Look for dates in the same file that settle it, such as 25/04/2026. If none do, leave unclear dates as written.",
+              "03/04/2026 is 3 April.",
+              "03/04/2026 is 4 March."
+            ],
+            "description": "How to read dates such as 03/04/2026."
+          },
+          "simpleLogViewer.guessYear": {
+            "order": 6,
+            "type": "boolean",
+            "default": false,
+            "description": "Dates without a year, as in syslog, get their year from when the file was last changed. This can be wrong for old files that were copied. When off, they are shown as written."
+          }
+        }
+      },
+      {
+        "title": "Hide Secrets",
+        "order": 3,
+        "properties": {
+          "simpleLogViewer.hideSecrets": {
+            "order": 1,
+            "scope": "application",
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Hide passwords, tokens, keys and the like on screen, in every kind of file. Click a hidden value to show it. This changes only what you see: copying still copies the real text. While it is on, `#editor.minimap.renderCharacters#` is switched off, so the minimap can't be read."
+          },
+          "simpleLogViewer.hideEmails": {
+            "order": 2,
+            "scope": "application",
+            "type": "boolean",
+            "default": false,
+            "description": "Also hide email addresses while secrets are hidden."
+          },
+          "simpleLogViewer.hideIpAddresses": {
+            "order": 3,
+            "scope": "application",
+            "type": "boolean",
+            "default": false,
+            "description": "Also hide IP addresses while secrets are hidden."
+          },
+          "simpleLogViewer.hidePatterns": {
+            "order": 4,
+            "scope": "application",
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "object",
+              "required": [
+                "pattern"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "pattern": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "description": "A regular expression (JavaScript). Everything it matches is hidden."
+                },
+                "ignoreCase": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Match capital and small letters alike."
+                }
+              }
+            },
+            "markdownDescription": "Your own patterns to hide while secrets are hidden. For example: `{ \"pattern\": \"CUST-\\\\d+\" }`"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('out', { recursive: true, force: true })\"",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run clean && npm run compile && node --test out/test/*.test.js",
+    "package": "npm run clean && npm run compile && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,3 @@
+I0304 17:06:07.123456    2201 server.go:415] "Kubelet version" version="v0.0.0-example"
+W0304 17:06:08.500000    2201 probe.go:268] Pod shop-web is not ready yet
+E0304 17:06:12.900000    2201 pod_workers.go:965] "Error syncing pod" pod="default/shop-web"

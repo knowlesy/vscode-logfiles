@@ -1,0 +1,3 @@
+Mar  4 17:06:07 web1 sshd[1201]: Accepted publickey for bob from 192.0.2.44 port 51522
+Mar  4 17:06:11 web1 systemd[1]: Started Daily backup.
+Mar  4 17:06:40 web1 backup[1377]: error: disk is 98% full

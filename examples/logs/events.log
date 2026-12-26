@@ -1,0 +1,3 @@
+{"level":30,"time":1772643967250,"msg":"Shop started","port":8080}
+{"level":40,"time":1772643969871,"msg":"Payment was slow","ms":2450}
+{"level":50,"time":1772643972430,"msg":"Checkout failed","err":"An order needs an ID"}

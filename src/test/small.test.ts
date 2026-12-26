@@ -1,0 +1,199 @@
+import { strict as assert } from 'node:assert';
+import { test } from 'node:test';
+import { CleanLine, readAnsi } from '../ansi';
+import { findDates, guessOrder } from '../dates';
+import { findParts } from '../highlight';
+import { LineCache } from '../lineCache';
+import { recognise } from '../logTypes';
+import { candidates, findPaths } from '../paths';
+import { checkPattern, PatternRunner, runPattern } from '../patterns';
+import { Revealed } from '../reveal';
+import { linesToRead } from '../scanWindow';
+import { isColor, readSettings } from '../settings';
+import { merge } from '../spans';
+import { Tail } from '../tail';
+
+test('joins overlapping spans and keeps touching ones apart', () => {
+  assert.deepEqual(merge([{ start: 5, end: 9 }, { start: 0, end: 3 }, { start: 2, end: 4 }, { start: 4, end: 5 }, { start: 7, end: 7 }]),
+    [{ start: 0, end: 4 }, { start: 4, end: 5 }, { start: 5, end: 9 }]);
+});
+
+const refs = (text: string): string[] => findPaths(text).map(r => [r.path, r.line, r.column].filter(x => x !== undefined).join('|'));
+
+test('finds file and line references', () => {
+  const table: [string, string[]][] = [
+    ['    at run (/app/main.js:10:5)', ['/app/main.js|10|5']], ['at file:///app/main.mjs:3:1', ['/app/main.mjs|3|1']],
+    ['src/app.ts:12 and lib/b.py:7:2', ['src/app.ts|12', 'lib/b.py|7|2']], ['  File "app/my file.py", line 12, in run', ['app/my file.py|12']],
+    ['in C:\\app\\Program.cs:line 42', ['C:\\app\\Program.cs|42']], ['C:/app/a.ts:1:2', ['C:/app/a.ts|1|2']], ['src/app.ts(12,5): error', ['src/app.ts|12|5']],
+    ['at 12:30:10', []], ['host.test:8080/x', ['host.test|8080']], ['v1.2:3', []], ['https://host.test/a.js:1:2', []], ['no path', []],
+  ];
+  for (const [text, expected] of table) { assert.deepEqual(refs(text), expected, text); }
+});
+
+test('relative paths stay inside the workspace, and network paths are refused', () => {
+  assert.deepEqual(candidates('src/a.ts', ['/w', '/x'], false), ['/w/src/a.ts', '/x/src/a.ts']);
+  assert.deepEqual(candidates('../../etc/passwd.x', ['/w'], false), []);
+  assert.deepEqual(candidates('../w-other/a.ts', ['/w'], false), []);
+  assert.deepEqual(candidates('/app/../a.ts', [], false), ['/a.ts']);
+  assert.deepEqual(candidates('\\\\server\\share\\a.ts', ['C:\\w'], true), []);
+  assert.deepEqual(candidates('//server/share/a.ts', ['C:\\w'], true), []);
+  assert.deepEqual(candidates('src/a.ts', ['C:\\w'], true), ['C:\\w\\src\\a.ts']);
+  assert.deepEqual(candidates('C:\\a.ts', ['/w'], false), []);
+});
+
+test('path search stays quick on odd long input', () => {
+  for (const line of ['a/'.repeat(2500), 'a.'.repeat(2500), 'a'.repeat(5000), 'C:\\'.repeat(1600), 'a.b:'.repeat(1250)]) {
+    const start = performance.now();
+    findPaths(line);
+    assert.ok(performance.now() - start < 200, line.slice(0, 10));
+  }
+});
+
+test('checks a pattern before using it', () => {
+  const check = (source: string) => checkPattern({ source, ignoreCase: false, position: 1 });
+  assert.equal(check('order-\\d+'), undefined);
+  assert.equal(check('('), "isn't a valid regular expression: Unterminated group");
+  assert.equal(check(''), 'is empty');
+  assert.equal(check('a*'), 'matches empty text');
+  assert.match(check('a'.repeat(501))!, /longer/);
+});
+
+test('runs a pattern on each line, within its limits', () => {
+  assert.deepEqual(runPattern({ source: 'ab', ignoreCase: true, position: 1 }, ['xAB', '', 'abab'], 100), [[{ start: 1, end: 3 }], [], [{ start: 0, end: 2 }, { start: 2, end: 4 }]]);
+  assert.deepEqual(runPattern({ source: '\\b', ignoreCase: false, position: 1 }, ['a b'], 100), [[]]);
+  assert.deepEqual(runPattern({ source: 'b', ignoreCase: false, position: 1 }, ['aaab'], 3), [[]]);
+  const many = runPattern({ source: 'a', ignoreCase: false, position: 1 }, ['a'.repeat(1000)], 5000)![0];
+  assert.deepEqual([many.length, many[200]], [201, { start: 200, end: 1000 }]);
+});
+
+test('a pattern that would run for minutes is stopped and not run again', () => {
+  const runner = new PatternRunner({ source: '^(a+)+$', ignoreCase: false, position: 1 }, 2000, 50);
+  const start = performance.now();
+  assert.deepEqual(runner.match([`${'a'.repeat(40)}b`]), [[]]);
+  assert.equal(runner.broken, true);
+  runner.match([`${'a'.repeat(41)}b`]);
+  assert.ok(performance.now() - start < 1000);
+});
+
+test('reads whole small files, and only near the screen in large ones', () => {
+  assert.deepEqual(linesToRead([{ first: 10, last: 50 }], 300, () => 80), [{ first: 0, last: 299 }]);
+  assert.deepEqual(linesToRead([{ first: 50_000, last: 50_050 }], 100_000, () => 80), [{ first: 49_000, last: 51_050 }]);
+  assert.deepEqual(linesToRead([], 100_000, () => 80), [{ first: 0, last: 1000 }]);
+  assert.deepEqual(linesToRead([{ first: 0, last: 10 }, { first: 500, last: 520 }], 100_000, () => 80), [{ first: 0, last: 1520 }]);
+  assert.deepEqual(linesToRead([{ first: 0, last: 10 }, { first: 9000, last: 9010 }], 100_000, () => 80).length, 2);
+});
+
+test('very long lines make the window smaller, but never smaller than the screen', () => {
+  const [{ first, last }] = linesToRead([{ first: 100, last: 140 }], 3000, () => 100_000);
+  assert.ok(first <= 100 && last >= 140 && last - first < 60);
+});
+
+test('tail mode pauses on scrolling up and goes on at the bottom', () => {
+  const tail = new Tail();
+  assert.equal(tail.onChange(100), true);
+  tail.onScroll(60, 99, 100);
+  assert.equal(tail.onChange(120), true);
+  tail.onScroll(60, 99, 120);
+  assert.equal(tail.paused, false, 'the file grew, but the user did not scroll');
+  tail.onScroll(80, 119, 120);
+  tail.onScroll(50, 89, 120);
+  assert.equal(tail.paused, true);
+  assert.equal(tail.onChange(130), false);
+  tail.onScroll(70, 109, 130);
+  assert.equal(tail.paused, true, 'going down is not enough');
+  tail.onScroll(90, 129, 130);
+  assert.equal(tail.paused, false);
+});
+
+test('tail mode starts again when the file is cut or replaced', () => {
+  const tail = new Tail();
+  tail.onChange(100);
+  tail.onScroll(80, 99, 100);
+  tail.onScroll(10, 49, 100);
+  assert.equal(tail.paused, true);
+  assert.equal(tail.onChange(3), true);
+  tail.onScroll(0, 2, 3);
+  assert.equal(tail.paused, false);
+});
+
+test('a shown value follows the text around it and is hidden again when edited', () => {
+  const at = (start: number, end: number) => ({ start, end });
+  const shown = new Revealed();
+  shown.toggle(at(10, 15));
+  shown.onChange({ offset: 0, removed: 0, added: 5 });
+  assert.equal(shown.has(at(15, 20)), true);
+  shown.onChange({ offset: 30, removed: 2, added: 0 });
+  assert.equal(shown.has(at(15, 20)), true);
+  assert.equal(shown.has(at(15, 21)), false);
+  shown.onChange({ offset: 17, removed: 0, added: 1 });
+  assert.equal(shown.any, false);
+  shown.toggle(at(1, 2));
+  shown.onChange({ offset: 2, removed: 0, added: 1 });
+  assert.equal(shown.any, false, 'text added right after it may belong to it');
+  shown.toggle(at(1, 2));
+  shown.toggle(at(1, 2));
+  assert.equal(shown.any, false);
+});
+
+const settings = (values: Record<string, unknown>) => readSettings(name => values[name]);
+
+test('settings have safe defaults, and hiding is off', () => {
+  const s = settings({});
+  assert.deepEqual([s.highlight, s.standardDates, s.hideSecrets, s.timeZone, s.dateOrder, s.datePattern], [true, true, false, 'asWritten', 'auto', 'YYYY-MM-DDTHH:mm:ssFZ']);
+  assert.deepEqual(s.problems, []);
+});
+
+test('bad settings are reported and left out', () => {
+  const s = settings({
+    colors: { error: 'red', info: '#0f0', debug: 'charts.blue', date: '#fff; } body { display: none' },
+    customHighlights: [{ pattern: 'a+', style: 'blink' }, { pattern: '(' }, 5],
+    hidePatterns: [{ pattern: 'x' }, { pattern: '[' }], dateFormat: 'nonsense', timeZone: 7, filePatterns: 'x',
+  });
+  assert.deepEqual(s.colors, { info: '#0f0', debug: 'charts.blue' });
+  assert.deepEqual(s.customHighlights, [{ source: 'a+', ignoreCase: false, position: 1, style: 'normal', color: undefined }]);
+  assert.equal(s.hidePatterns.length, 1);
+  assert.equal(s.problems.length, 5);
+  assert.deepEqual([s.datePattern, s.timeZone, s.filePatterns], ['YYYY-MM-DDTHH:mm:ssFZ', 'asWritten', []]);
+});
+
+test('a pop-up about a setting never repeats its text, which could hold a command link', () => {
+  const link = '[Fix](command:workbench.action.quit)';
+  const s = settings({ colors: { error: link }, customHighlights: [{ pattern: `${link}(`, color: link }, { pattern: 'a', color: link }] });
+  assert.equal(s.problems.length, 3);
+  assert.doesNotMatch(s.problems.join(' '), /command:|\]\(/);
+});
+
+test('remembers lines up to a total size', () => {
+  const cache = new LineCache<number>(1000);
+  for (let i = 0; i < 9; i++) { cache.set(`line ${i}`, i); }
+  assert.equal(cache.get('line 8'), 8);
+  cache.set('x'.repeat(200), 9);
+  assert.deepEqual([cache.get('line 8'), cache.get('x'.repeat(200))], [undefined, 9]);
+});
+
+test('drawing and copying stay quick on odd long lines', () => {
+  const pieces = ['a', '1', '2026-', '2026-03-04 17:06:07 ', '1/1/2026 ', 'Mar ', '"', "'", '\\', 'A.', 'a.b', ':', '1:', ' ', '\x1b', '\x1b[', '\x1b]', '\x1b[31m', '" 5', '[', 'https://', '-', '{"ts":'];
+  const uses: [string, number, (line: string) => unknown][] = [
+    ['dates', 300_000, findDates], ['codes', 300_000, line => new CleanLine(line)], ['parts', 5000, findParts], ['styles', 5000, readAnsi],
+    ['type', 1000, line => recognise([line])], ['order', 1000, line => guessOrder([line])],
+  ];
+  for (const [name, length, use] of uses) {
+    for (const piece of pieces) {
+      const line = piece.repeat(Math.ceil(length / piece.length));
+      const start = performance.now();
+      use(line);
+      const took = performance.now() - start;
+      assert.ok(took < 500, `${name} of ${JSON.stringify(piece)} took ${took.toFixed(0)} ms`);
+    }
+  }
+});
+
+test('the custom date format is used when chosen', () => {
+  assert.equal(settings({ dateFormat: 'custom', customDateFormat: 'HH:mm:ss' }).datePattern, 'HH:mm:ss');
+  assert.equal(settings({ dateFormat: 'custom', customDateFormat: ' ' }).datePattern, 'YYYY-MM-DDTHH:mm:ssFZ');
+});
+
+test('only hex colours and theme colours are accepted', () => {
+  for (const good of ['#abc', '#aabbcc', '#aabbccdd', 'charts.red', 'foreground', 'terminal.ansiRed']) { assert.equal(isColor(good), true, good); }
+  for (const bad of ['red', '#ab', 'rgb(1,2,3)', 'a.b;c', '', 5, undefined, 'url(x)']) { assert.equal(isColor(bad), false, String(bad)); }
+});

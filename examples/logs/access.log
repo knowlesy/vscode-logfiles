@@ -1,0 +1,4 @@
+192.0.2.44 - - [04/Mar/2026:17:06:09 +0000] "GET /orders HTTP/1.1" 200 5124 "-" "ExampleBrowser/1.0"
+192.0.2.44 - bob [04/Mar/2026:17:06:12 +0000] "POST /checkout HTTP/1.1" 500 312 "https://shop.example.com/cart" "ExampleBrowser/1.0"
+203.0.113.7 - - [04/Mar/2026:18:06:20 +0100] "GET /missing.png HTTP/1.1" 404 153 "-" "ExampleBot/2.1"
+2001:db8::17 - - [04/Mar/2026:17:06:21 +0000] "GET / HTTP/1.1" 304 - "-" "ExampleBrowser/1.0"

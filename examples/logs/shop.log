@@ -1,0 +1,14 @@
+2026-03-04 17:06:07,250 INFO  [main] Shop started on http://localhost:8080 in 1.8s
+2026-03-04 17:06:08,114 DEBUG [db-1] Connected to 192.0.2.10:5432 as shop
+2026-03-04 17:06:09,002 INFO  [web-3] Order 550e8400-e29b-41d4-a716-446655440000 received from 192.0.2.44
+2026-03-04 17:06:09,871 WARN  [web-3] Payment took 2450ms, "slow" limit is 2000ms
+2026-03-04 17:06:12,430 ERROR [web-5] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:06:12,431 INFO  [web-5] Sent status 500 to 203.0.113.7
+2026-03-04 17:06:15,008 TRACE [cache] 128 keys, 64KB, hit rate 97%
+2026-03-04 17:07:01,560 FATAL [main] java.lang.OutOfMemoryError: Java heap space
+Caused by: com.example.shop.CacheFullException: 5000 items
+    at com.example.shop.Cache.put(Cache.java:88)
+    ... 12 more
+2026-03-04 17:07:02,000 INFO  [main] Stopped after 54.75s

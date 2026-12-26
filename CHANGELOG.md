@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 - 2026-12-26
+
+- First release.
+- Recognises and colours common logs, with your own colours and patterns.
+- Shows dates in one standard format, and can open a copy with the dates changed.
+- Shows the time that selected lines cover.
+- Follows growing files, shows terminal colours, and opens `file:line` references.
+- Hides passwords, tokens and keys on screen, in any file.
