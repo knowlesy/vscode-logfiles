@@ -3,6 +3,8 @@
 import * as vscode from 'vscode';
 import { Tail } from './tail';
 
+const LINES_SHOWN = 10;
+
 export class Tailer implements vscode.Disposable {
   private readonly tails = new Map<string, Tail>();
   private readonly changed = new vscode.EventEmitter<void>();
@@ -48,9 +50,10 @@ export class Tailer implements vscode.Disposable {
   }
 }
 
+/** Shows the last lines, and not only the last one, which could be alone at the top after the file was replaced. */
 function showEnd(document: vscode.TextDocument): void {
-  const end = document.lineAt(document.lineCount - 1).range.end;
+  const last = document.lineCount - 1;
   for (const editor of vscode.window.visibleTextEditors) {
-    if (editor.document === document) { editor.revealRange(new vscode.Range(end.line, 0, end.line, 0)); }
+    if (editor.document === document) { editor.revealRange(new vscode.Range(Math.max(0, last - LINES_SHOWN), 0, last, 0)); }
   }
 }

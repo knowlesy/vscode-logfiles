@@ -37,8 +37,6 @@ Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated 
 
 All commands are in the Command Palette under **Simple Log Viewer**.
 
-![Terminal colour codes shown as colours](images/screenshots/colours.png)
-
 ## Dates
 
 A date is only changed when it can be read for certain. These are shown as written, and pointing at one says why:
@@ -62,7 +60,7 @@ A value you clicked is covered again when you click it again, edit it, or leave 
 **It is a screen cover, not protection.** Please know its limits:
 
 - **It can miss a secret.** It can't know a password that nothing marks as one, such as one in a sentence, in another language, in a picture, or in a short option such as `-p`. An unquoted value with spaces may be covered only in part. Names of people and card numbers aren't covered.
-- **New text can show for a moment.** VS Code draws a file first and asks extensions second, so a secret can be on screen for a moment when you open a file, switch to it, type or paste it. In tests on one Mac that was up to 0.15 seconds. When VS Code starts it takes longer. Open your files first, then share your screen. Text you scroll to, and lines added to the end of a file, are covered before they are drawn.
+- **New text can show for a moment.** VS Code draws a file first and asks extensions second, so a secret can be on screen for a moment when you open a file, switch to it, type or paste it. In tests on one Mac that was up to 0.1 seconds for small files and 0.3 seconds for a 9 MB one. When VS Code starts it takes longer. Open your files first, then share your screen. Text you scroll to, and lines added to the end of a file, are covered before they are drawn.
 - **Only text editors are covered.** Search results, the Find box, peek windows, the outline, suggestions while typing, the terminal, previews, notebook output, file names and other extensions can still show a secret.
 - **The text is still there.** Copying, saving and screen readers get the real text. The size of the cover shows how long a value is.
 - **Files over 50 MB can't be covered.** VS Code keeps them from extensions. The status bar then warns **Secrets NOT hidden here**.

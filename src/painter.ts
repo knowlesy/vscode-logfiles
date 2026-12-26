@@ -27,8 +27,9 @@ const COLLAPSED: vscode.DecorationRenderOptions = { opacity: '0', letterSpacing:
 /**
  * The same for terminal codes, whose first character can be wider than the font. The extra style is not part of
  * VS Code's documented options. If it ever stops working, the others still hide the code and leave a small gap.
+ * It can't be `display: none`: VS Code couldn't measure where the code is, so it wouldn't draw backgrounds beside it.
  */
-const REMOVED: vscode.DecorationRenderOptions = { ...COLLAPSED, textDecoration: 'none; display: none;' };
+const REMOVED: vscode.DecorationRenderOptions = { ...COLLAPSED, textDecoration: 'none; font-size: 0;' };
 const ANSI_NAMES = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White'];
 const DOUBTS: Record<Doubt, string> = {
   order: 'This date could be read as day/month or month/day, so it is shown as written. Set simpleLogViewer.dateOrder to choose.',
