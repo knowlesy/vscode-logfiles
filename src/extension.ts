@@ -5,6 +5,7 @@ import { CountsPane } from './countsPane';
 import { chooseDateFormat, FORMAT_NAMES, saveSetting } from './dateMenu';
 import { FilesView } from './filesView';
 import { frontEditor } from './frontEditor';
+import { any, Hiding, hiding, nothingToShare } from './hiding';
 import { Landing } from './landing';
 import { LevelIndex } from './levelIndex';
 import { BAD, LEVELS } from './levels';
@@ -18,10 +19,13 @@ import { guardMinimap, minimapShowsLetters } from './minimap';
 import { OptionsView } from './optionsView';
 import { Painter } from './painter';
 import { readSettings, Settings } from './settings';
+import { sharedFile, Sharing } from './sharing';
 import { StatusBar } from './statusBar';
 import { Tailer } from './tailer';
 
 const NAME = 'Simple Log Viewer';
+/** How often to look whether the screen sharing button was pressed in another window. */
+const LOOK_MS = 200;
 
 export function activate(context: vscode.ExtensionContext): void {
   const config = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('simpleLogViewer');
@@ -30,8 +34,14 @@ export function activate(context: vscode.ExtensionContext): void {
 
   // The mask comes first, so that it hears of every change before anything else draws.
   const mask = new Mask(position => void vscode.window.showErrorMessage(
-    `${NAME}: pattern ${position} in simpleLogViewer.hidePatterns took too long, so all text stays hidden until you change it.`));
-  mask.use(settings.hideSecrets, settings);
+    `${NAME}: pattern ${position} in simpleLogViewer.hidePatterns took too long, so all text stays hidden while your patterns are in use. Change it to put this right.`));
+  // VS Code's own process is the same for all its windows, and new after a restart.
+  const local = vscode.env.remoteName === undefined;
+  const sharing = new Sharing(context.globalState, local ? sharedFile(context.globalStorageUri.fsPath) : undefined, local ? process.env.VSCODE_PID : undefined);
+  let buttonOn = sharing.on;
+  const hidden = (): Hiding => hiding(settings, buttonOn);
+  mask.use(hidden().now, settings.hidePatterns);
+  void sharing.tidy().then(undefined, () => undefined);
   const logs = new LogFiles(settings);
   const index = new LevelIndex(logs);
   const painter = new Painter(settings, logs, mask, position => void vscode.window.showWarningMessage(
@@ -39,24 +49,26 @@ export function activate(context: vscode.ExtensionContext): void {
   const tailer = new Tailer();
   const links = new Links(logs, mask);
   const states = new LogStates(logs, mask, painter, tailer,
-    () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso, () => settings.secretsButtonInAllFiles);
+    () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso, () => settings.secretsButtonInAllFiles, hidden);
   const status = new StatusBar(states, () => settings.statusBar);
   const options = new OptionsView(states), files = new FilesView();
-  const marks = new Marks(settings, logs, index), landing = new Landing();
+  const landing = new Landing(settings.colors), marks = new Marks(settings, logs, index, landing);
   const counts = new CountsPane(logs, index, marks, states, context.globalState, context.workspaceState, () => settings);
   const activityBar = new ActivityBar(context.globalState, context.workspaceState);
   states.update();
 
   let minimapWarned = false, minimapWork: Promise<void> = Promise.resolve();
   function checkMinimap(): void {
+    // Another window may have just switched hiding off and put the minimap back.
+    look();
     if (!mask.on || minimapWarned || !minimapShowsLetters()) { return; }
     minimapWarned = true;
     void vscode.window.showWarningMessage(
       `${NAME}: this folder's or language's settings keep letters in the minimap, so hidden values may be readable there. Set editor.minimap.renderCharacters to false in them.`);
   }
 
-  function setHiding(on: boolean): void {
-    mask.use(on, settings);
+  function applyHiding(): void {
+    mask.use(hidden().now, settings.hidePatterns);
     states.update();
     minimapWarned = false;
     // One at a time, so that fast toggles can't save the wrong value as the user's own.
@@ -69,13 +81,27 @@ export function activate(context: vscode.ExtensionContext): void {
     if (settings.problems.length) { void vscode.window.showWarningMessage(`${NAME} settings: ${settings.problems.join(' ')}`); }
   }
 
-  async function toggleHideSecrets(): Promise<void> {
-    const on = !mask.on;
-    setHiding(on);
+  function look(): void {
+    if (sharing.on === buttonOn) { return; }
+    buttonOn = !buttonOn;
+    applyHiding();
+  }
+
+  async function toggleSharing(): Promise<void> {
+    look();
+    let on = !hidden().sharing;
+    if (on && !any(hidden().share)) {
+      void vscode.window.showInformationMessage(`${NAME}: ${nothingToShare(settings)}`);
+      on = false;
+    }
+    if (on === buttonOn) { return; }
+    buttonOn = on;
+    const saved = sharing.set(on);
+    applyHiding();
     try {
-      await config().update('hideSecrets', on, vscode.ConfigurationTarget.Global);
+      await saved;
     } catch {
-      void vscode.window.showWarningMessage(`${NAME}: your settings couldn't be saved, so secrets are ${on ? 'hidden' : 'shown'} in this window only.`);
+      void vscode.window.showWarningMessage(`${NAME}: this couldn't be saved, so hiding for screen sharing changed in this window only.`);
     }
   }
 
@@ -149,11 +175,10 @@ export function activate(context: vscode.ExtensionContext): void {
       settings = load();
       logs.use(settings);
       painter.use(settings);
-      const changed = (['hideEmails', 'hideIpAddresses', 'hidePatterns'] as const).some(k => JSON.stringify(before[k]) !== JSON.stringify(settings[k]));
-      const switched = settings.hideSecrets !== before.hideSecrets && settings.hideSecrets !== mask.on;
-      if (switched || changed) { setHiding(switched ? settings.hideSecrets : mask.on); }
+      if ((['alwaysHide', 'hideWhenSharing', 'hidePatterns'] as const).some(k => JSON.stringify(before[k]) !== JSON.stringify(settings[k]))) { applyHiding(); }
       states.update();
       marks.use(settings);
+      landing.use(settings.colors);
       counts.updateSoon();
       activityBar.onChange(e.affectsConfiguration('simpleLogViewer.activityBar'));
       reportProblems();
@@ -178,14 +203,16 @@ export function activate(context: vscode.ExtensionContext): void {
         counts.updateSoon();
       }),
     ]),
-    command('toggleHideSecrets', toggleHideSecrets),
+    command('toggleHideSecrets', toggleSharing),
     inEditor('toggleValueAtCursor', editor => {
       if (!mask.toggleAtCursor(vscode.window.activeTextEditor ?? editor)) { vscode.window.setStatusBarMessage('No hidden value at the cursor', 3000); }
     }, false),
     command('hideShownValues', () => mask.hideAll()),
   );
+  const looking = setInterval(look, LOOK_MS);
+  context.subscriptions.push({ dispose: () => clearInterval(looking) }, vscode.window.onDidChangeWindowState(look));
   // Files that were open before the extension started.
   painter.paintAll();
-  if (mask.on || context.globalState.get('minimapBefore')) { setHiding(mask.on); }
+  if (mask.on || context.globalState.get('minimapBefore')) { applyHiding(); }
   reportProblems();
 }

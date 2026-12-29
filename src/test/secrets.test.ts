@@ -9,7 +9,7 @@ const key = (...parts: string[]): string => parts.join('');
 const fill = (length: number, from = 'aB3dE5gH7jK9mN2pQ4'): string => Array.from({ length }, (_, i) => from[(i * 7 + 3) % from.length]).join('');
 
 /** The text with each hidden stretch shown as #. */
-function masked(text: string, options = { emails: false, ips: false }, patterns: PatternRunner[] = []): string {
+function masked(text: string, options = { secrets: true, emails: false, ips: false }, patterns: PatternRunner[] = []): string {
   const lines = text.split('\n');
   const { spans } = new SecretFinder(options, patterns).find(lines);
   return lines.map((line, i) => {
@@ -142,7 +142,7 @@ test('hides private keys, over many lines, on one line and cut short', () => {
     [`key ${BEGIN}\\nfakefake\\n${END} end`, `key ${BEGIN}#${END} end`],
     [`${BEGIN}\nfakefake\nfake==\n10:00 INFO next line`, `${BEGIN}\n#\n#\n10:00 INFO next line`],
   ]);
-  const { blocks } = new SecretFinder({ emails: false, ips: false }).find([BEGIN, 'fake', 'fake', END]);
+  const { blocks } = new SecretFinder({ secrets: true, emails: false, ips: false }).find([BEGIN, 'fake', 'fake', END]);
   assert.deepEqual(blocks, [{ first: 1, last: 3 }]);
 });
 
@@ -154,7 +154,7 @@ test('hides everything indented under a secret name', () => cases([
 
 test('terminal codes around or inside a secret do not save it', () => {
   const line = '\x1b[36mtoken\x1b[0m=\x1b[33mfa\x1b[1mke\x1b[0m';
-  const [[span]] = new SecretFinder({ emails: false, ips: false }).find([line]).spans;
+  const [[span]] = new SecretFinder({ secrets: true, emails: false, ips: false }).find([line]).spans;
   assert.ok(span.start <= line.indexOf('fa') && span.end >= line.indexOf('ke') + 2);
   assert.equal(masked('pass\x1b[1mword=fake'), 'pass\x1b[1mword=#');
 });
@@ -162,12 +162,12 @@ test('terminal codes around or inside a secret do not save it', () => {
 test('emails and IP addresses are hidden only when asked', () => {
   const line = 'bob@example.com from 192.0.2.7 and 2001:db8::1 at 12:34:56 v1.2.3';
   assert.equal(masked(line), line);
-  assert.equal(masked(line, { emails: true, ips: false }), '# from 192.0.2.7 and 2001:db8::1 at 12:34:56 v1.2.3');
-  assert.equal(masked(line, { emails: false, ips: true }), 'bob@example.com from # and # at 12:34:56 v1.2.3');
+  assert.equal(masked(line, { secrets: true, emails: true, ips: false }), '# from 192.0.2.7 and 2001:db8::1 at 12:34:56 v1.2.3');
+  assert.equal(masked(line, { secrets: true, emails: false, ips: true }), 'bob@example.com from # and # at 12:34:56 v1.2.3');
 });
 
 test("the user's own patterns hide too, and one that never ends hides everything", () => {
-  const options = { emails: false, ips: false };
+  const options = { secrets: true, emails: false, ips: false };
   assert.equal(masked('order CUST-12 sent', options, [new PatternRunner({ source: 'CUST-\\d+', ignoreCase: false, position: 1 }, MAX_LINE)]), 'order # sent');
   const slow = new PatternRunner({ source: '^(a+)+$', ignoreCase: false, position: 1 }, MAX_LINE);
   assert.equal(masked(`${'a'.repeat(40)}b\nplain`, options, [slow]), '#\n#');
@@ -189,7 +189,7 @@ test('stays quick on odd long input', () => {
   ];
   for (const [name, line] of lines) {
     const start = performance.now();
-    new SecretFinder({ emails: true, ips: true }).find([line]);
+    new SecretFinder({ secrets: true, emails: true, ips: true }).find([line]);
     const took = performance.now() - start;
     assert.ok(took < 300, `${name} took ${took.toFixed(0)} ms`);
   }
@@ -197,7 +197,7 @@ test('stays quick on odd long input', () => {
 
 test('reads a full window of log lines quickly', () => {
   const lines = Array.from({ length: 4000 }, (_, i) => `2026-03-04 17:06:07.${i} INFO [worker-${i}] user=bob${i} token=fake${i} from 192.0.2.7 took ${i}ms`);
-  const finder = new SecretFinder({ emails: true, ips: true });
+  const finder = new SecretFinder({ secrets: true, emails: true, ips: true });
   const time = (): number => { const start = performance.now(); finder.find(lines); return performance.now() - start; };
   const first = time(), again = time();
   assert.ok(first < 600, `first ${first.toFixed(0)} ms`);

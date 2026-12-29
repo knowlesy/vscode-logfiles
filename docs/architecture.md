@@ -11,7 +11,7 @@ flowchart LR
   events --> states[logState.ts] --> status[statusBar.ts<br>optionsView.ts]
   events --> index[levelIndex.ts<br>level of every line]
   index --> counts[countsPane.ts, sideBar.ts<br>closedPane.ts<br>Log Counts]
-  index --> marks[marks.ts<br>scroll bar]
+  index --> marks[marks.ts<br>scroll bar, level lines]
   index --> lines[lineLevels.ts, levels.ts]
   index --> landing[landing.ts<br>line after an arrow]
   events --> icon[activityBar.ts, iconTick.ts<br>filesView.ts]
@@ -39,11 +39,17 @@ The logic is in files that don't import `vscode`, such as `levels.ts`, `lineLeve
 - **Unknown means hidden.** A pattern that runs out of time, a line that is too long, or a changed document that hasn't been read again all count as hidden.
 - **Whole documents, line by line.** `SecretFinder` keeps the result for each line's text. Private keys and indented blocks need the lines around them, so the mask passes 400 more on each side.
 
+## What is hidden, and the button
+
+`hiding.ts` adds the ticks of **When you share your screen** to those of **Hide all the time** while the button is on, and words what the button says.
+
+`sharing.ts` keeps whether the button is on. VS Code has no event for this, so each window looks five times a second. It saves the process ID of VS Code with it, which every window of one run shares and a restart changes. It is kept in the extension's memory, which remote windows share, and in a file in the default profile's storage, which other profiles can reach. In a remote window the process ID can't be known, so it stays on until it is switched off.
+
 ## Levels
 
 `levelIndex.ts` reads every line of a log once, a few milliseconds at a time, and keeps one byte for each line in `lineLevels.ts`. When a file grows, only its new lines are read. The counts, the arrows and the marks all use it. A long file gets at most 2,000 marks for each level, which is more than a scroll bar has room for.
 
-A click on a row in **Log Counts** marks that level across the whole scroll bar. `marks.ts` keeps the choice for each open document. VS Code has no event for a second click on a selected row, so the rows get new IDs when the choice is cleared.
+A click on a row in **Log Counts** highlights the lines of that level in the file. Only the lines near the screen are drawn, so a large file costs no more than a small one, and the scroll bar is left alone. `marks.ts` keeps the choice for each open document. VS Code has no event for a second click on a selected row, so the rows get new IDs when the choice is cleared.
 
 The colours of the palettes are theme colours in `package.json`, so they suit the theme. `palettes.test.ts` works out their contrast, and how different they look to people who are colour blind.
 
@@ -55,7 +61,7 @@ VS Code doesn't tell extensions what is open there. But its "next view" command 
 
 ## The icon in the Activity Bar
 
-Turning the status bar off turns the icon on, once. `iconTick.ts` decides when, and `activityBar.ts` remembers that it was done, so an icon that the user turned off stays off. It writes to the settings where the status bar was turned off. When VS Code starts, it never writes to a folder's settings.
+Switching the status bar from on to off turns the icon on. `iconTick.ts` decides when, and `activityBar.ts` remembers that it was done, so an icon that the user turned off stays off. It writes to the settings where the status bar was turned off. When VS Code starts, it never writes to a folder's settings.
 
 `filesView.ts` lists files itself, because VS Code's Explorer can't be shown in another pane. It reads one folder at a time, when it is opened.
 

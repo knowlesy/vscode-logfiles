@@ -1,19 +1,29 @@
 // Highlights the line that an arrow went to, until the user does something in the file.
 
 import * as vscode from 'vscode';
+import { Settings } from './settings';
 
 const arrow = (color: string): vscode.Uri => vscode.Uri.parse(`data:image/svg+xml;base64,${Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="${color}" d="M3 3l10 5-10 5z"/></svg>`).toString('base64')}`);
 
+/** The user's own colour, or the theme colour of this name. */
+const color = (own: string | undefined, name: string): string | vscode.ThemeColor =>
+  own?.startsWith('#') ? own : new vscode.ThemeColor(own ?? `simpleLogViewer.${name}`);
+
+const lineType = (colors: Settings['colors']): vscode.TextEditorDecorationType => vscode.window.createTextEditorDecorationType({
+  isWholeLine: true,
+  backgroundColor: color(colors.arrivedLineBackground, 'arrivedLineBackground'),
+  borderColor: color(colors.arrivedLineBorder, 'arrivedLineBorder'), borderStyle: 'solid', borderWidth: '2px 0',
+  gutterIconSize: 'contain',
+  dark: { gutterIconPath: arrow('#ffffff') }, light: { gutterIconPath: arrow('#1f1f1f') },
+});
+
 export class Landing implements vscode.Disposable {
-  private readonly type = vscode.window.createTextEditorDecorationType({
-    isWholeLine: true,
-    backgroundColor: new vscode.ThemeColor('simpleLogViewer.arrivedLineBackground'),
-    borderColor: new vscode.ThemeColor('simpleLogViewer.arrivedLineBorder'), borderStyle: 'solid', borderWidth: '2px 0',
-    gutterIconSize: 'contain',
-    dark: { gutterIconPath: arrow('#ffffff') }, light: { gutterIconPath: arrow('#1f1f1f') },
-  });
+  private type: vscode.TextEditorDecorationType;
   private at: { editor: vscode.TextEditor; line: number } | undefined;
+  private readonly moved = new vscode.EventEmitter<vscode.TextEditor>();
+  /** Fires for an editor whose highlighted line came or went. */
+  readonly onDidMove = this.moved.event;
   /** Lines this went to, while VS Code still has to report the move. */
   private coming: number[] = [];
   private readonly listeners = [
@@ -24,6 +34,17 @@ export class Landing implements vscode.Disposable {
     }),
     vscode.window.onDidChangeVisibleTextEditors(() => this.showAgain()),
   ];
+
+  constructor(private colors: Settings['colors']) { this.type = lineType(colors); }
+
+  /** Takes new colours. */
+  use(colors: Settings['colors']): void {
+    if (JSON.stringify(colors) === JSON.stringify(this.colors)) { return; }
+    this.colors = colors;
+    this.type.dispose();
+    this.type = lineType(colors);
+    this.draw();
+  }
 
   /** Moves the cursor to a line and highlights it. */
   go(editor: vscode.TextEditor, line: number): void {
@@ -36,13 +57,23 @@ export class Landing implements vscode.Disposable {
     this.draw();
   }
 
-  dispose(): void { [...this.listeners, this.type].forEach(d => d.dispose()); }
+  dispose(): void { [...this.listeners, this.type, this.moved].forEach(d => d.dispose()); }
 
-  private draw(): void { if (this.at) { this.at.editor.setDecorations(this.type, [new vscode.Range(this.at.line, 0, this.at.line, 0)]); } }
+  /** The highlighted line in an editor. */
+  lineIn(editor: vscode.TextEditor): number | undefined { return this.at?.editor === editor ? this.at.line : undefined; }
+
+  private draw(): void {
+    if (!this.at) { return; }
+    this.at.editor.setDecorations(this.type, [new vscode.Range(this.at.line, 0, this.at.line, 0)]);
+    this.moved.fire(this.at.editor);
+  }
 
   private clear(): void {
-    this.at?.editor.setDecorations(this.type, []);
+    const { at } = this;
+    if (!at) { return; }
     this.at = undefined;
+    at.editor.setDecorations(this.type, []);
+    this.moved.fire(at.editor);
   }
 
   private onSelection({ textEditor, selections, kind }: vscode.TextEditorSelectionChangeEvent): void {

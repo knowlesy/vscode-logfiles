@@ -12,7 +12,7 @@ export const MAX_LINE = 10_000;
 /** How far a private key's END line may be from its BEGIN line. */
 const MAX_KEY_LINES = 400;
 
-export interface SecretOptions { emails: boolean; ips: boolean }
+export interface SecretOptions { secrets: boolean; emails: boolean; ips: boolean }
 
 export interface Found {
   /** What to hide on each line, as columns of the original text. */
@@ -107,7 +107,7 @@ export class SecretFinder {
         blocks.push({ first: i + 1, last: i });
       }
 
-      const begin = i > keyUntil ? KEY_BEGIN.exec(text) : null;
+      const begin = this.options.secrets && i > keyUntil ? KEY_BEGIN.exec(text) : null;
       if (begin) {
         const start = begin.index + begin[0].length;
         const end = KEY_END.exec(text.slice(start));
@@ -152,6 +152,17 @@ function readLine(text: string, options: SecretOptions): LineFacts {
   const facts: LineFacts = { spans: [], opens: false, namesSecret: false };
   if (!text.trim()) { return facts; }
   const { spans } = facts;
+  const whole = (re: RegExp, keep: (match: string) => boolean = () => true): void => {
+    for (const m of text.matchAll(re)) {
+      if (keep(m[0])) { spans.push({ start: m.index, end: m.index + m[0].length }); }
+    }
+  };
+  if (options.emails) { whole(EMAIL); }
+  if (options.ips) {
+    whole(IPV4);
+    whole(IPV6, isIPv6);
+  }
+  if (!options.secrets) { return facts; }
   for (const shape of SHAPES) {
     for (const m of text.matchAll(shape)) {
       const value = m.groups!.v ?? m.groups!.v2;
@@ -170,17 +181,7 @@ function readLine(text: string, options: SecretOptions): LineFacts {
     }
   }
   facts.namesSecret = [...text.matchAll(NAMED)].some(m => isSecretName(m[1]));
-  const whole = (re: RegExp, keep: (match: string) => boolean = () => true): void => {
-    for (const m of text.matchAll(re)) {
-      if (keep(m[0])) { spans.push({ start: m.index, end: m.index + m[0].length }); }
-    }
-  };
   whole(RUN, looksRandom);
-  if (options.emails) { whole(EMAIL); }
-  if (options.ips) {
-    whole(IPV4);
-    whole(IPV6, isIPv6);
-  }
   return facts;
 }
 

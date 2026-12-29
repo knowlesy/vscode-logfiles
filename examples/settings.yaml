@@ -1,4 +1,4 @@
-# Hide Secrets works in any file. Every value here is made up.
+# Hiding works in any file. Every value here is made up.
 database:
   host: db.example.com
   user: shop

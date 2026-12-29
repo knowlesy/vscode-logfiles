@@ -3,7 +3,8 @@
 import * as vscode from 'vscode';
 import { shouldTick } from './iconTick';
 
-const HANDLED = 'statusBarHandled';
+// A new name, so that what was saved while the status bar was on by default isn't taken for a choice of the user's.
+const HANDLED = 'statusBarWas';
 
 export class ActivityBar {
   private work: Promise<void>;
@@ -21,14 +22,17 @@ export class ActivityBar {
     const config = vscode.workspace.getConfiguration('simpleLogViewer');
     const statusBar = config.inspect('statusBar'), activityBar = config.inspect('activityBar');
     const { Global, Workspace } = vscode.ConfigurationTarget;
-    await this.tick(Global, this.userState, { statusBar: statusBar?.globalValue, activityBar: activityBar?.globalValue }, iconChanged);
-    await this.tick(Workspace, this.workspaceState, { statusBar: statusBar?.workspaceValue, activityBar: activityBar?.workspaceValue }, iconChanged);
+    // VS Code may drop a value that is picked and is the default, so an unset one counts as the default, off.
+    const user = statusBar?.globalValue ?? 'off';
+    await this.tick(Global, this.userState, user, { statusBar: user, activityBar: activityBar?.globalValue }, iconChanged);
+    await this.tick(Workspace, this.workspaceState, statusBar?.workspaceValue ?? user,
+      { statusBar: statusBar?.workspaceValue, activityBar: activityBar?.workspaceValue }, iconChanged);
   }
 
-  private async tick(target: vscode.ConfigurationTarget, state: vscode.Memento, choices: { statusBar: unknown; activityBar: unknown }, iconChanged: boolean | undefined): Promise<void> {
-    const handled = state.get(HANDLED), statusBar = choices.statusBar ?? 'on';
-    if (statusBar === handled) { return; }
-    await state.update(HANDLED, statusBar);
+  private async tick(target: vscode.ConfigurationTarget, state: vscode.Memento, now: unknown, choices: { statusBar: unknown; activityBar: unknown }, iconChanged: boolean | undefined): Promise<void> {
+    const handled = state.get(HANDLED);
+    if (now === handled) { return; }
+    await state.update(HANDLED, now);
     // Opening a folder must not change the settings file in it.
     if (iconChanged === undefined && target === vscode.ConfigurationTarget.Workspace) { return; }
     if (!shouldTick(choices, handled, iconChanged)) { return; }

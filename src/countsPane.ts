@@ -160,16 +160,16 @@ export class CountsPane implements vscode.TreeDataProvider<vscode.TreeItem>, vsc
 function row(level: Level, name: string, icon: vscode.TreeItem['iconPath'], count: number, marked: boolean, round: number): vscode.TreeItem {
   const item = new vscode.TreeItem(name), shown = count.toLocaleString();
   item.id = `${level} ${round}`;
-  item.description = marked ? `${shown}, marked` : shown;
+  item.description = marked ? `${shown}, highlighted` : shown;
   item.iconPath = icon;
   const lines = count ? `${shown} ${name.toLowerCase()} ${count === 1 ? 'line' : 'lines'}` : `No ${name.toLowerCase()} lines`;
-  item.tooltip = marked ? `${lines}. Marked in the scroll bar. Click to clear the marks.`
-    : count ? `${lines}. Click to mark ${count === 1 ? 'it' : 'them'} in the scroll bar.` : `${lines}.`;
+  item.tooltip = marked ? `${lines}. Highlighted in the file. Click to clear the highlight.`
+    : count ? `${lines}. Click to highlight ${count === 1 ? 'it' : 'them'} in the file.` : `${lines}.`;
   item.accessibilityInformation = { label: `${name}: ${item.description}` };
   if (count || marked) {
     // Rows with lines to go to get their own buttons, which package.json picks by this value.
     item.contextValue = level;
-    item.command = { command: `simpleLogViewer.mark.${level}`, title: 'Mark in the Scroll Bar' };
+    item.command = { command: `simpleLogViewer.mark.${level}`, title: 'Highlight in the File' };
   }
   return item;
 }

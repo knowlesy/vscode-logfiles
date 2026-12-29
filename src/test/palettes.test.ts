@@ -98,7 +98,7 @@ test('everything can be read on the line that an arrow went to', () => {
   const colors = manifest.contributes.colors, line = colors.find(c => c.id === 'simpleLogViewer.arrivedLineBackground')!, border = colors.find(c => c.id === 'simpleLogViewer.arrivedLineBorder')!;
   for (const theme of Object.keys(THEMES) as Theme[]) {
     const background = line.defaults[theme], [editor] = THEMES[theme];
-    for (const { id, defaults } of colors.filter(c => !/hidden|arrivedLine/.test(c.id))) {
+    for (const { id, defaults } of colors.filter(c => !/hidden|arrivedLine|levelLine/.test(c.id))) {
       const found = contrast(defaults[theme], background);
       // A few light colours only just reach 4.5 on white. They may lose a twentieth of that.
       assert.ok(found >= Math.min(4.5, 0.95 * contrast(defaults[theme], editor)), `${id} on ${theme}: ${found.toFixed(2)}`);
@@ -117,4 +117,19 @@ test("the user's own colour wins over the palette", () => {
   assert.equal(levelColor('error', 'redGreen', '#ff0000'), '#ff0000');
   assert.equal(levelColor('error', 'redGreen', undefined), 'simpleLogViewer.redGreen.error');
   assert.equal(levelColor('error', 'standard', undefined), 'simpleLogViewer.error');
+});
+
+test('everything can be read on a highlighted level line, which differs from the line an arrow went to', () => {
+  const colors = manifest.contributes.colors, of = (name: string) => colors.find(c => c.id === `simpleLogViewer.${name}`)!.defaults;
+  for (const theme of Object.keys(THEMES) as Theme[]) {
+    const background = of('levelLineBackground')[theme], [editor] = THEMES[theme];
+    for (const { id, defaults } of colors.filter(c => !/hidden|arrivedLine|levelLine/.test(c.id))) {
+      const found = contrast(defaults[theme], background);
+      assert.ok(found >= Math.min(4.5, 0.95 * contrast(defaults[theme], editor)), `${id} on ${theme}: ${found.toFixed(2)}`);
+    }
+    assert.ok(contrast(of('levelLineBorder')[theme], editor) >= 3, `bar on ${theme}`);
+    for (const other of [editor, of('arrivedLineBackground')[theme]]) {
+      assert.ok(difference(lab(background, 'usual'), lab(other, 'usual')) >= 8, `${theme} against ${other}`);
+    }
+  }
 });

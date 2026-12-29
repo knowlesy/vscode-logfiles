@@ -5,6 +5,7 @@ import { CleanLine } from './ansi';
 import { formatDate, PRESETS } from './dateFormat';
 import { DateReading, findDates, LogDate } from './dates';
 import { frontEditor } from './frontEditor';
+import { buttonWords, Hiding, list } from './hiding';
 import { LogFiles } from './logFiles';
 import { LOG_TYPES } from './logTypes';
 import { Mask } from './mask';
@@ -21,7 +22,16 @@ export interface LogState {
   /** A text file is in front. */
   file: boolean;
   /** `offered` is false where the button should stay away while hiding is off. */
-  secrets: Shown & { on: boolean; tooBig: boolean; offered: boolean };
+  secrets: Shown & {
+    /** The screen sharing button is on. */
+    on: boolean;
+    /** Something is hidden, by the button or by the settings. */
+    hiding: boolean;
+    /** What is hidden, in words. */
+    what: string;
+    tooBig: boolean;
+    offered: boolean;
+  };
   /** The rest is only there for a log. */
   tail?: Shown & { on: boolean; running: boolean };
   type?: Shown;
@@ -39,6 +49,7 @@ export class LogStates implements vscode.Disposable {
   constructor(
     private readonly logs: LogFiles, private readonly mask: Mask, private readonly painter: Painter, private readonly tailer: Tailer,
     private readonly dateFormatName: () => string, private readonly buttonInAllFiles: () => boolean,
+    private readonly hidden: () => Hiding,
   ) {
     const soon = (): void => { this.timer ??= setTimeout(() => this.update(), DELAY_MS); };
     this.listeners = [
@@ -75,15 +86,9 @@ export class LogStates implements vscode.Disposable {
 
   /** A file VS Code keeps from extensions gets a warning. */
   private secrets(offered: boolean): LogState['secrets'] {
-    const { on } = this.mask;
-    const tooBig = on && activeFileIsOutOfReach();
-    return {
-      on, tooBig, offered,
-      text: tooBig ? 'Secrets NOT hidden here' : on ? 'Secrets hidden' : 'Secrets shown',
-      tooltip: tooBig
-        ? 'VS Code does not let extensions see this file, usually because it is over 50 MB. Nothing in it is hidden.'
-        : on ? 'Passwords, tokens and keys are hidden. Click one to show it. Click here to stop hiding.' : 'Click to hide passwords, tokens and keys, for example while you share your screen.',
-    };
+    const hidden = this.hidden();
+    const tooBig = this.mask.on && activeFileIsOutOfReach();
+    return { on: hidden.sharing, hiding: this.mask.on, what: list(hidden.now), tooBig, offered, ...buttonWords(hidden, tooBig) };
   }
 
   private tail(document: vscode.TextDocument): LogState['tail'] {

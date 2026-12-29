@@ -36,14 +36,19 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "In a folder you haven't trusted, the folder's own patterns for file names and highlights are ignored. Settings for hiding secrets always come from your user settings.",
+      "description": "In a folder you haven't trusted, the folder's own patterns for file names and highlights are ignored. Settings for what is hidden always come from your user settings.",
       "restrictedConfigurations": [
         "simpleLogViewer.filePatterns",
         "simpleLogViewer.customHighlights",
-        "simpleLogViewer.hideSecrets",
-        "simpleLogViewer.hideEmails",
-        "simpleLogViewer.hideIpAddresses",
-        "simpleLogViewer.hidePatterns"
+        "simpleLogViewer.alwaysHide.secrets",
+        "simpleLogViewer.alwaysHide.emails",
+        "simpleLogViewer.alwaysHide.ipAddresses",
+        "simpleLogViewer.alwaysHide.patterns",
+        "simpleLogViewer.hidePatterns",
+        "simpleLogViewer.hideWhenSharing.secrets",
+        "simpleLogViewer.hideWhenSharing.emails",
+        "simpleLogViewer.hideWhenSharing.ipAddresses",
+        "simpleLogViewer.hideWhenSharing.patterns"
       ]
     },
     "virtualWorkspaces": {
@@ -80,7 +85,7 @@
       },
       {
         "command": "simpleLogViewer.toggleHideSecrets",
-        "title": "Toggle Hide Secrets",
+        "title": "Toggle Hide While Sharing",
         "category": "Simple Log Viewer"
       },
       {
@@ -571,6 +576,26 @@
         }
       },
       {
+        "id": "simpleLogViewer.levelLineBackground",
+        "description": "The lines of the level that you clicked in Log Counts.",
+        "defaults": {
+          "dark": "#35103a",
+          "light": "#e6ffff",
+          "highContrast": "#35103a",
+          "highContrastLight": "#e6ffff"
+        }
+      },
+      {
+        "id": "simpleLogViewer.levelLineBorder",
+        "description": "The bar at the start of each line of the level that you clicked in Log Counts.",
+        "defaults": {
+          "dark": "#e07be0",
+          "light": "#8e2c8e",
+          "highContrast": "#ff8cff",
+          "highContrastLight": "#6b1d6b"
+        }
+      },
+      {
         "id": "simpleLogViewer.hiddenBackground",
         "description": "The block over a hidden value.",
         "defaults": {
@@ -773,8 +798,71 @@
     ],
     "configuration": [
       {
-        "title": "Logs",
+        "title": "Where the log items show",
         "order": 1,
+        "properties": {
+          "simpleLogViewer.statusBar": {
+            "order": 1,
+            "type": "string",
+            "enum": [
+              "on",
+              "off"
+            ],
+            "enumItemLabels": [
+              "On",
+              "Off"
+            ],
+            "enumDescriptions": [
+              "Hiding, tail, time covered, date format and log type, next to each other.",
+              "No log items. The one thing that still shows is the warning that something is **NOT hidden here**. Switching from on to off also turns on the icon in the Activity Bar, which you can turn off again."
+            ],
+            "default": "off",
+            "description": "Show the log items in the status bar."
+          },
+          "simpleLogViewer.activityBar": {
+            "order": 2,
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Show an icon in the Activity Bar, beside Explorer and Search. It opens a pane with your files and **Log Options**: hide for sharing, tail, log type, date format, and the time covered by the selected lines."
+          },
+          "simpleLogViewer.countsPane": {
+            "order": 3,
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show a **Log Counts** pane in the side bar on the right while a log is in front. It shows how many lines of each level the file has, and takes you to them."
+          },
+          "simpleLogViewer.afterClosing": {
+            "order": 4,
+            "type": "string",
+            "enum": [
+              "reopen",
+              "perFile",
+              "stayClosed"
+            ],
+            "enumItemLabels": [
+              "Always reopen",
+              "Remember for each file",
+              "Stay closed"
+            ],
+            "enumDescriptions": [
+              "It comes back the next time you go to a log, including the one you closed it on.",
+              "It stays closed for that file and opens for others.",
+              "It stays closed until you run **Show Log Counts**."
+            ],
+            "default": "reopen",
+            "markdownDescription": "What happens after you close **Log Counts**. **Show Log Counts** always brings it back."
+          },
+          "simpleLogViewer.optionsInCountsPane": {
+            "order": 5,
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show the log options in the **Log Counts** pane too: hide for sharing, tail, log type, date format, and the time covered by the selected lines."
+          }
+        }
+      },
+      {
+        "title": "Logs and colours",
+        "order": 2,
         "properties": {
           "simpleLogViewer.filePatterns": {
             "order": 1,
@@ -1013,6 +1101,32 @@
                     "type": "string"
                   }
                 ]
+              },
+              "arrivedLineBackground": {
+                "type": "string",
+                "description": "The background of the line that an arrow, Next Error or Previous Error went to.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "arrivedLineBorder": {
+                "type": "string",
+                "description": "The lines above and below that line.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               }
             }
           },
@@ -1095,70 +1209,13 @@
                 "description": "Trace and verbose levels."
               }
             },
-            "markdownDescription": "Levels that are always marked in the scroll bar. To mark another level for a while, click its row in **Log Counts**."
-          },
-          "simpleLogViewer.statusBar": {
-            "order": 7,
-            "type": "string",
-            "enum": [
-              "on",
-              "off"
-            ],
-            "enumItemLabels": [
-              "On",
-              "Off"
-            ],
-            "enumDescriptions": [
-              "Secrets, tail, time covered, date format and log type, next to each other.",
-              "No log items. The one thing that still shows is the warning **Secrets NOT hidden here**. Choosing this also turns on the icon in the Activity Bar, which you can turn off again."
-            ],
-            "default": "on",
-            "description": "Show the log items in the status bar."
-          },
-          "simpleLogViewer.activityBar": {
-            "order": 8,
-            "type": "boolean",
-            "default": false,
-            "markdownDescription": "Show an icon in the Activity Bar, beside Explorer and Search. It opens a pane with your files and **Log Options**: hide secrets, tail, log type, date format, and the time covered by the selected lines."
-          },
-          "simpleLogViewer.countsPane": {
-            "order": 9,
-            "type": "boolean",
-            "default": true,
-            "markdownDescription": "Show a **Log Counts** pane in the side bar on the right while a log is in front. It shows how many lines of each level the file has, and takes you to them."
-          },
-          "simpleLogViewer.afterClosing": {
-            "order": 10,
-            "type": "string",
-            "enum": [
-              "reopen",
-              "perFile",
-              "stayClosed"
-            ],
-            "enumItemLabels": [
-              "Always reopen",
-              "Remember for each file",
-              "Stay closed"
-            ],
-            "enumDescriptions": [
-              "It comes back the next time you go to a log, including the one you closed it on.",
-              "It stays closed for that file and opens for others.",
-              "It stays closed until you run **Show Log Counts**."
-            ],
-            "default": "reopen",
-            "markdownDescription": "What happens after you close **Log Counts**. **Show Log Counts** always brings it back."
-          },
-          "simpleLogViewer.optionsInCountsPane": {
-            "order": 11,
-            "type": "boolean",
-            "default": false,
-            "markdownDescription": "Show the log options in the **Log Counts** pane too: hide secrets, tail, log type, date format, and the time covered by the selected lines."
+            "markdownDescription": "Levels that are marked in the scroll bar. Only this setting changes what is marked there. To see a level's lines in the file, click its row in **Log Counts**."
           }
         }
       },
       {
         "title": "Dates",
-        "order": 2,
+        "order": 3,
         "properties": {
           "simpleLogViewer.standardDates": {
             "order": 1,
@@ -1251,36 +1308,36 @@
         }
       },
       {
-        "title": "Hide Secrets",
-        "order": 3,
+        "title": "Hide all the time",
+        "order": 4,
         "properties": {
-          "simpleLogViewer.hideSecrets": {
+          "simpleLogViewer.alwaysHide.secrets": {
             "order": 1,
             "scope": "application",
             "type": "boolean",
             "default": false,
-            "markdownDescription": "Hide passwords, tokens, keys and the like on screen, in every kind of file. Click a hidden value to show it. This changes only what you see: copying still copies the real text. While it is on, `#editor.minimap.renderCharacters#` is switched off, so the minimap can't be read."
+            "markdownDescription": "Whatever you tick in this section stays hidden, no button needed. Nothing is ticked to start with.\n\nHide passwords, tokens, keys and the like, in every kind of file, from the moment it opens. While anything is hidden, `#editor.minimap.renderCharacters#` is switched off, so the minimap can't be read. Click a hidden value to show it. This changes only what you see: copying still copies the real text."
           },
-          "simpleLogViewer.secretsButtonInAllFiles": {
+          "simpleLogViewer.alwaysHide.emails": {
             "order": 2,
             "scope": "application",
             "type": "boolean",
-            "default": true,
-            "markdownDescription": "Show the **Secrets shown** button in the status bar for every text file, so you can hide secrets in any file with one click. When off, the button shows only in logs. Either way, hiding covers every kind of file, and the button shows everywhere while secrets are hidden. The button needs `#simpleLogViewer.statusBar#` to be on."
+            "default": false,
+            "markdownDescription": "Hide email addresses all the time."
           },
-          "simpleLogViewer.hideEmails": {
+          "simpleLogViewer.alwaysHide.ipAddresses": {
             "order": 3,
             "scope": "application",
             "type": "boolean",
             "default": false,
-            "description": "Also hide email addresses while secrets are hidden."
+            "markdownDescription": "Hide IP addresses all the time."
           },
-          "simpleLogViewer.hideIpAddresses": {
+          "simpleLogViewer.alwaysHide.patterns": {
             "order": 4,
             "scope": "application",
             "type": "boolean",
             "default": false,
-            "description": "Also hide IP addresses while secrets are hidden."
+            "markdownDescription": "Hide what your own patterns match, all the time. The list is `#simpleLogViewer.hidePatterns#`."
           },
           "simpleLogViewer.hidePatterns": {
             "order": 5,
@@ -1306,7 +1363,48 @@
                 }
               }
             },
-            "markdownDescription": "Your own patterns to hide while secrets are hidden. For example: `{ \"pattern\": \"CUST-\\\\d+\" }`"
+            "markdownDescription": "Your own patterns to hide. One list for both **Hide all the time** and **When you share your screen**, which each have a box for it. For example: `{ \"pattern\": \"CUST-\\\\d+\" }`"
+          }
+        }
+      },
+      {
+        "title": "When you share your screen",
+        "order": 5,
+        "properties": {
+          "simpleLogViewer.hideWhenSharing.secrets": {
+            "order": 1,
+            "scope": "application",
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Hide passwords, tokens, keys and the like while you share your screen. Switch this on and off with the **Hide for sharing** box in **Log Options**, with **Toggle Hide While Sharing** in the Command Palette, or with the button in the status bar when `#simpleLogViewer.statusBar#` is on. It is off again after a restart."
+          },
+          "simpleLogViewer.hideWhenSharing.emails": {
+            "order": 2,
+            "scope": "application",
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Hide email addresses while you share your screen."
+          },
+          "simpleLogViewer.hideWhenSharing.ipAddresses": {
+            "order": 3,
+            "scope": "application",
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Hide IP addresses while you share your screen."
+          },
+          "simpleLogViewer.hideWhenSharing.patterns": {
+            "order": 4,
+            "scope": "application",
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Hide what your own patterns match while you share your screen. The list is `#simpleLogViewer.hidePatterns#`."
+          },
+          "simpleLogViewer.secretsButtonInAllFiles": {
+            "order": 5,
+            "scope": "application",
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show the button in the status bar for every text file, so you can hide things in any file with one click. When off, the button shows only in logs, and everywhere while something is hidden. Either way, hiding covers every kind of file. The button needs `#simpleLogViewer.statusBar#` to be on."
           }
         }
       }

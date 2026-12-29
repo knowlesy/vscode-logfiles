@@ -5,6 +5,7 @@ import { DayOrder } from './dates';
 import { CLOSE_CHOICES, CloseChoice } from './closedPane';
 import { Kind, KINDS } from './highlight';
 import { Level, LEVELS } from './levels';
+import { Ticks } from './hiding';
 import { Palette, PALETTES } from './palettes';
 import { checkPattern, Pattern } from './patterns';
 
@@ -15,7 +16,7 @@ export interface HighlightPattern extends Pattern { style: TextStyle; color?: st
 export interface Settings {
   filePatterns: string[];
   highlight: boolean;
-  colors: Partial<Record<Kind, string>>;
+  colors: Partial<Record<Kind | 'arrivedLineBackground' | 'arrivedLineBorder', string>>;
   palette: Palette;
   customHighlights: HighlightPattern[];
   standardDates: boolean;
@@ -23,10 +24,11 @@ export interface Settings {
   timeZone: ZoneChoice;
   dateOrder: DayOrder | 'auto';
   guessYear: boolean;
-  hideSecrets: boolean;
+  /** Hidden all the time. */
+  alwaysHide: Ticks;
+  /** Hidden too while the screen sharing button is on. */
+  hideWhenSharing: Ticks;
   secretsButtonInAllFiles: boolean;
-  hideEmails: boolean;
-  hideIpAddresses: boolean;
   hidePatterns: Pattern[];
   countsPane: boolean;
   /** What closing the counts pane means. */
@@ -80,11 +82,15 @@ export function readSettings(get: (name: string) => unknown): Settings {
   const colors: Settings['colors'] = {};
   const chosen = get('colors');
   if (isObject(chosen)) {
-    for (const kind of KINDS) {
+    for (const kind of [...KINDS, 'arrivedLineBackground', 'arrivedLineBorder'] as const) {
       const value = color(chosen[kind], `colors.${kind}`);
       if (value) { colors[kind] = value; }
     }
   }
+  const ticks = (section: string, defaults: Ticks): Ticks => Object.fromEntries(Object.entries(defaults).map(([name, fallback]) => {
+    const value = get(`${section}.${name}`);
+    return [name, typeof value === 'boolean' ? value : fallback];
+  })) as unknown as Ticks;
   const format = oneOf('dateFormat', ['iso', 'isoWithSpace', 'dayMonthYear', 'monthDayYear', 'custom']);
   const custom = get('customDateFormat');
   const marks = get('scrollBarMarks');
@@ -103,15 +109,14 @@ export function readSettings(get: (name: string) => unknown): Settings {
     timeZone: oneOf('timeZone', ['asWritten', 'local', 'utc']),
     dateOrder: oneOf('dateOrder', ['auto', 'dayFirst', 'monthFirst']),
     guessYear: get('guessYear') === true,
-    hideSecrets: get('hideSecrets') === true,
+    alwaysHide: ticks('alwaysHide', { secrets: false, emails: false, ipAddresses: false, patterns: false }),
+    hideWhenSharing: ticks('hideWhenSharing', { secrets: true, emails: true, ipAddresses: false, patterns: true }),
     secretsButtonInAllFiles: get('secretsButtonInAllFiles') !== false,
-    hideEmails: get('hideEmails') === true,
-    hideIpAddresses: get('hideIpAddresses') === true,
     hidePatterns: patterns('hidePatterns').map(p => p.pattern),
     countsPane: get('countsPane') !== false,
     afterClosing: oneOf('afterClosing', CLOSE_CHOICES),
-    optionsInCountsPane: get('optionsInCountsPane') === true,
-    statusBar: get('statusBar') !== 'off',
+    optionsInCountsPane: get('optionsInCountsPane') !== false,
+    statusBar: get('statusBar') === 'on',
     marks: LEVELS.filter(level => isObject(marks) && marks[level] === true),
     problems,
   };

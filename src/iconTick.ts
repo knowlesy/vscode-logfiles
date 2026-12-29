@@ -8,7 +8,7 @@ export interface Choices { statusBar: unknown; activityBar: unknown }
  * the user set the icon in the same change. It is undefined when VS Code has just started and nobody can tell.
  */
 export function shouldTick({ statusBar, activityBar }: Choices, handled: unknown, iconChanged: boolean | undefined): boolean {
-  if (statusBar !== 'off' || handled === 'off' || activityBar === true) { return false; }
+  if (statusBar !== 'off' || handled !== 'on' || activityBar === true) { return false; }
   // A clear no wins, unless it is an old one.
   return activityBar === undefined || iconChanged === false;
 }

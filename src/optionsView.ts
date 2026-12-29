@@ -54,7 +54,7 @@ export function runTicked({ items }: vscode.TreeCheckboxChangeEvent<vscode.TreeI
 
 export function optionRows({ secrets, tail, type, dates, span }: LogState): vscode.TreeItem[] {
   const list = [
-    tick('Hide secrets', secrets.on, secrets.tooBig ? 'NOT hidden in this file' : '', secrets.tooltip, 'toggleHideSecrets'),
+    tick('Hide for sharing', secrets.on, secrets.tooBig ? 'NOT hidden in this file' : secrets.what && `hidden: ${secrets.what}`, secrets.tooltip, 'toggleHideSecrets'),
     row('Log type', type?.text ?? 'Not a log', type?.tooltip ?? 'Click to choose a kind of log.', 'chooseLogType'),
   ];
   if (tail && dates) {

@@ -139,9 +139,9 @@ test('a shown value follows the text around it and is hidden again when edited',
 
 const settings = (values: Record<string, unknown>) => readSettings(name => values[name]);
 
-test('settings have safe defaults, and hiding is off', () => {
+test('settings have safe defaults', () => {
   const s = settings({});
-  assert.deepEqual([s.highlight, s.standardDates, s.hideSecrets, s.timeZone, s.dateOrder, s.datePattern], [true, true, false, 'asWritten', 'auto', 'YYYY-MM-DDTHH:mm:ssFZ']);
+  assert.deepEqual([s.highlight, s.standardDates, s.timeZone, s.dateOrder, s.datePattern], [true, true, 'asWritten', 'auto', 'YYYY-MM-DDTHH:mm:ssFZ']);
   assert.deepEqual(s.problems, []);
   assert.deepEqual([undefined, true, false].map(v => settings({ secretsButtonInAllFiles: v }).secretsButtonInAllFiles), [true, true, false]);
 });
@@ -210,15 +210,15 @@ test('palette and scroll bar marks are checked', () => {
 
 test('settings for the panes and the status bar', () => {
   const pick = ({ countsPane, statusBar, afterClosing, optionsInCountsPane }: Settings): unknown[] => [countsPane, statusBar, afterClosing, optionsInCountsPane];
-  assert.deepEqual(pick(settings({})), [true, true, 'reopen', false]);
-  assert.deepEqual(pick(settings({ countsPane: false, statusBar: 'off', afterClosing: 'perFile', optionsInCountsPane: true })), [false, false, 'perFile', true]);
-  assert.deepEqual(pick(settings({ statusBar: 'x', afterClosing: 'x' })), [true, true, 'reopen', false]);
+  assert.deepEqual(pick(settings({})), [true, false, 'reopen', true]);
+  assert.deepEqual(pick(settings({ countsPane: false, statusBar: 'on', afterClosing: 'perFile', optionsInCountsPane: false })), [false, true, 'perFile', false]);
+  assert.deepEqual(pick(settings({ statusBar: 'x', afterClosing: 'x' })), [true, false, 'reopen', true]);
 });
 
 test('turning the status bar off turns the icon on once', () => {
   const off = { statusBar: 'off', activityBar: undefined };
   assert.equal(shouldTick(off, 'on', false), true);
-  assert.equal(shouldTick(off, undefined, false), true);
+  assert.equal(shouldTick(off, undefined, false), false, 'a fresh install');
   assert.equal(shouldTick({ ...off, activityBar: false }, 'on', false), true, 'the icon was turned off long ago');
   assert.equal(shouldTick(off, 'off', false), false, 'the user turned the icon off afterwards');
   assert.equal(shouldTick({ ...off, activityBar: false }, 'on', true), false, 'both were set at once');

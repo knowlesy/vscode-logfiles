@@ -7,7 +7,7 @@ import { LogState, LogStates } from './logState';
 const FIRST = 101.5, GAP = 0.1;
 
 export class StatusBar implements vscode.Disposable {
-  private readonly secrets = item('secrets', 'Hide Secrets', 0, 'simpleLogViewer.toggleHideSecrets');
+  private readonly secrets = item('secrets', 'Hide While Sharing', 0, 'simpleLogViewer.toggleHideSecrets');
   private readonly tail = item('tail', 'Log Tail', 1, 'simpleLogViewer.toggleTail');
   private readonly span = item('span', 'Log Time Span', 2);
   private readonly dates = item('dates', 'Log Dates', 3, 'simpleLogViewer.chooseDateFormat');
@@ -22,10 +22,11 @@ export class StatusBar implements vscode.Disposable {
 
   private show({ secrets, tail, span, dates, type }: LogState): void {
     const all = this.wanted();
-    const { on, tooBig } = secrets;
-    // The warning always shows. While hiding is on, so does the button, unless the user wants no items here.
-    put(this.secrets, tooBig || (all && (on || secrets.offered)), `$(${tooBig ? 'warning' : on ? 'eye-closed' : 'eye'}) ${secrets.text}`, secrets.tooltip);
-    this.secrets.backgroundColor = on ? new vscode.ThemeColor(tooBig ? 'statusBarItem.errorBackground' : 'statusBarItem.warningBackground') : undefined;
+    const { on, hiding, tooBig } = secrets;
+    // The warning always shows. While something is hidden, so does the button, unless the user wants no items here.
+    put(this.secrets, tooBig || (all && (hiding || secrets.offered)), `$(${tooBig ? 'warning' : hiding ? 'eye-closed' : 'eye'}) ${secrets.text}`, secrets.tooltip);
+    const background = tooBig ? 'statusBarItem.errorBackground' : on ? 'statusBarItem.warningBackground' : undefined;
+    this.secrets.backgroundColor = background ? new vscode.ThemeColor(background) : undefined;
     put(this.tail, all && tail, `$(${!tail?.on || tail.running ? 'arrow-down' : 'debug-pause'}) Tail ${tail?.text}`, tail?.tooltip);
     put(this.span, all && span, `$(watch) ${span?.text}`, span?.tooltip);
     put(this.dates, all && dates, `$(calendar) ${dates?.text}`, dates?.tooltip);

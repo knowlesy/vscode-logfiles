@@ -48,7 +48,7 @@ test('the examples still show what they are for', () => {
   // 04/04/2026 is the same both ways.
   assert.ok(read('unclear-dates.log').every(line => { const [{ doubt, day, month }] = findDates(line); return doubt === 'order' || day === month; }));
   assert.equal(guessOrder(read('mixed-dates.log')), 'dayFirst');
-  const secret = read('secrets.log').filter(line => /made[-.]up/.test(line)), finder = new SecretFinder({ emails: false, ips: false });
+  const secret = read('secrets.log').filter(line => /made[-.]up/.test(line)), finder = new SecretFinder({ secrets: true, emails: false, ips: false });
   assert.ok(secret.length >= 100);
   for (const line of secret) {
     const [spans] = finder.find([line]).spans;

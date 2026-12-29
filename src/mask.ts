@@ -1,11 +1,11 @@
 // Hides secrets on screen. Lines that haven't been read yet are covered whole, so scrolling can't show a secret first.
 
 import * as vscode from 'vscode';
-import { PatternRunner } from './patterns';
+import { any, Ticks } from './hiding';
+import { Pattern, PatternRunner } from './patterns';
 import { Revealed } from './reveal';
 import { Lines, linesToRead } from './scanWindow';
 import { MAX_LINE, SecretFinder } from './secrets';
-import { Settings } from './settings';
 import { Span } from './spans';
 
 /** Extra lines read around the window, to see where private keys and open blocks begin and end. */
@@ -25,7 +25,7 @@ interface Reading {
 
 export class Mask implements vscode.Disposable {
   on = false;
-  private finder = new SecretFinder({ emails: false, ips: false });
+  private finder = new SecretFinder({ secrets: false, emails: false, ips: false });
   private patterns: PatternRunner[] = [];
   private readonly readings = new Map<vscode.TextEditor, Reading>();
   private readonly drawn = new WeakSet<vscode.TextEditor>();
@@ -59,11 +59,11 @@ export class Mask implements vscode.Disposable {
     ];
   }
 
-  /** Starts or stops hiding, or takes new settings. Values shown by a click are hidden again. */
-  use(on: boolean, settings: Settings): void {
-    this.on = on;
-    this.patterns = settings.hidePatterns.map(p => new PatternRunner(p, MAX_LINE));
-    this.finder = new SecretFinder({ emails: settings.hideEmails, ips: settings.hideIpAddresses }, this.patterns);
+  /** Takes what to hide from now on. Values shown by a click are hidden again. */
+  use(hide: Ticks, patterns: readonly Pattern[]): void {
+    this.on = any(hide);
+    this.patterns = hide.patterns ? patterns.map(p => new PatternRunner(p, MAX_LINE)) : [];
+    this.finder = new SecretFinder({ secrets: hide.secrets, emails: hide.emails, ips: hide.ipAddresses }, this.patterns);
     this.hideAll();
   }
 

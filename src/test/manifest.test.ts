@@ -7,15 +7,16 @@ import { test } from 'node:test';
 import { CLOSE_CHOICES } from '../closedPane';
 import { LEVELS } from '../levels';
 import { PALETTES } from '../palettes';
+import { readSettings } from '../settings';
 
 const root = join(__dirname, '../..');
 const { contributes } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   contributes: {
     commands: { command: string; title: string; category?: string }[]; keybindings: { command: string }[]; menus: Record<string, { command: string; when?: string }[]>;
-    configuration: { properties: Record<string, { default: unknown; enum?: string[] }> }[];
+    configuration: { title: string; order: number; properties: Record<string, { default: unknown; enum?: string[]; scope?: string; order?: number }> }[];
   };
 };
-const setting = (name: string): { default: unknown; enum?: string[] } => Object.assign({}, ...contributes.configuration.map(c => c.properties))[`simpleLogViewer.${name}`];
+const setting = (name: string): { default: unknown; enum?: string[]; scope?: string } => Object.assign({}, ...contributes.configuration.map(c => c.properties))[`simpleLogViewer.${name}`];
 
 test('every command in a menu or shortcut exists', () => {
   const commands = contributes.commands.map(c => c.command);
@@ -29,7 +30,38 @@ test('commands without a category are kept out of the Command Palette', () => {
 
 test('settings with choices match the code', () => {
   assert.deepEqual([setting('afterClosing').enum, setting('afterClosing').default], [[...CLOSE_CHOICES], CLOSE_CHOICES[0]]);
-  assert.deepEqual([setting('statusBar').enum, setting('statusBar').default], [['on', 'off'], 'on']);
+  assert.deepEqual([setting('statusBar').enum, setting('statusBar').default], [['on', 'off'], 'off']);
   assert.deepEqual(setting('scrollBarMarks').default, Object.fromEntries([...LEVELS].reverse().map(l => [l, l === 'error' || l === 'fatal'])));
   assert.deepEqual(setting('palette').enum, [...PALETTES]);
+});
+
+test('a fresh install shows the counts pane with the log options, and nothing else', () => {
+  const s = readSettings(() => undefined);
+  assert.deepEqual([s.statusBar, s.countsPane, s.optionsInCountsPane], [false, true, true]);
+  assert.deepEqual(['statusBar', 'activityBar', 'countsPane', 'optionsInCountsPane'].map(n => setting(n).default), ['off', false, true, true]);
+});
+
+test('the ticks have the defaults the code uses, and a folder cannot change them', () => {
+  const { capabilities } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { capabilities: { untrustedWorkspaces: { restrictedConfigurations: string[] } } };
+  const s = readSettings(() => undefined);
+  const names = [...(['alwaysHide', 'hideWhenSharing'] as const).flatMap(section => Object.entries(s[section]).map(([kind, on]) => {
+    assert.equal(setting(`${section}.${kind}`).default, on, `${section}.${kind}`);
+    return `${section}.${kind}`;
+  })), 'hidePatterns'];
+  for (const name of names) {
+    assert.equal(setting(name).scope, 'application', name);
+    assert.ok(capabilities.untrustedWorkspaces.restrictedConfigurations.includes(`simpleLogViewer.${name}`), name);
+  }
+});
+
+test('the settings are in groups, in order, and the arrow line colours can be set with the level colours', () => {
+  const groups = contributes.configuration;
+  assert.deepEqual(groups.map(g => [g.title, g.order]), ['Where the log items show', 'Logs and colours', 'Dates', 'Hide all the time', 'When you share your screen'].map((title, i) => [title, i + 1]));
+  for (const { title, properties } of groups) {
+    assert.deepEqual(Object.values(properties).map(p => p.order), Object.keys(properties).map((_, i) => i + 1), title);
+  }
+  assert.deepEqual(Object.keys(groups[0].properties).map(k => k.split('.')[1]), ['statusBar', 'activityBar', 'countsPane', 'afterClosing', 'optionsInCountsPane']);
+  const colors = setting('colors') as unknown as { properties: object };
+  assert.ok('arrivedLineBackground' in colors.properties && 'arrivedLineBorder' in colors.properties);
+  assert.deepEqual(readSettings(name => (name === 'colors' ? { arrivedLineBorder: '#ff0000' } : undefined)).colors, { arrivedLineBorder: '#ff0000' });
 });
