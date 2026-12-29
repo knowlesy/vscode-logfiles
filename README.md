@@ -132,7 +132,7 @@ With the status bar off, nothing at the bottom of the window says that hiding is
 
 It covers the values of names such as `password`, `token` and `api_key` (also in a table row such as `| password | x |`, and in a list or block of any length under the name), private keys, connection strings, credentials in links, `Authorization` and `Cookie` headers, JSON Web Tokens, the key formats of common services, and long random-looking text. When it can't be sure, it hides. So hashes and trace IDs are often covered too.
 
-A value you clicked is covered again when you click it again, edit it, or leave its tab.
+Click a hidden value to show it. In a list or block under one name, that shows the whole list. A value you clicked is covered again when you click it again, edit it, or leave its tab.
 
 **It is a screen cover, not protection.** Please know its limits:
 
