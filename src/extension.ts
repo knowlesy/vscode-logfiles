@@ -1,14 +1,21 @@
 import * as vscode from 'vscode';
-import { goToError, openConvertedCopy } from './commands';
-import { chooseDateFormat, FORMAT_NAMES } from './dateMenu';
+import { goToEntry, goToLevel, openConvertedCopy } from './commands';
+import { CountsPane } from './countsPane';
+import { chooseDateFormat, FORMAT_NAMES, saveSetting } from './dateMenu';
+import { frontEditor } from './frontEditor';
+import { LevelIndex } from './levelIndex';
+import { BAD, LEVELS } from './levels';
 import { Links } from './links';
 import { LogFiles } from './logFiles';
-import { LOG_TYPES, LogType } from './logTypes';
+import { findDate, LogStates } from './logState';
+import { LOG_TYPES, LogType, SEEN_IN } from './logTypes';
+import { Marks } from './marks';
 import { Mask } from './mask';
 import { guardMinimap, minimapShowsLetters } from './minimap';
+import { OptionsView } from './optionsView';
 import { Painter } from './painter';
 import { readSettings, Settings } from './settings';
-import { findDate, StatusBar } from './statusBar';
+import { StatusBar } from './statusBar';
 import { Tailer } from './tailer';
 
 const NAME = 'Simple Log Viewer';
@@ -23,12 +30,16 @@ export function activate(context: vscode.ExtensionContext): void {
     `${NAME}: pattern ${position} in simpleLogViewer.hidePatterns took too long, so all text stays hidden until you change it.`));
   mask.use(settings.hideSecrets, settings);
   const logs = new LogFiles(settings);
+  const index = new LevelIndex(logs);
   const painter = new Painter(settings, logs, mask, position => void vscode.window.showWarningMessage(
     `${NAME}: pattern ${position} in simpleLogViewer.customHighlights took too long and is switched off.`));
   const tailer = new Tailer();
   const links = new Links(logs, mask);
-  const status = new StatusBar(logs, mask, painter, tailer,
+  const states = new LogStates(logs, mask, painter, tailer,
     () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso, () => settings.secretsButtonInAllFiles);
+  const status = new StatusBar(states, () => settings.oneButton);
+  const options = new OptionsView(states);
+  states.update();
 
   let minimapWarned = false, minimapWork: Promise<void> = Promise.resolve();
   function checkMinimap(): void {
@@ -40,7 +51,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   function setHiding(on: boolean): void {
     mask.use(on, settings);
-    status.update();
+    states.update();
     minimapWarned = false;
     // One at a time, so that fast toggles can't save the wrong value as the user's own.
     minimapWork = minimapWork.then(() => guardMinimap(context.globalState, mask.on)).then(checkMinimap, () => {
@@ -65,19 +76,19 @@ export function activate(context: vscode.ExtensionContext): void {
   async function chooseLogType(editor: vscode.TextEditor): Promise<void> {
     const current = logs.typeOf(editor.document);
     const types = (Object.keys(LOG_TYPES) as LogType[]).map(type => ({
-      label: LOG_TYPES[type], description: type === current ? 'now' : '', run: () => logs.choose(editor.document, type),
+      label: LOG_TYPES[type], description: type === current ? 'now' : '', detail: SEEN_IN[type], run: () => logs.choose(editor.document, type),
     }));
     const picked = await vscode.window.showQuickPick([
       { label: 'Detect automatically', description: '', run: () => logs.detectAgain(editor.document) }, ...types,
       { label: 'Not a log', description: current ? '' : 'now', run: () => logs.choose(editor.document, undefined) },
-    ], { title: 'Choose Log Type' });
+    ], { title: 'Choose Log Type', matchOnDetail: true });
     picked?.run();
   }
 
   function showDates(standard: boolean): void {
     painter.standardDates = standard;
     painter.paintAll();
-    status.update();
+    states.update();
   }
 
   async function pickDateFormat({ document, visibleRanges }: vscode.TextEditor): Promise<void> {
@@ -93,7 +104,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const command = (id: string, run: () => unknown): vscode.Disposable => vscode.commands.registerCommand(`simpleLogViewer.${id}`, run);
   /** A command for the file in front. If that isn't a text file, or isn't a log when it has to be, it says so. */
   const inEditor = (id: string, run: (editor: vscode.TextEditor) => unknown, logOnly = true): vscode.Disposable => command(id, () => {
-    const editor = vscode.window.activeTextEditor;
+    const editor = frontEditor();
     if (!editor) { return vscode.window.showInformationMessage('Open a text file first.'); }
     if (logOnly && !logs.isLog(editor.document)) {
       return vscode.window.showInformationMessage('This file is not treated as a log. Run "Choose Log Type" to change that.');
@@ -101,8 +112,32 @@ export function activate(context: vscode.ExtensionContext): void {
     return run(editor);
   });
 
+  const marks = new Marks(settings, logs, index);
+  const counts = new CountsPane(logs, index, context.globalState, context.workspaceState, () => settings);
+  async function showCounts({ document }: vscode.TextEditor): Promise<void> {
+    if (!settings.countsPane) { await saveSetting('countsPane', true); }
+    await counts.open(document);
+  }
+
+  async function showOptions(): Promise<void> {
+    await saveSetting('showOptionsView', true);
+    await options.open();
+  }
+
+  async function nextError(editor: vscode.TextEditor, step: 1 | -1): Promise<void> {
+    if (!await goToLevel(editor, index, BAD, step)) { vscode.window.setStatusBarMessage(`No more errors ${step > 0 ? 'below' : 'above'}`, 3000); }
+  }
+
+  /** A button in the counts pane. It gives the keyboard back to the file. */
+  const inPane = (id: string, run: (editor: vscode.TextEditor) => Promise<unknown>): vscode.Disposable => command(id, async () => {
+    const editor = frontEditor();
+    if (!editor) { return; }
+    await run(editor);
+    await vscode.commands.executeCommand('workbench.action.focusActiveEditorGroup');
+  });
+
   context.subscriptions.push(
-    mask, logs, painter, tailer, links, status,
+    mask, logs, index, painter, tailer, links, states, status, options, marks, counts,
     vscode.workspace.onDidChangeConfiguration(e => {
       if (e.affectsConfiguration('editor.minimap')) { checkMinimap(); }
       if (!e.affectsConfiguration('simpleLogViewer')) { return; }
@@ -113,7 +148,9 @@ export function activate(context: vscode.ExtensionContext): void {
       const changed = (['hideEmails', 'hideIpAddresses', 'hidePatterns'] as const).some(k => JSON.stringify(before[k]) !== JSON.stringify(settings[k]));
       const switched = settings.hideSecrets !== before.hideSecrets && settings.hideSecrets !== mask.on;
       if (switched || changed) { setHiding(switched ? settings.hideSecrets : mask.on); }
-      status.update();
+      states.update();
+      marks.use(settings);
+      counts.updateSoon();
       reportProblems();
     }),
     vscode.window.onDidChangeActiveTextEditor(checkMinimap),
@@ -122,14 +159,24 @@ export function activate(context: vscode.ExtensionContext): void {
     inEditor('chooseDateFormat', pickDateFormat),
     inEditor('openConvertedCopy', ({ document }) => openConvertedCopy(document, logs.dateReading(document), settings)),
     inEditor('toggleTail', ({ document }) => tailer.toggle(document)),
-    inEditor('nextError', editor => goToError(editor, 1)),
-    inEditor('previousError', editor => goToError(editor, -1)),
+    inEditor('nextError', editor => nextError(editor, 1)),
+    inEditor('previousError', editor => nextError(editor, -1)),
+    inEditor('showCounts', showCounts, false),
+    command('showOptions', showOptions),
+    inPane('nextEntry', editor => goToEntry(editor, index, 1)),
+    inPane('previousEntry', editor => goToEntry(editor, index, -1)),
+    ...LEVELS.flatMap(level => [
+      inPane(`next.${level}`, editor => goToLevel(editor, index, [level], 1, true)),
+      inPane(`previous.${level}`, editor => goToLevel(editor, index, [level], -1, true)),
+    ]),
     command('toggleHideSecrets', toggleHideSecrets),
     inEditor('toggleValueAtCursor', editor => {
-      if (!mask.toggleAtCursor(editor)) { vscode.window.setStatusBarMessage('No hidden value at the cursor', 3000); }
+      if (!mask.toggleAtCursor(vscode.window.activeTextEditor ?? editor)) { vscode.window.setStatusBarMessage('No hidden value at the cursor', 3000); }
     }, false),
     command('hideShownValues', () => mask.hideAll()),
   );
+  // Files that were open before the extension started.
+  painter.paintAll();
   if (mask.on || context.globalState.get('minimapBefore')) { setHiding(mask.on); }
   reportProblems();
 }

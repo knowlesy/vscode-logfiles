@@ -1,10 +1,11 @@
-// Commands that work through a whole file: next and previous error, and the copy with standard dates.
+// Commands that work through a whole file: going to the next line of a level, and the copy with standard dates.
 
 import * as vscode from 'vscode';
 import { CleanLine } from './ansi';
 import { formatDate } from './dateFormat';
 import { DateReading, findDates } from './dates';
-import { findLevel, isBad } from './levels';
+import { LevelIndex } from './levelIndex';
+import { Level, LEVELS } from './levels';
 import { Settings } from './settings';
 
 /** Lines handled before other extensions get a turn. */
@@ -13,26 +14,44 @@ const MAX_COPY_CHARS = 20_000_000;
 
 const pause = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
 
-/** Moves the cursor to the next line with an error or fatal level. A step of -1 goes up. */
-export async function goToError(editor: vscode.TextEditor, step: 1 | -1): Promise<void> {
+/**
+ * Moves the cursor to the next line with one of these levels. A step of -1 goes up. With `round`, it goes on from the
+ * other end of the file. False if there is no such line.
+ */
+export async function goToLevel(editor: vscode.TextEditor, index: LevelIndex, wanted: readonly Level[], step: 1 | -1, round = false): Promise<boolean> {
   const { document } = editor;
-  const { version } = document;
+  const { version, lineCount } = document;
   const from = editor.selection.active;
-  for (let line = from.line + step, n = 1; line >= 0 && line < document.lineCount; line += step, n++) {
-    const clean = new CleanLine(document.lineAt(line).text.slice(0, 2000));
-    const found = findLevel(clean.text);
-    if (found && isBad(found.level)) {
-      const at = new vscode.Position(line, clean.toRaw(found).start);
-      editor.selection = new vscode.Selection(at, at);
-      editor.revealRange(new vscode.Range(at, at), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
-      return;
+  for (let n = 1; n <= lineCount; n++) {
+    let line = from.line + n * step;
+    if (line < 0 || line >= lineCount) {
+      if (!round) { return false; }
+      line = (line + lineCount) % lineCount;
+    }
+    const level = index.at(document, line);
+    if (level && wanted.includes(level)) {
+      goToLine(editor, line);
+      return true;
     }
     if (n % CHUNK === 0) {
       await pause();
-      if (document.version !== version || !editor.selection.active.isEqual(from)) { return; }
+      if (document.version !== version || !editor.selection.active.isEqual(from)) { return true; }
     }
   }
-  vscode.window.setStatusBarMessage(`No more errors ${step > 0 ? 'below' : 'above'}`, 3000);
+  return false;
+}
+
+/** Moves the cursor to the next line that has a level, or to the very next line in a file that has none. */
+export async function goToEntry(editor: vscode.TextEditor, index: LevelIndex, step: 1 | -1): Promise<void> {
+  if (await goToLevel(editor, index, LEVELS, step, true)) { return; }
+  const { lineCount } = editor.document;
+  goToLine(editor, (editor.selection.active.line + step + lineCount) % lineCount);
+}
+
+function goToLine(editor: vscode.TextEditor, line: number): void {
+  const at = new vscode.Position(line, 0);
+  editor.selection = new vscode.Selection(at, at);
+  editor.revealRange(new vscode.Range(at, at), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
 }
 
 /** Opens a new unsaved tab with the text and its dates rewritten. */

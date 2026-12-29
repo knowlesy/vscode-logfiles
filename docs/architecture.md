@@ -8,20 +8,25 @@ flowchart LR
   events --> painter[painter.ts<br>colours and dates]
   events --> tailer[tailer.ts<br>tail mode]
   events --> links[links.ts<br>file links]
-  events --> status[statusBar.ts]
+  events --> states[logState.ts] --> status[statusBar.ts<br>optionsView.ts]
+  events --> index[levelIndex.ts<br>level of every line]
+  index --> counts[countsPane.ts, sideBar.ts<br>Log Counts]
+  index --> marks[marks.ts<br>scroll bar]
+  index --> lines[lineLevels.ts, levels.ts]
   mask --> secrets[secrets.ts<br>secretNames.ts]
   mask --> window[scanWindow.ts<br>reveal.ts]
-  painter --> text[highlight.ts, levels.ts<br>dates.ts, dateFormat.ts<br>ansi.ts, patterns.ts]
+  painter --> text[highlight.ts, palettes.ts<br>dates.ts, dateFormat.ts<br>ansi.ts, patterns.ts]
   painter -- what is hidden? --> mask
   links -- what is hidden? --> mask
   links --> paths[paths.ts]
   painter --> logs[logFiles.ts<br>logTypes.ts]
   links --> logs
-  status --> logs
+  states --> logs
+  index --> logs
   tailer --> tail[tail.ts]
 ```
 
-Files on the right of the arrows hold the logic. Except for `logFiles.ts`, they don't import `vscode`, so `node --test` can run them without a window. `extension.ts` connects everything and `settings.ts` checks every setting.
+The logic is in files that don't import `vscode`, such as `levels.ts`, `lineLevels.ts`, `logTypes.ts` and `dates.ts`, so `node --test` can run it without a window. `extension.ts` connects everything and `settings.ts` checks every setting.
 
 ## Hiding secrets
 
@@ -31,6 +36,20 @@ Files on the right of the arrows hold the logic. Except for `logFiles.ts`, they 
 - **Two locks on the text.** Hidden text is both transparent and at zero opacity, so another decoration that changes one of them doesn't show it.
 - **Unknown means hidden.** A pattern that runs out of time, a line that is too long, or a changed document that hasn't been read again all count as hidden.
 - **Whole documents, line by line.** `SecretFinder` keeps the result for each line's text. Private keys and indented blocks need the lines around them, so the mask passes 400 more on each side.
+
+## Levels
+
+`levelIndex.ts` reads every line of a log once, a few milliseconds at a time, and keeps one byte for each line in `lineLevels.ts`. When a file grows, only its new lines are read. The counts, the arrows and the marks all use it. A long file gets at most 2,000 marks for each level, which is more than a scroll bar has room for.
+
+The colours of the palettes are theme colours in `package.json`, so they suit the theme. `palettes.test.ts` works out their contrast, and how different they look to people who are colour blind.
+
+## The side bar on the right
+
+VS Code doesn't tell extensions what is open there. But its "next view" command does nothing while the side bar is closed. So `sideBar.ts` steps until **Log Counts** is on screen, and takes the same number of steps back when the log is no longer in front. If the side bar was closed, it closes it again.
+
+## Log types
+
+`logTypes.ts` counts how many of the first 60 lines fit each kind of log. Types that fit almost anything with a date need more than twice as many lines to win. A few files are known by their title, such as `#Fields:` or a PowerShell transcript, because the rest can be anything. `levels.ts` looks for a level only in places where a log writes one, so ordinary text isn't counted.
 
 ## Dates
 

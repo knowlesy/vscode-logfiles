@@ -1,0 +1,5 @@
+level=DEBUG msg="getting history for release shop"
+level=DEBUG msg="checking the new pods" total=3 limit=300s
+level=DEBUG msg="pod is still starting" namespace=shop name=web-1 kind=Pod ready=false
+level=WARN msg="this chart is out of date" chart=shop version=1.4.2
+level=ERROR msg="resource not ready" namespace=shop name=web error="no answer after 300s"

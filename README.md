@@ -8,8 +8,10 @@ It never changes your files. It only changes how they look in the editor.
 
 ## Features
 
-- **Knows common logs:** syslog, JSON lines, web server access logs, Log4j and Logback, Python, Kubernetes, Windows and any log with ISO dates.
-- **Colours** levels, dates, exceptions, stack traces, numbers, quoted text, GUIDs, links and IP addresses, plus your own patterns.
+- **Knows 40 kinds of log,** such as syslog, JSON lines, web servers, Kubernetes, Helm, Terraform, Octopus Deploy, PowerShell and VS Code, and any log with ISO dates.
+- **Log Counts:** see how many errors, warnings and other levels a log has, and jump from one to the next.
+- **Marks in the scroll bar** show where the errors are in the whole file.
+- **Colours** levels, dates, exceptions, stack traces, numbers, quoted text, GUIDs, links and IP addresses, plus your own patterns. There are ready-made colours for colour blindness.
 - **One date format:** dates are shown as ISO 8601, or the format you choose. Point at a date to see how it is written.
 - **Tail mode** keeps the end of a growing file in view.
 - **Terminal colours:** colour codes are shown as colours, and the codes are hidden.
@@ -18,25 +20,61 @@ It never changes your files. It only changes how they look in the editor.
 
 ## Use it
 
-Open a log file. The status bar shows what kind of log it is, how dates are shown, and whether tail mode is on. Click any of these to change it.
+Open a log file. The status bar shows whether secrets are hidden, whether tail mode is on, how dates are shown, and what kind of log it is. Click any of these to change it.
 
 Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated as logs. So are plain text files whose first lines clearly are one. For anything else, run **Choose Log Type**.
 
 | To | Do this |
 | --- | --- |
-| Choose the kind of log, or say it isn't one | **Choose Log Type**, or click the type in the status bar |
+| Choose the kind of log, or say it isn't one | **Choose Log Type**, or click the type in the status bar. You can type a product, such as Ansible. |
 | Change how dates look | Click the date format in the status bar, or run **Choose Date Format**. Pick one or type your own. |
 | Switch between standard dates and dates as written | **Toggle Standard Dates** |
 | Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab |
 | Follow a growing file | **Toggle Tail Mode**. Scroll up to pause, and to the bottom to go on. |
 | See how much time some lines cover | Select them. The status bar shows it. |
-| Go to an error | **Next Error** (F8) and **Previous Error** (Shift+F8) |
+| Go to an error or fatal line | The arrows at the top right of the log, or **Next Error** (Ctrl+', or Cmd+' on a Mac) and **Previous Error** (add Shift) |
+| See how many lines each level has | **Show Log Counts** |
+| Have the log options in the Explorer | **Show Log Options** |
 | Open a file named in the log | Ctrl+click it, or Cmd+click on a Mac |
 | Hide passwords, tokens and keys in every file | Click **Secrets shown** in the status bar, or run **Toggle Hide Secrets** |
 | Show or hide one value | Click it, or run **Show or Hide Value at Cursor** |
 | Hide everything you have shown | **Hide All Shown Values Again** |
 
 All commands are in the Command Palette under **Simple Log Viewer**.
+
+## Log Counts
+
+This pane opens on the right when a log is in front, and goes away when it isn't:
+
+![The Log Counts pane beside a log, with a count for each level and arrows on the Error row](images/screenshots/counts.png)
+
+- Click a row to go to the next line of that level. The arrows on a row go up and down.
+- The arrows at the top go through the log one entry at a time, whatever its level. They skip stack traces.
+- Close the pane and it stays closed until you run **Show Log Counts**. That command also works in a file that isn't a log.
+- If another pane was open there, such as chat, it comes back when you leave the log.
+
+To never open it, turn off `simpleLogViewer.countsPane`.
+
+## Log Options
+
+If the status bar is too full, set `simpleLogViewer.statusBar` to `oneButton`. The log items make way for one button, **Click to open pane**. It opens **Log Options** in the Explorer:
+
+![Log Options in the Explorer, and the one button in the status bar](images/screenshots/options.png)
+
+You can use **Log Options** without the button too: turn on `simpleLogViewer.showOptionsView`.
+
+## Colours
+
+Each level has one colour, in the text, in **Log Counts** and in the scroll bar. `simpleLogViewer.palette` has four sets:
+
+| Palette | For |
+| --- | --- |
+| `standard` | Green, blue, yellow and red |
+| `redGreen` | People who find red and green hard to tell apart (protanopia and deuteranopia) |
+| `blueYellow` | People who find blue and yellow hard to tell apart (tritanopia) |
+| `brightness` | Shades of grey. Each level also has its own look, such as bold, underlined or a solid block. |
+
+Your own colours in `simpleLogViewer.colors` always win. `redGreen` and `blueYellow` use [Paul Tol's colours](https://sronpersonalpages.nl/~pault/), some of them darker for high contrast themes. The palettes were checked by calculation, not by people who are colour blind.
 
 ## Dates
 
@@ -82,8 +120,13 @@ While it is on, VS Code's own setting `editor.minimap.renderCharacters` is switc
 | --- | --- | --- |
 | `simpleLogViewer.filePatterns` | `*.log` and similar | File names that are treated as logs |
 | `simpleLogViewer.highlight` | `true` | Colours the parts of a log |
+| `simpleLogViewer.palette` | `standard` | Ready-made colours for the levels |
 | `simpleLogViewer.colors` | `{}` | Your own colours, as hex or a theme colour |
 | `simpleLogViewer.customHighlights` | `[]` | Your own patterns to highlight |
+| `simpleLogViewer.countsPane` | `true` | Shows **Log Counts** beside a log |
+| `simpleLogViewer.scrollBarMarks` | error and fatal | Levels that are marked in the scroll bar |
+| `simpleLogViewer.showOptionsView` | `false` | Shows **Log Options** in the Explorer |
+| `simpleLogViewer.statusBar` | `items` | Shows all log items in the status bar, or one button |
 | `simpleLogViewer.standardDates` | `true` | Shows dates in the standard format |
 | `simpleLogViewer.dateFormat` | `iso` | The standard format: four ready-made ones, or your own |
 | `simpleLogViewer.customDateFormat` | `YYYY-MM-DD HH:mm:ss` | Your own format |
@@ -113,7 +156,10 @@ Styles are `normal`, `bold`, `italic`, `underline` and `strikethrough`. Patterns
 ## Limits
 
 - VS Code doesn't share files over 50 MB with extensions, so nothing here works in them.
-- In large files only the part near the screen is read. While secrets are hidden, lines you jump to are blank until they have been read.
+- **Log Counts** and the marks read the whole file, a little at a time. A log of 400,000 lines took about 2 seconds on one Mac. Only the first 2,000 characters of a line are searched for a level.
+- Colours and dates are only worked out near the screen. While secrets are hidden, lines you jump to are blank until they have been read.
+- The minimap can't show these colours. The marks are in the scroll bar beside it.
+- **Log Counts** needs VS Code 1.106 or later to open on the right by itself.
 - Only the first 5,000 characters of a line are coloured. The first 10,000 are checked for secrets, and the rest of that line is hidden.
 - A copy with standard dates can have up to 20 million characters.
 - Relative paths are looked up in the open folders. Network paths are never opened.

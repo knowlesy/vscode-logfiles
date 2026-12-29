@@ -3,6 +3,8 @@
 import { MAX_FORMAT, PRESETS, ZoneChoice } from './dateFormat';
 import { DayOrder } from './dates';
 import { Kind, KINDS } from './highlight';
+import { Level, LEVELS } from './levels';
+import { Palette, PALETTES } from './palettes';
 import { checkPattern, Pattern } from './patterns';
 
 export const TEXT_STYLES = ['normal', 'bold', 'italic', 'underline', 'strikethrough'] as const;
@@ -13,6 +15,7 @@ export interface Settings {
   filePatterns: string[];
   highlight: boolean;
   colors: Partial<Record<Kind, string>>;
+  palette: Palette;
   customHighlights: HighlightPattern[];
   standardDates: boolean;
   datePattern: string;
@@ -24,6 +27,11 @@ export interface Settings {
   hideEmails: boolean;
   hideIpAddresses: boolean;
   hidePatterns: Pattern[];
+  countsPane: boolean;
+  /** One button in the bottom bar instead of the log items. */
+  oneButton: boolean;
+  /** The levels that are marked in the scroll bar. */
+  marks: Level[];
   /**
    * What was wrong, worded for the user. It never repeats a setting's text: VS Code turns [text](command:...) in
    * a pop-up into a link that runs the command, and a folder's settings may come from someone else.
@@ -74,10 +82,12 @@ export function readSettings(get: (name: string) => unknown): Settings {
   }
   const format = oneOf('dateFormat', ['iso', 'isoWithSpace', 'dayMonthYear', 'monthDayYear', 'custom']);
   const custom = get('customDateFormat');
+  const marks = get('scrollBarMarks');
   return {
     filePatterns: list('filePatterns').filter((p): p is string => typeof p === 'string' && p !== '' && p.length <= 200),
     highlight: get('highlight') !== false,
     colors,
+    palette: oneOf('palette', PALETTES),
     customHighlights: patterns('customHighlights').map(({ pattern, entry }) => ({
       ...pattern,
       style: TEXT_STYLES.find(s => s === entry.style) ?? 'normal',
@@ -93,6 +103,9 @@ export function readSettings(get: (name: string) => unknown): Settings {
     hideEmails: get('hideEmails') === true,
     hideIpAddresses: get('hideIpAddresses') === true,
     hidePatterns: patterns('hidePatterns').map(p => p.pattern),
+    countsPane: get('countsPane') !== false,
+    oneButton: get('statusBar') === 'oneButton',
+    marks: LEVELS.filter(level => isObject(marks) && marks[level] === true),
     problems,
   };
 }

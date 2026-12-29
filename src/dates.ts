@@ -37,7 +37,7 @@ const START = '(?<![\\w/.:-])';
 
 const PATTERNS = [
   // 2026-12-26T21:41:00.123+01:00, 2026/12/26 21:41:00,123
-  `(?<![\\d/.:-])(?<y>\\d{4})(?<sep>[-/])(?<mo>\\d{2})\\k<sep>(?<d>\\d{2})(?:T| {1,2})${TIME}${ZONE}`,
+  `(?<![\\d/.:-])(?<y>\\d{4})(?<sep>[-/])(?<mo>\\d{2})\\k<sep>(?<d>\\d{2})(?:T| {1,2}|\\t)${TIME}${ZONE}`,
   // 26/Dec/2026:21:41:00 +0000
   `${START}(?<d>\\d{2})/${MON}/(?<y>\\d{4}):${TIME}${ZONE}`,
   // Sat, 26 Dec 2026 21:41:00 GMT
@@ -52,10 +52,16 @@ const PATTERNS = [
   `^[IWEFD](?<mo>\\d{2})(?<d>\\d{2}) ${TIME}`,
   // 26/12/2026 21:41:00, 12/26/2026, 9:41:00 PM, 26.12.2026 21:41:00
   `${START}(?<a>\\d{1,2})(?<sep>[/.-])(?<b>\\d{1,2})\\k<sep>(?<y>\\d{4}),? {1,2}${TIME}${ZONE}`,
+  // Zabbix: 123:20261226:214100.123
+  '(?<=^ {0,8}\\d{1,10}:)(?<y>\\d{4})(?<mo>\\d{2})(?<d>\\d{2}):(?<h>\\d{2})(?<mi>\\d{2})(?<s>\\d{2})\\.(?<frac>\\d{3})(?= )',
+  // PowerShell: Start time: 20261226214100
+  '(?<=^[\\w ]{0,20}[Tt]ime: )(?<y>\\d{4})(?<mo>\\d{2})(?<d>\\d{2})(?<h>\\d{2})(?<mi>\\d{2})(?<s>\\d{2})(?=\\s*$)',
 ].map(p => new RegExp(p, 'g'));
 
-/** Seconds or milliseconds since 1970, but only in a JSON field with a name that says it is a time. */
+/** Seconds or milliseconds since 1970 in a JSON field with a name that says it is a time. */
 const EPOCH = /"(?:@?timestamp|ts|time|date|epoch)"\s*:\s*"?(\d{10}(?:\.\d{1,9})?|\d{13})(?![\d.])/gi;
+/** Seconds since 1970 where Squid and the Linux audit log write them. */
+const EPOCH_FIRST = /^(?:(?:node=\S+ )?type=\S+ msg=audit\((\d{10}\.\d{3})(?=:\d+\))|(\d{10}\.\d{3})(?= +\d+ \S+ [A-Z_]+\/\d{3} ))/g;
 
 /** The dates in a line, first to last. */
 export function findDates(line: string, reading: DateReading = {}): LogDate[] {
@@ -67,9 +73,9 @@ export function findDates(line: string, reading: DateReading = {}): LogDate[] {
       if (date) { found.push({ date, rank }); }
     }
   });
-  for (const m of line.matchAll(EPOCH)) {
-    const start = m.index + m[0].length - m[1].length;
-    found.push({ date: { start, end: start + m[1].length, ...fromEpoch(m[1]) }, rank: PATTERNS.length });
+  for (const m of [...line.matchAll(EPOCH), ...line.matchAll(EPOCH_FIRST)]) {
+    const digits = m[1] ?? m[2], start = m.index + m[0].length - digits.length;
+    found.push({ date: { start, end: start + digits.length, ...fromEpoch(digits) }, rank: PATTERNS.length });
   }
   // Where two overlap, the one from the earlier pattern stays.
   const kept: typeof found = [];

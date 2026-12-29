@@ -1,0 +1,11 @@
+Related IDs:    Projects-3, Releases-19, Deployments-42
+Task status:    Failed
+Task queued:    Wednesday, 04 March 2026 5:06:07 PM +00:00
+Task started:   Wednesday, 04 March 2026 5:06:08 PM +00:00
+
+                    | == Failed: Deploy Shop release 1.4.2 to Test ==
+17:06:08   Verbose  |   Looking for a worker
+17:06:09   Info     |     Acquiring packages
+17:06:12   Warning  |     The package is larger than usual
+17:06:31   Error    |     The website did not answer
+17:06:31   Fatal    |   Shop could not be deployed

@@ -5,8 +5,10 @@ import { AnsiStyle, CleanLine, hasAnsi, readAnsi } from './ansi';
 import { formatDate } from './dateFormat';
 import { Doubt, findDates } from './dates';
 import { findParts, KINDS } from './highlight';
+import { isLevel } from './levels';
 import { LogFiles } from './logFiles';
 import { Mask } from './mask';
+import { levelColor, LevelStyle, levelStyle } from './palettes';
 import { PatternRunner } from './patterns';
 import { HighlightPattern, Settings } from './settings';
 import { overlaps, overlapsAny, Span } from './spans';
@@ -123,6 +125,7 @@ export class Painter implements vscode.Disposable {
     const clean = lines.map(l => new CleanLine(l));
     const texts = clean.map(l => l.text);
     const own = this.runners.map(({ runner }) => this.runPattern(runner, texts));
+    const type = this.logs.typeOf(editor.document);
     let style = this.styleBefore(editor.document, first);
 
     lines.forEach((raw, i) => {
@@ -160,7 +163,7 @@ export class Painter implements vscode.Disposable {
         }
       });
       if (this.settings.highlight) {
-        for (const part of findParts(texts[i])) {
+        for (const part of findParts(texts[i], type)) {
           const span = clean[i].toRaw(part);
           for (const free of without(span, taken)) { add(part.kind, free); }
         }
@@ -204,10 +207,10 @@ export class Painter implements vscode.Disposable {
       this.types.set(key, vscode.window.createTextEditorDecorationType(options));
     };
     for (const kind of KINDS) {
-      make(kind, {
-        color: toColor(this.settings.colors[kind]) ?? new vscode.ThemeColor(`simpleLogViewer.${kind}`),
-        fontWeight: kind === 'error' || kind === 'fatal' ? 'bold' : undefined,
-      });
+      const { colors, palette } = this.settings;
+      make(kind, isLevel(kind)
+        ? levelOptions(toColor(levelColor(kind, palette, colors[kind])), levelStyle(kind, palette))
+        : { color: toColor(colors[kind]) ?? new vscode.ThemeColor(`simpleLogViewer.${kind}`) });
     }
     make('hoverOnly', {});
     make('code', REMOVED);
@@ -227,6 +230,16 @@ export class Painter implements vscode.Disposable {
 
 const toColor = (value: string | undefined): string | vscode.ThemeColor | undefined =>
   value === undefined || value.startsWith('#') ? value : new vscode.ThemeColor(value);
+
+function levelOptions(color: string | vscode.ThemeColor | undefined, { bold, italic, underline, block }: LevelStyle): vscode.DecorationRenderOptions {
+  return {
+    color: block ? new vscode.ThemeColor('editor.background') : color,
+    backgroundColor: block ? color : undefined,
+    fontWeight: bold ? 'bold' : undefined,
+    fontStyle: italic ? 'italic' : undefined,
+    textDecoration: underline && `underline ${underline}`,
+  };
+}
 
 function patternOptions({ style, color }: HighlightPattern): vscode.DecorationRenderOptions {
   return {

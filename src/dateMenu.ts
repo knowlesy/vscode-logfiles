@@ -36,15 +36,15 @@ export async function chooseDateFormat(settings: Settings, standardDates: boolea
       validateInput: text => checkFormat(text) ?? { message: `Looks like: ${show(text).replace(/\]\(/g, '] (')}`, severity: vscode.InputBoxValidationSeverity.Info },
     });
     if (typed === undefined) { return undefined; }
-    await save('customDateFormat', typed);
+    await saveSetting('customDateFormat', typed);
   }
-  if (picked.id) { await save('dateFormat', picked.id); }
-  await save('standardDates', picked.id !== undefined);
+  if (picked.id) { await saveSetting('dateFormat', picked.id); }
+  await saveSetting('standardDates', picked.id !== undefined);
   return picked.id !== undefined;
 }
 
 /** Saves for the user, or for the workspace when it has its own value, which would otherwise win. */
-async function save(name: string, value: unknown): Promise<void> {
+export async function saveSetting(name: string, value: unknown): Promise<void> {
   const config = vscode.workspace.getConfiguration('simpleLogViewer');
   if (config.get(name) === value) { return; }
   const own = config.inspect(name)?.workspaceValue !== undefined;

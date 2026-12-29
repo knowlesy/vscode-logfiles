@@ -96,12 +96,94 @@
       {
         "command": "simpleLogViewer.nextError",
         "title": "Next Error",
-        "category": "Simple Log Viewer"
+        "category": "Simple Log Viewer",
+        "icon": "$(arrow-down)"
       },
       {
         "command": "simpleLogViewer.previousError",
         "title": "Previous Error",
+        "category": "Simple Log Viewer",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.showCounts",
+        "title": "Show Log Counts",
         "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.showOptions",
+        "title": "Show Log Options",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.previousEntry",
+        "title": "Previous Entry",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.nextEntry",
+        "title": "Next Entry",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "simpleLogViewer.previous.error",
+        "title": "Previous Error",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.next.error",
+        "title": "Next Error",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "simpleLogViewer.previous.warning",
+        "title": "Previous Warning",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.next.warning",
+        "title": "Next Warning",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "simpleLogViewer.previous.info",
+        "title": "Previous Info",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.next.info",
+        "title": "Next Info",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "simpleLogViewer.previous.fatal",
+        "title": "Previous Fatal",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.next.fatal",
+        "title": "Next Fatal",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "simpleLogViewer.previous.debug",
+        "title": "Previous Debug",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.next.debug",
+        "title": "Next Debug",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "simpleLogViewer.previous.trace",
+        "title": "Previous Trace",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "simpleLogViewer.next.trace",
+        "title": "Next Trace",
+        "icon": "$(arrow-down)"
       }
     ],
     "menus": {
@@ -129,21 +211,190 @@
         {
           "command": "simpleLogViewer.previousError",
           "when": "simpleLogViewer.isLog"
+        },
+        {
+          "command": "simpleLogViewer.previousEntry",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.nextEntry",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.previous.error",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.next.error",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.previous.warning",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.next.warning",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.previous.info",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.next.info",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.previous.fatal",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.next.fatal",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.previous.debug",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.next.debug",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.previous.trace",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.next.trace",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "simpleLogViewer.previousEntry",
+          "when": "view == simpleLogViewer.counts",
+          "group": "navigation@1"
+        },
+        {
+          "command": "simpleLogViewer.nextEntry",
+          "when": "view == simpleLogViewer.counts",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "simpleLogViewer.previous.error",
+          "when": "view == simpleLogViewer.counts && viewItem == error",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.next.error",
+          "when": "view == simpleLogViewer.counts && viewItem == error",
+          "group": "inline@2"
+        },
+        {
+          "command": "simpleLogViewer.previous.warning",
+          "when": "view == simpleLogViewer.counts && viewItem == warning",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.next.warning",
+          "when": "view == simpleLogViewer.counts && viewItem == warning",
+          "group": "inline@2"
+        },
+        {
+          "command": "simpleLogViewer.previous.info",
+          "when": "view == simpleLogViewer.counts && viewItem == info",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.next.info",
+          "when": "view == simpleLogViewer.counts && viewItem == info",
+          "group": "inline@2"
+        },
+        {
+          "command": "simpleLogViewer.previous.fatal",
+          "when": "view == simpleLogViewer.counts && viewItem == fatal",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.next.fatal",
+          "when": "view == simpleLogViewer.counts && viewItem == fatal",
+          "group": "inline@2"
+        },
+        {
+          "command": "simpleLogViewer.previous.debug",
+          "when": "view == simpleLogViewer.counts && viewItem == debug",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.next.debug",
+          "when": "view == simpleLogViewer.counts && viewItem == debug",
+          "group": "inline@2"
+        },
+        {
+          "command": "simpleLogViewer.previous.trace",
+          "when": "view == simpleLogViewer.counts && viewItem == trace",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.next.trace",
+          "when": "view == simpleLogViewer.counts && viewItem == trace",
+          "group": "inline@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "simpleLogViewer.previousError",
+          "when": "simpleLogViewer.isLog",
+          "group": "navigation@1"
+        },
+        {
+          "command": "simpleLogViewer.nextError",
+          "when": "simpleLogViewer.isLog",
+          "group": "navigation@2"
         }
       ]
     },
     "keybindings": [
       {
         "command": "simpleLogViewer.nextError",
-        "key": "f8",
+        "key": "ctrl+'",
+        "mac": "cmd+'",
         "when": "editorTextFocus && simpleLogViewer.isLog"
       },
       {
         "command": "simpleLogViewer.previousError",
-        "key": "shift+f8",
+        "key": "ctrl+shift+'",
+        "mac": "cmd+shift+'",
         "when": "editorTextFocus && simpleLogViewer.isLog"
       }
     ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "simpleLogViewer",
+          "title": "Log Counts",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "simpleLogViewer": [
+        {
+          "id": "simpleLogViewer.counts",
+          "name": "Log Counts",
+          "when": "simpleLogViewer.showCounts"
+        }
+      ],
+      "explorer": [
+        {
+          "id": "simpleLogViewer.options",
+          "name": "Log Options",
+          "when": "config.simpleLogViewer.showOptionsView"
+        }
+      ]
+    },
     "colors": [
       {
         "id": "simpleLogViewer.trace",
@@ -199,10 +450,10 @@
         "id": "simpleLogViewer.fatal",
         "description": "Fatal and critical levels in logs.",
         "defaults": {
-          "dark": "#ff7b9c",
-          "light": "#a0005a",
-          "highContrast": "#ff9ab5",
-          "highContrastLight": "#7d0046"
+          "dark": "#ff3b50",
+          "light": "#6e0014",
+          "highContrast": "#ff6464",
+          "highContrastLight": "#4b000f"
         }
       },
       {
@@ -304,6 +555,186 @@
           "highContrast": "contrastBorder",
           "highContrastLight": "contrastBorder"
         }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.trace",
+        "description": "Trace and verbose levels in logs, for red-green colour blindness.",
+        "defaults": {
+          "dark": "#dddddd",
+          "light": "#444444",
+          "highContrast": "#dddddd",
+          "highContrastLight": "#252525"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.debug",
+        "description": "Debug level in logs, for red-green colour blindness.",
+        "defaults": {
+          "dark": "#66ccee",
+          "light": "#0077bb",
+          "highContrast": "#cceeff",
+          "highContrastLight": "#2255aa"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.info",
+        "description": "Info and notice levels in logs, for red-green colour blindness.",
+        "defaults": {
+          "dark": "#44aa99",
+          "light": "#117788",
+          "highContrast": "#66ccee",
+          "highContrastLight": "#183b18"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.warning",
+        "description": "Warning level in logs, for red-green colour blindness.",
+        "defaults": {
+          "dark": "#eedd88",
+          "light": "#775500",
+          "highContrast": "#ddcc77",
+          "highContrastLight": "#6b5300"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.error",
+        "description": "Error level in logs, for red-green colour blindness.",
+        "defaults": {
+          "dark": "#ee7733",
+          "light": "#bb5566",
+          "highContrast": "#ee99aa",
+          "highContrastLight": "#833b47"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.fatal",
+        "description": "Fatal and critical levels in logs, for red-green colour blindness.",
+        "defaults": {
+          "dark": "#cc6677",
+          "light": "#993366",
+          "highContrast": "#ee8866",
+          "highContrastLight": "#5e2554"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.trace",
+        "description": "Trace and verbose levels in logs, for blue-yellow colour blindness.",
+        "defaults": {
+          "dark": "#dddddd",
+          "light": "#444444",
+          "highContrast": "#dddddd",
+          "highContrastLight": "#252525"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.debug",
+        "description": "Debug level in logs, for blue-yellow colour blindness.",
+        "defaults": {
+          "dark": "#99ddff",
+          "light": "#004488",
+          "highContrast": "#99ddff",
+          "highContrastLight": "#2255aa"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.info",
+        "description": "Info and notice levels in logs, for blue-yellow colour blindness.",
+        "defaults": {
+          "dark": "#009988",
+          "light": "#228833",
+          "highContrast": "#44aa99",
+          "highContrastLight": "#09411c"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.warning",
+        "description": "Warning level in logs, for blue-yellow colour blindness.",
+        "defaults": {
+          "dark": "#999933",
+          "light": "#775500",
+          "highContrast": "#aaaa00",
+          "highContrastLight": "#57572b"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.error",
+        "description": "Error level in logs, for blue-yellow colour blindness.",
+        "defaults": {
+          "dark": "#ffaabb",
+          "light": "#cc3311",
+          "highContrast": "#ffbbcc",
+          "highContrastLight": "#83411c"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.fatal",
+        "description": "Fatal and critical levels in logs, for blue-yellow colour blindness.",
+        "defaults": {
+          "dark": "#cc6677",
+          "light": "#aa3377",
+          "highContrast": "#ee8866",
+          "highContrastLight": "#4b134b"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.trace",
+        "description": "Trace and verbose levels in logs, told apart by brightness.",
+        "defaults": {
+          "dark": "#878787",
+          "light": "#727272",
+          "highContrast": "#9b9b9b",
+          "highContrastLight": "#595959"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.debug",
+        "description": "Debug level in logs, told apart by brightness.",
+        "defaults": {
+          "dark": "#969696",
+          "light": "#5d5d5d",
+          "highContrast": "#adadad",
+          "highContrastLight": "#484848"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.info",
+        "description": "Info and notice levels in logs, told apart by brightness.",
+        "defaults": {
+          "dark": "#ababab",
+          "light": "#474747",
+          "highContrast": "#c0c0c0",
+          "highContrastLight": "#373737"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.warning",
+        "description": "Warning level in logs, told apart by brightness.",
+        "defaults": {
+          "dark": "#c6c6c6",
+          "light": "#303030",
+          "highContrast": "#d4d4d4",
+          "highContrastLight": "#262626"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.error",
+        "description": "Error level in logs, told apart by brightness.",
+        "defaults": {
+          "dark": "#e2e2e2",
+          "light": "#1c1c1c",
+          "highContrast": "#e9e9e9",
+          "highContrastLight": "#181818"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.fatal",
+        "description": "Fatal and critical levels in logs, told apart by brightness.",
+        "defaults": {
+          "dark": "#ffffff",
+          "light": "#000000",
+          "highContrast": "#ffffff",
+          "highContrastLight": "#000000"
+        }
       }
     ],
     "configuration": [
@@ -336,73 +767,223 @@
             "default": true,
             "description": "Colour dates, levels, errors, numbers, links and other parts of logs."
           },
-          "simpleLogViewer.colors": {
+          "simpleLogViewer.palette": {
             "order": 3,
+            "type": "string",
+            "enum": [
+              "standard",
+              "redGreen",
+              "blueYellow",
+              "brightness"
+            ],
+            "enumItemLabels": [
+              "Standard",
+              "Red-green",
+              "Blue-yellow",
+              "Brightness"
+            ],
+            "enumDescriptions": [
+              "Green, blue, yellow and red.",
+              "For people who find red and green hard to tell apart (protanopia and deuteranopia).",
+              "For people who find blue and yellow hard to tell apart (tritanopia).",
+              "Shades of grey. Each level also has its own look, such as bold, underlined or a solid block."
+            ],
+            "default": "standard",
+            "markdownDescription": "Ready-made colours for the levels, with options for colour blindness. Your own colours in `#simpleLogViewer.colors#` always win."
+          },
+          "simpleLogViewer.colors": {
+            "order": 4,
             "type": "object",
             "default": {},
             "additionalProperties": false,
-            "markdownDescription": "Your own colours for the parts of a log. Use a hex colour, such as `#ff8800`, or the ID of a [theme colour](https://code.visualstudio.com/api/references/theme-color), such as `charts.red`. Parts you leave out keep their default, which suits dark, light and high contrast themes.",
+            "markdownDescription": "Your own colours for the parts of a log. Use a hex colour, such as `#ff8800`, or the ID of a [theme colour](https://code.visualstudio.com/api/references/theme-color), such as `charts.red`. A level's colour is used in the text, the **Log Counts** pane and the scroll bar. Parts you leave out get their colour from `#simpleLogViewer.palette#`.",
             "properties": {
               "trace": {
                 "type": "string",
-                "description": "Trace and verbose levels."
+                "description": "Trace and verbose levels.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "debug": {
                 "type": "string",
-                "description": "Debug level."
+                "description": "Debug level.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "info": {
                 "type": "string",
-                "description": "Info and notice levels."
+                "description": "Info and notice levels.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "warning": {
                 "type": "string",
-                "description": "Warning level."
+                "description": "Warning level.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "error": {
                 "type": "string",
-                "description": "Error level."
+                "description": "Error level.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "fatal": {
                 "type": "string",
-                "description": "Fatal and critical levels."
+                "description": "Fatal and critical levels.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "date": {
                 "type": "string",
-                "description": "Dates and times."
+                "description": "Dates and times.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "exception": {
                 "type": "string",
-                "description": "Exception and error names."
+                "description": "Exception and error names.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "stackTrace": {
                 "type": "string",
-                "description": "Stack trace lines."
+                "description": "Stack trace lines.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "number": {
                 "type": "string",
-                "description": "Numbers."
+                "description": "Numbers.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "string": {
                 "type": "string",
-                "description": "Quoted text."
+                "description": "Quoted text.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "guid": {
                 "type": "string",
-                "description": "GUIDs."
+                "description": "GUIDs.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "url": {
                 "type": "string",
-                "description": "Links."
+                "description": "Links.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "ip": {
                 "type": "string",
-                "description": "IP addresses."
+                "description": "IP addresses.",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "color-hex"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
               }
             }
           },
           "simpleLogViewer.customHighlights": {
-            "order": 4,
+            "order": 5,
             "type": "array",
             "default": [],
             "items": {
@@ -441,6 +1022,76 @@
               }
             },
             "markdownDescription": "Your own patterns to highlight in logs. For example: `{ \"pattern\": \"order-\\\\d+\", \"style\": \"bold\", \"color\": \"charts.purple\" }`"
+          },
+          "simpleLogViewer.countsPane": {
+            "order": 6,
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show a **Log Counts** pane in the side bar on the right while a log is in front. It shows how many lines of each level the file has, and takes you to them. If you close the pane it stays closed until you run **Show Log Counts**."
+          },
+          "simpleLogViewer.scrollBarMarks": {
+            "order": 7,
+            "type": "object",
+            "default": {
+              "fatal": true,
+              "error": true,
+              "warning": false,
+              "info": false,
+              "debug": false,
+              "trace": false
+            },
+            "additionalProperties": false,
+            "properties": {
+              "fatal": {
+                "type": "boolean",
+                "description": "Fatal and critical levels."
+              },
+              "error": {
+                "type": "boolean",
+                "description": "Error level."
+              },
+              "warning": {
+                "type": "boolean",
+                "description": "Warning level."
+              },
+              "info": {
+                "type": "boolean",
+                "description": "Info and notice levels."
+              },
+              "debug": {
+                "type": "boolean",
+                "description": "Debug level."
+              },
+              "trace": {
+                "type": "boolean",
+                "description": "Trace and verbose levels."
+              }
+            },
+            "description": "Levels that are marked in the scroll bar."
+          },
+          "simpleLogViewer.showOptionsView": {
+            "order": 8,
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Show **Log Options** in the Explorer: hide secrets, tail, log type, date format, and the time covered by the selected lines."
+          },
+          "simpleLogViewer.statusBar": {
+            "order": 9,
+            "type": "string",
+            "enum": [
+              "items",
+              "oneButton"
+            ],
+            "enumItemLabels": [
+              "All items",
+              "One button"
+            ],
+            "enumDescriptions": [
+              "Secrets, tail, time covered, date format and log type, next to each other.",
+              "**Click to open pane**, which opens **Log Options** in the Explorer. **Secrets hidden** still shows while secrets are hidden."
+            ],
+            "default": "items",
+            "description": "What logs show in the bottom bar. Choose one button if the bar is too full."
           }
         }
       },

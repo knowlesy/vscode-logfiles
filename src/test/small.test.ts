@@ -198,3 +198,15 @@ test('only hex colours and theme colours are accepted', () => {
   for (const good of ['#abc', '#aabbcc', '#aabbccdd', 'charts.red', 'foreground', 'terminal.ansiRed']) { assert.equal(isColor(good), true, good); }
   for (const bad of ['red', '#ab', 'rgb(1,2,3)', 'a.b;c', '', 5, undefined, 'url(x)']) { assert.equal(isColor(bad), false, String(bad)); }
 });
+
+test('palette and scroll bar marks are checked', () => {
+  assert.deepEqual([settings({}).palette, settings({}).marks], ['standard', []]);
+  const s = settings({ palette: 'redGreen', scrollBarMarks: { error: true, info: true, fatal: false, warning: 'yes', other: true } });
+  assert.deepEqual([s.palette, s.marks], ['redGreen', ['info', 'error']]);
+  assert.equal(settings({ palette: 'pink' }).palette, 'standard');
+});
+
+test('the counts pane is on and the bottom bar shows all items, unless set otherwise', () => {
+  assert.deepEqual([settings({}).countsPane, settings({}).oneButton], [true, false]);
+  assert.deepEqual([settings({ countsPane: false }).countsPane, settings({ statusBar: 'oneButton' }).oneButton, settings({ statusBar: 'x' }).oneButton], [false, true, false]);
+});

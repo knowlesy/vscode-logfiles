@@ -1,0 +1,14 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20260304170607
+Username: SHOP\sam
+RunAs User: SHOP\sam
+Machine: WEB1 (Microsoft Windows NT 10.0.20348.0)
+**********************
+PS C:\shop> Get-Service shop
+WARNING: The service has not answered yet.
+PS C:\shop> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20260304170912
+**********************

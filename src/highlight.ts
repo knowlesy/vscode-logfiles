@@ -24,14 +24,14 @@ const RULES: [Kind, RegExp][] = [
 
 export const isStackLine = (line: string): boolean => STACK.test(line);
 
-/** The coloured parts of a line, in order and never overlapping. */
-export function findParts(line: string): Part[] {
+/** The coloured parts of a line, in order and never overlapping. `type` is the kind of log. */
+export function findParts(line: string, type?: string): Part[] {
   if (isStackLine(line)) {
     return [{ start: line.length - line.trimStart().length, end: line.trimEnd().length, kind: 'stackTrace' }];
   }
   const parts: Part[] = findDates(line).map(({ start, end }) => ({ start, end, kind: 'date' }));
   const add = (part: Part): void => { if (!overlapsAny(part, parts)) { parts.push(part); } };
-  const level = findLevel(line);
+  const level = findLevel(line, type);
   if (level) { add({ start: level.start, end: level.end, kind: level.level }); }
   for (const [kind, rule] of RULES) {
     for (const m of line.matchAll(rule)) { add({ start: m.index, end: m.index + m[0].length, kind }); }
