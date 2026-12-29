@@ -26,7 +26,7 @@ export class StatusBar implements vscode.Disposable {
 
   constructor(
     private readonly logs: LogFiles, private readonly mask: Mask, private readonly painter: Painter, private readonly tailer: Tailer,
-    private readonly dateFormatName: () => string,
+    private readonly dateFormatName: () => string, private readonly buttonInAllFiles: () => boolean,
   ) {
     const soon = (): void => this.updateSoon();
     this.listeners = [
@@ -42,7 +42,7 @@ export class StatusBar implements vscode.Disposable {
     const editor = vscode.window.activeTextEditor;
     const type = editor && this.logs.typeOf(editor.document);
     void vscode.commands.executeCommand('setContext', 'simpleLogViewer.isLog', type !== undefined);
-    this.showSecrets(type !== undefined);
+    this.showSecrets(type !== undefined || (editor !== undefined && this.buttonInAllFiles()));
     [this.type, this.dates, this.tail].forEach(i => (type ? i.show() : i.hide()));
     this.span.hide();
     if (!editor || !type) { return; }
@@ -66,8 +66,8 @@ export class StatusBar implements vscode.Disposable {
     this.timer ??= setTimeout(() => this.update(), DELAY_MS);
   }
 
-  /** On, it always shows. Off, it shows only in logs. A file VS Code keeps from extensions gets a warning instead. */
-  private showSecrets(isLog: boolean): void {
+  /** On, it always shows. Off, it shows where it is `offered`. A file VS Code keeps from extensions gets a warning instead. */
+  private showSecrets(offered: boolean): void {
     const { on } = this.mask;
     const tooBig = on && activeFileIsOutOfReach();
     this.secrets.text = tooBig ? '$(warning) Secrets NOT hidden here' : on ? '$(eye-closed) Secrets hidden' : '$(eye) Secrets shown';
@@ -75,7 +75,7 @@ export class StatusBar implements vscode.Disposable {
       ? 'VS Code does not let extensions see this file, usually because it is over 50 MB. Nothing in it is hidden.'
       : on ? 'Passwords, tokens and keys are hidden. Click one to show it. Click here to stop hiding.' : 'Click to hide passwords, tokens and keys, for example while you share your screen.';
     this.secrets.backgroundColor = on ? new vscode.ThemeColor(tooBig ? 'statusBarItem.errorBackground' : 'statusBarItem.warningBackground') : undefined;
-    if (on || isLog) { this.secrets.show(); } else { this.secrets.hide(); }
+    if (on || offered) { this.secrets.show(); } else { this.secrets.hide(); }
   }
 
   private showTail(document: vscode.TextDocument): void {

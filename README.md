@@ -14,7 +14,7 @@ It never changes your files. It only changes how they look in the editor.
 - **Tail mode** keeps the end of a growing file in view.
 - **Terminal colours:** colour codes are shown as colours, and the codes are hidden.
 - **Links:** `src/orders.js:4:11` opens that file at that line.
-- **Hide secrets:** covers passwords, tokens and keys in any file. Click one to show it.
+- **Hide secrets in any file:** one click in the status bar covers passwords, tokens and keys, in logs, code, settings or any other text file. Click one to show it.
 
 ## Use it
 
@@ -31,7 +31,7 @@ Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated 
 | See how much time some lines cover | Select them. The status bar shows it. |
 | Go to an error | **Next Error** (F8) and **Previous Error** (Shift+F8) |
 | Open a file named in the log | Ctrl+click it, or Cmd+click on a Mac |
-| Hide passwords, tokens and keys | **Toggle Hide Secrets** |
+| Hide passwords, tokens and keys in every file | Click **Secrets shown** in the status bar, or run **Toggle Hide Secrets** |
 | Show or hide one value | Click it, or run **Show or Hide Value at Cursor** |
 | Hide everything you have shown | **Hide All Shown Values Again** |
 
@@ -49,9 +49,17 @@ Dates without a time, times without seconds, and years with two digits are left 
 
 ## Hide secrets
 
-![A settings file and a log with their secrets covered](images/screenshots/secrets.png)
+It works in every text file, not only logs. Click **Secrets shown** in the status bar:
 
-Turn it on before you share your screen. A bright **Secrets hidden** item stays in the status bar while it is on. It stays on, in every window, until you turn it off.
+![A settings file with its secrets readable, and the Secrets shown button in the status bar](images/screenshots/secrets-shown.png)
+
+Every secret is covered, and the button turns bright and says **Secrets hidden**:
+
+![The same file with its secrets covered, beside a log that is covered too](images/screenshots/secrets.png)
+
+Turn it on before you share your screen. It stays on, for every file in every window, until you click the button again.
+
+To see the button only in logs, turn off `simpleLogViewer.secretsButtonInAllFiles`. While secrets are hidden it shows everywhere, so you always know.
 
 It covers the values of names such as `password`, `token` and `api_key`, private keys, connection strings, credentials in links, `Authorization` and `Cookie` headers, JSON Web Tokens, the key formats of common services, and long random-looking text. When it can't be sure, it hides. So hashes and trace IDs are often covered too.
 
@@ -82,11 +90,12 @@ While it is on, VS Code's own setting `editor.minimap.renderCharacters` is switc
 | `simpleLogViewer.dateOrder` | `auto` | How to read `03/04/2026` |
 | `simpleLogViewer.guessYear` | `false` | Works out a missing year from the file's last change |
 | `simpleLogViewer.hideSecrets` | `false` | Hides secrets. The toggle changes this setting. |
+| `simpleLogViewer.secretsButtonInAllFiles` | `true` | Shows the button in every text file, not only in logs |
 | `simpleLogViewer.hideEmails` | `false` | Hides email addresses too |
 | `simpleLogViewer.hideIpAddresses` | `false` | Hides IP addresses too |
 | `simpleLogViewer.hidePatterns` | `[]` | Your own patterns to hide |
 
-The four `hide` settings are only read from your user settings, so a folder can't turn hiding off.
+The settings for secrets are only read from your user settings, so a folder can't turn hiding off.
 
 ```json
 "simpleLogViewer.colors": { "error": "#ff5555", "date": "charts.blue" },

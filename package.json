@@ -540,22 +540,29 @@
             "default": false,
             "markdownDescription": "Hide passwords, tokens, keys and the like on screen, in every kind of file. Click a hidden value to show it. This changes only what you see: copying still copies the real text. While it is on, `#editor.minimap.renderCharacters#` is switched off, so the minimap can't be read."
           },
-          "simpleLogViewer.hideEmails": {
+          "simpleLogViewer.secretsButtonInAllFiles": {
             "order": 2,
+            "scope": "application",
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show the **Secrets shown** button in the status bar for every text file, so you can hide secrets in any file with one click. When off, the button shows only in logs. Either way, hiding covers every kind of file, and the button shows everywhere while secrets are hidden."
+          },
+          "simpleLogViewer.hideEmails": {
+            "order": 3,
             "scope": "application",
             "type": "boolean",
             "default": false,
             "description": "Also hide email addresses while secrets are hidden."
           },
           "simpleLogViewer.hideIpAddresses": {
-            "order": 3,
+            "order": 4,
             "scope": "application",
             "type": "boolean",
             "default": false,
             "description": "Also hide IP addresses while secrets are hidden."
           },
           "simpleLogViewer.hidePatterns": {
-            "order": 4,
+            "order": 5,
             "scope": "application",
             "type": "array",
             "default": [],

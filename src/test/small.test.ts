@@ -141,6 +141,7 @@ test('settings have safe defaults, and hiding is off', () => {
   const s = settings({});
   assert.deepEqual([s.highlight, s.standardDates, s.hideSecrets, s.timeZone, s.dateOrder, s.datePattern], [true, true, false, 'asWritten', 'auto', 'YYYY-MM-DDTHH:mm:ssFZ']);
   assert.deepEqual(s.problems, []);
+  assert.deepEqual([undefined, true, false].map(v => settings({ secretsButtonInAllFiles: v }).secretsButtonInAllFiles), [true, true, false]);
 });
 
 test('bad settings are reported and left out', () => {

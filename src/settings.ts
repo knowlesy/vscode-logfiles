@@ -20,6 +20,7 @@ export interface Settings {
   dateOrder: DayOrder | 'auto';
   guessYear: boolean;
   hideSecrets: boolean;
+  secretsButtonInAllFiles: boolean;
   hideEmails: boolean;
   hideIpAddresses: boolean;
   hidePatterns: Pattern[];
@@ -89,6 +90,7 @@ export function readSettings(get: (name: string) => unknown): Settings {
     dateOrder: oneOf('dateOrder', ['auto', 'dayFirst', 'monthFirst']),
     guessYear: get('guessYear') === true,
     hideSecrets: get('hideSecrets') === true,
+    secretsButtonInAllFiles: get('secretsButtonInAllFiles') !== false,
     hideEmails: get('hideEmails') === true,
     hideIpAddresses: get('hideIpAddresses') === true,
     hidePatterns: patterns('hidePatterns').map(p => p.pattern),

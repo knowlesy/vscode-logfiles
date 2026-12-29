@@ -29,7 +29,8 @@ export function activate(context: vscode.ExtensionContext): void {
     `${NAME}: pattern ${position} in simpleLogViewer.customHighlights took too long and is switched off.`));
   const tailer = new Tailer();
   const links = new Links(logs, mask);
-  const status = new StatusBar(logs, mask, painter, tailer, () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso);
+  const status = new StatusBar(logs, mask, painter, tailer,
+    () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso, () => settings.secretsButtonInAllFiles);
 
   let minimapWarned = false, minimapWork: Promise<void> = Promise.resolve();
   function checkMinimap(): void {
