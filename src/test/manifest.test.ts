@@ -4,6 +4,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { CLOSE_CHOICES } from '../closedPane';
 import { LEVELS } from '../levels';
 import { PALETTES } from '../palettes';
 
@@ -26,7 +27,9 @@ test('commands without a category are kept out of the Command Palette', () => {
   assert.deepEqual(contributes.commands.filter(c => !c.category).map(c => c.command).sort(), hidden.sort());
 });
 
-test('settings for levels and palettes match the code', () => {
+test('settings with choices match the code', () => {
+  assert.deepEqual([setting('afterClosing').enum, setting('afterClosing').default], [[...CLOSE_CHOICES], CLOSE_CHOICES[0]]);
+  assert.deepEqual([setting('statusBar').enum, setting('statusBar').default], [['on', 'off'], 'on']);
   assert.deepEqual(setting('scrollBarMarks').default, Object.fromEntries([...LEVELS].reverse().map(l => [l, l === 'error' || l === 'fatal'])));
   assert.deepEqual(setting('palette').enum, [...PALETTES]);
 });

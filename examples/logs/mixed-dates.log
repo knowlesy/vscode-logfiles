@@ -3,3 +3,218 @@
 Apr 3, 2026 5:06:07 PM INFO  Month names are always clear
 Fri, 03 Apr 2026 17:06:07 GMT WARN  So are email dates
 2026-04-03T17:06:07.123456+01:00 INFO  And ISO dates
+25/04/2026 17:06:41 INFO  Copied 256 files from web1
+25/04/2026 17:10:40 INFO  Mail from bob@example.com put in the inbox
+25/04/2026 17:12:17 DEBUG Time zone of web1 is Europe/London
+2026-04-25T18:12:25.785097+01:00 DEBUG Next run in 6 hours
+25/Apr/2026:17:14:17 +0000 INFO  Copied 455 files from web3
+25/04/2026 17:16:36 INFO  Sent the diary for tomorrow to grace
+25/04/2026 17:18:02 INFO  Merged the log of web2, 37899 lines
+25/04/2026 17:28:04 DEBUG Next run in 6 hours
+Apr 25, 2026 5:34:10 PM WARN  web3 has a clock that is 5 seconds off
+25/04/2026 17:36:59 INFO  priya asked for the report of last week
+Sat, 25 Apr 2026 17:37:13 GMT ERROR Backup failed: the disk is 70% full
+Apr 25, 2026 5:37:13 PM INFO  Removed 342 old backups
+25/Apr/2026:18:06:45 +0000 WARN  web1 has a clock that is 8 seconds off
+Apr 25, 2026 6:09:39 PM INFO  mei asked for the report of last week
+25/04/2026 18:11:37 INFO  Copied 42 files from web3
+25/04/2026 18:16:23 INFO  Backup of 128MB done
+2026-04-25T19:16:36.967038+01:00 ERROR Could not read a date from web1
+25/04/2026 18:23:15 DEBUG Next run in 7 hours
+2026-04-25T19:40:09.716372+01:00 WARN  web3 has a clock that is 8 seconds off
+Sat, 25 Apr 2026 18:45:51 GMT INFO  Sent the diary for tomorrow to tomas
+25/04/2026 18:50:25 INFO  Copied 180 files from web3
+25/Apr/2026:18:51:21 +0000 INFO  Mail from mei@example.com put in the inbox
+25/Apr/2026:18:54:14 +0000 DEBUG Time zone of web2 is Europe/London
+Sat, 25 Apr 2026 18:58:46 GMT INFO  Backup of 156MB done
+2026-04-25T20:00:42.801757+01:00 INFO  alice asked for the report of last week
+25/04/2026 19:29:36 WARN  web1 has a clock that is 9 seconds off
+25/04/2026 19:32:59 INFO  Merged the log of web2, 59330 lines
+25/04/2026 19:41:52 INFO  Sent the diary for tomorrow to priya
+Apr 25, 2026 7:43:16 PM INFO  Copied 406 files from web1
+25/Apr/2026:19:54:21 +0000 WARN  web3 has a clock that is 3 seconds off
+Apr 25, 2026 8:05:54 PM INFO  Merged the log of web3, 6508 lines
+2026-04-25T21:07:05.835643+01:00 INFO  Mail from grace@example.com put in the inbox
+2026-04-25T21:09:08.944751+01:00 DEBUG Next run in 9 hours
+Sat, 25 Apr 2026 20:17:34 GMT INFO  priya asked for the report of last week
+25/Apr/2026:20:19:08 +0000 WARN  The report is 8 hours old
+25/04/2026 20:36:51 INFO  Mail from priya@example.com put in the inbox
+Sat, 25 Apr 2026 20:37:32 GMT INFO  Sent the diary for tomorrow to tomas
+Apr 25, 2026 8:42:35 PM INFO  Copied 252 files from web3
+Sat, 25 Apr 2026 20:50:34 GMT INFO  Merged the log of web1, 2918 lines
+25/04/2026 20:52:58 INFO  Backup of 566MB done
+2026-04-25T21:53:51.920096+01:00 DEBUG Next run in 7 hours
+Apr 25, 2026 9:01:32 PM DEBUG Time zone of web3 is Europe/London
+Apr 25, 2026 9:07:28 PM INFO  Mail from julia@example.com put in the inbox
+Sat, 25 Apr 2026 21:14:55 GMT INFO  Copied 196 files from web1
+2026-04-25T22:14:58.285508+01:00 DEBUG Time zone of web2 is Europe/London
+Sat, 25 Apr 2026 21:18:53 GMT INFO  Mail from priya@example.com put in the inbox
+25/04/2026 21:20:13 WARN  web2 has a clock that is 3 seconds off
+25/Apr/2026:21:28:13 +0000 INFO  Sent the diary for tomorrow to nils
+2026-04-25T22:34:26.326133+01:00 INFO  Merged the log of web1, 83590 lines
+25/04/2026 21:36:14 INFO  Copied 256 files from web2
+Sat, 25 Apr 2026 21:38:33 GMT DEBUG Time zone of web1 is Europe/London
+Sat, 25 Apr 2026 21:48:23 GMT WARN  web3 has a clock that is 2 seconds off
+Apr 25, 2026 9:50:15 PM INFO  Mail from alice@example.com put in the inbox
+Apr 25, 2026 9:53:33 PM WARN  The report is 5 hours old
+Sat, 25 Apr 2026 21:54:51 GMT WARN  web3 has a clock that is 2 seconds off
+Sat, 25 Apr 2026 21:56:44 GMT INFO  julia asked for the report of last week
+Sat, 25 Apr 2026 22:10:32 GMT DEBUG Time zone of web2 is Europe/London
+25/04/2026 22:11:18 ERROR Could not read a date from web3
+Sat, 25 Apr 2026 22:12:01 GMT WARN  The report is 4 hours old
+25/04/2026 22:13:42 INFO  mei asked for the report of last week
+25/04/2026 22:19:19 INFO  Backup of 98MB done
+25/04/2026 22:21:19 INFO  Sent the diary for tomorrow to mei
+2026-04-25T23:25:01.856665+01:00 INFO  alice asked for the report of last week
+Sat, 25 Apr 2026 22:40:21 GMT ERROR Backup failed: the disk is 52% full
+Sat, 25 Apr 2026 22:40:21 GMT INFO  Removed 50 old backups
+Sat, 25 Apr 2026 22:40:58 GMT DEBUG Next run in 9 hours
+25/04/2026 22:45:47 INFO  Backup of 679MB done
+25/04/2026 22:50:21 INFO  Merged the log of web2, 93420 lines
+Apr 25, 2026 10:54:08 PM DEBUG Time zone of web2 is Europe/London
+Sat, 25 Apr 2026 22:56:00 GMT DEBUG Next run in 8 hours
+Sat, 25 Apr 2026 23:07:23 GMT INFO  Copied 365 files from web3
+Apr 25, 2026 11:22:28 PM INFO  Merged the log of web1, 21654 lines
+Sat, 25 Apr 2026 23:39:15 GMT ERROR Could not read a date from web2
+Sat, 25 Apr 2026 23:39:43 GMT WARN  web2 has a clock that is 5 seconds off
+25/04/2026 23:40:04 INFO  priya asked for the report of last week
+Sat, 25 Apr 2026 23:40:18 GMT INFO  Mail from grace@example.com put in the inbox
+Apr 25, 2026 11:56:19 PM DEBUG Time zone of web1 is Europe/London
+Sat, 25 Apr 2026 23:56:58 GMT WARN  web3 has a clock that is 6 seconds off
+25/Apr/2026:23:57:55 +0000 INFO  omar asked for the report of last week
+Sun, 26 Apr 2026 00:04:16 GMT INFO  Sent the diary for tomorrow to mei
+26/04/2026 00:08:17 INFO  Backup of 424MB done
+2026-04-26T01:08:38.536151+01:00 ERROR Could not read a date from web1
+26/04/2026 00:11:07 INFO  Copied 166 files from web2
+26/04/2026 00:13:52 INFO  Merged the log of web2, 89832 lines
+2026-04-26T01:14:42.140278+01:00 DEBUG Next run in 3 hours
+Apr 26, 2026 12:16:01 AM ERROR Backup failed: the disk is 41% full
+2026-04-26T01:16:01.985066+01:00 INFO  Removed 464 old backups
+26/04/2026 00:28:44 WARN  The report is 8 hours old
+Sun, 26 Apr 2026 00:32:31 GMT INFO  Copied 65 files from web2
+Sun, 26 Apr 2026 00:34:20 GMT INFO  Sent the diary for tomorrow to omar
+2026-04-26T01:39:20.141303+01:00 INFO  Mail from grace@example.com put in the inbox
+Sun, 26 Apr 2026 00:41:10 GMT WARN  The report is 9 hours old
+2026-04-26T01:50:09.370726+01:00 WARN  web1 has a clock that is 7 seconds off
+Apr 26, 2026 12:56:09 AM INFO  mei asked for the report of last week
+Sun, 26 Apr 2026 00:58:19 GMT DEBUG Next run in 4 hours
+26/04/2026 01:02:16 ERROR Could not read a date from web3
+Sun, 26 Apr 2026 01:02:38 GMT INFO  Copied 319 files from web1
+2026-04-26T02:21:50.960794+01:00 INFO  Mail from nils@example.com put in the inbox
+26/04/2026 01:32:54 DEBUG Next run in 2 hours
+2026-04-26T02:34:06.728983+01:00 WARN  The report is 7 hours old
+26/04/2026 01:36:34 WARN  web2 has a clock that is 2 seconds off
+26/04/2026 01:36:54 ERROR Could not read a date from web3
+26/04/2026 01:44:40 WARN  The report is 8 hours old
+Sun, 26 Apr 2026 01:47:55 GMT INFO  Copied 152 files from web2
+Sun, 26 Apr 2026 01:52:52 GMT INFO  Merged the log of web2, 43301 lines
+Sun, 26 Apr 2026 01:55:27 GMT INFO  Mail from tomas@example.com put in the inbox
+26/Apr/2026:02:00:11 +0000 INFO  alice asked for the report of last week
+26/Apr/2026:02:05:02 +0000 INFO  Backup of 219MB done
+Sun, 26 Apr 2026 02:06:15 GMT INFO  Copied 266 files from web1
+26/04/2026 02:10:28 INFO  Mail from sam@example.com put in the inbox
+26/04/2026 02:10:58 DEBUG Time zone of web2 is Europe/London
+2026-04-26T03:22:51.167219+01:00 WARN  The report is 4 hours old
+Sun, 26 Apr 2026 02:29:54 GMT INFO  Backup of 188MB done
+26/Apr/2026:02:34:24 +0000 INFO  Copied 179 files from web3
+Sun, 26 Apr 2026 02:36:40 GMT INFO  sam asked for the report of last week
+Sun, 26 Apr 2026 02:36:56 GMT INFO  Mail from bob@example.com put in the inbox
+26/04/2026 02:49:38 INFO  Copied 442 files from web2
+26/04/2026 02:53:35 ERROR Could not read a date from web2
+26/04/2026 03:02:42 INFO  Backup of 41MB done
+26/Apr/2026:03:04:28 +0000 WARN  web3 has a clock that is 5 seconds off
+26/Apr/2026:03:06:53 +0000 WARN  The report is 3 hours old
+26/04/2026 03:09:01 INFO  Copied 119 files from web1
+Apr 26, 2026 3:15:36 AM ERROR Backup failed: the disk is 75% full
+Sun, 26 Apr 2026 03:15:36 GMT INFO  Removed 420 old backups
+26/04/2026 03:16:21 INFO  Merged the log of web3, 61984 lines
+Sun, 26 Apr 2026 03:22:20 GMT INFO  Mail from bob@example.com put in the inbox
+26/04/2026 03:28:38 DEBUG Next run in 3 hours
+26/04/2026 03:28:55 INFO  julia asked for the report of last week
+Sun, 26 Apr 2026 03:29:13 GMT WARN  The report is 5 hours old
+2026-04-26T04:29:20.917458+01:00 INFO  Backup of 239MB done
+26/04/2026 03:29:34 INFO  Mail from grace@example.com put in the inbox
+Sun, 26 Apr 2026 03:31:27 GMT INFO  Merged the log of web2, 23495 lines
+26/04/2026 03:40:31 DEBUG Next run in 7 hours
+Apr 26, 2026 3:44:22 AM WARN  web1 has a clock that is 7 seconds off
+26/04/2026 03:47:46 INFO  Sent the diary for tomorrow to alice
+Apr 26, 2026 3:48:52 AM INFO  sam asked for the report of last week
+2026-04-26T04:57:58.587017+01:00 INFO  Mail from mei@example.com put in the inbox
+Apr 26, 2026 4:05:39 AM DEBUG Next run in 4 hours
+26/04/2026 04:05:57 INFO  Copied 462 files from web2
+2026-04-26T05:07:36.958572+01:00 ERROR Could not read a date from web1
+26/04/2026 04:10:18 WARN  web2 has a clock that is 7 seconds off
+26/04/2026 04:10:43 INFO  Merged the log of web1, 38362 lines
+Sun, 26 Apr 2026 04:11:49 GMT WARN  The report is 5 hours old
+2026-04-26T05:12:14.526519+01:00 INFO  Backup of 13MB done
+26/04/2026 04:15:54 DEBUG Next run in 8 hours
+26/04/2026 04:17:58 DEBUG Time zone of web3 is Europe/London
+26/04/2026 04:18:17 WARN  The report is 3 hours old
+Apr 26, 2026 4:29:24 AM DEBUG Next run in 7 hours
+26/04/2026 04:33:48 INFO  Mail from grace@example.com put in the inbox
+26/04/2026 04:37:44 INFO  Backup of 795MB done
+26/04/2026 04:44:51 WARN  web2 has a clock that is 9 seconds off
+Apr 26, 2026 4:45:47 AM INFO  grace asked for the report of last week
+Sun, 26 Apr 2026 04:46:52 GMT DEBUG Time zone of web3 is Europe/London
+26/04/2026 05:02:22 INFO  Backup of 343MB done
+26/04/2026 05:18:11 INFO  Copied 172 files from web3
+26/04/2026 05:19:55 ERROR Could not read a date from web3
+Sun, 26 Apr 2026 05:21:15 GMT INFO  Mail from mei@example.com put in the inbox
+Apr 26, 2026 5:24:09 AM INFO  Copied 169 files from web1
+26/04/2026 05:34:36 DEBUG Next run in 4 hours
+26/04/2026 05:35:59 INFO  Merged the log of web3, 57864 lines
+26/04/2026 05:43:48 INFO  Mail from sam@example.com put in the inbox
+Apr 26, 2026 5:46:39 AM DEBUG Next run in 2 hours
+26/04/2026 05:48:48 WARN  web1 has a clock that is 2 seconds off
+26/04/2026 05:51:11 INFO  Mail from julia@example.com put in the inbox
+26/04/2026 05:55:12 DEBUG Time zone of web2 is Europe/London
+26/04/2026 05:58:56 ERROR Could not read a date from web1
+Sun, 26 Apr 2026 05:59:36 GMT INFO  Mail from mei@example.com put in the inbox
+2026-04-26T07:01:31.518892+01:00 INFO  Sent the diary for tomorrow to tomas
+26/Apr/2026:06:13:46 +0000 INFO  Merged the log of web2, 50427 lines
+Apr 26, 2026 6:19:58 AM ERROR Backup failed: the disk is 86% full
+26/04/2026 06:19:58 INFO  Removed 329 old backups
+Sun, 26 Apr 2026 06:23:48 GMT INFO  Mail from priya@example.com put in the inbox
+26/Apr/2026:06:25:07 +0000 INFO  Backup of 366MB done
+2026-04-26T07:28:54.765697+01:00 INFO  Merged the log of web1, 66020 lines
+Apr 26, 2026 6:34:55 AM INFO  Mail from mei@example.com put in the inbox
+26/04/2026 06:36:33 INFO  Backup of 344MB done
+26/Apr/2026:06:42:52 +0000 INFO  Copied 479 files from web3
+26/Apr/2026:06:47:27 +0000 ERROR Could not read a date from web2
+Sun, 26 Apr 2026 06:49:35 GMT INFO  Backup of 842MB done
+26/04/2026 06:56:22 INFO  Sent the diary for tomorrow to omar
+26/04/2026 06:57:24 INFO  nils asked for the report of last week
+26/04/2026 07:12:57 INFO  Mail from grace@example.com put in the inbox
+2026-04-26T08:20:19.856407+01:00 ERROR Backup failed: the disk is 61% full
+26/04/2026 07:20:20 INFO  Removed 129 old backups
+26/04/2026 07:26:44 ERROR Could not read a date from web1
+26/04/2026 07:27:03 INFO  Backup of 170MB done
+26/04/2026 07:28:08 INFO  Mail from priya@example.com put in the inbox
+Apr 26, 2026 7:30:16 AM ERROR Could not read a date from web2
+Sun, 26 Apr 2026 07:42:38 GMT WARN  The report is 3 hours old
+26/04/2026 07:42:55 INFO  Copied 472 files from web3
+26/04/2026 07:43:17 INFO  Backup of 257MB done
+2026-04-26T08:57:30.051853+01:00 INFO  Merged the log of web3, 95208 lines
+Sun, 26 Apr 2026 08:03:57 GMT INFO  Sent the diary for tomorrow to julia
+26/04/2026 08:16:27 ERROR Backup failed: the disk is 51% full
+2026-04-26T09:16:27.944412+01:00 INFO  Removed 283 old backups
+Apr 26, 2026 8:26:07 AM DEBUG Time zone of web3 is Europe/London
+26/04/2026 08:27:34 INFO  Sent the diary for tomorrow to bob
+Sun, 26 Apr 2026 08:29:35 GMT WARN  The report is 6 hours old
+Sun, 26 Apr 2026 08:33:11 GMT INFO  Mail from sam@example.com put in the inbox
+2026-04-26T09:37:06.614490+01:00 INFO  Merged the log of web1, 81558 lines
+2026-04-26T09:37:28.974401+01:00 DEBUG Time zone of web1 is Europe/London
+Sun, 26 Apr 2026 08:41:00 GMT INFO  Mail from alice@example.com put in the inbox
+2026-04-26T09:42:05.930097+01:00 INFO  Copied 107 files from web1
+26/04/2026 08:43:40 INFO  tomas asked for the report of last week
+Sun, 26 Apr 2026 08:48:14 GMT INFO  Merged the log of web3, 65613 lines
+2026-04-26T10:03:20.205270+01:00 INFO  Backup of 197MB done
+26/04/2026 09:04:44 ERROR Could not read a date from web1
+Apr 26, 2026 9:05:55 AM INFO  Mail from nils@example.com put in the inbox
+Apr 26, 2026 9:06:36 AM DEBUG Time zone of web2 is Europe/London
+Sun, 26 Apr 2026 09:13:24 GMT INFO  Merged the log of web2, 91683 lines
+26/04/2026 09:16:28 INFO  Mail from tomas@example.com put in the inbox
+Sun, 26 Apr 2026 09:17:57 GMT WARN  The report is 9 hours old
+26/04/2026 09:19:31 ERROR Could not read a date from web3
+Sun, 26 Apr 2026 09:19:34 GMT WARN  web3 has a clock that is 4 seconds off
+Apr 26, 2026 9:20:48 AM INFO  Mail from omar@example.com put in the inbox

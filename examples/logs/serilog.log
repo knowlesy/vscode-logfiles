@@ -1,0 +1,310 @@
+[17:06:07 INF] Starting the Shop website, version 1.4.3
+[17:06:08 DBG] Read appsettings.json and appsettings.Test.json
+[17:06:08 INF] Now open on http://localhost:5000
+[17:06:08 INF] Press Ctrl+C to stop
+[17:06:09 INF] GET /orders/new answered 200 in 32 ms
+[17:06:12 VRB] Cache hit for product:CHAIR-11
+[17:06:14 WRN] GET /account/orders took 2407 ms, longer than 2000 ms
+[17:06:14 DBG] Job TidyCarts removed 79 carts
+[17:06:14 INF] POST /checkout answered 201 in 48 ms
+[17:06:15 INF] Order 48212 placed by mei for 55.99 GBP
+[17:06:16 WRN] Sign-in failed for priya from 198.51.100.178
+[17:06:19 VRB] Cache hit for product:MUG-44
+[17:06:19 DBG] Opened a database connection in 57 ms
+[17:06:20 DBG] Read 264 rows from Orders
+[17:06:21 VRB] Gave the connection back, 9 are free
+[17:06:28 INF] POST /checkout answered 201 in 37 ms
+[17:06:28 INF] Order 48216 placed by omar for 26.00 GBP
+[17:06:30 INF] mei signed in from 198.51.100.181
+[17:06:31 DBG] Opened a database connection in 22 ms
+[17:06:32 DBG] Read 367 rows from Orders
+[17:06:32 VRB] Gave the connection back, 6 are free
+[17:06:41 WRN] GET /help/returns took 4332 ms, longer than 2000 ms
+[17:06:45 WRN] Sign-in failed for bob from 198.51.100.94
+[17:06:45 INF] GET /products/lamp answered 200 in 62 ms
+[17:06:46 INF] POST /checkout answered 201 in 36 ms
+[17:06:47 INF] Order 48218 placed by omar for 287.50 GBP
+[17:06:54 WRN] Sign-in failed for omar from 192.0.2.42
+[17:06:55 INF] GET /products/desk answered 200 in 17 ms
+[17:06:56 VRB] Cache miss for product:DESK-07
+[17:06:57 DBG] Read product DESK-07 in 78 ms
+[17:07:02 ERR] Unhandled error for GET /api/cart
+System.NullReferenceException: The basket was null
+   at Shop.Pages.Cart.Total() in /src/Shop/Pages/Cart.cs:line 336
+[17:07:04 INF] GET /api/cart answered 500 in 14 ms
+[17:07:04 INF] GET /cart answered 200 in 12 ms
+[17:07:05 VRB] Cache miss for product:SHELF-03
+[17:07:05 DBG] Read product SHELF-03 in 35 ms
+[17:07:06 DBG] Opened a database connection in 72 ms
+[17:07:06 DBG] Read 281 rows from Orders
+[17:07:06 VRB] Gave the connection back, 2 are free
+[17:07:07 INF] alice signed in from 203.0.113.220
+[17:07:08 INF] POST /checkout answered 201 in 26 ms
+[17:07:08 INF] Order 48221 placed by priya for 319.49 GBP
+[17:07:09 VRB] Cache hit for product:LAMP-01
+[17:07:10 INF] grace signed in from 198.51.100.118
+[17:07:11 WRN] Sign-in failed for mei from 192.0.2.60
+[17:07:12 INF] GET /products/lamp answered 200 in 4 ms
+[17:07:12 VRB] Cache miss for product:SHELF-03
+[17:07:13 DBG] Read product SHELF-03 in 70 ms
+[17:07:15 DBG] Opened a database connection in 34 ms
+[17:07:16 DBG] Read 55 rows from Orders
+[17:07:16 VRB] Gave the connection back, 8 are free
+[17:07:19 VRB] Cache hit for product:DESK-07
+[17:07:19 INF] GET /help/returns answered 200 in 67 ms
+[17:07:26 ERR] Could not take the payment for order 48224
+System.Net.Http.HttpRequestException: No connection could be made to pay.example.com:443
+ ---> System.Net.Sockets.SocketException (111): Connection refused
+   at Shop.Payments.PayClient.SendAsync(Payment payment) in /src/Shop/Payments/PayClient.cs:line 344
+   at Shop.Pages.Checkout.OnPostAsync() in /src/Shop/Pages/Checkout.cs:line 71
+[17:07:28 WRN] Order 48224 is kept for another try in 5 minutes
+[17:07:29 INF] POST /checkout answered 201 in 71 ms
+[17:07:29 INF] Order 48226 placed by bob for 384.50 GBP
+[17:07:31 INF] Mail "Thank you for your order" sent to nils@example.com
+[17:07:36 VRB] Cache hit for product:DESK-07
+[17:07:37 INF] GET / answered 200 in 63 ms
+[17:07:37 WRN] GET /search?q=blue+chair took 7590 ms, longer than 2000 ms
+[17:07:38 VRB] Cache hit for product:LAMP-02
+[17:07:39 ERR] Unhandled error for GET /products/chair
+System.NullReferenceException: The basket was null
+   at Shop.Pages.Cart.Total() in /src/Shop/Pages/Cart.cs:line 26
+[17:07:40 INF] GET /products/chair answered 500 in 12 ms
+[17:07:41 DBG] Job TidyCarts removed 365 carts
+[17:07:43 INF] POST /checkout answered 201 in 19 ms
+[17:07:43 INF] Order 48229 placed by nils for 109.95 GBP
+[17:07:44 INF] GET /search?q=blue+chair answered 200 in 13 ms
+[17:07:46 WRN] GET /checkout took 7867 ms, longer than 2000 ms
+[17:07:47 DBG] Opened a database connection in 132 ms
+[17:07:47 DBG] Read 437 rows from Orders
+[17:07:47 VRB] Gave the connection back, 8 are free
+[17:07:48 DBG] Job TidyCarts removed 111 carts
+[17:07:49 INF] GET /api/cart answered 200 in 28 ms
+[17:07:51 DBG] Opened a database connection in 37 ms
+[17:07:51 DBG] Read 128 rows from Orders
+[17:07:52 VRB] Gave the connection back, 3 are free
+[17:07:52 INF] POST /checkout answered 201 in 3 ms
+[17:07:53 INF] Order 48232 placed by omar for 82.99 GBP
+[17:07:55 INF] Mail "Thank you for your order" sent to mei@example.com
+[17:07:55 INF] GET /products answered 200 in 31 ms
+[17:07:58 WRN] GET /products/desk took 2546 ms, longer than 2000 ms
+[17:07:58 INF] POST /checkout answered 201 in 19 ms
+[17:07:59 INF] Order 48234 placed by bob for 275.49 GBP
+[17:08:05 INF] Mail "Thank you for your order" sent to bob@example.com
+[17:08:10 INF] GET /search?q=lamp answered 200 in 39 ms
+[17:08:12 VRB] Cache hit for product:SHELF-03
+[17:08:21 INF] bob signed in from 192.0.2.191
+[17:08:22 DBG] Job TidyCarts removed 239 carts
+[17:08:26 INF] GET /api/stock answered 200 in 74 ms
+[17:08:26 INF] POST /checkout answered 201 in 7 ms
+[17:08:27 INF] Order 48236 placed by omar for 183.00 GBP
+[17:08:27 ERR] Could not take the payment for order 48239
+System.Net.Http.HttpRequestException: No connection could be made to pay.example.com:443
+ ---> System.Net.Sockets.SocketException (111): Connection refused
+   at Shop.Payments.PayClient.SendAsync(Payment payment) in /src/Shop/Payments/PayClient.cs:line 355
+   at Shop.Pages.Checkout.OnPostAsync() in /src/Shop/Pages/Checkout.cs:line 71
+[17:08:29 WRN] Order 48239 is kept for another try in 2 minutes
+[17:08:29 VRB] Cache hit for product:LAMP-01
+[17:08:35 INF] POST /checkout answered 201 in 125 ms
+[17:08:35 INF] Order 48242 placed by priya for 188.49 GBP
+[17:08:36 INF] GET /products/chair answered 200 in 36 ms
+[17:08:36 VRB] Cache hit for product:LAMP-02
+[17:08:37 VRB] Cache miss for product:CHAIR-12
+[17:08:37 DBG] Read product CHAIR-12 in 49 ms
+[17:08:39 INF] grace signed in from 198.51.100.199
+[17:08:47 INF] POST /checkout answered 201 in 13 ms
+[17:08:47 INF] Order 48246 placed by nils for 77.99 GBP
+[17:08:50 VRB] Cache miss for product:CHAIR-11
+[17:08:50 DBG] Read product CHAIR-11 in 13 ms
+[17:08:53 INF] GET /orders answered 200 in 65 ms
+[17:08:54 WRN] GET /help/returns took 8535 ms, longer than 2000 ms
+[17:08:58 INF] Mail "Thank you for your order" sent to nils@example.com
+[17:09:01 INF] GET /orders/new answered 200 in 79 ms
+[17:09:01 INF] julia signed in from 198.51.100.220
+[17:09:02 DBG] Opened a database connection in 24 ms
+[17:09:03 DBG] Read 50 rows from Orders
+[17:09:04 VRB] Gave the connection back, 6 are free
+[17:09:06 WRN] GET /checkout took 2103 ms, longer than 2000 ms
+[17:09:07 VRB] Cache hit for product:LAMP-02
+[17:09:09 WRN] Sign-in failed for nils from 198.51.100.122
+[17:09:18 INF] priya signed in from 198.51.100.25
+[17:09:18 INF] Mail "Thank you for your order" sent to alice@example.com
+[17:09:19 DBG] Job TidyCarts removed 209 carts
+[17:09:24 INF] GET /orders/new answered 200 in 43 ms
+[17:09:30 VRB] Cache hit for product:CLOCK-09
+[17:09:30 INF] POST /checkout answered 201 in 35 ms
+[17:09:30 INF] Order 48250 placed by omar for 160.49 GBP
+[17:09:31 DBG] Opened a database connection in 530 ms
+[17:09:31 DBG] Read 111 rows from Orders
+[17:09:32 VRB] Gave the connection back, 6 are free
+[17:09:32 INF] GET /orders/new answered 200 in 24 ms
+[17:09:33 INF] POST /checkout answered 201 in 48 ms
+[17:09:33 INF] Order 48253 placed by priya for 401.50 GBP
+[17:09:34 INF] omar signed in from 203.0.113.144
+[17:09:35 INF] GET /help answered 200 in 26 ms
+[17:09:35 WRN] GET /api/cart took 3043 ms, longer than 2000 ms
+[17:09:36 DBG] Opened a database connection in 11 ms
+[17:09:36 DBG] Read 353 rows from Orders
+[17:09:36 VRB] Gave the connection back, 4 are free
+[17:09:38 INF] GET /api/stock answered 200 in 42 ms
+[17:09:40 INF] POST /checkout answered 201 in 17 ms
+[17:09:40 INF] Order 48254 placed by mei for 128.50 GBP
+[17:09:44 VRB] Cache miss for product:RUG-20
+[17:09:45 DBG] Read product RUG-20 in 39 ms
+[17:09:45 DBG] Opened a database connection in 44 ms
+[17:09:45 DBG] Read 333 rows from Orders
+[17:09:46 VRB] Gave the connection back, 5 are free
+[17:09:50 INF] GET /account/orders answered 200 in 56 ms
+[17:09:53 INF] POST /checkout answered 201 in 32 ms
+[17:09:53 INF] Order 48258 placed by julia for 133.00 GBP
+[17:09:54 WRN] Memory is at 74% of the limit
+[17:09:54 FTL] The website stopped by surprise
+System.OutOfMemoryException: Not enough memory for the picture cache
+   at Shop.Pictures.Resize(Picture picture) in /src/Shop/Pictures.cs:line 88
+[17:09:57 INF] Starting the Shop website, version 1.4.3
+[17:09:57 INF] Now open on http://localhost:5000
+[17:09:57 INF] bob signed in from 203.0.113.187
+[17:09:58 INF] GET /help answered 200 in 53 ms
+[17:09:59 VRB] Cache hit for product:CHAIR-12
+[17:09:59 VRB] Cache miss for product:MUG-44
+[17:10:00 DBG] Read product MUG-44 in 309 ms
+[17:10:00 INF] POST /checkout answered 201 in 23 ms
+[17:10:00 INF] Order 48262 placed by omar for 47.50 GBP
+[17:10:01 VRB] Cache hit for product:LAMP-01
+[17:10:03 WRN] Sign-in failed for omar from 192.0.2.5
+[17:10:06 INF] alice signed in from 192.0.2.130
+[17:10:06 DBG] Job TidyCarts removed 110 carts
+[17:10:07 INF] POST /checkout answered 201 in 63 ms
+[17:10:08 INF] Order 48266 placed by bob for 310.49 GBP
+[17:10:08 INF] Mail "Thank you for your order" sent to grace@example.com
+[17:10:08 INF] GET /products answered 200 in 6 ms
+[17:10:10 ERR] Unhandled error for GET /products
+System.NullReferenceException: The basket was null
+   at Shop.Pages.Cart.Total() in /src/Shop/Pages/Cart.cs:line 394
+[17:10:11 INF] GET /products answered 500 in 57 ms
+[17:10:12 DBG] Opened a database connection in 10 ms
+[17:10:13 DBG] Read 399 rows from Orders
+[17:10:13 VRB] Gave the connection back, 6 are free
+[17:10:14 INF] julia signed in from 192.0.2.99
+[17:10:15 VRB] Cache miss for product:SHELF-03
+[17:10:16 DBG] Read product SHELF-03 in 9 ms
+[17:10:16 INF] GET /orders answered 200 in 7 ms
+[17:10:17 INF] Mail "Thank you for your order" sent to mei@example.com
+[17:10:18 DBG] Job TidyCarts removed 393 carts
+[17:10:19 WRN] Sign-in failed for tomas from 192.0.2.188
+[17:10:24 INF] alice signed in from 192.0.2.215
+[17:10:25 INF] POST /checkout answered 201 in 28 ms
+[17:10:26 INF] Order 48270 placed by julia for 73.95 GBP
+[17:10:28 INF] GET /search?q=lamp answered 200 in 48 ms
+[17:10:31 DBG] Opened a database connection in 37 ms
+[17:10:31 DBG] Read 44 rows from Orders
+[17:10:32 VRB] Gave the connection back, 7 are free
+[17:10:32 VRB] Cache hit for product:CHAIR-12
+[17:10:33 WRN] GET /api/stock took 7815 ms, longer than 2000 ms
+[17:10:33 DBG] Job TidyCarts removed 224 carts
+[17:10:37 VRB] Cache hit for product:CLOCK-09
+[17:10:39 ERR] Could not take the payment for order 48273
+System.Net.Http.HttpRequestException: No connection could be made to pay.example.com:443
+ ---> System.Net.Sockets.SocketException (111): Connection refused
+   at Shop.Payments.PayClient.SendAsync(Payment payment) in /src/Shop/Payments/PayClient.cs:line 236
+   at Shop.Pages.Checkout.OnPostAsync() in /src/Shop/Pages/Checkout.cs:line 71
+[17:10:40 WRN] Order 48273 is kept for another try in 5 minutes
+[17:10:41 INF] POST /checkout answered 201 in 37 ms
+[17:10:42 INF] Order 48277 placed by bob for 58.00 GBP
+[17:10:45 VRB] Cache hit for product:MUG-44
+[17:10:45 INF] Mail "Thank you for your order" sent to priya@example.com
+[17:10:46 INF] GET /products/lamp answered 200 in 118 ms
+[17:10:47 ERR] Unhandled error for GET /
+System.NullReferenceException: The basket was null
+   at Shop.Pages.Cart.Total() in /src/Shop/Pages/Cart.cs:line 123
+[17:10:47 INF] GET / answered 500 in 16 ms
+[17:10:49 INF] POST /checkout answered 201 in 92 ms
+[17:10:49 INF] Order 48280 placed by alice for 110.00 GBP
+[17:10:51 INF] omar signed in from 192.0.2.207
+[17:10:52 DBG] Opened a database connection in 43 ms
+[17:10:53 DBG] Read 220 rows from Orders
+[17:10:54 VRB] Gave the connection back, 6 are free
+[17:10:56 INF] GET /account answered 200 in 31 ms
+[17:10:59 INF] priya signed in from 198.51.100.190
+[17:11:04 DBG] Opened a database connection in 120 ms
+[17:11:05 DBG] Read 306 rows from Orders
+[17:11:06 VRB] Gave the connection back, 4 are free
+[17:11:06 INF] GET /account/orders answered 200 in 5 ms
+[17:11:06 VRB] Cache hit for product:DESK-07
+[17:11:06 INF] Mail "Thank you for your order" sent to priya@example.com
+[17:11:09 INF] POST /checkout answered 201 in 177 ms
+[17:11:10 INF] Order 48284 placed by alice for 370.99 GBP
+[17:11:14 WRN] Sign-in failed for priya from 203.0.113.107
+[17:11:14 VRB] Cache miss for product:DESK-07
+[17:11:14 DBG] Read product DESK-07 in 25 ms
+[17:11:15 DBG] Opened a database connection in 219 ms
+[17:11:15 DBG] Read 71 rows from Orders
+[17:11:16 VRB] Gave the connection back, 6 are free
+[17:11:16 WRN] GET /help took 5189 ms, longer than 2000 ms
+[17:11:17 VRB] Cache hit for product:LAMP-01
+[17:11:20 INF] POST /checkout answered 201 in 88 ms
+[17:11:20 INF] Order 48288 placed by mei for 52.95 GBP
+[17:11:20 WRN] GET /orders/new took 8009 ms, longer than 2000 ms
+[17:11:20 WRN] Sign-in failed for nils from 198.51.100.171
+[17:11:20 DBG] Job TidyCarts removed 44 carts
+[17:11:21 INF] julia signed in from 198.51.100.248
+[17:11:23 WRN] Sign-in failed for alice from 198.51.100.160
+[17:11:27 INF] GET /help/returns answered 200 in 10 ms
+[17:11:28 INF] Mail "Thank you for your order" sent to grace@example.com
+[17:11:28 VRB] Cache hit for product:CHAIR-11
+[17:11:29 INF] GET /products/chair answered 200 in 697 ms
+[17:11:29 INF] bob signed in from 203.0.113.223
+[17:11:33 DBG] Opened a database connection in 41 ms
+[17:11:33 DBG] Read 285 rows from Orders
+[17:11:34 VRB] Gave the connection back, 7 are free
+[17:11:42 INF] POST /checkout answered 201 in 14 ms
+[17:11:42 INF] Order 48290 placed by grace for 386.00 GBP
+[17:11:43 VRB] Cache hit for product:SHELF-03
+[17:11:46 WRN] Sign-in failed for sam from 198.51.100.161
+[17:11:47 WRN] GET /orders took 3082 ms, longer than 2000 ms
+[17:11:48 VRB] Cache hit for product:LAMP-01
+[17:11:50 INF] GET /cart answered 200 in 39 ms
+[17:11:50 DBG] Opened a database connection in 9 ms
+[17:11:51 DBG] Read 18 rows from Orders
+[17:11:52 VRB] Gave the connection back, 4 are free
+[17:11:52 VRB] Cache hit for product:CHAIR-12
+[17:11:52 INF] POST /checkout answered 201 in 53 ms
+[17:11:52 INF] Order 48294 placed by priya for 90.00 GBP
+[17:11:54 INF] GET /products answered 200 in 22 ms
+[17:11:54 INF] priya signed in from 192.0.2.109
+[17:11:55 VRB] Cache miss for product:RUG-20
+[17:11:56 DBG] Read product RUG-20 in 37 ms
+[17:12:05 WRN] GET /api/stock took 7861 ms, longer than 2000 ms
+[17:12:06 DBG] Opened a database connection in 29 ms
+[17:12:06 DBG] Read 64 rows from Orders
+[17:12:07 VRB] Gave the connection back, 2 are free
+[17:12:11 INF] GET /products/chair answered 200 in 60 ms
+[17:12:12 VRB] Cache miss for product:CLOCK-09
+[17:12:13 DBG] Read product CLOCK-09 in 6 ms
+[17:12:15 DBG] Job TidyCarts removed 109 carts
+[17:12:16 ERR] Unhandled error for GET /account/orders
+System.NullReferenceException: The basket was null
+   at Shop.Pages.Cart.Total() in /src/Shop/Pages/Cart.cs:line 286
+[17:12:18 INF] GET /account/orders answered 500 in 38 ms
+[17:12:23 INF] GET /search?q=lamp answered 200 in 82 ms
+[17:12:25 VRB] Cache miss for product:DESK-07
+[17:12:25 DBG] Read product DESK-07 in 26 ms
+[17:12:27 WRN] Sign-in failed for alice from 203.0.113.15
+[17:12:28 INF] GET /products/lamp answered 200 in 20 ms
+[17:12:31 ERR] Could not take the payment for order 48295
+System.Net.Http.HttpRequestException: No connection could be made to pay.example.com:443
+ ---> System.Net.Sockets.SocketException (111): Connection refused
+   at Shop.Payments.PayClient.SendAsync(Payment payment) in /src/Shop/Payments/PayClient.cs:line 417
+   at Shop.Pages.Checkout.OnPostAsync() in /src/Shop/Pages/Checkout.cs:line 71
+[17:12:34 WRN] Order 48295 is kept for another try in 8 minutes
+[17:12:35 INF] POST /checkout answered 201 in 9 ms
+[17:12:35 INF] Order 48299 placed by tomas for 322.00 GBP
+[17:12:35 INF] alice signed in from 198.51.100.124
+[17:12:36 WRN] Sign-in failed for alice from 203.0.113.213
+[17:12:37 INF] POST /checkout answered 201 in 4 ms
+[17:12:38 INF] Order 48302 placed by julia for 54.95 GBP
+[17:12:44 ERR] Could not take the payment for order 48305
+System.Net.Http.HttpRequestException: No connection could be made to pay.example.com:443
+ ---> System.Net.Sockets.SocketException (111): Connection refused
+   at Shop.Payments.PayClient.SendAsync(Payment payment) in /src/Shop/Payments/PayClient.cs:line 121
+   at Shop.Pages.Checkout.OnPostAsync() in /src/Shop/Pages/Checkout.cs:line 71
+[17:12:47 WRN] Order 48305 is kept for another try in 3 minutes

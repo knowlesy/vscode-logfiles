@@ -4,6 +4,7 @@ import * as vscode from 'vscode';
 import { CleanLine } from './ansi';
 import { formatDate } from './dateFormat';
 import { DateReading, findDates } from './dates';
+import { Landing } from './landing';
 import { LevelIndex } from './levelIndex';
 import { Level, LEVELS } from './levels';
 import { Settings } from './settings';
@@ -18,7 +19,7 @@ const pause = (): Promise<void> => new Promise(resolve => setImmediate(resolve))
  * Moves the cursor to the next line with one of these levels. A step of -1 goes up. With `round`, it goes on from the
  * other end of the file. False if there is no such line.
  */
-export async function goToLevel(editor: vscode.TextEditor, index: LevelIndex, wanted: readonly Level[], step: 1 | -1, round = false): Promise<boolean> {
+export async function goToLevel(editor: vscode.TextEditor, index: LevelIndex, landing: Landing, wanted: readonly Level[], step: 1 | -1, round = false): Promise<boolean> {
   const { document } = editor;
   const { version, lineCount } = document;
   const from = editor.selection.active;
@@ -30,7 +31,7 @@ export async function goToLevel(editor: vscode.TextEditor, index: LevelIndex, wa
     }
     const level = index.at(document, line);
     if (level && wanted.includes(level)) {
-      goToLine(editor, line);
+      landing.go(editor, line);
       return true;
     }
     if (n % CHUNK === 0) {
@@ -42,16 +43,10 @@ export async function goToLevel(editor: vscode.TextEditor, index: LevelIndex, wa
 }
 
 /** Moves the cursor to the next line that has a level, or to the very next line in a file that has none. */
-export async function goToEntry(editor: vscode.TextEditor, index: LevelIndex, step: 1 | -1): Promise<void> {
-  if (await goToLevel(editor, index, LEVELS, step, true)) { return; }
+export async function goToEntry(editor: vscode.TextEditor, index: LevelIndex, landing: Landing, step: 1 | -1): Promise<void> {
+  if (await goToLevel(editor, index, landing, LEVELS, step, true)) { return; }
   const { lineCount } = editor.document;
-  goToLine(editor, (editor.selection.active.line + step + lineCount) % lineCount);
-}
-
-function goToLine(editor: vscode.TextEditor, line: number): void {
-  const at = new vscode.Position(line, 0);
-  editor.selection = new vscode.Selection(at, at);
-  editor.revealRange(new vscode.Range(at, at), vscode.TextEditorRevealType.InCenterIfOutsideViewport);
+  landing.go(editor, (editor.selection.active.line + step + lineCount) % lineCount);
 }
 
 /** Opens a new unsaved tab with the text and its dates rewritten. */

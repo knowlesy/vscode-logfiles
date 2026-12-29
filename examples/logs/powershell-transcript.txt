@@ -7,8 +7,232 @@ Machine: WEB1 (Microsoft Windows NT 10.0.20348.0)
 **********************
 PS C:\shop> Get-Service shop
 WARNING: The service has not answered yet.
+PS C:\shop> Get-ChildItem .\logs
+
+
+    Directory: C:\shop\logs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         04/03/2026     16:05         78297 mail.log
+-a----         04/03/2026     14:02          4805 start.log
+-a----         04/03/2026     09:13         31395 queue.log
+-a----         04/03/2026     16:38          4378 shop.log
+
+PS C:\shop> Test-NetConnection db.example.com -Port 1433
+WARNING: TCP connect to (192.0.2.10 : 1433) failed
+
+ComputerName     : db.example.com
+RemoteAddress    : 192.0.2.10
+RemotePort       : 1433
+InterfaceAlias   : Ethernet
+SourceAddress    : 192.0.2.20
+TcpTestSucceeded : False
+
+PS C:\shop> Restart-Service shop
+WARNING: Waiting for service 'Shop website (shop)' to start...
+WARNING: Waiting for service 'Shop website (shop)' to start...
+PS C:\shop> Get-Service shop*
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  shop               Shop website
+Running  shop-mail          Shop mail sender
+Running  shop-queue         Shop order queue
+
+PS C:\shop> Invoke-WebRequest http://localhost:8080/products -UseBasicParsing | Select-Object StatusCode, RawContentLength
+
+StatusCode RawContentLength
+---------- ----------------
+       200             6978
+
+PS C:\shop> Restart-Service shop
+WARNING: Waiting for service 'Shop website (shop)' to start...
+WARNING: Waiting for service 'Shop website (shop)' to start...
+PS C:\shop> Get-Date
+
+Wednesday, 4 March 2026 17:10:13
+
+
+PS C:\shop> Get-ChildItem .\logs
+
+
+    Directory: C:\shop\logs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         04/03/2026     17:12         10016 start.log
+-a----         04/03/2026     08:42         30771 queue.log
+-a----         04/03/2026     12:05         31412 old.log
+-a----         04/03/2026     09:24         37334 mail.log
+
+PS C:\shop> Get-PSDrive C, E | Select-Object Name, Used, Free
+
+Name         Used         Free
+----         ----         ----
+C        85899280    128848920
+E       315679854     53687050
+
+PS C:\shop> Copy-Item .\build\part2.dll .\web\ -Verbose
+VERBOSE: Performing the operation "Copy File" on target "Item: C:\shop\build\part2.dll Destination: C:\shop\web\part2.dll".
+PS C:\shop> Test-NetConnection db.example.com -Port 1433
+
+ComputerName     : db.example.com
+RemoteAddress    : 192.0.2.10
+RemotePort       : 1433
+InterfaceAlias   : Ethernet
+SourceAddress    : 192.0.2.20
+TcpTestSucceeded : True
+
+PS C:\shop> Invoke-WebRequest http://localhost:8080/account -UseBasicParsing | Select-Object StatusCode, RawContentLength
+
+StatusCode RawContentLength
+---------- ----------------
+       200            45766
+
+PS C:\shop> Get-Service shop*
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  shop               Shop website
+Running  shop-mail          Shop mail sender
+Running  shop-queue         Shop order queue
+
+PS C:\shop> Get-ChildItem .\backup
+
+
+    Directory: C:\shop\backup
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         04/03/2026     14:56         85159 prices.bak
+-a----         04/03/2026     15:09         35618 orders-2.bak
+-a----         04/03/2026     10:15         74479 stock.bak
+-a----         04/03/2026     16:16         77522 users.bak
+
+PS C:\shop> Restart-Service shop
+WARNING: Waiting for service 'Shop website (shop)' to start...
+WARNING: Waiting for service 'Shop website (shop)' to start...
+PS C:\shop> Copy-Item .\build\part9.dll .\web\ -Verbose
+VERBOSE: Performing the operation "Copy File" on target "Item: C:\shop\build\part9.dll Destination: C:\shop\web\part9.dll".
+PS C:\shop> Get-Service shop*
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  shop               Shop website
+Running  shop-mail          Shop mail sender
+Stopped  shop-queue         Shop order queue
+
+PS C:\shop> Restart-Service shop
+WARNING: Waiting for service 'Shop website (shop)' to start...
+WARNING: Waiting for service 'Shop website (shop)' to start...
+PS C:\shop> Get-Date
+
+Wednesday, 4 March 2026 17:17:26
+
+
+PS C:\shop> Get-Service shop*
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  shop               Shop website
+Stopped  shop-mail          Shop mail sender
+Running  shop-queue         Shop order queue
+
+PS C:\shop> Invoke-WebRequest http://localhost:8080/orders/new -UseBasicParsing | Select-Object StatusCode, RawContentLength
+Invoke-WebRequest : The remote server returned an error: (503) Server Unavailable.
+At line:1 char:1
++ Invoke-WebRequest http://localhost:8080/orders/new -UseBasicParsing
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Invoke-WebRequest], WebException
+PS C:\shop> Get-Service shop*
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  shop               Shop website
+Running  shop-mail          Shop mail sender
+Stopped  shop-queue         Shop order queue
+
+PS C:\shop> Copy-Item .\build\part5.dll .\web\ -Verbose
+VERBOSE: Performing the operation "Copy File" on target "Item: C:\shop\build\part5.dll Destination: C:\shop\web\part5.dll".
+PS C:\shop> Test-NetConnection db.example.com -Port 1433
+
+ComputerName     : db.example.com
+RemoteAddress    : 192.0.2.10
+RemotePort       : 1433
+InterfaceAlias   : Ethernet
+SourceAddress    : 192.0.2.20
+TcpTestSucceeded : True
+
+PS C:\shop> Copy-Item .\build\part9.dll .\web\ -Verbose
+VERBOSE: Performing the operation "Copy File" on target "Item: C:\shop\build\part9.dll Destination: C:\shop\web\part9.dll".
+PS C:\shop> Get-Date
+
+Wednesday, 4 March 2026 17:20:52
+
+
+PS C:\shop> Invoke-WebRequest http://localhost:8080/search -UseBasicParsing | Select-Object StatusCode, RawContentLength
+
+StatusCode RawContentLength
+---------- ----------------
+       200             6513
+
+PS C:\shop> Get-PSDrive C, E | Select-Object Name, Used, Free
+
+Name         Used         Free
+----         ----         ----
+C       137438848     77309352
+E       249107912     22548561
+
+PS C:\shop> Test-NetConnection db.example.com -Port 1433
+WARNING: TCP connect to (192.0.2.10 : 1433) failed
+
+ComputerName     : db.example.com
+RemoteAddress    : 192.0.2.10
+RemotePort       : 1433
+InterfaceAlias   : Ethernet
+SourceAddress    : 192.0.2.20
+TcpTestSucceeded : False
+
+PS C:\shop> Restart-Service shop
+WARNING: Waiting for service 'Shop website (shop)' to start...
+WARNING: Waiting for service 'Shop website (shop)' to start...
+WARNING: Waiting for service 'Shop website (shop)' to start...
+PS C:\shop> Copy-Item .\build\part6.dll .\web\ -Verbose
+VERBOSE: Performing the operation "Copy File" on target "Item: C:\shop\build\part6.dll Destination: C:\shop\web\part6.dll".
+PS C:\shop> Test-NetConnection db.example.com -Port 1433
+
+ComputerName     : db.example.com
+RemoteAddress    : 192.0.2.10
+RemotePort       : 1433
+InterfaceAlias   : Ethernet
+SourceAddress    : 192.0.2.20
+TcpTestSucceeded : True
+
+PS C:\shop> Invoke-WebRequest http://localhost:8080/cart -UseBasicParsing | Select-Object StatusCode, RawContentLength
+
+StatusCode RawContentLength
+---------- ----------------
+       200             1371
+
+PS C:\shop> Get-ChildItem .\logs
+
+
+    Directory: C:\shop\logs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         04/03/2026     16:15         37400 shop.log
+-a----         04/03/2026     15:13         71578 start.log
+-a----         04/03/2026     10:46         75747 mail.log
+-a----         04/03/2026     17:30         32750 old.log
+
 PS C:\shop> Stop-Transcript
 **********************
 Windows PowerShell transcript end
-End time: 20260304170912
+End time: 20260304172354
 **********************

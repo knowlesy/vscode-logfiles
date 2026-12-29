@@ -1,8 +1,11 @@
 import * as vscode from 'vscode';
+import { ActivityBar } from './activityBar';
 import { goToEntry, goToLevel, openConvertedCopy } from './commands';
 import { CountsPane } from './countsPane';
 import { chooseDateFormat, FORMAT_NAMES, saveSetting } from './dateMenu';
+import { FilesView } from './filesView';
 import { frontEditor } from './frontEditor';
+import { Landing } from './landing';
 import { LevelIndex } from './levelIndex';
 import { BAD, LEVELS } from './levels';
 import { Links } from './links';
@@ -37,8 +40,11 @@ export function activate(context: vscode.ExtensionContext): void {
   const links = new Links(logs, mask);
   const states = new LogStates(logs, mask, painter, tailer,
     () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso, () => settings.secretsButtonInAllFiles);
-  const status = new StatusBar(states, () => settings.oneButton);
-  const options = new OptionsView(states);
+  const status = new StatusBar(states, () => settings.statusBar);
+  const options = new OptionsView(states), files = new FilesView();
+  const marks = new Marks(settings, logs, index), landing = new Landing();
+  const counts = new CountsPane(logs, index, marks, states, context.globalState, context.workspaceState, () => settings);
+  const activityBar = new ActivityBar(context.globalState, context.workspaceState);
   states.update();
 
   let minimapWarned = false, minimapWork: Promise<void> = Promise.resolve();
@@ -112,24 +118,22 @@ export function activate(context: vscode.ExtensionContext): void {
     return run(editor);
   });
 
-  const marks = new Marks(settings, logs, index);
-  const counts = new CountsPane(logs, index, context.globalState, context.workspaceState, () => settings);
   async function showCounts({ document }: vscode.TextEditor): Promise<void> {
     if (!settings.countsPane) { await saveSetting('countsPane', true); }
     await counts.open(document);
   }
 
   async function showOptions(): Promise<void> {
-    await saveSetting('showOptionsView', true);
+    await saveSetting('activityBar', true);
     await options.open();
   }
 
   async function nextError(editor: vscode.TextEditor, step: 1 | -1): Promise<void> {
-    if (!await goToLevel(editor, index, BAD, step)) { vscode.window.setStatusBarMessage(`No more errors ${step > 0 ? 'below' : 'above'}`, 3000); }
+    if (!await goToLevel(editor, index, landing, BAD, step)) { vscode.window.setStatusBarMessage(`No more errors ${step > 0 ? 'below' : 'above'}`, 3000); }
   }
 
   /** A button in the counts pane. It gives the keyboard back to the file. */
-  const inPane = (id: string, run: (editor: vscode.TextEditor) => Promise<unknown>): vscode.Disposable => command(id, async () => {
+  const inPane = (id: string, run: (editor: vscode.TextEditor) => unknown): vscode.Disposable => command(id, async () => {
     const editor = frontEditor();
     if (!editor) { return; }
     await run(editor);
@@ -137,7 +141,7 @@ export function activate(context: vscode.ExtensionContext): void {
   });
 
   context.subscriptions.push(
-    mask, logs, index, painter, tailer, links, states, status, options, marks, counts,
+    mask, logs, index, painter, tailer, links, states, status, options, files, marks, landing, counts,
     vscode.workspace.onDidChangeConfiguration(e => {
       if (e.affectsConfiguration('editor.minimap')) { checkMinimap(); }
       if (!e.affectsConfiguration('simpleLogViewer')) { return; }
@@ -151,6 +155,7 @@ export function activate(context: vscode.ExtensionContext): void {
       states.update();
       marks.use(settings);
       counts.updateSoon();
+      activityBar.onChange(e.affectsConfiguration('simpleLogViewer.activityBar'));
       reportProblems();
     }),
     vscode.window.onDidChangeActiveTextEditor(checkMinimap),
@@ -163,11 +168,15 @@ export function activate(context: vscode.ExtensionContext): void {
     inEditor('previousError', editor => nextError(editor, -1)),
     inEditor('showCounts', showCounts, false),
     command('showOptions', showOptions),
-    inPane('nextEntry', editor => goToEntry(editor, index, 1)),
-    inPane('previousEntry', editor => goToEntry(editor, index, -1)),
+    inPane('nextEntry', editor => goToEntry(editor, index, landing, 1)),
+    inPane('previousEntry', editor => goToEntry(editor, index, landing, -1)),
     ...LEVELS.flatMap(level => [
-      inPane(`next.${level}`, editor => goToLevel(editor, index, [level], 1, true)),
-      inPane(`previous.${level}`, editor => goToLevel(editor, index, [level], -1, true)),
+      inPane(`next.${level}`, editor => goToLevel(editor, index, landing, [level], 1, true)),
+      inPane(`previous.${level}`, editor => goToLevel(editor, index, landing, [level], -1, true)),
+      inPane(`mark.${level}`, ({ document }) => {
+        marks.toggle(document, level);
+        counts.updateSoon();
+      }),
     ]),
     command('toggleHideSecrets', toggleHideSecrets),
     inEditor('toggleValueAtCursor', editor => {

@@ -371,6 +371,13 @@
       }
     ],
     "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "simpleLogViewerFiles",
+          "title": "Simple Log Viewer",
+          "icon": "$(output)"
+        }
+      ],
       "secondarySidebar": [
         {
           "id": "simpleLogViewer",
@@ -387,11 +394,18 @@
           "when": "simpleLogViewer.showCounts"
         }
       ],
-      "explorer": [
+      "simpleLogViewerFiles": [
+        {
+          "id": "simpleLogViewer.files",
+          "name": "Files",
+          "when": "config.simpleLogViewer.activityBar",
+          "initialSize": 3
+        },
         {
           "id": "simpleLogViewer.options",
           "name": "Log Options",
-          "when": "config.simpleLogViewer.showOptionsView"
+          "when": "config.simpleLogViewer.activityBar",
+          "initialSize": 2
         }
       ]
     },
@@ -534,6 +548,26 @@
           "light": "#0b7285",
           "highContrast": "#76ead2",
           "highContrastLight": "#075160"
+        }
+      },
+      {
+        "id": "simpleLogViewer.arrivedLineBackground",
+        "description": "The line that an arrow in Log Counts, Next Error or Previous Error went to.",
+        "defaults": {
+          "dark": "#00125a",
+          "light": "#ffffb3",
+          "highContrast": "#00164d",
+          "highContrastLight": "#ffffb3"
+        }
+      },
+      {
+        "id": "simpleLogViewer.arrivedLineBorder",
+        "description": "The lines above and below the line that an arrow went to.",
+        "defaults": {
+          "dark": "#4d9bff",
+          "light": "#a67c00",
+          "highContrast": "#f38518",
+          "highContrastLight": "#0f4a85"
         }
       },
       {
@@ -1023,14 +1057,8 @@
             },
             "markdownDescription": "Your own patterns to highlight in logs. For example: `{ \"pattern\": \"order-\\\\d+\", \"style\": \"bold\", \"color\": \"charts.purple\" }`"
           },
-          "simpleLogViewer.countsPane": {
-            "order": 6,
-            "type": "boolean",
-            "default": true,
-            "markdownDescription": "Show a **Log Counts** pane in the side bar on the right while a log is in front. It shows how many lines of each level the file has, and takes you to them. If you close the pane it stays closed until you run **Show Log Counts**."
-          },
           "simpleLogViewer.scrollBarMarks": {
-            "order": 7,
+            "order": 6,
             "type": "object",
             "default": {
               "fatal": true,
@@ -1067,31 +1095,64 @@
                 "description": "Trace and verbose levels."
               }
             },
-            "description": "Levels that are marked in the scroll bar."
-          },
-          "simpleLogViewer.showOptionsView": {
-            "order": 8,
-            "type": "boolean",
-            "default": false,
-            "markdownDescription": "Show **Log Options** in the Explorer: hide secrets, tail, log type, date format, and the time covered by the selected lines."
+            "markdownDescription": "Levels that are always marked in the scroll bar. To mark another level for a while, click its row in **Log Counts**."
           },
           "simpleLogViewer.statusBar": {
-            "order": 9,
+            "order": 7,
             "type": "string",
             "enum": [
-              "items",
-              "oneButton"
+              "on",
+              "off"
             ],
             "enumItemLabels": [
-              "All items",
-              "One button"
+              "On",
+              "Off"
             ],
             "enumDescriptions": [
               "Secrets, tail, time covered, date format and log type, next to each other.",
-              "**Click to open pane**, which opens **Log Options** in the Explorer. **Secrets hidden** still shows while secrets are hidden."
+              "No log items. The one thing that still shows is the warning **Secrets NOT hidden here**. Choosing this also turns on the icon in the Activity Bar, which you can turn off again."
             ],
-            "default": "items",
-            "description": "What logs show in the bottom bar. Choose one button if the bar is too full."
+            "default": "on",
+            "description": "Show the log items in the status bar."
+          },
+          "simpleLogViewer.activityBar": {
+            "order": 8,
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Show an icon in the Activity Bar, beside Explorer and Search. It opens a pane with your files and **Log Options**: hide secrets, tail, log type, date format, and the time covered by the selected lines."
+          },
+          "simpleLogViewer.countsPane": {
+            "order": 9,
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show a **Log Counts** pane in the side bar on the right while a log is in front. It shows how many lines of each level the file has, and takes you to them."
+          },
+          "simpleLogViewer.afterClosing": {
+            "order": 10,
+            "type": "string",
+            "enum": [
+              "reopen",
+              "perFile",
+              "stayClosed"
+            ],
+            "enumItemLabels": [
+              "Always reopen",
+              "Remember for each file",
+              "Stay closed"
+            ],
+            "enumDescriptions": [
+              "It comes back the next time you go to a log, including the one you closed it on.",
+              "It stays closed for that file and opens for others.",
+              "It stays closed until you run **Show Log Counts**."
+            ],
+            "default": "reopen",
+            "markdownDescription": "What happens after you close **Log Counts**. **Show Log Counts** always brings it back."
+          },
+          "simpleLogViewer.optionsInCountsPane": {
+            "order": 11,
+            "type": "boolean",
+            "default": false,
+            "markdownDescription": "Show the log options in the **Log Counts** pane too: hide secrets, tail, log type, date format, and the time covered by the selected lines."
           }
         }
       },
@@ -1205,7 +1266,7 @@
             "scope": "application",
             "type": "boolean",
             "default": true,
-            "markdownDescription": "Show the **Secrets shown** button in the status bar for every text file, so you can hide secrets in any file with one click. When off, the button shows only in logs. Either way, hiding covers every kind of file, and the button shows everywhere while secrets are hidden."
+            "markdownDescription": "Show the **Secrets shown** button in the status bar for every text file, so you can hide secrets in any file with one click. When off, the button shows only in logs. Either way, hiding covers every kind of file, and the button shows everywhere while secrets are hidden. The button needs `#simpleLogViewer.statusBar#` to be on."
           },
           "simpleLogViewer.hideEmails": {
             "order": 3,

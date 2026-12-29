@@ -1,4 +1,4 @@
-// The log options as a list in the Explorer, for people who want them out of the bottom bar.
+// The log options as a list, for people who want them out of the status bar.
 
 import * as vscode from 'vscode';
 import { LogState, LogStates } from './logState';
@@ -19,7 +19,7 @@ export class OptionsView implements vscode.TreeDataProvider<vscode.TreeItem>, vs
     this.view = vscode.window.createTreeView(VIEW, { treeDataProvider: this });
     this.listeners = [
       states.onDidChange(state => this.show(state)),
-      this.view.onDidChangeCheckboxState(({ items }) => items.forEach(([item]) => { if (item.command) { void vscode.commands.executeCommand(item.command.command); } })),
+      this.view.onDidChangeCheckboxState(runTicked),
     ];
   }
 
@@ -41,13 +41,18 @@ export class OptionsView implements vscode.TreeDataProvider<vscode.TreeItem>, vs
     const drawn = JSON.stringify(state);
     if (drawn === this.drawn) { return; }
     this.drawn = drawn;
-    this.items = state.file ? rows(state) : [];
+    this.items = state.file ? optionRows(state) : [];
     this.view.message = state.file ? undefined : 'Open a text file to see its options.';
     this.changed.fire();
   }
 }
 
-function rows({ secrets, tail, type, dates, span }: LogState): vscode.TreeItem[] {
+/** What the user ticked or unticked does the same as a click on its name. */
+export function runTicked({ items }: vscode.TreeCheckboxChangeEvent<vscode.TreeItem>): void {
+  for (const [{ command }] of items) { if (command) { void vscode.commands.executeCommand(command.command); } }
+}
+
+export function optionRows({ secrets, tail, type, dates, span }: LogState): vscode.TreeItem[] {
   const list = [
     tick('Hide secrets', secrets.on, secrets.tooBig ? 'NOT hidden in this file' : '', secrets.tooltip, 'toggleHideSecrets'),
     row('Log type', type?.text ?? 'Not a log', type?.tooltip ?? 'Click to choose a kind of log.', 'chooseLogType'),

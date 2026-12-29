@@ -1,0 +1,291 @@
+0 verbose cli /usr/bin/node /usr/bin/npm
+1 info using npm@11.0.0
+2 info using node@v24.0.0
+3 silly config load:file:/home/sam/shop/.npmrc
+4 silly config load:file:/home/sam/.npmrc
+5 verbose title npm install
+6 verbose argv "install"
+7 verbose logfile logs-max:10 dir:/home/sam/.npm/_logs/2026-03-04T17_06_07_250Z-
+8 silly packumentCache heap:4345298944 maxSize:1086324736
+9 silly idealTree buildDeps
+10 silly fetch manifest example-http@^5.0.0
+11 http fetch GET 200 https://registry.example.com/example-http 12ms (cache miss)
+12 silly placeDep ROOT example-http@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+13 http cache price-round@https://registry.example.com/price-round/-/price-round-7.0.0.tgz 0ms (cache hit)
+14 silly fetch manifest tiny-router@^8.0.0
+15 http fetch GET 200 https://registry.example.com/tiny-router 50ms (cache miss)
+16 silly placeDep ROOT tiny-router@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+17 warn deprecated word-wrapper@5.0.0: please move to version 5
+18 info run price-round@3.0.0 install node_modules/price-round node setup.js
+19 info run price-round@3.0.0 install { code: 0, signal: null }
+20 warn deprecated tiny-router@7.0.0: please move to version 7
+21 silly fetch manifest tiny-router@^4.0.0
+22 http fetch GET 200 https://registry.example.com/tiny-router 12ms (cache miss)
+23 silly placeDep ROOT tiny-router@4.0.0 OK for: shop@1.4.3 want: ^4.0.0
+24 silly fetch manifest example-table@^7.0.0
+25 http fetch GET 200 https://registry.example.com/example-table 44ms (cache miss)
+26 silly placeDep ROOT example-table@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+27 silly fetch manifest price-round@^8.0.0
+28 http fetch GET 200 https://registry.example.com/price-round 367ms (cache miss)
+29 silly placeDep ROOT price-round@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+30 http fetch GET 503 https://registry.example.com/shop-mail try 1 will be tried again
+31 http fetch GET 200 https://registry.example.com/shop-mail 8854ms (cache miss)
+32 silly fetch manifest left-side@^4.0.0
+33 http fetch GET 200 https://registry.example.com/left-side 21ms (cache miss)
+34 silly placeDep ROOT left-side@4.0.0 OK for: shop@1.4.3 want: ^4.0.0
+35 silly fetch manifest shop-colours@^8.0.0
+36 http fetch GET 200 https://registry.example.com/shop-colours 57ms (cache miss)
+37 silly placeDep ROOT shop-colours@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+38 warn deprecated price-round@4.0.0: please move to version 4
+39 silly fetch manifest example-table@^7.0.0
+40 http fetch GET 200 https://registry.example.com/example-table 40ms (cache miss)
+41 silly placeDep ROOT example-table@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+42 http cache word-wrapper@https://registry.example.com/word-wrapper/-/word-wrapper-9.0.0.tgz 0ms (cache hit)
+43 silly fetch manifest example-http@^5.0.0
+44 http fetch GET 200 https://registry.example.com/example-http 12ms (cache miss)
+45 silly placeDep ROOT example-http@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+46 silly fetch manifest file-finder@^7.0.0
+47 http fetch GET 200 https://registry.example.com/file-finder 22ms (cache miss)
+48 silly placeDep ROOT file-finder@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+49 silly fetch manifest shop-colours@^2.0.0
+50 http fetch GET 200 https://registry.example.com/shop-colours 59ms (cache miss)
+51 silly placeDep ROOT shop-colours@2.0.0 OK for: shop@1.4.3 want: ^2.0.0
+52 warn deprecated tiny-router@2.0.0: please move to version 2
+53 silly fetch manifest price-round@^2.0.0
+54 http fetch GET 200 https://registry.example.com/price-round 4ms (cache miss)
+55 silly placeDep ROOT price-round@2.0.0 OK for: shop@1.4.3 want: ^2.0.0
+56 silly fetch manifest file-finder@^8.0.0
+57 http fetch GET 200 https://registry.example.com/file-finder 104ms (cache miss)
+58 silly placeDep ROOT file-finder@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+59 silly fetch manifest plain-text@^5.0.0
+60 http fetch GET 200 https://registry.example.com/plain-text 15ms (cache miss)
+61 silly placeDep ROOT plain-text@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+62 http cache example-date@https://registry.example.com/example-date/-/example-date-9.0.0.tgz 0ms (cache hit)
+63 silly fetch manifest left-side@^7.0.0
+64 http fetch GET 200 https://registry.example.com/left-side 111ms (cache miss)
+65 silly placeDep ROOT left-side@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+66 silly fetch manifest shop-forms@^2.0.0
+67 http fetch GET 200 https://registry.example.com/shop-forms 25ms (cache miss)
+68 silly placeDep ROOT shop-forms@2.0.0 OK for: shop@1.4.3 want: ^2.0.0
+69 silly fetch manifest example-http@^3.0.0
+70 http fetch GET 200 https://registry.example.com/example-http 91ms (cache miss)
+71 silly placeDep ROOT example-http@3.0.0 OK for: shop@1.4.3 want: ^3.0.0
+72 warn deprecated form-check@4.0.0: please move to version 4
+73 http fetch GET 503 https://registry.example.com/shop-mail try 1 will be tried again
+74 http fetch GET 200 https://registry.example.com/shop-mail 4695ms (cache miss)
+75 silly fetch manifest plain-text@^2.0.0
+76 http fetch GET 200 https://registry.example.com/plain-text 22ms (cache miss)
+77 silly placeDep ROOT plain-text@2.0.0 OK for: shop@1.4.3 want: ^2.0.0
+78 http cache tiny-router@https://registry.example.com/tiny-router/-/tiny-router-9.0.0.tgz 0ms (cache hit)
+79 silly fetch manifest price-round@^7.0.0
+80 http fetch GET 200 https://registry.example.com/price-round 38ms (cache miss)
+81 silly placeDep ROOT price-round@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+82 warn deprecated shop-forms@4.0.0: please move to version 4
+83 silly fetch manifest shop-forms@^4.0.0
+84 http fetch GET 200 https://registry.example.com/shop-forms 17ms (cache miss)
+85 silly placeDep ROOT shop-forms@4.0.0 OK for: shop@1.4.3 want: ^4.0.0
+86 silly fetch manifest word-wrapper@^4.0.0
+87 http fetch GET 200 https://registry.example.com/word-wrapper 63ms (cache miss)
+88 silly placeDep ROOT word-wrapper@4.0.0 OK for: shop@1.4.3 want: ^4.0.0
+89 http fetch GET 503 https://registry.example.com/shop-mail try 1 will be tried again
+90 http fetch GET 200 https://registry.example.com/shop-mail 2876ms (cache miss)
+91 silly fetch manifest example-http@^7.0.0
+92 http fetch GET 200 https://registry.example.com/example-http 48ms (cache miss)
+93 silly placeDep ROOT example-http@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+94 silly fetch manifest form-check@^7.0.0
+95 http fetch GET 200 https://registry.example.com/form-check 80ms (cache miss)
+96 silly placeDep ROOT form-check@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+97 http cache example-table@https://registry.example.com/example-table/-/example-table-6.0.0.tgz 0ms (cache hit)
+98 timing reify:part4 took 50ms
+99 http fetch GET 503 https://registry.example.com/shop-mail try 1 will be tried again
+100 http fetch GET 200 https://registry.example.com/shop-mail 9052ms (cache miss)
+101 info run file-finder@6.0.0 install node_modules/file-finder node setup.js
+102 info run file-finder@6.0.0 install { code: 0, signal: null }
+103 silly fetch manifest shop-forms@^8.0.0
+104 http fetch GET 200 https://registry.example.com/shop-forms 8ms (cache miss)
+105 silly placeDep ROOT shop-forms@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+106 silly fetch manifest example-http@^8.0.0
+107 http fetch GET 200 https://registry.example.com/example-http 69ms (cache miss)
+108 silly placeDep ROOT example-http@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+109 silly fetch manifest file-finder@^4.0.0
+110 http fetch GET 200 https://registry.example.com/file-finder 18ms (cache miss)
+111 silly placeDep ROOT file-finder@4.0.0 OK for: shop@1.4.3 want: ^4.0.0
+112 http cache price-round@https://registry.example.com/price-round/-/price-round-7.0.0.tgz 0ms (cache hit)
+113 silly fetch manifest price-round@^5.0.0
+114 http fetch GET 200 https://registry.example.com/price-round 48ms (cache miss)
+115 silly placeDep ROOT price-round@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+116 http cache form-check@https://registry.example.com/form-check/-/form-check-4.0.0.tgz 0ms (cache hit)
+117 silly fetch manifest example-date@^7.0.0
+118 http fetch GET 200 https://registry.example.com/example-date 87ms (cache miss)
+119 silly placeDep ROOT example-date@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+120 silly fetch manifest example-http@^5.0.0
+121 http fetch GET 200 https://registry.example.com/example-http 533ms (cache miss)
+122 silly placeDep ROOT example-http@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+123 http cache file-finder@https://registry.example.com/file-finder/-/file-finder-4.0.0.tgz 0ms (cache hit)
+124 timing reify:part3 took 27ms
+125 warn deprecated shop-colours@4.0.0: please move to version 4
+126 silly fetch manifest example-date@^3.0.0
+127 http fetch GET 200 https://registry.example.com/example-date 130ms (cache miss)
+128 silly placeDep ROOT example-date@3.0.0 OK for: shop@1.4.3 want: ^3.0.0
+129 silly fetch manifest example-table@^8.0.0
+130 http fetch GET 200 https://registry.example.com/example-table 18ms (cache miss)
+131 silly placeDep ROOT example-table@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+132 silly fetch manifest tiny-router@^7.0.0
+133 http fetch GET 200 https://registry.example.com/tiny-router 99ms (cache miss)
+134 silly placeDep ROOT tiny-router@7.0.0 OK for: shop@1.4.3 want: ^7.0.0
+135 info run tiny-router@4.0.0 install node_modules/tiny-router node setup.js
+136 info run tiny-router@4.0.0 install { code: 0, signal: null }
+137 silly fetch manifest file-finder@^5.0.0
+138 http fetch GET 200 https://registry.example.com/file-finder 77ms (cache miss)
+139 silly placeDep ROOT file-finder@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+140 warn deprecated example-date@2.0.0: please move to version 2
+141 silly fetch manifest form-check@^6.0.0
+142 http fetch GET 200 https://registry.example.com/form-check 35ms (cache miss)
+143 silly placeDep ROOT form-check@6.0.0 OK for: shop@1.4.3 want: ^6.0.0
+144 warn deprecated shop-forms@2.0.0: please move to version 2
+145 http fetch GET 503 https://registry.example.com/shop-mail try 1 will be tried again
+146 http fetch GET 200 https://registry.example.com/shop-mail 6943ms (cache miss)
+147 silly fetch manifest word-wrapper@^5.0.0
+148 http fetch GET 200 https://registry.example.com/word-wrapper 22ms (cache miss)
+149 silly placeDep ROOT word-wrapper@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+150 warn deprecated left-side@5.0.0: please move to version 5
+151 silly fetch manifest file-finder@^8.0.0
+152 http fetch GET 200 https://registry.example.com/file-finder 29ms (cache miss)
+153 silly placeDep ROOT file-finder@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+154 warn deprecated example-table@5.0.0: please move to version 5
+155 http cache shop-forms@https://registry.example.com/shop-forms/-/shop-forms-4.0.0.tgz 0ms (cache hit)
+156 warn deprecated price-round@5.0.0: please move to version 5
+157 warn deprecated shop-colours@9.0.0: please move to version 9
+158 silly fetch manifest shop-forms@^3.0.0
+159 http fetch GET 200 https://registry.example.com/shop-forms 26ms (cache miss)
+160 silly placeDep ROOT shop-forms@3.0.0 OK for: shop@1.4.3 want: ^3.0.0
+161 http cache plain-text@https://registry.example.com/plain-text/-/plain-text-9.0.0.tgz 0ms (cache hit)
+162 silly fetch manifest file-finder@^6.0.0
+163 http fetch GET 200 https://registry.example.com/file-finder 45ms (cache miss)
+164 silly placeDep ROOT file-finder@6.0.0 OK for: shop@1.4.3 want: ^6.0.0
+165 silly fetch manifest form-check@^6.0.0
+166 http fetch GET 200 https://registry.example.com/form-check 91ms (cache miss)
+167 silly placeDep ROOT form-check@6.0.0 OK for: shop@1.4.3 want: ^6.0.0
+168 timing reify:part4 took 7ms
+169 http cache shop-colours@https://registry.example.com/shop-colours/-/shop-colours-6.0.0.tgz 0ms (cache hit)
+170 silly fetch manifest example-table@^3.0.0
+171 http fetch GET 200 https://registry.example.com/example-table 46ms (cache miss)
+172 silly placeDep ROOT example-table@3.0.0 OK for: shop@1.4.3 want: ^3.0.0
+173 silly fetch manifest file-finder@^2.0.0
+174 http fetch GET 200 https://registry.example.com/file-finder 185ms (cache miss)
+175 silly placeDep ROOT file-finder@2.0.0 OK for: shop@1.4.3 want: ^2.0.0
+176 silly fetch manifest shop-forms@^5.0.0
+177 http fetch GET 200 https://registry.example.com/shop-forms 14ms (cache miss)
+178 silly placeDep ROOT shop-forms@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+179 warn deprecated word-wrapper@7.0.0: please move to version 7
+180 silly fetch manifest file-finder@^3.0.0
+181 http fetch GET 200 https://registry.example.com/file-finder 39ms (cache miss)
+182 silly placeDep ROOT file-finder@3.0.0 OK for: shop@1.4.3 want: ^3.0.0
+183 warn deprecated shop-colours@6.0.0: please move to version 6
+184 warn deprecated tiny-router@2.0.0: please move to version 2
+185 silly fetch manifest example-http@^9.0.0
+186 http fetch GET 200 https://registry.example.com/example-http 140ms (cache miss)
+187 silly placeDep ROOT example-http@9.0.0 OK for: shop@1.4.3 want: ^9.0.0
+188 http fetch GET 503 https://registry.example.com/shop-mail try 1 will be tried again
+189 http fetch GET 200 https://registry.example.com/shop-mail 4582ms (cache miss)
+190 http cache shop-forms@https://registry.example.com/shop-forms/-/shop-forms-3.0.0.tgz 0ms (cache hit)
+191 silly fetch manifest word-wrapper@^5.0.0
+192 http fetch GET 200 https://registry.example.com/word-wrapper 18ms (cache miss)
+193 silly placeDep ROOT word-wrapper@5.0.0 OK for: shop@1.4.3 want: ^5.0.0
+194 silly fetch manifest example-http@^9.0.0
+195 http fetch GET 200 https://registry.example.com/example-http 59ms (cache miss)
+196 silly placeDep ROOT example-http@9.0.0 OK for: shop@1.4.3 want: ^9.0.0
+197 silly reify mark retired [ 350 folders ]
+198 silly tarball trying shop-colours@2.0.0 again after a bad hash
+199 warn tarball cached data for shop-colours@2.0.0 looks broken, reading it again
+200 silly fetch manifest shop-colours@^9.0.0
+201 http fetch GET 200 https://registry.example.com/shop-colours 40ms (cache miss)
+202 silly placeDep ROOT shop-colours@9.0.0 OK for: shop@1.4.3 want: ^9.0.0
+203 timing reify:part3 took 63ms
+204 silly fetch manifest price-round@^6.0.0
+205 http fetch GET 200 https://registry.example.com/price-round 123ms (cache miss)
+206 silly placeDep ROOT price-round@6.0.0 OK for: shop@1.4.3 want: ^6.0.0
+207 silly fetch manifest word-wrapper@^9.0.0
+208 http fetch GET 200 https://registry.example.com/word-wrapper 100ms (cache miss)
+209 silly placeDep ROOT word-wrapper@9.0.0 OK for: shop@1.4.3 want: ^9.0.0
+210 silly fetch manifest plain-text@^2.0.0
+211 http fetch GET 200 https://registry.example.com/plain-text 34ms (cache miss)
+212 silly placeDep ROOT plain-text@2.0.0 OK for: shop@1.4.3 want: ^2.0.0
+213 http cache left-side@https://registry.example.com/left-side/-/left-side-8.0.0.tgz 0ms (cache hit)
+214 silly fetch manifest shop-forms@^8.0.0
+215 http fetch GET 200 https://registry.example.com/shop-forms 65ms (cache miss)
+216 silly placeDep ROOT shop-forms@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+217 info run shop-colours@9.0.0 install node_modules/shop-colours node setup.js
+218 info run shop-colours@9.0.0 install { code: 0, signal: null }
+219 info run example-table@3.0.0 install node_modules/example-table node setup.js
+220 info run example-table@3.0.0 install { code: 0, signal: null }
+221 silly fetch manifest file-finder@^8.0.0
+222 http fetch GET 200 https://registry.example.com/file-finder 29ms (cache miss)
+223 silly placeDep ROOT file-finder@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+224 silly fetch manifest left-side@^6.0.0
+225 http fetch GET 200 https://registry.example.com/left-side 124ms (cache miss)
+226 silly placeDep ROOT left-side@6.0.0 OK for: shop@1.4.3 want: ^6.0.0
+227 silly fetch manifest example-table@^9.0.0
+228 http fetch GET 200 https://registry.example.com/example-table 65ms (cache miss)
+229 silly placeDep ROOT example-table@9.0.0 OK for: shop@1.4.3 want: ^9.0.0
+230 silly fetch manifest shop-colours@^3.0.0
+231 http fetch GET 200 https://registry.example.com/shop-colours 50ms (cache miss)
+232 silly placeDep ROOT shop-colours@3.0.0 OK for: shop@1.4.3 want: ^3.0.0
+233 info run shop-forms@2.0.0 install node_modules/shop-forms node setup.js
+234 info run shop-forms@2.0.0 install { code: 0, signal: null }
+235 info run example-http@4.0.0 install node_modules/example-http node setup.js
+236 info run example-http@4.0.0 install { code: 0, signal: null }
+237 info run word-wrapper@8.0.0 install node_modules/word-wrapper node setup.js
+238 info run word-wrapper@8.0.0 install { code: 0, signal: null }
+239 silly fetch manifest price-round@^4.0.0
+240 http fetch GET 200 https://registry.example.com/price-round 59ms (cache miss)
+241 silly placeDep ROOT price-round@4.0.0 OK for: shop@1.4.3 want: ^4.0.0
+242 info run shop-colours@2.0.0 install node_modules/shop-colours node setup.js
+243 info run shop-colours@2.0.0 install { code: 0, signal: null }
+244 silly fetch manifest file-finder@^6.0.0
+245 http fetch GET 200 https://registry.example.com/file-finder 71ms (cache miss)
+246 silly placeDep ROOT file-finder@6.0.0 OK for: shop@1.4.3 want: ^6.0.0
+247 silly fetch manifest tiny-router@^2.0.0
+248 http fetch GET 200 https://registry.example.com/tiny-router 51ms (cache miss)
+249 silly placeDep ROOT tiny-router@2.0.0 OK for: shop@1.4.3 want: ^2.0.0
+250 silly fetch manifest shop-forms@^4.0.0
+251 http fetch GET 200 https://registry.example.com/shop-forms 69ms (cache miss)
+252 silly placeDep ROOT shop-forms@4.0.0 OK for: shop@1.4.3 want: ^4.0.0
+253 silly fetch manifest word-wrapper@^9.0.0
+254 http fetch GET 200 https://registry.example.com/word-wrapper 50ms (cache miss)
+255 silly placeDep ROOT word-wrapper@9.0.0 OK for: shop@1.4.3 want: ^9.0.0
+256 http fetch GET 503 https://registry.example.com/shop-mail try 1 will be tried again
+257 http fetch GET 200 https://registry.example.com/shop-mail 7335ms (cache miss)
+258 info run plain-text@4.0.0 install node_modules/plain-text node setup.js
+259 info run plain-text@4.0.0 install { code: 0, signal: null }
+260 silly fetch manifest shop-forms@^6.0.0
+261 http fetch GET 200 https://registry.example.com/shop-forms 9ms (cache miss)
+262 silly placeDep ROOT shop-forms@6.0.0 OK for: shop@1.4.3 want: ^6.0.0
+263 silly fetch manifest tiny-router@^3.0.0
+264 http fetch GET 200 https://registry.example.com/tiny-router 115ms (cache miss)
+265 silly placeDep ROOT tiny-router@3.0.0 OK for: shop@1.4.3 want: ^3.0.0
+266 silly fetch manifest form-check@^9.0.0
+267 http fetch GET 200 https://registry.example.com/form-check 37ms (cache miss)
+268 silly placeDep ROOT form-check@9.0.0 OK for: shop@1.4.3 want: ^9.0.0
+269 silly fetch manifest shop-forms@^8.0.0
+270 http fetch GET 200 https://registry.example.com/shop-forms 119ms (cache miss)
+271 silly placeDep ROOT shop-forms@8.0.0 OK for: shop@1.4.3 want: ^8.0.0
+272 warn deprecated shop-forms@3.0.0: please move to version 3
+273 info run plain-text@7.0.0 install node_modules/plain-text node setup.js
+274 info run plain-text@7.0.0 install { code: 0, signal: null }
+275 info run word-wrapper@3.0.0 install node_modules/word-wrapper node setup.js
+276 info run word-wrapper@3.0.0 install { code: 0, signal: null }
+277 verbose stack Error: node_modules/shop-forms: `node build.js`
+278 verbose stack     at start (/usr/lib/npm/run.js:268:27)
+279 verbose stack     at ChildProcess.emit (node:events:508:28)
+280 verbose pkgid shop-forms@2.0.0
+281 error code 1
+282 error path /home/sam/shop/node_modules/shop-forms
+283 error command failed
+284 error command sh -c node build.js
+285 error build.js:14: no such file: colours.json
+286 verbose cwd /home/sam/shop
+287 verbose os Linux 6.0.0-example
+288 verbose exit 1
+289 verbose code 1
+290 error A complete log of this run can be found in: /home/sam/.npm/_logs/2026-03-04T17_06_07_250Z-debug-0.log

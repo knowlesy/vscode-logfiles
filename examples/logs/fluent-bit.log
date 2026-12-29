@@ -1,0 +1,261 @@
+[2026/03/04 17:06:16.017] [ info] [fluent bit] version=0.0.0-example, pid=1
+[2026/03/04 17:06:16.055] [ info] [storage] type=memory, checksum=off
+[2026/03/04 17:06:16.829] [ info] [input:tail:tail.0] starting
+[2026/03/04 17:06:17.401] [ info] [output:http:http.0] worker #0 started
+[2026/03/04 17:06:17.928] [ info] [output:http:http.0] worker #1 started
+[2026/03/04 17:06:18.053] [error] [parser:json] line 175 of part2.log is not JSON
+[2026/03/04 17:06:18.636] [ warn] [input:tail:tail.0] memory limit reached, 305MB, reading stops
+[2026/03/04 17:06:19.112] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:06:24.864] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:06:25.742] [ warn] [engine] could not send chunk 5c41c3db.flb, trying again in 4 seconds: task=101, output=http.0
+[2026/03/04 17:06:32.845] [debug] [task] made task=102 with 3 routes
+[2026/03/04 17:06:33.236] [debug] [task] task=102 is done
+[2026/03/04 17:06:34.523] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:06:42.895] [ warn] [engine] could not send chunk 55e8dc40.flb, trying again in 9 seconds: task=103, output=http.0
+[2026/03/04 17:06:43.680] [ info] [engine] chunk 55e8dc40.flb sent on try 2: output=http.0
+[2026/03/04 17:06:45.445] [ info] [output:http:http.0] logs.example.com:443, status=200, 115 records
+[2026/03/04 17:06:48.947] [ warn] [input:tail:tail.0] memory limit reached, 736MB, reading stops
+[2026/03/04 17:06:49.588] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:06:56.268] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:06:58.091] [debug] [task] made task=104 with 4 routes
+[2026/03/04 17:06:58.740] [debug] [task] task=104 is done
+[2026/03/04 17:06:59.165] [ info] [input:tail:tail.0] watching /var/log/shop/part7.log, inode 24036
+[2026/03/04 17:07:03.638] [ warn] [engine] could not send chunk 2f7ca606.flb, trying again in 6 seconds: task=105, output=http.0
+[2026/03/04 17:07:04.004] [ info] [engine] chunk 2f7ca606.flb sent on try 2: output=http.0
+[2026/03/04 17:07:04.098] [trace] [filter:grep:drop.0] dropped 2 records
+[2026/03/04 17:07:05.169] [debug] [input:tail:tail.0] read 12444 bytes from part3.log
+[2026/03/04 17:07:09.375] [ info] [output:http:http.0] logs.example.com:443, status=200, 400 records
+[2026/03/04 17:07:16.231] [error] [parser:json] line 350 of part9.log is not JSON
+[2026/03/04 17:07:22.475] [ info] [input:tail:tail.0] part6.log was rotated, inode 50981
+[2026/03/04 17:07:22.642] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 17060
+[2026/03/04 17:07:24.182] [ info] [output:http:http.0] logs.example.com:443, status=200, 325 records
+[2026/03/04 17:07:33.299] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:07:36.036] [debug] [input:tail:tail.0] read 74073 bytes from part2.log
+[2026/03/04 17:07:37.628] [trace] [filter:grep:drop.0] dropped 8 records
+[2026/03/04 17:07:58.576] [ info] [input:tail:tail.0] watching /var/log/shop/part9.log, inode 9216
+[2026/03/04 17:08:00.190] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:08:00.585] [ warn] [engine] could not send chunk eaf75f6b.flb, trying again in 2 seconds: task=106, output=http.0
+[2026/03/04 17:08:00.896] [ warn] [input:tail:tail.0] memory limit reached, 834MB, reading stops
+[2026/03/04 17:08:01.442] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:08:03.308] [debug] [input:tail:tail.0] read 23314 bytes from part2.log
+[2026/03/04 17:08:06.523] [ info] [input:tail:tail.0] watching /var/log/shop/part8.log, inode 12749
+[2026/03/04 17:08:12.209] [ warn] [engine] could not send chunk 9afe35f8.flb, trying again in 7 seconds: task=107, output=http.0
+[2026/03/04 17:08:12.876] [ info] [engine] chunk 9afe35f8.flb sent on try 2: output=http.0
+[2026/03/04 17:08:13.513] [ info] [output:http:http.0] logs.example.com:443, status=200, 185 records
+[2026/03/04 17:08:33.929] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:08:34.493] [ warn] [engine] could not send chunk ee1bb9f3.flb, trying again in 3 seconds: task=108, output=http.0
+[2026/03/04 17:08:35.553] [debug] [input:tail:tail.0] read 39912 bytes from part7.log
+[2026/03/04 17:08:39.132] [ info] [input:tail:tail.0] part3.log was rotated, inode 65462
+[2026/03/04 17:08:42.298] [ warn] [engine] could not send chunk 3d748a97.flb, trying again in 8 seconds: task=109, output=http.0
+[2026/03/04 17:08:42.732] [ info] [engine] chunk 3d748a97.flb sent on try 2: output=http.0
+[2026/03/04 17:08:57.600] [ info] [output:http:http.0] logs.example.com:443, status=200, 103 records
+[2026/03/04 17:09:00.945] [ warn] [input:tail:tail.0] memory limit reached, 245MB, reading stops
+[2026/03/04 17:09:01.335] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:09:01.598] [error] [parser:json] line 34 of part7.log is not JSON
+[2026/03/04 17:09:05.453] [ info] [input:tail:tail.0] watching /var/log/shop/part2.log, inode 18273
+[2026/03/04 17:09:07.287] [debug] [input:tail:tail.0] read 82638 bytes from part8.log
+[2026/03/04 17:09:09.772] [error] [parser:json] line 124 of part7.log is not JSON
+[2026/03/04 17:09:11.286] [ info] [output:http:http.0] logs.example.com:443, status=200, 116 records
+[2026/03/04 17:09:27.594] [debug] [input:tail:tail.0] read 1404 bytes from part5.log
+[2026/03/04 17:09:47.234] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:09:47.660] [ warn] [engine] could not send chunk 2784c741.flb, trying again in 7 seconds: task=110, output=http.0
+[2026/03/04 17:09:48.027] [ info] [input:tail:tail.0] part3.log was rotated, inode 74166
+[2026/03/04 17:09:48.115] [debug] [task] made task=111 with 5 routes
+[2026/03/04 17:09:48.259] [debug] [task] task=111 is done
+[2026/03/04 17:09:56.490] [debug] [input:tail:tail.0] read 48811 bytes from part3.log
+[2026/03/04 17:09:58.089] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 97769
+[2026/03/04 17:10:00.069] [ warn] [input:tail:tail.0] memory limit reached, 297MB, reading stops
+[2026/03/04 17:10:00.428] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:10:08.283] [ info] [output:http:http.0] logs.example.com:443, status=200, 457 records
+[2026/03/04 17:10:10.475] [debug] [input:tail:tail.0] read 11818 bytes from part4.log
+[2026/03/04 17:10:14.888] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:10:16.659] [ info] [output:http:http.0] logs.example.com:443, status=200, 413 records
+[2026/03/04 17:10:17.210] [ info] [input:tail:tail.0] watching /var/log/shop/part8.log, inode 3762
+[2026/03/04 17:10:23.110] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:10:23.339] [ warn] [engine] could not send chunk efe823a7.flb, trying again in 8 seconds: task=112, output=http.0
+[2026/03/04 17:10:30.407] [ warn] [input:tail:tail.0] memory limit reached, 525MB, reading stops
+[2026/03/04 17:10:31.165] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:10:47.018] [debug] [task] made task=113 with 2 routes
+[2026/03/04 17:10:47.371] [debug] [task] task=113 is done
+[2026/03/04 17:11:00.069] [ info] [input:tail:tail.0] watching /var/log/shop/part2.log, inode 24413
+[2026/03/04 17:11:00.257] [ info] [output:http:http.0] logs.example.com:443, status=200, 199 records
+[2026/03/04 17:11:00.408] [ warn] [engine] could not send chunk 52dbeefb.flb, trying again in 7 seconds: task=114, output=http.0
+[2026/03/04 17:11:00.933] [ info] [engine] chunk 52dbeefb.flb sent on try 2: output=http.0
+[2026/03/04 17:11:04.368] [ info] [input:tail:tail.0] part4.log was rotated, inode 91237
+[2026/03/04 17:11:09.818] [debug] [input:tail:tail.0] read 15264 bytes from part7.log
+[2026/03/04 17:11:12.774] [error] [parser:json] line 177 of part8.log is not JSON
+[2026/03/04 17:11:25.128] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:11:25.790] [ info] [output:http:http.0] logs.example.com:443, status=200, 192 records
+[2026/03/04 17:11:28.999] [error] [parser:json] line 396 of part8.log is not JSON
+[2026/03/04 17:11:31.777] [debug] [input:tail:tail.0] read 90933 bytes from part4.log
+[2026/03/04 17:11:34.002] [ info] [input:tail:tail.0] watching /var/log/shop/part7.log, inode 53442
+[2026/03/04 17:11:35.315] [debug] [task] made task=115 with 6 routes
+[2026/03/04 17:11:35.824] [debug] [task] task=115 is done
+[2026/03/04 17:11:37.582] [ warn] [engine] could not send chunk 6bda2d19.flb, trying again in 3 seconds: task=116, output=http.0
+[2026/03/04 17:11:38.097] [ info] [engine] chunk 6bda2d19.flb sent on try 2: output=http.0
+[2026/03/04 17:11:46.931] [ info] [input:tail:tail.0] watching /var/log/shop/part8.log, inode 63471
+[2026/03/04 17:11:53.825] [ info] [output:http:http.0] logs.example.com:443, status=200, 339 records
+[2026/03/04 17:11:59.385] [debug] [task] made task=117 with 4 routes
+[2026/03/04 17:12:00.169] [debug] [task] task=117 is done
+[2026/03/04 17:12:01.957] [debug] [input:tail:tail.0] read 53261 bytes from part5.log
+[2026/03/04 17:12:02.658] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:12:15.896] [ info] [input:tail:tail.0] watching /var/log/shop/part7.log, inode 53075
+[2026/03/04 17:12:17.207] [ warn] [engine] could not send chunk ab098d97.flb, trying again in 7 seconds: task=118, output=http.0
+[2026/03/04 17:12:17.498] [ info] [engine] chunk ab098d97.flb sent on try 2: output=http.0
+[2026/03/04 17:12:18.517] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:12:19.401] [ warn] [engine] could not send chunk 3e2a02b9.flb, trying again in 4 seconds: task=119, output=http.0
+[2026/03/04 17:12:25.620] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:12:34.453] [debug] [task] made task=120 with 9 routes
+[2026/03/04 17:12:35.215] [debug] [task] task=120 is done
+[2026/03/04 17:12:37.362] [ info] [input:tail:tail.0] watching /var/log/shop/part7.log, inode 27061
+[2026/03/04 17:12:37.914] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:12:45.419] [trace] [filter:grep:drop.0] dropped 9 records
+[2026/03/04 17:12:45.577] [debug] [task] made task=121 with 4 routes
+[2026/03/04 17:12:46.454] [debug] [task] task=121 is done
+[2026/03/04 17:12:46.777] [ info] [output:http:http.0] logs.example.com:443, status=200, 265 records
+[2026/03/04 17:12:55.705] [debug] [input:tail:tail.0] read 52783 bytes from part3.log
+[2026/03/04 17:12:57.502] [ info] [input:tail:tail.0] watching /var/log/shop/part3.log, inode 69305
+[2026/03/04 17:12:59.324] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:13:00.731] [ warn] [input:tail:tail.0] memory limit reached, 557MB, reading stops
+[2026/03/04 17:13:00.959] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:13:01.524] [trace] [filter:grep:drop.0] dropped 4 records
+[2026/03/04 17:13:09.975] [debug] [input:tail:tail.0] read 53129 bytes from part8.log
+[2026/03/04 17:13:10.075] [ info] [output:http:http.0] logs.example.com:443, status=200, 476 records
+[2026/03/04 17:13:19.441] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:13:19.557] [ warn] [engine] could not send chunk cf7809ff.flb, trying again in 6 seconds: task=122, output=http.0
+[2026/03/04 17:13:23.881] [ info] [input:tail:tail.0] watching /var/log/shop/part4.log, inode 5840
+[2026/03/04 17:13:24.048] [ warn] [engine] could not send chunk 830a8a04.flb, trying again in 3 seconds: task=123, output=http.0
+[2026/03/04 17:13:24.925] [ info] [engine] chunk 830a8a04.flb sent on try 2: output=http.0
+[2026/03/04 17:13:27.731] [debug] [task] made task=124 with 5 routes
+[2026/03/04 17:13:28.581] [debug] [task] task=124 is done
+[2026/03/04 17:13:28.931] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:13:29.798] [ warn] [engine] could not send chunk 676e21bf.flb, trying again in 5 seconds: task=125, output=http.0
+[2026/03/04 17:13:30.167] [ warn] [engine] could not send chunk 049129da.flb, trying again in 5 seconds: task=126, output=http.0
+[2026/03/04 17:13:31.046] [ info] [engine] chunk 049129da.flb sent on try 2: output=http.0
+[2026/03/04 17:13:34.110] [ info] [input:tail:tail.0] watching /var/log/shop/part8.log, inode 81698
+[2026/03/04 17:13:35.884] [debug] [task] made task=127 with 7 routes
+[2026/03/04 17:13:36.077] [debug] [task] task=127 is done
+[2026/03/04 17:13:43.278] [ info] [output:http:http.0] logs.example.com:443, status=200, 12 records
+[2026/03/04 17:13:43.954] [ info] [input:tail:tail.0] watching /var/log/shop/part4.log, inode 51092
+[2026/03/04 17:13:44.865] [debug] [task] made task=128 with 8 routes
+[2026/03/04 17:13:45.600] [debug] [task] task=128 is done
+[2026/03/04 17:13:57.635] [ info] [output:http:http.0] logs.example.com:443, status=200, 192 records
+[2026/03/04 17:13:58.456] [trace] [filter:grep:drop.0] dropped 6 records
+[2026/03/04 17:13:59.404] [ info] [input:tail:tail.0] part3.log was rotated, inode 81357
+[2026/03/04 17:14:05.679] [error] [parser:json] line 68 of part8.log is not JSON
+[2026/03/04 17:14:06.254] [ info] [output:http:http.0] logs.example.com:443, status=200, 51 records
+[2026/03/04 17:14:10.560] [debug] [input:tail:tail.0] read 74210 bytes from part4.log
+[2026/03/04 17:14:11.432] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 14052
+[2026/03/04 17:14:13.467] [ warn] [engine] could not send chunk 5a3c69b6.flb, trying again in 3 seconds: task=129, output=http.0
+[2026/03/04 17:14:14.215] [ info] [engine] chunk 5a3c69b6.flb sent on try 2: output=http.0
+[2026/03/04 17:14:15.467] [debug] [input:tail:tail.0] read 5740 bytes from part7.log
+[2026/03/04 17:14:18.026] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:14:18.309] [ warn] [engine] could not send chunk f1ceddf6.flb, trying again in 6 seconds: task=130, output=http.0
+[2026/03/04 17:14:22.519] [ info] [input:tail:tail.0] watching /var/log/shop/part4.log, inode 43383
+[2026/03/04 17:14:32.884] [trace] [filter:grep:drop.0] dropped 7 records
+[2026/03/04 17:14:34.825] [error] [parser:json] line 370 of part3.log is not JSON
+[2026/03/04 17:14:35.578] [debug] [task] made task=131 with 5 routes
+[2026/03/04 17:14:35.991] [debug] [task] task=131 is done
+[2026/03/04 17:14:36.532] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:14:37.073] [ warn] [engine] could not send chunk 52d0181a.flb, trying again in 9 seconds: task=132, output=http.0
+[2026/03/04 17:14:37.216] [ info] [input:tail:tail.0] watching /var/log/shop/part6.log, inode 8659
+[2026/03/04 17:14:39.145] [ warn] [engine] could not send chunk 95c84ab4.flb, trying again in 4 seconds: task=133, output=http.0
+[2026/03/04 17:14:39.321] [ info] [engine] chunk 95c84ab4.flb sent on try 2: output=http.0
+[2026/03/04 17:14:47.937] [ info] [output:http:http.0] logs.example.com:443, status=200, 280 records
+[2026/03/04 17:14:56.242] [debug] [task] made task=134 with 7 routes
+[2026/03/04 17:14:56.454] [debug] [task] task=134 is done
+[2026/03/04 17:14:59.910] [debug] [input:tail:tail.0] read 23410 bytes from part6.log
+[2026/03/04 17:15:05.014] [trace] [filter:grep:drop.0] dropped 7 records
+[2026/03/04 17:15:05.817] [ warn] [input:tail:tail.0] memory limit reached, 49MB, reading stops
+[2026/03/04 17:15:06.173] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:15:12.587] [ info] [output:http:http.0] logs.example.com:443, status=200, 127 records
+[2026/03/04 17:15:13.736] [debug] [task] made task=135 with 8 routes
+[2026/03/04 17:15:13.989] [debug] [task] task=135 is done
+[2026/03/04 17:15:21.900] [ info] [input:tail:tail.0] part7.log was rotated, inode 97741
+[2026/03/04 17:15:23.380] [ info] [input:tail:tail.0] watching /var/log/shop/part9.log, inode 71969
+[2026/03/04 17:15:36.157] [error] [parser:json] line 415 of part4.log is not JSON
+[2026/03/04 17:15:36.209] [debug] [input:tail:tail.0] read 44777 bytes from part8.log
+[2026/03/04 17:15:49.001] [ warn] [engine] could not send chunk 0b1f7c1c.flb, trying again in 7 seconds: task=136, output=http.0
+[2026/03/04 17:15:49.135] [ info] [engine] chunk 0b1f7c1c.flb sent on try 2: output=http.0
+[2026/03/04 17:15:51.487] [trace] [filter:grep:drop.0] dropped 5 records
+[2026/03/04 17:15:54.467] [ info] [input:tail:tail.0] part4.log was rotated, inode 73059
+[2026/03/04 17:15:56.464] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 50510
+[2026/03/04 17:15:58.099] [debug] [task] made task=137 with 9 routes
+[2026/03/04 17:15:58.779] [debug] [task] task=137 is done
+[2026/03/04 17:15:59.406] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:15:59.942] [ warn] [engine] could not send chunk 37b71ac4.flb, trying again in 8 seconds: task=138, output=http.0
+[2026/03/04 17:16:09.376] [debug] [input:tail:tail.0] read 3635 bytes from part7.log
+[2026/03/04 17:16:12.996] [error] [parser:json] line 198 of part2.log is not JSON
+[2026/03/04 17:16:13.121] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 7865
+[2026/03/04 17:16:18.607] [ info] [input:tail:tail.0] part3.log was rotated, inode 60076
+[2026/03/04 17:16:20.147] [ warn] [engine] could not send chunk a8152d2c.flb, trying again in 6 seconds: task=139, output=http.0
+[2026/03/04 17:16:20.628] [ info] [engine] chunk a8152d2c.flb sent on try 2: output=http.0
+[2026/03/04 17:16:24.478] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:16:25.027] [ warn] [engine] could not send chunk 628abb74.flb, trying again in 9 seconds: task=140, output=http.0
+[2026/03/04 17:16:30.140] [debug] [task] made task=141 with 9 routes
+[2026/03/04 17:16:30.920] [debug] [task] task=141 is done
+[2026/03/04 17:16:33.187] [debug] [input:tail:tail.0] read 52628 bytes from part9.log
+[2026/03/04 17:16:35.800] [ info] [input:tail:tail.0] watching /var/log/shop/part9.log, inode 55258
+[2026/03/04 17:16:38.659] [ warn] [input:tail:tail.0] memory limit reached, 405MB, reading stops
+[2026/03/04 17:16:39.379] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:16:43.154] [ info] [output:http:http.0] logs.example.com:443, status=200, 163 records
+[2026/03/04 17:16:46.438] [error] [parser:json] line 212 of part2.log is not JSON
+[2026/03/04 17:16:49.758] [trace] [filter:grep:drop.0] dropped 7 records
+[2026/03/04 17:16:50.787] [debug] [task] made task=142 with 8 routes
+[2026/03/04 17:16:50.906] [debug] [task] task=142 is done
+[2026/03/04 17:16:56.789] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 21400
+[2026/03/04 17:16:57.537] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:16:58.268] [ info] [output:http:http.0] logs.example.com:443, status=200, 224 records
+[2026/03/04 17:16:58.772] [debug] [input:tail:tail.0] read 26836 bytes from part9.log
+[2026/03/04 17:17:02.446] [error] [parser:json] line 225 of part5.log is not JSON
+[2026/03/04 17:17:02.777] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:17:03.607] [ warn] [engine] could not send chunk 29fac019.flb, trying again in 3 seconds: task=143, output=http.0
+[2026/03/04 17:17:03.937] [ info] [engine] chunk 29fac019.flb sent on try 2: output=http.0
+[2026/03/04 17:17:04.486] [ info] [input:tail:tail.0] watching /var/log/shop/part8.log, inode 50651
+[2026/03/04 17:17:05.130] [ info] [output:http:http.0] logs.example.com:443, status=200, 302 records
+[2026/03/04 17:17:06.716] [debug] [task] made task=144 with 5 routes
+[2026/03/04 17:17:06.977] [debug] [task] task=144 is done
+[2026/03/04 17:17:14.087] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:17:22.278] [trace] [filter:grep:drop.0] dropped 9 records
+[2026/03/04 17:17:22.317] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:17:22.463] [ warn] [engine] could not send chunk a2fd2229.flb, trying again in 8 seconds: task=145, output=http.0
+[2026/03/04 17:17:23.224] [error] [parser:json] line 280 of part7.log is not JSON
+[2026/03/04 17:17:24.291] [ info] [input:tail:tail.0] watching /var/log/shop/part3.log, inode 84241
+[2026/03/04 17:17:28.110] [ info] [output:http:http.0] logs.example.com:443, status=200, 406 records
+[2026/03/04 17:17:28.927] [ info] [input:tail:tail.0] part8.log was rotated, inode 28955
+[2026/03/04 17:17:32.792] [error] [output:http:http.0] no connection to logs.example.com:443
+[2026/03/04 17:17:33.333] [ warn] [engine] could not send chunk f60fee49.flb, trying again in 9 seconds: task=146, output=http.0
+[2026/03/04 17:17:34.003] [ info] [output:http:http.0] logs.example.com:443, status=200, 41 records
+[2026/03/04 17:17:34.647] [debug] [input:tail:tail.0] read 85184 bytes from part4.log
+[2026/03/04 17:17:43.171] [ info] [input:tail:tail.0] part5.log was rotated, inode 95612
+[2026/03/04 17:17:46.053] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 35168
+[2026/03/04 17:17:48.822] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:17:54.452] [debug] [task] made task=147 with 5 routes
+[2026/03/04 17:17:54.887] [debug] [task] task=147 is done
+[2026/03/04 17:17:59.560] [ info] [input:tail:tail.0] watching /var/log/shop/part2.log, inode 65065
+[2026/03/04 17:18:02.042] [ info] [output:http:http.0] logs.example.com:443, status=200, 101 records
+[2026/03/04 17:18:04.767] [debug] [input:tail:tail.0] read 54005 bytes from part6.log
+[2026/03/04 17:18:09.233] [error] [parser:json] line 391 of part4.log is not JSON
+[2026/03/04 17:18:10.908] [error] [upstream] timeout after 10 seconds on logs.example.com:443
+[2026/03/04 17:18:11.970] [ info] [input:tail:tail.0] watching /var/log/shop/part3.log, inode 63870
+[2026/03/04 17:18:15.907] [debug] [task] made task=148 with 3 routes
+[2026/03/04 17:18:16.616] [debug] [task] task=148 is done
+[2026/03/04 17:18:17.102] [ info] [output:http:http.0] logs.example.com:443, status=200, 119 records
+[2026/03/04 17:18:23.292] [debug] [input:tail:tail.0] read 83870 bytes from part3.log
+[2026/03/04 17:18:26.044] [debug] [task] made task=149 with 8 routes
+[2026/03/04 17:18:26.390] [debug] [task] task=149 is done
+[2026/03/04 17:18:29.122] [ info] [input:tail:tail.0] part9.log was rotated, inode 53350
+[2026/03/04 17:18:29.180] [ info] [input:tail:tail.0] watching /var/log/shop/part6.log, inode 39833
+[2026/03/04 17:18:30.445] [ warn] [input:tail:tail.0] memory limit reached, 855MB, reading stops
+[2026/03/04 17:18:30.860] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:18:30.891] [ info] [output:http:http.0] logs.example.com:443, status=200, 125 records
+[2026/03/04 17:18:31.912] [debug] [input:tail:tail.0] read 73422 bytes from part8.log
+[2026/03/04 17:18:38.514] [ info] [input:tail:tail.0] watching /var/log/shop/part5.log, inode 40400
+[2026/03/04 17:18:40.059] [ warn] [input:tail:tail.0] memory limit reached, 135MB, reading stops
+[2026/03/04 17:18:40.897] [ info] [input:tail:tail.0] reading again
+[2026/03/04 17:18:49.313] [debug] [input:tail:tail.0] read 2449 bytes from part9.log
+[2026/03/04 17:18:53.071] [ info] [output:http:http.0] logs.example.com:443, status=200, 47 records
+[2026/03/04 17:18:59.904] [debug] [task] made task=150 with 6 routes
+[2026/03/04 17:19:00.110] [debug] [task] task=150 is done
+[2026/03/04 17:19:01.187] [ warn] [engine] could not send chunk b81d7d8b.flb, trying again in 4 seconds: task=151, output=http.0
+[2026/03/04 17:19:01.450] [ info] [engine] chunk b81d7d8b.flb sent on try 2: output=http.0

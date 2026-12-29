@@ -1,0 +1,220 @@
+[Wed Mar 04 17:06:23.125560 2026] [mpm_event:notice] [pid 2201:tid 4] AH00489: Apache/2.4.0-example configured, going on with normal work
+[Wed Mar 04 17:06:23.678570 2026] [core:notice] [pid 2201:tid 16] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'
+[Wed Mar 04 17:06:34.223750 2026] [ssl:info] [pid 2201:tid 35] [client 192.0.2.85:59049] AH01964: Connection to child 3 made (server shop.example.com:443)
+[Wed Mar 04 17:06:38.239291 2026] [core:error] [pid 2203:tid 7] [client 203.0.113.229:49549] AH00128: File does not exist: /srv/www/fonts/shop.woff2
+[Wed Mar 04 17:06:40.099743 2026] [auth_basic:error] [pid 2201:tid 8] [client 203.0.113.87:59232] AH01617: user sam: wrong password for "/reports"
+[Wed Mar 04 17:06:41.119617 2026] [php:warn] [pid 2203:tid 19] [client 198.51.100.215:53633] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 171
+[Wed Mar 04 17:06:42.142677 2026] [proxy:error] [pid 2202:tid 5] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:06:42.521543 2026] [proxy_http:error] [pid 2203:tid 37] [client 203.0.113.229:55908] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:06:43.544084 2026] [rewrite:debug] [pid 2202:tid 4] [client 198.51.100.151:58958] applying pattern "^old/(.*)" to "old/page7.html"
+[Wed Mar 04 17:06:47.289586 2026] [auth_basic:error] [pid 2202:tid 12] [client 192.0.2.117:55027] AH01617: user nils: wrong password for "/reports"
+[Wed Mar 04 17:06:54.888261 2026] [core:error] [pid 2203:tid 31] [client 198.51.100.5:50782] AH00128: File does not exist: /srv/www/js/cart.js
+[Wed Mar 04 17:06:55.963198 2026] [php:notice] [pid 2202:tid 23] [client 198.51.100.236:55052] PHP Notice: The coupon 8befaee7 is out of date in /srv/www/coupon.php on line 204
+[Wed Mar 04 17:06:58.894466 2026] [proxy:error] [pid 2203:tid 18] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:06:59.611853 2026] [proxy_http:error] [pid 2203:tid 26] [client 203.0.113.181:50854] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:07:02.257196 2026] [core:error] [pid 2203:tid 59] [client 192.0.2.220:51167] AH00128: File does not exist: /srv/www/css/shop.css
+[Wed Mar 04 17:07:05.969014 2026] [php:error] [pid 2203:tid 61] [client 198.51.100.190:50279] PHP Fatal error: Uncaught TypeError: price(CHAIR-12): must be a number in /srv/www/prices.php:362
+Stack trace:
+#0 /srv/www/cart.php(362): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:07:10.464007 2026] [proxy:error] [pid 2203:tid 56] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:07:11.094738 2026] [proxy_http:error] [pid 2201:tid 10] [client 192.0.2.94:60322] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:07:12.313944 2026] [core:error] [pid 2201:tid 24] [client 192.0.2.74:50795] AH00128: File does not exist: /srv/www/robots.txt
+[Wed Mar 04 17:07:17.131841 2026] [auth_basic:error] [pid 2201:tid 24] [client 192.0.2.64:55389] AH01617: user mei: wrong password for "/reports"
+[Wed Mar 04 17:07:22.030721 2026] [reqtimeout:info] [pid 2201:tid 63] [client 203.0.113.101:50005] AH01382: Request header read timeout
+[Wed Mar 04 17:07:28.362840 2026] [ssl:info] [pid 2201:tid 30] [client 192.0.2.72:50268] AH01964: Connection to child 6 made (server shop.example.com:443)
+[Wed Mar 04 17:07:32.537456 2026] [rewrite:debug] [pid 2201:tid 4] [client 198.51.100.44:59090] applying pattern "^old/(.*)" to "old/page7.html"
+[Wed Mar 04 17:07:41.927897 2026] [authz_core:error] [pid 2201:tid 36] [client 192.0.2.59:59554] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:07:44.944710 2026] [ssl:warn] [pid 2201:tid 57] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:07:45.698278 2026] [php:error] [pid 2201:tid 49] [client 203.0.113.167:50956] PHP Fatal error: Uncaught TypeError: price(CHAIR-12): must be a number in /srv/www/prices.php:364
+Stack trace:
+#0 /srv/www/cart.php(364): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:07:49.096403 2026] [core:error] [pid 2203:tid 64] [client 203.0.113.131:51424] AH00128: File does not exist: /srv/www/favicon.ico
+[Wed Mar 04 17:07:50.153498 2026] [deflate:debug] [pid 2201:tid 50] [client 203.0.113.171:57824] Zlib: made 46194 bytes out of 898000
+[Wed Mar 04 17:07:51.035737 2026] [authz_core:error] [pid 2202:tid 44] [client 192.0.2.17:57681] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:08:00.527801 2026] [php:error] [pid 2203:tid 1] [client 203.0.113.86:49557] PHP Fatal error: Uncaught TypeError: price(CLOCK-09): must be a number in /srv/www/prices.php:197
+Stack trace:
+#0 /srv/www/cart.php(197): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:08:03.402032 2026] [rewrite:debug] [pid 2202:tid 43] [client 198.51.100.177:50056] applying pattern "^old/(.*)" to "old/page7.html"
+[Wed Mar 04 17:08:08.683264 2026] [ssl:warn] [pid 2203:tid 37] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:08:10.071880 2026] [core:error] [pid 2202:tid 4] [client 198.51.100.32:50890] AH00128: File does not exist: /srv/www/favicon.ico
+[Wed Mar 04 17:08:18.776456 2026] [rewrite:debug] [pid 2201:tid 62] [client 198.51.100.110:55656] applying pattern "^old/(.*)" to "old/page4.html"
+[Wed Mar 04 17:08:27.167058 2026] [php:warn] [pid 2203:tid 30] [client 203.0.113.249:55339] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 132
+[Wed Mar 04 17:08:28.809840 2026] [php:notice] [pid 2201:tid 31] [client 198.51.100.146:51473] PHP Notice: The coupon 37b43c09 is out of date in /srv/www/coupon.php on line 59
+[Wed Mar 04 17:08:30.208640 2026] [authz_core:error] [pid 2201:tid 62] [client 198.51.100.209:51927] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:08:30.567596 2026] [php:error] [pid 2201:tid 59] [client 198.51.100.165:58025] PHP Fatal error: Uncaught TypeError: price(CHAIR-11): must be a number in /srv/www/prices.php:206
+Stack trace:
+#0 /srv/www/cart.php(206): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:08:32.251828 2026] [core:error] [pid 2201:tid 28] [client 203.0.113.124:59618] AH00128: File does not exist: /srv/www/robots.txt
+[Wed Mar 04 17:08:32.921239 2026] [authz_core:error] [pid 2201:tid 39] [client 203.0.113.65:58806] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:08:46.419931 2026] [ssl:info] [pid 2202:tid 23] [client 198.51.100.174:56592] AH01964: Connection to child 8 made (server shop.example.com:443)
+[Wed Mar 04 17:08:55.079145 2026] [auth_basic:error] [pid 2201:tid 29] [client 203.0.113.139:53631] AH01617: user priya: wrong password for "/reports"
+[Wed Mar 04 17:08:59.333063 2026] [proxy:error] [pid 2201:tid 31] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:08:59.654273 2026] [proxy_http:error] [pid 2202:tid 16] [client 203.0.113.195:52931] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:09:01.998990 2026] [php:warn] [pid 2201:tid 6] [client 203.0.113.158:57457] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 389
+[Wed Mar 04 17:09:02.677661 2026] [ssl:warn] [pid 2203:tid 30] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:09:06.194983 2026] [core:error] [pid 2201:tid 2] [client 192.0.2.117:54697] AH00128: File does not exist: /srv/www/js/shop.js
+[Wed Mar 04 17:09:09.743860 2026] [rewrite:debug] [pid 2202:tid 48] [client 192.0.2.125:51984] applying pattern "^old/(.*)" to "old/page3.html"
+[Wed Mar 04 17:09:11.209575 2026] [php:error] [pid 2202:tid 42] [client 192.0.2.220:52144] PHP Fatal error: Uncaught TypeError: price(CLOCK-09): must be a number in /srv/www/prices.php:242
+Stack trace:
+#0 /srv/www/cart.php(242): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:09:15.663593 2026] [deflate:debug] [pid 2203:tid 13] [client 192.0.2.223:55876] Zlib: made 45162 bytes out of 443000
+[Wed Mar 04 17:09:19.876970 2026] [authz_core:error] [pid 2203:tid 35] [client 192.0.2.189:54573] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:09:23.458259 2026] [rewrite:debug] [pid 2203:tid 45] [client 203.0.113.22:51790] applying pattern "^old/(.*)" to "old/page2.html"
+[Wed Mar 04 17:09:31.882863 2026] [php:notice] [pid 2202:tid 55] [client 192.0.2.96:59344] PHP Notice: The coupon 73b51712 is out of date in /srv/www/coupon.php on line 349
+[Wed Mar 04 17:09:35.160210 2026] [core:error] [pid 2201:tid 22] [client 198.51.100.168:50996] AH00128: File does not exist: /srv/www/js/shop.js
+[Wed Mar 04 17:09:37.056715 2026] [ssl:warn] [pid 2201:tid 59] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:09:37.389441 2026] [authz_core:error] [pid 2201:tid 34] [client 198.51.100.197:59789] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:09:39.224753 2026] [proxy:error] [pid 2202:tid 35] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:09:39.556729 2026] [proxy_http:error] [pid 2203:tid 61] [client 192.0.2.40:52290] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:09:40.381189 2026] [php:notice] [pid 2202:tid 47] [client 203.0.113.238:49376] PHP Notice: The coupon e5dee8a1 is out of date in /srv/www/coupon.php on line 408
+[Wed Mar 04 17:09:52.878108 2026] [ssl:warn] [pid 2203:tid 62] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:09:54.068621 2026] [core:error] [pid 2201:tid 4] [client 198.51.100.34:58164] AH00128: File does not exist: /srv/www/js/shop.js
+[Wed Mar 04 17:09:54.660217 2026] [php:warn] [pid 2202:tid 22] [client 192.0.2.70:59974] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 192
+[Wed Mar 04 17:10:02.261064 2026] [rewrite:debug] [pid 2203:tid 55] [client 192.0.2.200:54851] applying pattern "^old/(.*)" to "old/page9.html"
+[Wed Mar 04 17:10:02.984234 2026] [core:error] [pid 2201:tid 46] [client 198.51.100.184:53714] AH00128: File does not exist: /srv/www/js/shop.js
+[Wed Mar 04 17:10:08.508728 2026] [proxy:error] [pid 2202:tid 29] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:10:08.689923 2026] [proxy_http:error] [pid 2201:tid 20] [client 198.51.100.68:51367] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:10:22.121818 2026] [deflate:debug] [pid 2202:tid 38] [client 192.0.2.34:56050] Zlib: made 7732 bytes out of 600000
+[Wed Mar 04 17:10:33.955678 2026] [core:error] [pid 2203:tid 63] [client 198.51.100.109:57695] AH00128: File does not exist: /srv/www/img/lamp.png
+[Wed Mar 04 17:10:41.042684 2026] [proxy:error] [pid 2201:tid 23] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:10:41.332979 2026] [proxy_http:error] [pid 2202:tid 21] [client 192.0.2.18:58063] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:10:49.430331 2026] [php:notice] [pid 2201:tid 17] [client 198.51.100.156:54464] PHP Notice: The coupon 80ea9ca4 is out of date in /srv/www/coupon.php on line 198
+[Wed Mar 04 17:10:52.974217 2026] [ssl:info] [pid 2201:tid 40] [client 203.0.113.100:55531] AH01964: Connection to child 2 made (server shop.example.com:443)
+[Wed Mar 04 17:10:55.706367 2026] [core:error] [pid 2202:tid 15] [client 198.51.100.159:55048] AH00128: File does not exist: /srv/www/img/desk.webp
+[Wed Mar 04 17:10:57.132392 2026] [php:warn] [pid 2201:tid 38] [client 192.0.2.157:55493] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 82
+[Wed Mar 04 17:10:59.390424 2026] [authz_core:error] [pid 2202:tid 44] [client 198.51.100.73:50386] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:11:00.335841 2026] [auth_basic:error] [pid 2202:tid 21] [client 192.0.2.203:52031] AH01617: user alice: wrong password for "/reports"
+[Wed Mar 04 17:11:00.803088 2026] [php:notice] [pid 2202:tid 58] [client 203.0.113.203:56616] PHP Notice: The coupon 779417f9 is out of date in /srv/www/coupon.php on line 344
+[Wed Mar 04 17:11:02.986054 2026] [core:error] [pid 2202:tid 39] [client 203.0.113.75:51521] AH00128: File does not exist: /srv/www/img/desk.webp
+[Wed Mar 04 17:11:06.929717 2026] [ssl:warn] [pid 2202:tid 39] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:11:11.468458 2026] [deflate:debug] [pid 2202:tid 32] [client 198.51.100.99:57352] Zlib: made 53095 bytes out of 418000
+[Wed Mar 04 17:11:17.975466 2026] [rewrite:debug] [pid 2203:tid 14] [client 198.51.100.8:60038] applying pattern "^old/(.*)" to "old/page6.html"
+[Wed Mar 04 17:11:25.033502 2026] [php:warn] [pid 2201:tid 62] [client 203.0.113.246:53784] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 400
+[Wed Mar 04 17:11:25.085100 2026] [ssl:warn] [pid 2202:tid 45] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:11:25.345480 2026] [php:notice] [pid 2202:tid 28] [client 192.0.2.137:53510] PHP Notice: The coupon fbf1677d is out of date in /srv/www/coupon.php on line 119
+[Wed Mar 04 17:11:25.811918 2026] [core:error] [pid 2203:tid 17] [client 203.0.113.204:51321] AH00128: File does not exist: /srv/www/fonts/shop.woff2
+[Wed Mar 04 17:11:30.202024 2026] [php:error] [pid 2201:tid 51] [client 198.51.100.52:50719] PHP Fatal error: Uncaught TypeError: price(CLOCK-09): must be a number in /srv/www/prices.php:171
+Stack trace:
+#0 /srv/www/cart.php(171): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:11:38.572660 2026] [auth_basic:error] [pid 2203:tid 21] [client 198.51.100.76:52218] AH01617: user alice: wrong password for "/reports"
+[Wed Mar 04 17:11:40.620041 2026] [authz_core:error] [pid 2203:tid 53] [client 198.51.100.101:52899] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:11:46.205358 2026] [proxy:error] [pid 2202:tid 30] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:11:46.251467 2026] [proxy_http:error] [pid 2203:tid 10] [client 203.0.113.43:59465] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:11:50.715683 2026] [rewrite:debug] [pid 2202:tid 45] [client 203.0.113.166:54079] applying pattern "^old/(.*)" to "old/page4.html"
+[Wed Mar 04 17:11:51.203503 2026] [php:error] [pid 2203:tid 58] [client 192.0.2.78:49753] PHP Fatal error: Uncaught TypeError: price(DESK-07): must be a number in /srv/www/prices.php:347
+Stack trace:
+#0 /srv/www/cart.php(347): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:11:54.560077 2026] [auth_basic:error] [pid 2202:tid 40] [client 198.51.100.111:50983] AH01617: user bob: wrong password for "/reports"
+[Wed Mar 04 17:12:03.260443 2026] [deflate:debug] [pid 2202:tid 9] [client 198.51.100.191:51758] Zlib: made 37018 bytes out of 453000
+[Wed Mar 04 17:12:04.726950 2026] [ssl:warn] [pid 2202:tid 39] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:12:05.260697 2026] [php:notice] [pid 2202:tid 12] [client 203.0.113.210:54622] PHP Notice: The coupon 8744a6ab is out of date in /srv/www/coupon.php on line 414
+[Wed Mar 04 17:12:10.324279 2026] [ssl:info] [pid 2203:tid 18] [client 203.0.113.54:59076] AH01964: Connection to child 4 made (server shop.example.com:443)
+[Wed Mar 04 17:12:29.016787 2026] [rewrite:debug] [pid 2201:tid 63] [client 198.51.100.31:58906] applying pattern "^old/(.*)" to "old/page9.html"
+[Wed Mar 04 17:12:33.807749 2026] [php:notice] [pid 2202:tid 16] [client 192.0.2.231:57227] PHP Notice: The coupon e529117c is out of date in /srv/www/coupon.php on line 99
+[Wed Mar 04 17:12:35.243485 2026] [auth_basic:error] [pid 2203:tid 30] [client 198.51.100.46:57105] AH01617: user nils: wrong password for "/reports"
+[Wed Mar 04 17:12:41.137833 2026] [ssl:warn] [pid 2202:tid 30] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:12:44.441103 2026] [reqtimeout:info] [pid 2203:tid 4] [client 203.0.113.68:55973] AH01382: Request header read timeout
+[Wed Mar 04 17:12:48.337514 2026] [auth_basic:error] [pid 2203:tid 32] [client 198.51.100.136:56325] AH01617: user alice: wrong password for "/reports"
+[Wed Mar 04 17:12:57.851963 2026] [core:error] [pid 2202:tid 58] [client 192.0.2.78:60614] AH00128: File does not exist: /srv/www/js/cart.js
+[Wed Mar 04 17:13:09.092024 2026] [php:error] [pid 2202:tid 6] [client 192.0.2.166:51847] PHP Fatal error: Uncaught TypeError: price(MUG-44): must be a number in /srv/www/prices.php:109
+Stack trace:
+#0 /srv/www/cart.php(109): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:13:12.405627 2026] [mpm_event:notice] [pid 2202:tid 45] AH00493: SIGUSR1 received, restarting when all is quiet
+[Wed Mar 04 17:13:13.079564 2026] [core:crit] [pid 2203:tid 51] AH00069: cannot open /etc/apache2/old-site.conf, it is left out
+[Wed Mar 04 17:13:13.335781 2026] [mpm_event:notice] [pid 2203:tid 21] AH00489: Apache/2.4.0-example configured, going on with normal work
+[Wed Mar 04 17:13:14.309670 2026] [reqtimeout:info] [pid 2202:tid 42] [client 203.0.113.96:59777] AH01382: Request header read timeout
+[Wed Mar 04 17:13:19.484077 2026] [core:error] [pid 2201:tid 58] [client 203.0.113.168:55555] AH00128: File does not exist: /srv/www/img/lamp.png
+[Wed Mar 04 17:13:22.906343 2026] [deflate:debug] [pid 2203:tid 27] [client 192.0.2.241:51343] Zlib: made 70495 bytes out of 512000
+[Wed Mar 04 17:13:50.316397 2026] [auth_basic:error] [pid 2201:tid 47] [client 192.0.2.99:60381] AH01617: user mei: wrong password for "/reports"
+[Wed Mar 04 17:13:55.263983 2026] [core:error] [pid 2201:tid 52] [client 192.0.2.43:53403] AH00128: File does not exist: /srv/www/robots.txt
+[Wed Mar 04 17:13:56.989910 2026] [ssl:warn] [pid 2203:tid 13] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:14:06.960713 2026] [rewrite:debug] [pid 2201:tid 32] [client 198.51.100.147:50318] applying pattern "^old/(.*)" to "old/page3.html"
+[Wed Mar 04 17:14:12.256851 2026] [proxy:error] [pid 2201:tid 20] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:14:12.929234 2026] [proxy_http:error] [pid 2202:tid 13] [client 203.0.113.213:50722] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:14:12.973596 2026] [php:error] [pid 2202:tid 19] [client 192.0.2.38:53574] PHP Fatal error: Uncaught TypeError: price(LAMP-01): must be a number in /srv/www/prices.php:267
+Stack trace:
+#0 /srv/www/cart.php(267): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:14:17.744549 2026] [reqtimeout:info] [pid 2203:tid 6] [client 192.0.2.55:49551] AH01382: Request header read timeout
+[Wed Mar 04 17:14:21.072126 2026] [php:notice] [pid 2202:tid 7] [client 203.0.113.44:51333] PHP Notice: The coupon 596803cd is out of date in /srv/www/coupon.php on line 136
+[Wed Mar 04 17:14:32.436096 2026] [ssl:info] [pid 2201:tid 57] [client 198.51.100.168:60246] AH01964: Connection to child 7 made (server shop.example.com:443)
+[Wed Mar 04 17:14:35.999327 2026] [php:error] [pid 2201:tid 50] [client 192.0.2.15:54503] PHP Fatal error: Uncaught TypeError: price(CHAIR-11): must be a number in /srv/www/prices.php:124
+Stack trace:
+#0 /srv/www/cart.php(124): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:14:39.968174 2026] [reqtimeout:info] [pid 2201:tid 20] [client 203.0.113.181:53425] AH01382: Request header read timeout
+[Wed Mar 04 17:14:41.453099 2026] [core:error] [pid 2201:tid 13] [client 192.0.2.250:60286] AH00128: File does not exist: /srv/www/robots.txt
+[Wed Mar 04 17:14:43.437587 2026] [ssl:warn] [pid 2202:tid 20] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:14:49.990387 2026] [authz_core:error] [pid 2203:tid 21] [client 203.0.113.34:58410] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:14:51.738754 2026] [php:warn] [pid 2202:tid 19] [client 203.0.113.150:57781] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 328
+[Wed Mar 04 17:15:00.636444 2026] [php:error] [pid 2203:tid 3] [client 192.0.2.91:57824] PHP Fatal error: Uncaught TypeError: price(LAMP-02): must be a number in /srv/www/prices.php:30
+Stack trace:
+#0 /srv/www/cart.php(30): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:15:06.544459 2026] [ssl:warn] [pid 2203:tid 39] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:15:17.834653 2026] [authz_core:error] [pid 2201:tid 63] [client 192.0.2.129:55336] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:15:25.225756 2026] [ssl:info] [pid 2201:tid 38] [client 192.0.2.171:53949] AH01964: Connection to child 2 made (server shop.example.com:443)
+[Wed Mar 04 17:15:31.266413 2026] [core:error] [pid 2202:tid 41] [client 192.0.2.216:56399] AH00128: File does not exist: /srv/www/css/shop.css
+[Wed Mar 04 17:15:34.723211 2026] [deflate:debug] [pid 2201:tid 62] [client 192.0.2.145:59576] Zlib: made 56618 bytes out of 352000
+[Wed Mar 04 17:15:37.453263 2026] [authz_core:error] [pid 2202:tid 7] [client 203.0.113.33:58601] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:15:39.280405 2026] [php:notice] [pid 2202:tid 58] [client 192.0.2.240:49263] PHP Notice: The coupon 23f6cb07 is out of date in /srv/www/coupon.php on line 123
+[Wed Mar 04 17:15:40.948765 2026] [core:error] [pid 2203:tid 3] [client 192.0.2.204:55880] AH00128: File does not exist: /srv/www/img/desk.webp
+[Wed Mar 04 17:15:44.057768 2026] [reqtimeout:info] [pid 2203:tid 59] [client 203.0.113.61:55109] AH01382: Request header read timeout
+[Wed Mar 04 17:15:44.469929 2026] [ssl:info] [pid 2203:tid 8] [client 203.0.113.23:56502] AH01964: Connection to child 8 made (server shop.example.com:443)
+[Wed Mar 04 17:15:49.795211 2026] [authz_core:error] [pid 2202:tid 13] [client 192.0.2.170:49767] AH01630: client may not see this: /srv/www/admin
+[Wed Mar 04 17:15:54.295114 2026] [core:error] [pid 2201:tid 11] [client 203.0.113.241:59959] AH00128: File does not exist: /srv/www/fonts/shop.woff2
+[Wed Mar 04 17:15:59.481737 2026] [rewrite:debug] [pid 2202:tid 31] [client 198.51.100.112:60058] applying pattern "^old/(.*)" to "old/page3.html"
+[Wed Mar 04 17:16:04.644278 2026] [auth_basic:error] [pid 2203:tid 2] [client 203.0.113.123:55834] AH01617: user tomas: wrong password for "/reports"
+[Wed Mar 04 17:16:12.202928 2026] [proxy:error] [pid 2201:tid 53] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:16:12.726415 2026] [proxy_http:error] [pid 2202:tid 30] [client 198.51.100.228:49694] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:16:14.330062 2026] [rewrite:debug] [pid 2201:tid 26] [client 203.0.113.28:53657] applying pattern "^old/(.*)" to "old/page8.html"
+[Wed Mar 04 17:16:16.741018 2026] [ssl:warn] [pid 2201:tid 34] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:16:25.257982 2026] [php:error] [pid 2201:tid 15] [client 198.51.100.211:57358] PHP Fatal error: Uncaught TypeError: price(DESK-07): must be a number in /srv/www/prices.php:85
+Stack trace:
+#0 /srv/www/cart.php(85): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:16:28.916222 2026] [auth_basic:error] [pid 2202:tid 1] [client 203.0.113.64:58691] AH01617: user bob: wrong password for "/reports"
+[Wed Mar 04 17:16:30.634336 2026] [ssl:warn] [pid 2201:tid 3] AH01909: www.example.com:443:0 the certificate does not name this server
+[Wed Mar 04 17:16:31.495747 2026] [proxy:error] [pid 2201:tid 46] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:16:31.861216 2026] [proxy_http:error] [pid 2201:tid 55] [client 203.0.113.131:59861] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:16:51.284241 2026] [core:error] [pid 2202:tid 63] [client 203.0.113.164:51085] AH00128: File does not exist: /srv/www/js/shop.js
+[Wed Mar 04 17:16:52.003956 2026] [php:notice] [pid 2202:tid 38] [client 192.0.2.8:55827] PHP Notice: The coupon 2013ebfc is out of date in /srv/www/coupon.php on line 342
+[Wed Mar 04 17:17:05.210745 2026] [php:error] [pid 2202:tid 35] [client 198.51.100.176:54558] PHP Fatal error: Uncaught TypeError: price(RUG-20): must be a number in /srv/www/prices.php:228
+Stack trace:
+#0 /srv/www/cart.php(228): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:17:11.756167 2026] [core:error] [pid 2202:tid 5] [client 203.0.113.184:52319] AH00128: File does not exist: /srv/www/fonts/shop.woff2
+[Wed Mar 04 17:17:12.277949 2026] [php:notice] [pid 2202:tid 34] [client 198.51.100.81:56513] PHP Notice: The coupon 90e9c3fd is out of date in /srv/www/coupon.php on line 311
+[Wed Mar 04 17:17:22.248499 2026] [ssl:info] [pid 2201:tid 61] [client 198.51.100.25:57877] AH01964: Connection to child 6 made (server shop.example.com:443)
+[Wed Mar 04 17:17:29.415775 2026] [php:warn] [pid 2203:tid 7] [client 203.0.113.73:57422] PHP Warning: Undefined variable $total in /srv/www/cart.php on line 102
+[Wed Mar 04 17:17:31.266710 2026] [core:error] [pid 2201:tid 25] [client 198.51.100.186:60892] AH00128: File does not exist: /srv/www/favicon.ico
+[Wed Mar 04 17:17:40.307678 2026] [php:notice] [pid 2202:tid 54] [client 198.51.100.241:60117] PHP Notice: The coupon 9b195708 is out of date in /srv/www/coupon.php on line 73
+[Wed Mar 04 17:17:43.103919 2026] [proxy:error] [pid 2203:tid 38] AH00957: http: could not connect to 127.0.0.1:8080
+[Wed Mar 04 17:17:43.685132 2026] [proxy_http:error] [pid 2201:tid 48] [client 192.0.2.115:49473] AH01114: no answer from the shop behind this server
+[Wed Mar 04 17:17:50.386446 2026] [php:error] [pid 2202:tid 53] [client 203.0.113.152:53873] PHP Fatal error: Uncaught TypeError: price(CHAIR-11): must be a number in /srv/www/prices.php:354
+Stack trace:
+#0 /srv/www/cart.php(354): price()
+#1 /srv/www/index.php(12): cart()
+#2 {main}
+[Wed Mar 04 17:17:56.305512 2026] [core:error] [pid 2202:tid 5] [client 203.0.113.126:53521] AH00128: File does not exist: /srv/www/js/shop.js

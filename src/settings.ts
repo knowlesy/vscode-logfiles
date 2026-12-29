@@ -2,6 +2,7 @@
 
 import { MAX_FORMAT, PRESETS, ZoneChoice } from './dateFormat';
 import { DayOrder } from './dates';
+import { CLOSE_CHOICES, CloseChoice } from './closedPane';
 import { Kind, KINDS } from './highlight';
 import { Level, LEVELS } from './levels';
 import { Palette, PALETTES } from './palettes';
@@ -28,9 +29,13 @@ export interface Settings {
   hideIpAddresses: boolean;
   hidePatterns: Pattern[];
   countsPane: boolean;
-  /** One button in the bottom bar instead of the log items. */
-  oneButton: boolean;
-  /** The levels that are marked in the scroll bar. */
+  /** What closing the counts pane means. */
+  afterClosing: CloseChoice;
+  /** The log options are in the counts pane too. */
+  optionsInCountsPane: boolean;
+  /** The log items are in the status bar. */
+  statusBar: boolean;
+  /** The levels that are always marked in the scroll bar. */
   marks: Level[];
   /**
    * What was wrong, worded for the user. It never repeats a setting's text: VS Code turns [text](command:...) in
@@ -104,7 +109,9 @@ export function readSettings(get: (name: string) => unknown): Settings {
     hideIpAddresses: get('hideIpAddresses') === true,
     hidePatterns: patterns('hidePatterns').map(p => p.pattern),
     countsPane: get('countsPane') !== false,
-    oneButton: get('statusBar') === 'oneButton',
+    afterClosing: oneOf('afterClosing', CLOSE_CHOICES),
+    optionsInCountsPane: get('optionsInCountsPane') === true,
+    statusBar: get('statusBar') !== 'off',
     marks: LEVELS.filter(level => isObject(marks) && marks[level] === true),
     problems,
   };

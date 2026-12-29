@@ -1,0 +1,278 @@
+2026-03-04T17:06:07.5656471Z Current runner version: '2.300.0-example'
+2026-03-04T17:06:07.6205244Z ##[group]Operating System
+2026-03-04T17:06:07.6313149Z Ubuntu
+2026-03-04T17:06:07.6360998Z 24.04
+2026-03-04T17:06:07.8436786Z LTS
+2026-03-04T17:06:08.0225805Z ##[endgroup]
+2026-03-04T17:06:08.1316954Z ##[group]Permissions of this job
+2026-03-04T17:06:08.3177418Z Contents: read
+2026-03-04T17:06:08.3407174Z ##[endgroup]
+2026-03-04T17:06:08.6285874Z Getting the actions ready
+2026-03-04T17:06:08.6414131Z Complete job name: build
+2026-03-04T17:06:08.7865813Z ##[group]Run actions/checkout@v4
+2026-03-04T17:06:08.8450463Z with:
+2026-03-04T17:06:09.0785066Z   repository: example/shop
+2026-03-04T17:06:09.2928015Z   fetch-depth: 1
+2026-03-04T17:06:09.4053997Z ##[endgroup]
+2026-03-04T17:06:09.5837652Z Syncing repository: example/shop
+2026-03-04T17:06:09.6557435Z [command]/usr/bin/git version
+2026-03-04T17:06:09.8423830Z git version 2.50.0
+2026-03-04T17:06:09.9272273Z [command]/usr/bin/git checkout --force main
+2026-03-04T17:06:10.1930009Z Switched to branch 'main'
+2026-03-04T17:06:10.3883004Z ##[group]Run npm ci
+2026-03-04T17:06:10.6870769Z npm ci
+2026-03-04T17:06:10.7485065Z shell: /usr/bin/bash -e {0}
+2026-03-04T17:06:10.8527233Z ##[endgroup]
+2026-03-04T17:06:11.0355889Z added 232 packages in 2s
+2026-03-04T17:06:11.1789702Z ##[warning]shop-colours 1.2.2 is old, please move to version 2
+2026-03-04T17:06:11.4596110Z ##[group]Run npm run lint
+2026-03-04T17:06:11.6465631Z npm run lint
+2026-03-04T17:06:11.7296406Z shell: /usr/bin/bash -e {0}
+2026-03-04T17:06:11.8139708Z ##[endgroup]
+2026-03-04T17:06:12.0028570Z > shop@1.4.3 lint
+2026-03-04T17:06:13.9485808Z /home/runner/work/shop/src/part3.js
+2026-03-04T17:06:14.1752075Z   319:3  warning  'total' is never used
+2026-03-04T17:06:14.5767476Z ##[warning]src/part9.js#L165: this line is longer than 120
+2026-03-04T17:06:14.6223402Z /home/runner/work/shop/src/cart4.js
+2026-03-04T17:06:14.8202936Z   238:4  error  Missing semicolon
+2026-03-04T17:06:16.2165524Z /home/runner/work/shop/src/part4.js
+2026-03-04T17:06:16.4412923Z   197:4  warning  'total' is never used
+2026-03-04T17:06:17.6398934Z ##[warning]src/part4.js#L243: this line is longer than 120
+2026-03-04T17:06:17.9132095Z /home/runner/work/shop/src/cart7.js
+2026-03-04T17:06:18.1875311Z   14:7  error  Missing semicolon
+2026-03-04T17:06:18.7928386Z /home/runner/work/shop/src/part8.js
+2026-03-04T17:06:18.9668898Z   392:8  warning  'total' is never used
+2026-03-04T17:06:19.7654910Z ##[warning]src/part7.js#L171: this line is longer than 120
+2026-03-04T17:06:20.3657935Z /home/runner/work/shop/src/cart3.js
+2026-03-04T17:06:20.5302399Z   175:3  error  Missing semicolon
+2026-03-04T17:06:21.4832020Z /home/runner/work/shop/src/part5.js
+2026-03-04T17:06:21.5347921Z   299:5  warning  'total' is never used
+2026-03-04T17:06:21.6482117Z ##[warning]src/part6.js#L242: this line is longer than 120
+2026-03-04T17:06:22.3493877Z /home/runner/work/shop/src/cart9.js
+2026-03-04T17:06:22.6481841Z   246:9  error  Missing semicolon
+2026-03-04T17:06:22.7779197Z /home/runner/work/shop/src/part5.js
+2026-03-04T17:06:23.0468185Z   101:5  warning  'total' is never used
+2026-03-04T17:06:23.7025947Z ##[warning]src/part7.js#L239: this line is longer than 120
+2026-03-04T17:06:24.2129862Z /home/runner/work/shop/src/cart6.js
+2026-03-04T17:06:24.4101765Z   301:6  error  Missing semicolon
+2026-03-04T17:06:24.6667490Z /home/runner/work/shop/src/part9.js
+2026-03-04T17:06:24.9500186Z   170:9  warning  'total' is never used
+2026-03-04T17:06:25.6991428Z ##[warning]src/part9.js#L69: this line is longer than 120
+2026-03-04T17:06:26.1564080Z /home/runner/work/shop/src/cart2.js
+2026-03-04T17:06:26.2756988Z   385:2  error  Missing semicolon
+2026-03-04T17:06:27.2319119Z /home/runner/work/shop/src/part5.js
+2026-03-04T17:06:27.4065830Z   297:5  warning  'total' is never used
+2026-03-04T17:06:28.0780348Z ##[warning]src/part5.js#L51: this line is longer than 120
+2026-03-04T17:06:28.1641994Z /home/runner/work/shop/src/cart6.js
+2026-03-04T17:06:28.2502335Z   286:6  error  Missing semicolon
+2026-03-04T17:06:28.6804935Z /home/runner/work/shop/src/part2.js
+2026-03-04T17:06:28.7409867Z   370:2  warning  'total' is never used
+2026-03-04T17:06:29.0752996Z ##[warning]src/part7.js#L32: this line is longer than 120
+2026-03-04T17:06:29.8261004Z /home/runner/work/shop/src/cart3.js
+2026-03-04T17:06:29.9201744Z   404:3  error  Missing semicolon
+2026-03-04T17:06:29.9277037Z /home/runner/work/shop/src/part5.js
+2026-03-04T17:06:30.0224203Z   357:5  warning  'total' is never used
+2026-03-04T17:06:30.9266078Z ##[warning]src/part5.js#L373: this line is longer than 120
+2026-03-04T17:06:31.3259109Z /home/runner/work/shop/src/cart6.js
+2026-03-04T17:06:31.4255954Z   214:6  error  Missing semicolon
+2026-03-04T17:06:31.4511380Z /home/runner/work/shop/src/part3.js
+2026-03-04T17:06:31.6858385Z   293:3  warning  'total' is never used
+2026-03-04T17:06:32.5265532Z ##[warning]src/part9.js#L191: this line is longer than 120
+2026-03-04T17:06:33.0004886Z /home/runner/work/shop/src/cart7.js
+2026-03-04T17:06:33.2829550Z   144:7  error  Missing semicolon
+2026-03-04T17:06:33.9022853Z /home/runner/work/shop/src/part6.js
+2026-03-04T17:06:33.9959535Z   103:6  warning  'total' is never used
+2026-03-04T17:06:34.2830115Z ##[warning]src/part5.js#L110: this line is longer than 120
+2026-03-04T17:06:34.2958424Z /home/runner/work/shop/src/cart9.js
+2026-03-04T17:06:34.4535543Z   307:9  error  Missing semicolon
+2026-03-04T17:06:34.4643371Z /home/runner/work/shop/src/part8.js
+2026-03-04T17:06:34.5687849Z   101:8  warning  'total' is never used
+2026-03-04T17:06:36.6992971Z ##[warning]src/part3.js#L36: this line is longer than 120
+2026-03-04T17:06:36.7274014Z 77 files checked, no errors that stop the build
+2026-03-04T17:06:36.9174335Z ##[group]Run npm test
+2026-03-04T17:06:37.1926003Z npm test
+2026-03-04T17:06:37.3466988Z shell: /usr/bin/bash -e {0}
+2026-03-04T17:06:37.4205800Z env:
+2026-03-04T17:06:37.4333197Z   NODE_ENV: test
+2026-03-04T17:06:37.5468058Z ##[endgroup]
+2026-03-04T17:06:37.8277963Z > shop@1.4.3 test
+2026-03-04T17:06:37.9121873Z   ok 101 - login adds part 3 (36ms)
+2026-03-04T17:06:38.6121088Z   not ok 102 - checkout needs an order (11ms)
+2026-03-04T17:06:38.7005862Z     expected: 9
+2026-03-04T17:06:38.8116795Z     received: undefined
+2026-03-04T17:06:38.8576104Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:06:39.0768328Z ##[error]test/orders.test.js:60: expected 9
+2026-03-04T17:06:39.7351096Z   ok 103 - cache rounds part 8 (20ms)
+2026-03-04T17:06:40.0335447Z ##[debug]heap is 98MB
+2026-03-04T17:06:40.6986279Z   not ok 104 - checkout needs an order (14ms)
+2026-03-04T17:06:40.9339454Z     expected: 2
+2026-03-04T17:06:40.9502281Z     received: undefined
+2026-03-04T17:06:41.1326585Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:06:41.3817393Z ##[error]test/orders.test.js:151: expected 2
+2026-03-04T17:06:41.5859964Z   ok 105 - prices adds part 3 (4ms)
+2026-03-04T17:06:42.3757640Z   ok 106 - mail rounds part 5 (96ms)
+2026-03-04T17:06:43.1447283Z   ok 107 - login rounds part 5 (64ms)
+2026-03-04T17:06:43.3493202Z   ok 108 - cart sorts part 7 (70ms)
+2026-03-04T17:06:44.2361247Z   ok 109 - mail rounds part 6 (74ms)
+2026-03-04T17:06:44.8105701Z   skip 110 - mail (no mail server)
+2026-03-04T17:06:44.8320688Z   ok 111 - users sorts part 6 (29ms)
+2026-03-04T17:06:45.1037016Z   ok 112 - reports sorts part 8 (9ms)
+2026-03-04T17:06:45.5054066Z   ok 113 - search rounds part 8 (28ms)
+2026-03-04T17:06:46.1741878Z   ok 114 - routes empties part 9 (67ms)
+2026-03-04T17:06:47.0112778Z   ok 115 - returns empties part 3 (158ms)
+2026-03-04T17:06:47.1901196Z ##[debug]heap is 776MB
+2026-03-04T17:06:48.6185146Z   ok 116 - users rounds part 5 (90ms)
+2026-03-04T17:06:49.6389531Z   ok 117 - prices rounds part 9 (28ms)
+2026-03-04T17:06:50.3604314Z   ok 118 - prices empties part 8 (57ms)
+2026-03-04T17:06:50.5154465Z   ok 119 - prices sorts part 7 (79ms)
+2026-03-04T17:06:50.5818003Z   ok 120 - users sorts part 9 (33ms)
+2026-03-04T17:06:51.0254674Z   ok 121 - reports adds part 3 (34ms)
+2026-03-04T17:06:51.6361922Z   ok 122 - cart rounds part 5 (16ms)
+2026-03-04T17:06:51.7799995Z   skip 123 - mail (no mail server)
+2026-03-04T17:06:52.6313716Z   ok 124 - stock adds part 8 (13ms)
+2026-03-04T17:06:52.9727461Z   not ok 125 - checkout needs an order (4ms)
+2026-03-04T17:06:53.1889902Z     expected: 2
+2026-03-04T17:06:53.2623343Z     received: undefined
+2026-03-04T17:06:53.3171319Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:06:53.4001198Z ##[error]test/orders.test.js:131: expected 2
+2026-03-04T17:06:53.5213112Z   ok 126 - search adds part 2 (7ms)
+2026-03-04T17:06:53.9063333Z   ok 127 - reports sorts part 4 (65ms)
+2026-03-04T17:06:54.1624524Z   ok 128 - cart empties part 7 (31ms)
+2026-03-04T17:06:55.0735415Z   ok 129 - prices adds part 2 (34ms)
+2026-03-04T17:06:56.0030124Z   ok 130 - mail rounds part 3 (42ms)
+2026-03-04T17:06:57.2727510Z   ok 131 - returns adds part 6 (16ms)
+2026-03-04T17:06:57.2774621Z ##[debug]heap is 413MB
+2026-03-04T17:06:57.5161404Z   ok 132 - reports rounds part 4 (53ms)
+2026-03-04T17:06:58.6267661Z   ok 133 - users adds part 3 (16ms)
+2026-03-04T17:06:59.3362133Z   ok 134 - users empties part 7 (30ms)
+2026-03-04T17:06:59.6817098Z   skip 135 - mail (no mail server)
+2026-03-04T17:07:00.1951952Z   not ok 136 - checkout needs an order (48ms)
+2026-03-04T17:07:00.3758108Z     expected: 2
+2026-03-04T17:07:00.5616213Z     received: undefined
+2026-03-04T17:07:00.7026372Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:07:00.7490774Z ##[error]test/orders.test.js:315: expected 2
+2026-03-04T17:07:01.5117685Z   ok 137 - routes sorts part 7 (22ms)
+2026-03-04T17:07:01.5804397Z ##[debug]heap is 284MB
+2026-03-04T17:07:05.5189195Z   skip 138 - mail (no mail server)
+2026-03-04T17:07:05.6421553Z   ok 139 - returns rounds part 6 (5ms)
+2026-03-04T17:07:07.9752520Z   ok 140 - reports rounds part 8 (22ms)
+2026-03-04T17:07:09.5627510Z   ok 141 - login rounds part 8 (25ms)
+2026-03-04T17:07:09.9374530Z   ok 142 - mail empties part 2 (26ms)
+2026-03-04T17:07:10.1398971Z   ok 143 - returns empties part 4 (25ms)
+2026-03-04T17:07:10.5546369Z   ok 144 - cart empties part 6 (101ms)
+2026-03-04T17:07:10.8683818Z   ok 145 - search empties part 3 (32ms)
+2026-03-04T17:07:13.0053219Z   ok 146 - login sorts part 3 (117ms)
+2026-03-04T17:07:13.1492793Z   ok 147 - prices sorts part 5 (21ms)
+2026-03-04T17:07:13.5266261Z   ok 148 - orders adds part 5 (47ms)
+2026-03-04T17:07:13.9897654Z   not ok 149 - checkout needs an order (86ms)
+2026-03-04T17:07:14.2594469Z     expected: 7
+2026-03-04T17:07:14.4679363Z     received: undefined
+2026-03-04T17:07:14.4831017Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:07:14.6265546Z ##[error]test/orders.test.js:196: expected 7
+2026-03-04T17:07:15.5094141Z   ok 150 - routes sorts part 4 (61ms)
+2026-03-04T17:07:16.6698330Z   ok 151 - reports sorts part 4 (43ms)
+2026-03-04T17:07:17.1115115Z   ok 152 - prices rounds part 7 (23ms)
+2026-03-04T17:07:17.8262703Z   ok 153 - stock rounds part 6 (42ms)
+2026-03-04T17:07:18.3732484Z   ok 154 - prices empties part 7 (19ms)
+2026-03-04T17:07:18.8934145Z   ok 155 - orders empties part 3 (22ms)
+2026-03-04T17:07:19.3154964Z   ok 156 - returns sorts part 7 (13ms)
+2026-03-04T17:07:20.7376765Z   not ok 157 - checkout needs an order (58ms)
+2026-03-04T17:07:20.8707079Z     expected: 2
+2026-03-04T17:07:21.0155465Z     received: undefined
+2026-03-04T17:07:21.2527394Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:07:21.3529799Z ##[error]test/orders.test.js:396: expected 2
+2026-03-04T17:07:21.7107997Z   ok 158 - cache adds part 7 (93ms)
+2026-03-04T17:07:22.1120384Z   ok 159 - reports rounds part 2 (95ms)
+2026-03-04T17:07:22.7529854Z   ok 160 - returns rounds part 6 (51ms)
+2026-03-04T17:07:22.8717717Z   ok 161 - orders adds part 2 (20ms)
+2026-03-04T17:07:23.8427669Z   ok 162 - search empties part 6 (45ms)
+2026-03-04T17:07:23.9660334Z   skip 163 - mail (no mail server)
+2026-03-04T17:07:24.1201476Z   ok 164 - orders sorts part 4 (50ms)
+2026-03-04T17:07:24.7113727Z   ok 165 - reports rounds part 3 (27ms)
+2026-03-04T17:07:24.9875256Z   ok 166 - mail adds part 8 (19ms)
+2026-03-04T17:07:26.1270570Z   ok 167 - cart rounds part 7 (82ms)
+2026-03-04T17:07:26.5930251Z   ok 168 - stock sorts part 5 (9ms)
+2026-03-04T17:07:26.6881215Z   ok 169 - login adds part 6 (40ms)
+2026-03-04T17:07:26.8602092Z   ok 170 - search adds part 9 (54ms)
+2026-03-04T17:07:27.9349412Z   ok 171 - search sorts part 8 (12ms)
+2026-03-04T17:07:28.6201797Z   ok 172 - users sorts part 9 (27ms)
+2026-03-04T17:07:29.3103336Z   ok 173 - stock adds part 6 (217ms)
+2026-03-04T17:07:29.7681681Z   ok 174 - users empties part 2 (24ms)
+2026-03-04T17:07:30.2170518Z   ok 175 - mail rounds part 7 (55ms)
+2026-03-04T17:07:31.3621002Z   ok 176 - search sorts part 6 (116ms)
+2026-03-04T17:07:31.8095154Z   ok 177 - cart sorts part 8 (71ms)
+2026-03-04T17:07:32.0228305Z   ok 178 - returns sorts part 7 (26ms)
+2026-03-04T17:07:33.0001997Z   ok 179 - prices sorts part 3 (42ms)
+2026-03-04T17:07:33.2313547Z   ok 180 - routes empties part 7 (4ms)
+2026-03-04T17:07:33.5715641Z   not ok 181 - checkout needs an order (30ms)
+2026-03-04T17:07:33.7776615Z     expected: 5
+2026-03-04T17:07:34.0297355Z     received: undefined
+2026-03-04T17:07:34.1792574Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:07:34.4596402Z ##[error]test/orders.test.js:364: expected 5
+2026-03-04T17:07:34.4786935Z   ok 182 - routes sorts part 4 (46ms)
+2026-03-04T17:07:34.7796393Z   skip 183 - mail (no mail server)
+2026-03-04T17:07:35.0391879Z   ok 184 - search adds part 4 (72ms)
+2026-03-04T17:07:35.5163900Z   not ok 185 - checkout needs an order (65ms)
+2026-03-04T17:07:35.5217818Z     expected: 5
+2026-03-04T17:07:35.7923847Z     received: undefined
+2026-03-04T17:07:36.0201513Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:07:36.0364592Z ##[error]test/orders.test.js:72: expected 5
+2026-03-04T17:07:36.3122814Z   ok 186 - orders rounds part 2 (35ms)
+2026-03-04T17:07:36.7641796Z   ok 187 - routes sorts part 3 (9ms)
+2026-03-04T17:07:37.2935616Z   ok 188 - orders adds part 8 (69ms)
+2026-03-04T17:07:38.0776548Z   ok 189 - login sorts part 5 (16ms)
+2026-03-04T17:07:38.1844886Z   ok 190 - login rounds part 9 (117ms)
+2026-03-04T17:07:39.3558550Z ##[debug]heap is 564MB
+2026-03-04T17:07:40.8396045Z   ok 191 - reports empties part 5 (16ms)
+2026-03-04T17:07:42.1847886Z   ok 192 - users rounds part 3 (224ms)
+2026-03-04T17:07:42.3596775Z   ok 193 - cart empties part 3 (217ms)
+2026-03-04T17:07:42.9704186Z   ok 194 - prices rounds part 7 (12ms)
+2026-03-04T17:07:43.1717720Z   ok 195 - users adds part 2 (299ms)
+2026-03-04T17:07:43.3332256Z   ok 196 - search rounds part 5 (12ms)
+2026-03-04T17:07:43.7283944Z   ok 197 - login adds part 3 (7ms)
+2026-03-04T17:07:43.8678368Z   ok 198 - reports sorts part 5 (120ms)
+2026-03-04T17:07:45.5255226Z   ok 199 - orders rounds part 6 (6ms)
+2026-03-04T17:07:45.6152765Z ##[debug]heap is 299MB
+2026-03-04T17:07:45.9721338Z   ok 200 - mail adds part 6 (283ms)
+2026-03-04T17:07:46.0019227Z   not ok 201 - checkout needs an order (311ms)
+2026-03-04T17:07:46.1600495Z     expected: 2
+2026-03-04T17:07:46.4212237Z     received: undefined
+2026-03-04T17:07:46.4996253Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:07:46.6383510Z ##[error]test/orders.test.js:303: expected 2
+2026-03-04T17:07:47.5325493Z   ok 202 - users rounds part 9 (159ms)
+2026-03-04T17:07:48.5838814Z   ok 203 - users empties part 6 (17ms)
+2026-03-04T17:07:49.9341884Z   ok 204 - stock adds part 4 (129ms)
+2026-03-04T17:07:52.3562320Z   ok 205 - search adds part 4 (54ms)
+2026-03-04T17:07:53.2879597Z   ok 206 - reports sorts part 2 (6ms)
+2026-03-04T17:07:53.3610281Z   ok 207 - stock adds part 4 (69ms)
+2026-03-04T17:07:54.0796647Z   ok 208 - routes rounds part 6 (13ms)
+2026-03-04T17:07:54.0857682Z   ok 209 - cache sorts part 8 (35ms)
+2026-03-04T17:07:55.2783557Z   ok 210 - prices sorts part 4 (44ms)
+2026-03-04T17:07:55.4625276Z   skip 211 - mail (no mail server)
+2026-03-04T17:07:56.2114613Z   ok 212 - users sorts part 2 (16ms)
+2026-03-04T17:07:56.7196352Z ##[debug]heap is 540MB
+2026-03-04T17:07:56.8940047Z   ok 213 - orders adds part 4 (38ms)
+2026-03-04T17:07:58.1806394Z   ok 214 - mail adds part 3 (208ms)
+2026-03-04T17:07:58.3336335Z   ok 215 - login sorts part 9 (9ms)
+2026-03-04T17:07:58.4041653Z   ok 216 - users adds part 7 (36ms)
+2026-03-04T17:07:58.6568218Z ##[debug]heap is 531MB
+2026-03-04T17:07:59.7762709Z   ok 217 - returns adds part 7 (22ms)
+2026-03-04T17:08:00.1448170Z   ok 218 - routes adds part 2 (272ms)
+2026-03-04T17:08:01.6081975Z   ok 219 - users adds part 5 (147ms)
+2026-03-04T17:08:01.9941652Z   not ok 220 - checkout needs an order (16ms)
+2026-03-04T17:08:02.2508729Z     expected: 8
+2026-03-04T17:08:02.2996743Z     received: undefined
+2026-03-04T17:08:02.4361534Z     at checkout (src/orders.js:10:17)
+2026-03-04T17:08:02.7035422Z ##[error]test/orders.test.js:150: expected 8
+2026-03-04T17:08:04.2082903Z   ok 221 - reports empties part 2 (22ms)
+2026-03-04T17:08:04.9844216Z   ok 222 - login empties part 9 (19ms)
+2026-03-04T17:08:05.2455382Z 254 passed, 6 failed, 4 skipped
+2026-03-04T17:08:05.3735490Z ##[error]Process completed with exit code 1.
+2026-03-04T17:08:05.4312877Z ##[group]Run actions/upload-artifact@v4
+2026-03-04T17:08:05.5266936Z with:
+2026-03-04T17:08:05.7632686Z   name: test-report
+2026-03-04T17:08:05.8874197Z ##[endgroup]
+2026-03-04T17:08:06.1799389Z Uploaded test-report, 91149 bytes
+2026-03-04T17:08:06.3507288Z Post job cleanup.
+2026-03-04T17:08:06.4349915Z [command]/usr/bin/git config --local --list
+2026-03-04T17:08:06.5481001Z Cleaning up orphan processes

@@ -4,8 +4,321 @@ Task queued:    Wednesday, 04 March 2026 5:06:07 PM +00:00
 Task started:   Wednesday, 04 March 2026 5:06:08 PM +00:00
 
                     | == Failed: Deploy Shop release 1.4.2 to Test ==
-17:06:08   Verbose  |   Looking for a worker
-17:06:09   Info     |     Acquiring packages
-17:06:12   Warning  |     The package is larger than usual
-17:06:31   Error    |     The website did not answer
-17:06:31   Fatal    |   Shop could not be deployed
+17:06:15   Verbose  |   Looking for a worker
+17:06:16   Info     |     Acquiring packages
+17:06:17   Info     |     Making a list of the variables, 294 in all
+
+                    | == Success: Step 1: Get the packages ==
+17:06:20   Info     |     Uploading shop-part5-v1.4.zip to web5
+17:06:20   Verbose  |     42% sent
+17:06:21   Verbose  |     Upload took 24 ms
+17:06:22   Verbose  |     Looking for shop-part6-v1.4.zip in the store on this server
+17:06:23   Verbose  |     Found it, 77KB, hash b9eabb84b9eabb84
+17:06:23   Warning  |     The package is larger than usual: 328MB
+17:06:24   Info     |     Uploading shop-part2-v1.4.zip to web2
+17:06:24   Verbose  |     47% sent
+17:06:25   Verbose  |     Upload took 81 ms
+17:06:25   Verbose  |     Looking for shop-part8-v1.4.zip in the store on this server
+17:06:25   Verbose  |     Found it, 289KB, hash 8a2f7f428a2f7f42
+17:06:28   Warning  |     The package is larger than usual: 725MB
+17:06:30   Info     |     Uploading shop-part8-v1.4.zip to web8
+17:06:31   Verbose  |     56% sent
+17:06:31   Verbose  |     Upload took 127 ms
+17:06:32   Verbose  |     Looking for shop-part6-v1.4.zip in the store on this server
+17:06:32   Verbose  |     Found it, 705KB, hash 3fb432123fb43212
+17:06:33   Warning  |     The package is larger than usual: 640MB
+17:06:35   Info     |     Uploading shop-part4-v1.4.zip to web4
+17:06:35   Verbose  |     52% sent
+17:06:36   Verbose  |     Upload took 13 ms
+17:06:36   Verbose  |     Looking for shop-part8-v1.4.zip in the store on this server
+17:06:37   Verbose  |     Found it, 845KB, hash ff5da487ff5da487
+17:06:38   Warning  |     The package is larger than usual: 805MB
+17:06:40   Info     |     Uploading shop-part8-v1.4.zip to web8
+17:06:40   Verbose  |     60% sent
+17:06:41   Verbose  |     Upload took 174 ms
+17:06:42   Verbose  |     Looking for shop-part8-v1.4.zip in the store on this server
+17:06:43   Verbose  |     Found it, 874KB, hash 3d32382f3d32382f
+17:06:43   Warning  |     The package is larger than usual: 510MB
+17:06:44   Info     |     Uploading shop-part2-v1.4.zip to web2
+17:06:44   Verbose  |     53% sent
+17:06:45   Verbose  |     Upload took 22 ms
+17:06:48   Verbose  |     Looking for shop-part4-v1.4.zip in the store on this server
+17:06:49   Verbose  |     Found it, 413KB, hash 2603cf592603cf59
+17:06:50   Warning  |     The package is larger than usual: 787MB
+17:06:51   Info     |     Uploading shop-part4-v1.4.zip to web4
+17:06:51   Verbose  |     78% sent
+17:06:51   Verbose  |     Upload took 35 ms
+17:06:52   Verbose  |     Looking for shop-part3-v1.4.zip in the store on this server
+17:06:52   Verbose  |     Found it, 876KB, hash db35b6b3db35b6b3
+17:07:05   Warning  |     The package is larger than usual: 452MB
+17:07:06   Info     |     Uploading shop-part4-v1.4.zip to web4
+17:07:06   Verbose  |     65% sent
+17:07:06   Verbose  |     Upload took 33 ms
+17:07:06   Verbose  |     Looking for shop-part7-v1.4.zip in the store on this server
+17:07:06   Verbose  |     Found it, 202KB, hash 0d735fe70d735fe7
+17:07:12   Warning  |     The package is larger than usual: 852MB
+17:07:16   Info     |     Uploading shop-part4-v1.4.zip to web4
+17:07:17   Verbose  |     74% sent
+17:07:17   Verbose  |     Upload took 282 ms
+17:07:19   Verbose  |     Looking for shop-part6-v1.4.zip in the store on this server
+17:07:19   Verbose  |     Found it, 254KB, hash cda17d22cda17d22
+17:07:20   Warning  |     The package is larger than usual: 71MB
+17:07:22   Info     |     Uploading shop-part7-v1.4.zip to web7
+17:07:23   Verbose  |     64% sent
+17:07:23   Verbose  |     Upload took 61 ms
+17:07:24   Verbose  |     Looking for shop-part5-v1.4.zip in the store on this server
+17:07:24   Verbose  |     Found it, 381KB, hash 056efe81056efe81
+
+                    | == Success: Step 2: Stop the website ==
+17:07:26   Verbose  |     Running script stop.ps1 with 9 arguments
+17:07:33   Warning  |     web3: took longer than 3 s
+17:07:33   Info     |     web3: asking the service Shop to stop
+17:07:34   Verbose  |     web3: 367 requests still open
+17:07:34   Info     |     web3: stopped after 3 s
+17:07:34   Verbose  |     Running script stop.ps1 with 6 arguments
+17:07:36   Warning  |     web8: took longer than 8 s
+17:07:37   Info     |     web3: asking the service Shop to stop
+17:07:38   Verbose  |     web3: 367 requests still open
+17:07:38   Info     |     web3: stopped after 3 s
+17:07:39   Verbose  |     Running script stop.ps1 with 6 arguments
+17:07:39   Warning  |     web6: took longer than 6 s
+17:07:39   Info     |     web4: asking the service Shop to stop
+17:07:39   Verbose  |     web4: 86 requests still open
+17:07:39   Info     |     web4: stopped after 4 s
+17:07:42   Verbose  |     Running script stop.ps1 with 4 arguments
+17:07:42   Warning  |     web6: took longer than 6 s
+17:07:43   Info     |     web9: asking the service Shop to stop
+17:07:44   Verbose  |     web9: 477 requests still open
+17:07:44   Info     |     web9: stopped after 9 s
+17:07:44   Verbose  |     Running script stop.ps1 with 6 arguments
+17:07:45   Warning  |     web5: took longer than 5 s
+17:07:45   Info     |     web9: asking the service Shop to stop
+17:07:45   Verbose  |     web9: 379 requests still open
+17:07:46   Info     |     web9: stopped after 9 s
+17:07:47   Verbose  |     Running script stop.ps1 with 3 arguments
+17:07:47   Warning  |     web4: took longer than 4 s
+17:07:49   Info     |     web5: asking the service Shop to stop
+17:07:49   Verbose  |     web5: 439 requests still open
+17:07:50   Info     |     web5: stopped after 5 s
+17:07:53   Verbose  |     Running script stop.ps1 with 6 arguments
+17:07:53   Warning  |     web8: took longer than 8 s
+17:07:55   Info     |     web8: asking the service Shop to stop
+17:07:55   Verbose  |     web8: 354 requests still open
+17:07:56   Info     |     web8: stopped after 8 s
+17:07:56   Verbose  |     Running script stop.ps1 with 2 arguments
+17:07:57   Warning  |     web7: took longer than 7 s
+17:08:00   Info     |     web3: asking the service Shop to stop
+17:08:01   Verbose  |     web3: 23 requests still open
+17:08:01   Info     |     web3: stopped after 3 s
+
+                    | == Success: Step 3: Back up the database ==
+17:08:08   Info     |     Saving table Orders2: 70995 rows
+17:08:10   Warning  |     Disk E: is 73% full
+17:08:11   Error    |     Table Old2 could not be read, trying again
+17:08:12   Info     |     Table Old2 read on the second try
+17:08:17   Info     |     Saving table Orders5: 81401 rows
+17:08:17   Verbose  |     Waiting for a lock on table Stock8
+17:08:17   Error    |     Table Old3 could not be read, trying again
+17:08:18   Info     |     Table Old3 read on the second try
+17:08:18   Verbose  |     Wrote orders-101.bak, 268MB
+17:08:18   Info     |     Saving table Orders9: 17529 rows
+17:08:19   Error    |     Table Old9 could not be read, trying again
+17:08:20   Info     |     Table Old9 read on the second try
+17:08:21   Verbose  |     Wrote orders-102.bak, 536MB
+17:08:25   Info     |     Saving table Orders6: 2381 rows
+17:08:27   Verbose  |     Waiting for a lock on table Stock9
+17:08:27   Verbose  |     Wrote orders-103.bak, 779MB
+17:08:29   Info     |     Saving table Orders4: 67408 rows
+17:08:29   Warning  |     Disk E: is 84% full
+17:08:30   Verbose  |     Wrote orders-104.bak, 296MB
+17:08:34   Info     |     Saving table Orders4: 85639 rows
+17:08:37   Warning  |     Disk E: is 90% full
+17:08:38   Verbose  |     Waiting for a lock on table Stock8
+17:08:39   Info     |     Saving table Orders6: 2471 rows
+17:08:41   Error    |     Table Old7 could not be read, trying again
+17:08:41   Info     |     Table Old7 read on the second try
+17:08:43   Warning  |     Disk E: is 53% full
+17:08:46   Verbose  |     Wrote orders-105.bak, 345MB
+17:08:47   Info     |     Saving table Orders5: 8646 rows
+17:08:50   Verbose  |     Waiting for a lock on table Stock5
+17:08:53   Verbose  |     Wrote orders-106.bak, 275MB
+17:09:00   Info     |     Saving table Orders4: 53289 rows
+17:09:01   Verbose  |     Waiting for a lock on table Stock9
+17:09:04   Verbose  |     Wrote orders-107.bak, 21MB
+17:09:06   Error    |     Table Old7 could not be read, trying again
+17:09:06   Info     |     Table Old7 read on the second try
+17:09:07   Warning  |     Disk E: is 76% full
+17:09:08   Verbose  |     Waiting for a lock on table Stock8
+17:09:08   Error    |     Table Old6 could not be read, trying again
+17:09:08   Info     |     Table Old6 read on the second try
+17:09:08   Info     |     Saving table Orders5: 28657 rows
+17:09:10   Verbose  |     Wrote orders-108.bak, 113MB
+17:09:14   Error    |     Table Old4 could not be read, trying again
+17:09:15   Info     |     Table Old4 read on the second try
+17:09:15   Info     |     Saving table Orders5: 78038 rows
+17:09:15   Warning  |     Disk E: is 64% full
+17:09:15   Verbose  |     Waiting for a lock on table Stock5
+
+                    | == Success: Step 4: Copy the files ==
+17:09:18   Verbose  |     Copied C:\Shop\web\part52.dll, 664KB
+17:09:18   Warning  |     C:\Shop\web\part187.dll is in use, waiting
+17:09:18   Verbose  |     C:\Shop\web\img\CLOCK-09.png is the same, left alone
+17:09:21   Verbose  |     Copied C:\Shop\web\part450.dll, 708KB
+17:09:22   Warning  |     C:\Shop\web\part227.dll is in use, waiting
+17:09:22   Verbose  |     C:\Shop\web\img\LAMP-01.png is the same, left alone
+17:09:23   Verbose  |     Copied C:\Shop\web\part367.dll, 100KB
+17:09:25   Warning  |     C:\Shop\web\part40.dll is in use, waiting
+17:09:25   Verbose  |     C:\Shop\web\img\DESK-07.png is the same, left alone
+17:09:29   Info     |     web5: 177 files copied
+17:09:31   Verbose  |     Copied C:\Shop\web\part133.dll, 364KB
+17:09:36   Verbose  |     C:\Shop\web\img\MUG-44.png is the same, left alone
+17:09:37   Info     |     web6: 417 files copied
+17:09:38   Verbose  |     Copied C:\Shop\web\part377.dll, 294KB
+17:09:40   Verbose  |     C:\Shop\web\img\CHAIR-11.png is the same, left alone
+17:09:40   Warning  |     C:\Shop\web\part211.dll is in use, waiting
+17:09:41   Verbose  |     Copied C:\Shop\web\part100.dll, 313KB
+17:09:45   Info     |     web7: 204 files copied
+17:09:46   Verbose  |     C:\Shop\web\img\DESK-07.png is the same, left alone
+17:09:46   Verbose  |     Copied C:\Shop\web\part478.dll, 758KB
+17:09:48   Warning  |     C:\Shop\web\part323.dll is in use, waiting
+17:09:48   Verbose  |     C:\Shop\web\img\RUG-20.png is the same, left alone
+17:09:49   Verbose  |     Copied C:\Shop\web\part319.dll, 512KB
+17:09:50   Warning  |     C:\Shop\web\part50.dll is in use, waiting
+17:09:51   Verbose  |     C:\Shop\web\img\LAMP-02.png is the same, left alone
+17:09:51   Info     |     web2: 73 files copied
+17:09:51   Warning  |     C:\Shop\web\part252.dll is in use, waiting
+17:09:52   Verbose  |     Copied C:\Shop\web\part136.dll, 655KB
+17:09:54   Verbose  |     C:\Shop\web\img\LAMP-02.png is the same, left alone
+17:09:59   Info     |     web6: 475 files copied
+17:10:01   Verbose  |     Copied C:\Shop\web\part472.dll, 497KB
+17:10:02   Verbose  |     C:\Shop\web\img\CHAIR-11.png is the same, left alone
+17:10:03   Info     |     web9: 263 files copied
+17:10:04   Verbose  |     Copied C:\Shop\web\part249.dll, 711KB
+17:10:04   Warning  |     C:\Shop\web\part11.dll is in use, waiting
+17:10:05   Verbose  |     C:\Shop\web\img\LAMP-01.png is the same, left alone
+17:10:05   Verbose  |     Copied C:\Shop\web\part283.dll, 271KB
+17:10:07   Info     |     web7: 116 files copied
+17:10:07   Warning  |     C:\Shop\web\part184.dll is in use, waiting
+17:10:08   Verbose  |     C:\Shop\web\img\LAMP-01.png is the same, left alone
+17:10:08   Info     |     web8: 432 files copied
+17:10:10   Warning  |     C:\Shop\web\part254.dll is in use, waiting
+17:10:11   Verbose  |     Copied C:\Shop\web\part198.dll, 642KB
+17:10:14   Verbose  |     C:\Shop\web\img\SHELF-03.png is the same, left alone
+17:10:15   Warning  |     C:\Shop\web\part66.dll is in use, waiting
+17:10:16   Verbose  |     Copied C:\Shop\web\part281.dll, 572KB
+17:10:18   Verbose  |     C:\Shop\web\img\LAMP-02.png is the same, left alone
+17:10:23   Warning  |     C:\Shop\web\part50.dll is in use, waiting
+17:10:24   Verbose  |     Copied C:\Shop\web\part184.dll, 238KB
+17:10:24   Info     |     web7: 402 files copied
+17:10:26   Warning  |     C:\Shop\web\part55.dll is in use, waiting
+17:10:39   Verbose  |     C:\Shop\web\img\MUG-44.png is the same, left alone
+17:10:41   Verbose  |     Copied C:\Shop\web\part124.dll, 676KB
+17:10:42   Info     |     web4: 101 files copied
+17:10:45   Verbose  |     C:\Shop\web\img\RUG-20.png is the same, left alone
+17:10:46   Warning  |     C:\Shop\web\part478.dll is in use, waiting
+17:10:47   Verbose  |     Copied C:\Shop\web\part325.dll, 543KB
+17:10:49   Verbose  |     C:\Shop\web\img\MUG-44.png is the same, left alone
+17:10:49   Warning  |     C:\Shop\web\part34.dll is in use, waiting
+17:10:49   Verbose  |     Copied C:\Shop\web\part102.dll, 878KB
+17:10:49   Info     |     web2: 164 files copied
+17:10:57   Verbose  |     C:\Shop\web\img\CHAIR-12.png is the same, left alone
+17:10:58   Verbose  |     Copied C:\Shop\web\part431.dll, 321KB
+17:10:58   Info     |     web5: 46 files copied
+17:10:59   Verbose  |     C:\Shop\web\img\LAMP-02.png is the same, left alone
+17:11:00   Verbose  |     Copied C:\Shop\web\part409.dll, 64KB
+17:11:02   Info     |     web4: 64 files copied
+17:11:03   Verbose  |     C:\Shop\web\img\CHAIR-12.png is the same, left alone
+
+                    | == Success: Step 5: Change the settings ==
+17:11:05   Warning  |     Variable Shop.Old7 is not used any more
+17:11:06   Info     |     Wrote C:\Shop\web9\appsettings.json
+17:11:09   Verbose  |     Setting shop:limit3 left as it was
+17:11:10   Verbose  |     Setting shop:part3:url changed to https://part3.example.com
+17:11:14   Info     |     Wrote C:\Shop\web8\appsettings.json
+17:11:15   Verbose  |     Setting shop:limit4 left as it was
+17:11:17   Verbose  |     Setting shop:part3:url changed to https://part3.example.com
+17:11:21   Warning  |     Variable Shop.Old4 is not used any more
+17:11:21   Info     |     Wrote C:\Shop\web8\appsettings.json
+17:11:22   Verbose  |     Setting shop:limit6 left as it was
+17:11:25   Verbose  |     Setting shop:part2:url changed to https://part2.example.com
+17:11:30   Warning  |     Variable Shop.Old5 is not used any more
+17:11:30   Verbose  |     Setting shop:limit7 left as it was
+17:11:32   Verbose  |     Setting shop:part8:url changed to https://part8.example.com
+17:11:33   Warning  |     Variable Shop.Old4 is not used any more
+17:11:34   Verbose  |     Setting shop:limit2 left as it was
+17:11:38   Info     |     Wrote C:\Shop\web8\appsettings.json
+17:11:42   Warning  |     Variable Shop.Old6 is not used any more
+17:11:44   Verbose  |     Setting shop:part8:url changed to https://part8.example.com
+17:11:45   Verbose  |     Setting shop:limit6 left as it was
+17:11:45   Info     |     Wrote C:\Shop\web9\appsettings.json
+17:11:46   Warning  |     Variable Shop.Old5 is not used any more
+17:11:48   Verbose  |     Setting shop:part7:url changed to https://part7.example.com
+17:11:49   Verbose  |     Setting shop:limit9 left as it was
+17:11:50   Warning  |     Variable Shop.Old7 is not used any more
+17:11:50   Verbose  |     Setting shop:part3:url changed to https://part3.example.com
+17:11:50   Info     |     Wrote C:\Shop\web5\appsettings.json
+17:11:51   Verbose  |     Setting shop:limit2 left as it was
+17:11:53   Warning  |     Variable Shop.Old4 is not used any more
+17:11:54   Verbose  |     Setting shop:part8:url changed to https://part8.example.com
+17:11:56   Info     |     Wrote C:\Shop\web7\appsettings.json
+17:11:57   Verbose  |     Setting shop:limit7 left as it was
+17:11:59   Verbose  |     Setting shop:part5:url changed to https://part5.example.com
+17:11:59   Info     |     Wrote C:\Shop\web2\appsettings.json
+17:12:09   Verbose  |     Setting shop:limit5 left as it was
+17:12:10   Verbose  |     Setting shop:part4:url changed to https://part4.example.com
+17:12:11   Warning  |     Variable Shop.Old6 is not used any more
+17:12:11   Verbose  |     Setting shop:limit6 left as it was
+17:12:13   Info     |     Wrote C:\Shop\web8\appsettings.json
+17:12:13   Warning  |     Variable Shop.Old8 is not used any more
+17:12:14   Verbose  |     Setting shop:part2:url changed to https://part2.example.com
+17:12:16   Info     |     Wrote C:\Shop\web6\appsettings.json
+17:12:17   Verbose  |     Setting shop:limit3 left as it was
+17:12:19   Verbose  |     Setting shop:part2:url changed to https://part2.example.com
+17:12:20   Warning  |     Variable Shop.Old7 is not used any more
+17:12:22   Verbose  |     Setting shop:limit7 left as it was
+17:12:22   Verbose  |     Setting shop:part7:url changed to https://part7.example.com
+17:12:22   Info     |     Wrote C:\Shop\web8\appsettings.json
+17:12:24   Verbose  |     Setting shop:limit9 left as it was
+17:12:25   Verbose  |     Setting shop:part2:url changed to https://part2.example.com
+17:12:26   Info     |     Wrote C:\Shop\web8\appsettings.json
+17:12:28   Warning  |     Variable Shop.Old8 is not used any more
+17:12:29   Verbose  |     Setting shop:limit8 left as it was
+
+                    | == Failed: Step 6: Start the website ==
+17:12:33   Info     |     web3: asking the service Shop to start
+17:12:33   Verbose  |     web3: http://web3.example.com answered 503
+17:12:33   Verbose  |     web3: waiting 3 s
+17:12:33   Warning  |     web6: still no answer after 79 s
+17:12:34   Error    |     web2: the website did not answer
+                    |     at Shop.Deploy.WaitForSite, start.ps1: line 261
+17:12:35   Info     |     web7: asking the service Shop to start
+17:12:35   Verbose  |     web7: http://web7.example.com answered 503
+17:12:35   Verbose  |     web7: waiting 7 s
+17:12:36   Warning  |     web3: still no answer after 411 s
+17:12:36   Error    |     web4: the website did not answer
+                    |     at Shop.Deploy.WaitForSite, start.ps1: line 360
+17:12:39   Info     |     web9: asking the service Shop to start
+17:12:40   Verbose  |     web9: http://web9.example.com answered 503
+17:12:40   Verbose  |     web9: waiting 9 s
+17:12:42   Warning  |     web6: still no answer after 143 s
+17:12:42   Error    |     web9: the website did not answer
+                    |     at Shop.Deploy.WaitForSite, start.ps1: line 93
+17:12:43   Info     |     web5: asking the service Shop to start
+17:12:44   Verbose  |     web5: http://web5.example.com answered 503
+17:12:44   Verbose  |     web5: waiting 5 s
+17:12:46   Warning  |     web3: still no answer after 466 s
+17:12:48   Error    |     web4: the website did not answer
+                    |     at Shop.Deploy.WaitForSite, start.ps1: line 154
+17:12:50   Info     |     web8: asking the service Shop to start
+17:12:50   Verbose  |     web8: http://web8.example.com answered 503
+17:12:50   Verbose  |     web8: waiting 8 s
+17:12:51   Warning  |     web2: still no answer after 377 s
+17:12:51   Error    |     web7: the website did not answer
+                    |     at Shop.Deploy.WaitForSite, start.ps1: line 90
+17:12:52   Info     |     web5: asking the service Shop to start
+17:12:53   Verbose  |     web5: http://web5.example.com answered 503
+17:12:53   Verbose  |     web5: waiting 5 s
+17:12:54   Error    |     The website did not answer
+17:12:55   Fatal    |   The step Start the website failed
+17:12:55   Info     |   Keeping the last 3 releases
+17:12:56   Fatal    |   Shop could not be deployed

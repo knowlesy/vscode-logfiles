@@ -10,7 +10,7 @@ It never changes your files. It only changes how they look in the editor.
 
 - **Knows 40 kinds of log,** such as syslog, JSON lines, web servers, Kubernetes, Helm, Terraform, Octopus Deploy, PowerShell and VS Code, and any log with ISO dates.
 - **Log Counts:** see how many errors, warnings and other levels a log has, and jump from one to the next.
-- **Marks in the scroll bar** show where the errors are in the whole file.
+- **Marks in the scroll bar** show where the errors are in the whole file. Click a level in **Log Counts** to see where its lines are too.
 - **Colours** levels, dates, exceptions, stack traces, numbers, quoted text, GUIDs, links and IP addresses, plus your own patterns. There are ready-made colours for colour blindness.
 - **One date format:** dates are shown as ISO 8601, or the format you choose. Point at a date to see how it is written.
 - **Tail mode** keeps the end of a growing file in view.
@@ -32,9 +32,10 @@ Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated 
 | Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab |
 | Follow a growing file | **Toggle Tail Mode**. Scroll up to pause, and to the bottom to go on. |
 | See how much time some lines cover | Select them. The status bar shows it. |
-| Go to an error or fatal line | The arrows at the top right of the log, or **Next Error** (Ctrl+', or Cmd+' on a Mac) and **Previous Error** (add Shift) |
+| Go to an error or fatal line | The arrows at the top right of the log, or **Next Error** (Ctrl+', or Cmd+' on a Mac) and **Previous Error** (add Shift). The line you land on is highlighted until you click, move or type. |
 | See how many lines each level has | **Show Log Counts** |
-| Have the log options in the Explorer | **Show Log Options** |
+| See where all lines of a level are | Click its row in **Log Counts** |
+| Have the log options in a pane | **Show Log Options** |
 | Open a file named in the log | Ctrl+click it, or Cmd+click on a Mac |
 | Hide passwords, tokens and keys in every file | Click **Secrets shown** in the status bar, or run **Toggle Hide Secrets** |
 | Show or hide one value | Click it, or run **Show or Hide Value at Cursor** |
@@ -48,20 +49,35 @@ This pane opens on the right when a log is in front, and goes away when it isn't
 
 ![The Log Counts pane beside a log, with a count for each level and arrows on the Error row](images/screenshots/counts.png)
 
-- Click a row to go to the next line of that level. The arrows on a row go up and down.
+- Click a row to mark every line of that level in the scroll bar. Click it again to clear the marks. Each file has its own.
+- The arrows on a row go to the next and previous line of that level.
 - The arrows at the top go through the log one entry at a time, whatever its level. They skip stack traces.
-- Close the pane and it stays closed until you run **Show Log Counts**. That command also works in a file that isn't a log.
+- **Show Log Counts** opens the pane, also in a file that isn't a log.
 - If another pane was open there, such as chat, it comes back when you leave the log.
 
-To never open it, turn off `simpleLogViewer.countsPane`.
+`simpleLogViewer.afterClosing` says what happens after you close the pane:
+
+| Choice | Effect |
+| --- | --- |
+| `reopen` | It comes back the next time you go to a log, including the one you closed it on |
+| `perFile` | It stays closed for that file, and opens for others. The last 100 files are remembered. |
+| `stayClosed` | It stays closed until you run **Show Log Counts** |
+
+To never open it, turn off `simpleLogViewer.countsPane`. To have the log options in it too, turn on `simpleLogViewer.optionsInCountsPane`.
 
 ## Log Options
 
-If the status bar is too full, set `simpleLogViewer.statusBar` to `oneButton`. The log items make way for one button, **Click to open pane**. It opens **Log Options** in the Explorer:
+If the status bar is too full, set `simpleLogViewer.statusBar` to `off`. The log items go, and an icon for **Simple Log Viewer** appears in the Activity Bar. It opens a pane with your files and **Log Options**:
 
-![Log Options in the Explorer, and the one button in the status bar](images/screenshots/options.png)
+![The Simple Log Viewer pane with files above Log Options, and no log items in the status bar](images/screenshots/options.png)
 
-You can use **Log Options** without the button too: turn on `simpleLogViewer.showOptionsView`.
+- The files are those of the open folders, without what `files.exclude` hides. Click one to open it. To rename, move or delete files, use the Explorer.
+- Don't want the icon? Turn off `simpleLogViewer.activityBar`. It stays off.
+- You can have both: leave the status bar on and turn on `simpleLogViewer.activityBar`.
+
+The options can also be in the pane on the right, below the counts. Turn on `simpleLogViewer.optionsInCountsPane`:
+
+![Log Counts with the log options below the counts](images/screenshots/counts-options.png)
 
 ## Colours
 
@@ -100,6 +116,8 @@ Turn it on before you share your screen. It stays on, for every file in every wi
 
 To see the button only in logs, turn off `simpleLogViewer.secretsButtonInAllFiles`. While secrets are hidden it shows everywhere, so you always know.
 
+With `simpleLogViewer.statusBar` set to `off` there is no button, so nothing in the status bar tells you whether secrets are hidden. Use the tick box in **Log Options** or **Toggle Hide Secrets**. The warning **Secrets NOT hidden here** still shows.
+
 It covers the values of names such as `password`, `token` and `api_key`, private keys, connection strings, credentials in links, `Authorization` and `Cookie` headers, JSON Web Tokens, the key formats of common services, and long random-looking text. When it can't be sure, it hides. So hashes and trace IDs are often covered too.
 
 A value you clicked is covered again when you click it again, edit it, or leave its tab.
@@ -123,10 +141,12 @@ While it is on, VS Code's own setting `editor.minimap.renderCharacters` is switc
 | `simpleLogViewer.palette` | `standard` | Ready-made colours for the levels |
 | `simpleLogViewer.colors` | `{}` | Your own colours, as hex or a theme colour |
 | `simpleLogViewer.customHighlights` | `[]` | Your own patterns to highlight |
+| `simpleLogViewer.scrollBarMarks` | error and fatal | Levels that are always marked in the scroll bar |
+| `simpleLogViewer.statusBar` | `on` | Shows the log items in the status bar. `off` also turns on the next setting. |
+| `simpleLogViewer.activityBar` | `false` | Shows an icon in the Activity Bar for your files and **Log Options** |
 | `simpleLogViewer.countsPane` | `true` | Shows **Log Counts** beside a log |
-| `simpleLogViewer.scrollBarMarks` | error and fatal | Levels that are marked in the scroll bar |
-| `simpleLogViewer.showOptionsView` | `false` | Shows **Log Options** in the Explorer |
-| `simpleLogViewer.statusBar` | `items` | Shows all log items in the status bar, or one button |
+| `simpleLogViewer.afterClosing` | `reopen` | What happens after you close **Log Counts** |
+| `simpleLogViewer.optionsInCountsPane` | `false` | Shows the log options in **Log Counts** too |
 | `simpleLogViewer.standardDates` | `true` | Shows dates in the standard format |
 | `simpleLogViewer.dateFormat` | `iso` | The standard format: four ready-made ones, or your own |
 | `simpleLogViewer.customDateFormat` | `YYYY-MM-DD HH:mm:ss` | Your own format |
@@ -151,7 +171,7 @@ The settings for secrets are only read from your user settings, so a folder can'
 ]
 ```
 
-Styles are `normal`, `bold`, `italic`, `underline` and `strikethrough`. Patterns are JavaScript regular expressions. One that takes over a tenth of a second is stopped: a highlight is switched off, and for a hide pattern everything stays covered until you fix it. All colours are also theme colours, named like `simpleLogViewer.error`.
+Styles are `normal`, `bold`, `italic`, `underline` and `strikethrough`. Patterns are JavaScript regular expressions. One that takes over a tenth of a second is stopped: a highlight is switched off, and for a hide pattern everything stays covered until you fix it. All colours are also theme colours, named like `simpleLogViewer.error`. The highlight that the arrows leave is `simpleLogViewer.arrivedLineBackground` and `simpleLogViewer.arrivedLineBorder`.
 
 ## Limits
 
@@ -160,6 +180,7 @@ Styles are `normal`, `bold`, `italic`, `underline` and `strikethrough`. Patterns
 - Colours and dates are only worked out near the screen. While secrets are hidden, lines you jump to are blank until they have been read.
 - The minimap can't show these colours. The marks are in the scroll bar beside it.
 - **Log Counts** needs VS Code 1.106 or later to open on the right by itself.
+- VS Code doesn't tell extensions about Zen Mode, so entering it counts as closing **Log Counts**. With `reopen` it comes back when you go to another log, also inside Zen Mode. With the other two choices it can stay closed afterwards. **Show Log Counts** brings it back.
 - Only the first 5,000 characters of a line are coloured. The first 10,000 are checked for secrets, and the rest of that line is hidden.
 - A copy with standard dates can have up to 20 million characters.
 - Relative paths are looked up in the open folders. Network paths are never opened.
@@ -173,7 +194,7 @@ npm install
 npm test
 ```
 
-Press **F5** to try it on the files in `examples`. `npm run package` builds the `.vsix`. [How it works](docs/architecture.md) has a map of the code.
+Press **F5** to try it on the files in `examples`. There is a made-up log for most of the kinds it knows. `npm run package` builds the `.vsix`. [How it works](docs/architecture.md) has a map of the code.
 
 ## Licence
 

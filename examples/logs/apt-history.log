@@ -1,0 +1,251 @@
+
+Start-Date: 2026-01-05  13:22:22
+Commandline: apt-get remove libc-bin locales
+Requested-By: priya (1003)
+Remove: libc-bin:amd64 (9.28.6-4), locales:amd64 (3.1.1-1)
+End-Date: 2026-01-05  13:22:30
+
+Start-Date: 2026-01-07  05:42:06
+Commandline: apt-get remove sudo
+Requested-By: sam (1002)
+Remove: sudo:amd64 (3.30.0-2)
+End-Date: 2026-01-07  05:43:00
+
+Start-Date: 2026-01-08  13:15:08
+Commandline: apt-get remove systemd
+Requested-By: bob (1000)
+Remove: systemd:amd64 (9.21.7-2)
+End-Date: 2026-01-08  13:15:15
+
+Start-Date: 2026-01-08  20:53:49
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: less:amd64 (8.28.5-4, 8.28.6-1), openssl:amd64 (1.15.6-1, 1.15.7-1), git:amd64 (6.4.1-2, 6.4.2-1), libc-bin:amd64 (5.3.8-4, 5.3.9-1), curl:amd64 (8.18.0-2, 8.18.1-1), tzdata:amd64 (1.3.1-2, 1.3.2-1)
+End-Date: 2026-01-08  20:54:49
+
+Start-Date: 2026-01-10  12:42:25
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: python3-minimal:amd64 (8.26.5-4, 8.26.6-1), zlib1g:amd64 (2.22.0-1, 2.22.1-1), openssh-server:amd64 (4.27.6-2, 4.27.7-1), locales:amd64 (7.8.6-3, 7.8.7-1)
+End-Date: 2026-01-10  12:42:30
+
+Start-Date: 2026-01-11  01:40:25
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: libc-bin:amd64 (4.30.4-2, 4.30.5-1)
+End-Date: 2026-01-11  01:41:12
+
+Start-Date: 2026-01-12  17:31:22
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: curl:amd64 (1.0.8-1, 1.0.9-1)
+End-Date: 2026-01-12  17:31:39
+
+Start-Date: 2026-01-13  17:47:10
+Commandline: apt-get upgrade -y
+Requested-By: alice (1001)
+Upgrade: git-man:amd64 (2.0.2-4, 2.0.3-1)
+End-Date: 2026-01-13  17:47:30
+
+Start-Date: 2026-01-14  04:55:30
+Commandline: apt-get upgrade -y
+Requested-By: alice (1001)
+Upgrade: openssl:amd64 (8.22.5-2, 8.22.6-1)
+End-Date: 2026-01-14  04:55:32
+
+Start-Date: 2026-01-15  06:16:30
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: tzdata:amd64 (5.29.8-4, 5.29.9-1), openssh-client:amd64 (9.19.6-4, 9.19.7-1), bash:amd64 (9.26.1-2, 9.26.2-1), base-files:amd64 (3.19.0-1, 3.19.1-1)
+End-Date: 2026-01-15  06:17:09
+
+Start-Date: 2026-01-17  01:31:28
+Commandline: apt-get install -y less
+Requested-By: alice (1001)
+Install: less:amd64 (8.14.6-3, automatic)
+End-Date: 2026-01-17  01:32:11
+
+Start-Date: 2026-01-17  12:53:52
+Commandline: apt-get upgrade -y
+Requested-By: bob (1000)
+Upgrade: sudo:amd64 (9.11.2-1, 9.11.3-1), locales:amd64 (7.9.8-3, 7.9.9-1), base-files:amd64 (2.4.8-4, 2.4.9-1), ca-certificates:amd64 (1.12.7-4, 1.12.8-1), tzdata:amd64 (9.15.8-1, 9.15.9-1), nginx-common:amd64 (1.21.7-4, 1.21.8-1), python3:amd64 (2.9.1-2, 2.9.2-1)
+End-Date: 2026-01-17  12:53:59
+
+Start-Date: 2026-01-18  17:07:00
+Commandline: apt-get upgrade -y
+Requested-By: bob (1000)
+Upgrade: python3-minimal:amd64 (9.26.5-2, 9.26.6-1)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-01-18  17:07:22
+
+Start-Date: 2026-01-20  10:18:19
+Commandline: apt-get upgrade -y
+Requested-By: bob (1000)
+Upgrade: tar:amd64 (2.3.4-1, 2.3.5-1), curl:amd64 (2.19.8-2, 2.19.9-1)
+End-Date: 2026-01-20  10:18:45
+
+Start-Date: 2026-01-22  00:50:15
+Commandline: apt-get install -y libc6 locales
+Requested-By: priya (1003)
+Install: libc6:amd64 (7.20.7-1), locales:amd64 (3.14.0-2)
+End-Date: 2026-01-22  00:50:43
+
+Start-Date: 2026-01-22  10:46:22
+Commandline: apt-get install -y python3 bash
+Requested-By: sam (1002)
+Install: python3:amd64 (1.29.8-1), bash:amd64 (7.1.1-2)
+End-Date: 2026-01-22  10:46:56
+
+Start-Date: 2026-01-24  02:05:58
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: vim-tiny:amd64 (7.17.0-4, 7.17.1-1), tzdata:amd64 (2.0.0-1, 2.0.1-1), libc-bin:amd64 (1.13.4-3, 1.13.5-1)
+End-Date: 2026-01-24  02:06:31
+
+Start-Date: 2026-01-24  22:30:58
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: tzdata:amd64 (6.2.5-1, 6.2.6-1), perl:amd64 (4.17.1-4, 4.17.2-1), python3-minimal:amd64 (6.11.7-3, 6.11.8-1), openssh-server:amd64 (2.15.5-2, 2.15.6-1)
+End-Date: 2026-01-24  22:31:26
+
+Start-Date: 2026-01-26  00:02:02
+Commandline: apt-get install -y bash libc6
+Requested-By: sam (1002)
+Install: bash:amd64 (9.28.7-3), libc6:amd64 (7.24.6-1, automatic)
+End-Date: 2026-01-26  00:02:14
+
+Start-Date: 2026-01-27  12:40:21
+Commandline: apt-get install -y coreutils
+Requested-By: sam (1002)
+Install: coreutils:amd64 (5.28.3-3)
+End-Date: 2026-01-27  12:40:24
+
+Start-Date: 2026-01-29  06:37:53
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: base-files:amd64 (6.8.2-2, 6.8.3-1)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-01-29  06:38:42
+
+Start-Date: 2026-01-29  23:08:59
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: zlib1g:amd64 (3.2.6-3, 3.2.7-1)
+End-Date: 2026-01-29  23:09:41
+
+Start-Date: 2026-01-31  02:39:56
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: less:amd64 (6.26.1-4, 6.26.2-1), base-files:amd64 (2.24.1-2, 2.24.2-1), libc-bin:amd64 (3.15.6-3, 3.15.7-1)
+End-Date: 2026-01-31  02:40:02
+
+Start-Date: 2026-02-01  10:18:26
+Commandline: apt-get install -y postgresql-client zlib1g
+Requested-By: sam (1002)
+Install: postgresql-client:amd64 (1.12.5-3), zlib1g:amd64 (4.6.6-4)
+End-Date: 2026-02-01  10:18:42
+
+Start-Date: 2026-02-02  12:11:25
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: locales:amd64 (1.0.4-3, 1.0.5-1), ca-certificates:amd64 (4.9.0-4, 4.9.1-1), curl:amd64 (1.23.5-1, 1.23.6-1), sudo:amd64 (1.15.6-1, 1.15.7-1)
+End-Date: 2026-02-02  12:11:35
+
+Start-Date: 2026-02-04  08:23:01
+Commandline: apt-get remove openssl coreutils
+Requested-By: priya (1003)
+Remove: openssl:amd64 (8.19.6-3), coreutils:amd64 (6.30.1-4)
+End-Date: 2026-02-04  08:23:17
+
+Start-Date: 2026-02-05  04:37:02
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: postgresql-client:amd64 (5.6.6-4, 5.6.7-1), libc6:amd64 (3.23.8-1, 3.23.9-1), less:amd64 (6.29.2-1, 6.29.3-1), libssl3:amd64 (8.7.0-3, 8.7.1-1), nginx-common:amd64 (7.10.2-4, 7.10.3-1), curl:amd64 (7.5.7-1, 7.5.8-1), sudo:amd64 (2.14.0-4, 2.14.1-1)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-02-05  04:37:45
+
+Start-Date: 2026-02-06  09:29:47
+Commandline: apt-get install -y perl
+Requested-By: sam (1002)
+Install: perl:amd64 (9.27.5-4, automatic)
+End-Date: 2026-02-06  09:30:05
+
+Start-Date: 2026-02-07  06:01:26
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: coreutils:amd64 (3.21.0-4, 3.21.1-1), less:amd64 (1.0.4-1, 1.0.5-1), postgresql-client:amd64 (3.16.0-4, 3.16.1-1), shop-tools:amd64 (4.12.7-2, 4.12.8-1)
+End-Date: 2026-02-07  06:02:04
+
+Start-Date: 2026-02-07  20:38:18
+Commandline: apt-get upgrade -y
+Requested-By: bob (1000)
+Upgrade: nginx:amd64 (9.0.7-3, 9.0.8-1)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-02-07  20:38:25
+
+Start-Date: 2026-02-08  02:14:50
+Commandline: apt-get install -y git-man shop-tools
+Requested-By: alice (1001)
+Install: git-man:amd64 (8.6.8-3), shop-tools:amd64 (1.8.1-4)
+End-Date: 2026-02-08  02:15:11
+
+Start-Date: 2026-02-08  16:41:11
+Commandline: apt-get remove systemd
+Requested-By: priya (1003)
+Remove: systemd:amd64 (7.3.1-1)
+End-Date: 2026-02-08  16:41:31
+
+Start-Date: 2026-02-10  08:41:10
+Commandline: apt-get upgrade -y
+Requested-By: alice (1001)
+Upgrade: openssh-server:amd64 (6.7.2-3, 6.7.3-1), libc-bin:amd64 (4.24.7-1, 4.24.8-1), tar:amd64 (1.8.7-1, 1.8.8-1), perl:amd64 (1.10.3-2, 1.10.4-1), git-man:amd64 (8.10.8-2, 8.10.9-1), openssh-client:amd64 (9.27.0-3, 9.27.1-1)
+End-Date: 2026-02-10  08:41:18
+
+Start-Date: 2026-02-11  20:08:05
+Commandline: apt-get install -y postgresql-client libcurl4
+Requested-By: bob (1000)
+Install: postgresql-client:amd64 (1.23.7-1), libcurl4:amd64 (8.14.4-3)
+End-Date: 2026-02-11  20:08:44
+
+Start-Date: 2026-02-12  03:06:31
+Commandline: apt-get remove git-man postgresql-client
+Requested-By: bob (1000)
+Remove: git-man:amd64 (4.2.8-3), postgresql-client:amd64 (6.28.1-1)
+End-Date: 2026-02-12  03:07:25
+
+Start-Date: 2026-02-12  23:08:25
+Commandline: apt-get remove postgresql-client shop-tools
+Requested-By: alice (1001)
+Remove: postgresql-client:amd64 (2.29.4-2), shop-tools:amd64 (9.30.2-1)
+End-Date: 2026-02-12  23:09:17
+
+Start-Date: 2026-02-13  22:29:02
+Commandline: apt-get install --reinstall ca-certificates
+Requested-By: sam (1002)
+Reinstall: ca-certificates:amd64 (7.4.0-1)
+End-Date: 2026-02-13  22:29:51
+
+Start-Date: 2026-02-14  10:52:45
+Commandline: apt-get upgrade -y
+Requested-By: bob (1000)
+Upgrade: python3:amd64 (7.12.1-3, 7.12.2-1), perl:amd64 (5.14.3-4, 5.14.4-1), postgresql-client:amd64 (5.29.6-4, 5.29.7-1), curl:amd64 (5.9.1-1, 5.9.2-1), shop-tools:amd64 (3.26.7-3, 3.26.8-1)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-02-14  10:53:13
+
+Start-Date: 2026-02-16  04:49:28
+Commandline: apt-get install vim-tiny=6.17.5-2 libssl3=7.5.8-3
+Requested-By: bob (1000)
+Downgrade: vim-tiny:amd64 (9.1.6-1, 9.1.5-3), libssl3:amd64 (5.30.1-1, 5.30.0-2)
+End-Date: 2026-02-16  04:49:31
+
+Start-Date: 2026-02-17  21:21:13
+Commandline: /usr/bin/unattended-upgrade
+Upgrade: openssl:amd64 (2.19.0-1, 2.19.1-1), tar:amd64 (9.28.2-4, 9.28.3-1), nginx-common:amd64 (1.15.6-2, 1.15.7-1), shop-tools:amd64 (1.8.1-3, 1.8.2-1)
+End-Date: 2026-02-17  21:22:07
+
+Start-Date: 2026-02-18  11:24:57
+Commandline: apt-get upgrade -y
+Requested-By: bob (1000)
+Upgrade: openssl:amd64 (5.4.5-3, 5.4.6-1), rsync:amd64 (5.1.6-2, 5.1.7-1), postgresql-client:amd64 (4.27.8-2, 4.27.9-1)
+End-Date: 2026-02-18  11:25:50
+
+Start-Date: 2026-02-19  13:23:09
+Commandline: apt-get upgrade -y
+Requested-By: priya (1003)
+Upgrade: curl:amd64 (5.3.7-4, 5.3.8-1)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-02-19  13:23:53
+
+Start-Date: 2026-02-19  19:51:38
+Commandline: apt-get upgrade -y
+Requested-By: alice (1001)
+Upgrade: nginx-common:amd64 (5.26.7-3, 5.26.8-1), base-files:amd64 (2.21.3-2, 2.21.4-1), perl:amd64 (8.11.7-3, 8.11.8-1), less:amd64 (8.23.7-1, 8.23.8-1), sudo:amd64 (2.15.6-3, 2.15.7-1), git:amd64 (6.30.3-3, 6.30.4-1)
+Error: Sub-process /usr/bin/dpkg returned an error code (1)
+End-Date: 2026-02-19  19:51:44

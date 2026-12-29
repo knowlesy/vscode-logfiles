@@ -94,6 +94,21 @@ for (const palette of PALETTES) {
   }
 }
 
+test('everything can be read on the line that an arrow went to', () => {
+  const colors = manifest.contributes.colors, line = colors.find(c => c.id === 'simpleLogViewer.arrivedLineBackground')!, border = colors.find(c => c.id === 'simpleLogViewer.arrivedLineBorder')!;
+  for (const theme of Object.keys(THEMES) as Theme[]) {
+    const background = line.defaults[theme], [editor] = THEMES[theme];
+    for (const { id, defaults } of colors.filter(c => !/hidden|arrivedLine/.test(c.id))) {
+      const found = contrast(defaults[theme], background);
+      // A few light colours only just reach 4.5 on white. They may lose a twentieth of that.
+      assert.ok(found >= Math.min(4.5, 0.95 * contrast(defaults[theme], editor)), `${id} on ${theme}: ${found.toFixed(2)}`);
+    }
+    // The line stands out too. WCAG asks for 3 to 1 for things that aren't text.
+    assert.ok(contrast(border.defaults[theme], editor) >= 3, `border on ${theme}`);
+    assert.ok(difference(lab(background, 'usual'), lab(editor, 'usual')) >= 8, `background on ${theme}`);
+  }
+});
+
 test('without hue, each level still has a look of its own', () => {
   assert.equal(new Set(LEVELS.map(level => JSON.stringify(levelStyle(level, 'brightness')))).size, LEVELS.length);
 });

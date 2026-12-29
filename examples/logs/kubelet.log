@@ -1,3 +1,300 @@
 I0304 17:06:07.123456    2201 server.go:415] "Kubelet version" version="v0.0.0-example"
 W0304 17:06:08.500000    2201 probe.go:268] Pod shop-web is not ready yet
 E0304 17:06:12.900000    2201 pod_workers.go:965] "Error syncing pod" pod="default/shop-web"
+I0304 17:06:14.934525    2201 scope.go:117] "RemoveContainer" containerID="9b11bf0c9b11bf0c"
+W0304 17:06:16.505797    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+E0304 17:06:24.523237    2201 pod_workers.go:965] "Error syncing pod" err="back-off 90s restarting failed container" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:06:25.470002    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:06:27.190097    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-b8wfn" status="Running"
+I0304 17:06:27.735957    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+I0304 17:06:30.269431    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=53 threshold=99
+I0304 17:06:31.477354    2201 scope.go:117] "RemoveContainer" containerID="830b46ac830b46ac"
+W0304 17:06:35.235671    2201 eviction_manager.go:350] Memory on this node is at 91%
+E0304 17:06:35.577229    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.6"
+W0304 17:06:36.107099    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-m4tzr"
+E0304 17:06:38.224754    2201 pod_workers.go:965] "Error syncing pod" err="back-off 30s restarting failed container" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:06:39.231749    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+I0304 17:06:40.148208    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-b8wfn"
+E0304 17:06:41.328728    2201 pod_workers.go:965] "Error syncing pod" err="back-off 80s restarting failed container" pod="default/shop-web-7d9c-m4tzr"
+W0304 17:06:43.443008    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+W0304 17:06:47.537618    2201 eviction_manager.go:350] Memory on this node is at 81%
+I0304 17:06:48.043216    2201 kubelet_node_status.go:510] "Node is ready" node="web1"
+I0304 17:06:53.706532    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:06:53.830725    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:06:54.093352    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:06:54.958064    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-b8wfn" duration="3.1s"
+W0304 17:06:55.767575    2201 eviction_manager.go:350] Memory on this node is at 81%
+I0304 17:06:55.900307    2201 scope.go:117] "RemoveContainer" containerID="83cb003583cb0035"
+I0304 17:06:58.668506    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:07:01.555276    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:07:01.577523    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:07:01.680953    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:07:02.441525    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="24.4s"
+I0304 17:07:07.038872    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=62 threshold=99
+I0304 17:07:10.863907    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:07:13.549045    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:07:13.759179    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:07:14.465190    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:07:15.269490    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="18.3s"
+W0304 17:07:17.733706    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-x2kqp" failed: status 503
+E0304 17:07:22.692309    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.7"
+W0304 17:07:23.044127    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-x2kqp"
+I0304 17:07:37.413208    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=53 threshold=99
+I0304 17:07:42.729751    2201 kubelet_node_status.go:510] "Node is ready" node="web1"
+I0304 17:07:46.458497    2201 scope.go:117] "RemoveContainer" containerID="2c7448c92c7448c9"
+I0304 17:07:48.039795    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-x2kqp" status="Running"
+I0304 17:07:54.745898    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:00.344767    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=70 threshold=99
+I0304 17:08:06.166056    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:08:06.364863    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:08:06.998324    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:08:07.148359    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="6.5s"
+W0304 17:08:08.134455    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+I0304 17:08:11.936818    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:12.570277    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+W0304 17:08:13.932607    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-b8wfn" failed: status 503
+I0304 17:08:14.322813    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:08:14.390452    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:08:14.458731    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:08:15.178143    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-b8wfn" duration="14.4s"
+I0304 17:08:20.093002    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+W0304 17:08:20.937476    2201 eviction_manager.go:350] Memory on this node is at 59%
+I0304 17:08:23.178495    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=86 threshold=99
+W0304 17:08:26.099371    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+I0304 17:08:28.638486    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:29.196689    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:29.510704    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:29.987146    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="11.9s"
+I0304 17:08:37.140965    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:08:37.658022    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=66 threshold=99
+E0304 17:08:39.332413    2201 pod_workers.go:965] "Error syncing pod" err="back-off 20s restarting failed container" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:39.950395    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="4be4b5a5-81e1-4b09-a13b-57c55b4edd9e"
+I0304 17:08:41.740020    2201 scope.go:117] "RemoveContainer" containerID="80fd591780fd5917"
+W0304 17:08:42.321041    2201 eviction_manager.go:350] Memory on this node is at 86%
+I0304 17:08:42.946042    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:08:55.282778    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=84 threshold=99
+I0304 17:08:58.991881    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:59.004291    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:08:59.671493    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:09:00.217306    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="25.5s"
+I0304 17:09:00.477392    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="2bf04b7b-2d83-428d-ac95-84bcfb229872"
+E0304 17:09:02.960069    2201 pod_workers.go:965] "Error syncing pod" err="back-off 70s restarting failed container" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:09:03.347955    2201 scope.go:117] "RemoveContainer" containerID="f5d417edf5d417ed"
+I0304 17:09:03.443788    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+E0304 17:09:03.649400    2201 pod_workers.go:965] "Error syncing pod" err="back-off 80s restarting failed container" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:09:05.670484    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=61 threshold=99
+I0304 17:09:13.311738    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:09:15.137440    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:09:15.391513    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:09:16.175313    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:09:16.688488    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-b8wfn" duration="34.9s"
+I0304 17:09:19.045412    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-m4tzr" status="Running"
+W0304 17:09:19.558178    2201 eviction_manager.go:350] Memory on this node is at 64%
+I0304 17:09:20.153428    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=61 threshold=99
+I0304 17:09:22.227315    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:09:28.806018    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:09:29.260987    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:09:29.785525    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:09:29.808986    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="28.8s"
+I0304 17:09:38.167442    2201 scope.go:117] "RemoveContainer" containerID="e7f11db5e7f11db5"
+I0304 17:09:41.778927    2201 kubelet_node_status.go:510] "Node is ready" node="web1"
+I0304 17:09:43.311058    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+W0304 17:09:44.463372    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-b8wfn" failed: status 503
+I0304 17:09:44.543536    2201 scope.go:117] "RemoveContainer" containerID="1788881117888811"
+I0304 17:09:49.987420    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:09:51.256396    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:09:51.294676    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:09:51.964089    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:09:52.630362    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="33.3s"
+W0304 17:09:54.344778    2201 eviction_manager.go:350] Memory on this node is at 96%
+W0304 17:09:54.382006    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+I0304 17:10:10.937479    2201 scope.go:117] "RemoveContainer" containerID="3357bd2f3357bd2f"
+I0304 17:10:12.409031    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=56 threshold=99
+I0304 17:10:13.469207    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+W0304 17:10:16.019032    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-b8wfn" failed: status 503
+E0304 17:10:19.952783    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.6"
+W0304 17:10:20.196416    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-m4tzr"
+I0304 17:10:22.654512    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:22.682585    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:23.327888    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:23.535958    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="1.3s"
+I0304 17:10:24.546032    2201 kubelet_node_status.go:510] "Node is ready" node="web1"
+W0304 17:10:24.607565    2201 eviction_manager.go:350] Memory on this node is at 82%
+I0304 17:10:32.916340    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:33.025804    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+I0304 17:10:33.821753    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:10:34.254399    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:10:34.506208    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:10:34.837773    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="34.7s"
+W0304 17:10:34.975495    2201 eviction_manager.go:350] Memory on this node is at 76%
+W0304 17:10:37.611181    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-b8wfn" failed: status 503
+I0304 17:10:37.725562    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:38.554153    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:38.775328    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:39.193918    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="19.8s"
+I0304 17:10:40.073672    2201 scope.go:117] "RemoveContainer" containerID="880e2326880e2326"
+I0304 17:10:40.119764    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=74 threshold=99
+I0304 17:10:44.801989    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:44.954112    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:45.551399    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:46.318368    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="9.1s"
+W0304 17:10:49.548943    2201 eviction_manager.go:350] Memory on this node is at 54%
+I0304 17:10:49.583055    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-b8wfn" status="Running"
+I0304 17:10:50.788632    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:51.300643    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:51.745694    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:10:52.344806    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="20.7s"
+I0304 17:10:55.999454    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:10:57.367470    2201 kubelet_node_status.go:510] "Node is ready" node="web3"
+W0304 17:10:57.514741    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-b8wfn" failed: status 503
+I0304 17:11:00.326251    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=63 threshold=99
+W0304 17:11:02.140988    2201 eviction_manager.go:350] Memory on this node is at 95%
+I0304 17:11:07.149596    2201 kubelet_node_status.go:510] "Node is ready" node="web3"
+I0304 17:11:08.854532    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-b8wfn" status="Running"
+I0304 17:11:09.224322    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=75 threshold=99
+I0304 17:11:10.793874    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:11:10.849684    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:11:11.623966    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:11:11.676463    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="14.5s"
+I0304 17:11:12.538674    2201 scope.go:117] "RemoveContainer" containerID="63e9fc0263e9fc02"
+W0304 17:11:14.211876    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+I0304 17:11:14.257067    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+I0304 17:11:17.620248    2201 scope.go:117] "RemoveContainer" containerID="083dea17083dea17"
+I0304 17:11:18.577955    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="612f926a-451c-4bbc-a774-ec5b69f8688d"
+I0304 17:11:18.660287    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=75 threshold=99
+I0304 17:11:19.152264    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:20.056157    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-b8wfn" status="Running"
+I0304 17:11:24.837279    2201 scope.go:117] "RemoveContainer" containerID="c7a1e71ec7a1e71e"
+E0304 17:11:26.706586    2201 pod_workers.go:965] "Error syncing pod" err="back-off 60s restarting failed container" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:11:29.720915    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+I0304 17:11:34.259848    2201 scope.go:117] "RemoveContainer" containerID="674496e8674496e8"
+I0304 17:11:34.621140    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:34.753682    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:34.851545    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:35.121500    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="33.3s"
+I0304 17:11:35.827475    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-b8wfn" status="Running"
+E0304 17:11:38.019302    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.5"
+W0304 17:11:38.270475    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-b8wfn"
+I0304 17:11:39.482108    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:11:41.869537    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=59 threshold=99
+E0304 17:11:42.589102    2201 pod_workers.go:965] "Error syncing pod" err="back-off 20s restarting failed container" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:42.916668    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-x2kqp" status="Running"
+I0304 17:11:44.470955    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="ae9043eb-9f0d-4cc3-a102-800bbc6dbda5"
+I0304 17:11:46.822599    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:49.347584    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:49.364282    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:49.774369    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:11:49.883762    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-x2kqp" duration="12.8s"
+I0304 17:11:49.983578    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=85 threshold=99
+I0304 17:11:51.024908    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+W0304 17:11:51.264995    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-b8wfn" failed: status 503
+E0304 17:11:52.691257    2201 pod_workers.go:965] "Error syncing pod" err="back-off 40s restarting failed container" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:11:54.072398    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+E0304 17:11:57.961830    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.7"
+W0304 17:11:58.502619    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-m4tzr"
+E0304 17:11:59.742271    2201 pod_workers.go:965] "Error syncing pod" err="back-off 70s restarting failed container" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:12:09.500831    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=66 threshold=99
+I0304 17:12:09.845088    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-b8wfn"
+E0304 17:12:11.318697    2201 pod_workers.go:965] "Error syncing pod" err="back-off 70s restarting failed container" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:12:11.695920    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="ab44448c-f588-413a-aaf3-0b1403d81f57"
+I0304 17:12:12.662730    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=91 threshold=99
+I0304 17:12:13.764706    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+W0304 17:12:19.694692    2201 eviction_manager.go:350] Memory on this node is at 64%
+E0304 17:12:19.793103    2201 pod_workers.go:965] "Error syncing pod" err="back-off 70s restarting failed container" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:12:19.851569    2201 scope.go:117] "RemoveContainer" containerID="bcb6efedbcb6efed"
+I0304 17:12:20.752554    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=95 threshold=99
+I0304 17:12:20.888584    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:12:21.308856    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:12:22.105681    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:12:22.645132    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-b8wfn" duration="36.9s"
+E0304 17:12:23.896812    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.2"
+W0304 17:12:24.115853    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-x2kqp"
+E0304 17:12:37.633811    2201 controller.go:187] "Failed to update lease" err="api.example.com:6443: connection refused"
+E0304 17:12:37.857344    2201 kubelet_node_status.go:544] "Could not tell the server that this node is well" err="connection refused"
+F0304 17:12:38.545906    2201 server.go:290] Lost the API server for 5m, stopping
+I0304 17:12:39.094707    2201 server.go:415] "Kubelet version" version="v0.0.0-example"
+I0304 17:12:39.506563    2201 kubelet_node_status.go:72] "Registered the node again" node="web1"
+I0304 17:12:40.101326    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:12:47.999536    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:12:48.047576    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:12:48.775411    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:12:49.636765    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="27.1s"
+W0304 17:12:53.471406    2201 eviction_manager.go:350] Memory on this node is at 82%
+I0304 17:12:54.607558    2201 scope.go:117] "RemoveContainer" containerID="c4a73bb8c4a73bb8"
+I0304 17:13:02.377369    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:02.780054    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:03.521934    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:03.541815    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-b8wfn" duration="28.7s"
+W0304 17:13:06.077994    2201 eviction_manager.go:350] Memory on this node is at 43%
+I0304 17:13:08.188288    2201 kubelet_node_status.go:510] "Node is ready" node="web3"
+I0304 17:13:11.609260    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+I0304 17:13:17.041308    2201 scope.go:117] "RemoveContainer" containerID="4caf89f74caf89f7"
+E0304 17:13:25.637906    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.9"
+W0304 17:13:25.924160    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-m4tzr"
+W0304 17:13:27.658053    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+I0304 17:13:28.689547    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-x2kqp" status="Running"
+E0304 17:13:30.106623    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.3"
+W0304 17:13:30.792541    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-m4tzr"
+W0304 17:13:33.597011    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-b8wfn" failed: status 503
+I0304 17:13:34.356670    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=66 threshold=99
+I0304 17:13:34.612455    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:34.994754    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:35.379184    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:35.430655    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:36.296581    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-b8wfn" duration="39.3s"
+W0304 17:13:36.441764    2201 eviction_manager.go:350] Memory on this node is at 65%
+I0304 17:13:38.842115    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="07067c3e-73be-4dc0-afb1-a3b42b30bb97"
+E0304 17:13:41.594158    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.9"
+W0304 17:13:42.486455    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-x2kqp"
+I0304 17:13:45.100711    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=95 threshold=99
+I0304 17:13:46.636691    2201 scope.go:117] "RemoveContainer" containerID="52d0e05052d0e050"
+I0304 17:13:51.851445    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-x2kqp"
+E0304 17:13:51.906190    2201 pod_workers.go:965] "Error syncing pod" err="back-off 40s restarting failed container" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:13:59.069830    2201 scope.go:117] "RemoveContainer" containerID="7549900675499006"
+I0304 17:13:59.222099    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-m4tzr" status="Running"
+I0304 17:13:59.271383    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=58 threshold=99
+I0304 17:14:03.614769    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+I0304 17:14:03.717257    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:04.257258    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:04.636738    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:05.258323    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="31.2s"
+E0304 17:14:07.030257    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.2"
+W0304 17:14:07.074021    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-b8wfn"
+I0304 17:14:10.177678    2201 kubelet_node_status.go:510] "Node is ready" node="web2"
+W0304 17:14:12.029468    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-x2kqp" failed: status 503
+E0304 17:14:15.192927    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.3"
+W0304 17:14:15.298928    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:15.946358    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="94db5380-340e-4a22-a6ac-6acefd2f1df7"
+I0304 17:14:18.851053    2201 kubelet_node_status.go:510] "Node is ready" node="web3"
+I0304 17:14:18.874175    2201 scope.go:117] "RemoveContainer" containerID="25e17de125e17de1"
+I0304 17:14:21.793586    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=73 threshold=99
+W0304 17:14:22.087547    2201 eviction_manager.go:350] Memory on this node is at 43%
+I0304 17:14:26.772257    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:33.135419    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:14:33.688276    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:14:34.354247    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:14:34.738450    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-b8wfn" duration="9.2s"
+I0304 17:14:39.456322    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=77 threshold=99
+I0304 17:14:39.865253    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-b8wfn"
+I0304 17:14:41.202975    2201 kubelet.go:2140] "SyncLoop ADD" source="api" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:41.572177    2201 reconciler.go:221] "Volume is attached" volume="shop-config" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:41.621463    2201 kuberuntime_manager.go:480] "No sandbox yet, making one" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:42.079291    2201 kubelet.go:2171] "Pod started" pod="default/shop-web-7d9c-m4tzr" duration="4.2s"
+I0304 17:14:42.658114    2201 kubelet_volumes.go:163] "Cleaned up orphaned volumes" podUID="267332a8-5885-4035-aa74-486d2be0ffaa"
+W0304 17:14:42.672372    2201 eviction_manager.go:350] Memory on this node is at 90%
+I0304 17:14:43.317505    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-b8wfn"
+E0304 17:14:43.668412    2201 pod_workers.go:965] "Error syncing pod" err="back-off 50s restarting failed container" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:44.720700    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=74 threshold=99
+I0304 17:14:50.349210    2201 scope.go:117] "RemoveContainer" containerID="c63e29afc63e29af"
+I0304 17:14:51.674744    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"
+I0304 17:14:51.789314    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=95 threshold=99
+I0304 17:14:58.404176    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-x2kqp" status="Running"
+W0304 17:15:02.123300    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-m4tzr" failed: status 503
+W0304 17:15:05.064515    2201 eviction_manager.go:350] Memory on this node is at 51%
+I0304 17:15:08.498241    2201 status_manager.go:830] "Status is up to date" pod="default/shop-web-7d9c-m4tzr" status="Running"
+W0304 17:15:10.920259    2201 prober.go:114] Readiness probe for pod="default/shop-web-7d9c-x2kqp" failed: status 503
+E0304 17:15:13.682246    2201 kuberuntime_image.go:51] "Failed to pull image" err="registry.example.com did not answer" image="registry.example.com/shop:1.4.4"
+W0304 17:15:14.227782    2201 kubelet.go:2300] Trying again to pull the image for pod="default/shop-web-7d9c-b8wfn"
+I0304 17:15:16.121832    2201 scope.go:117] "RemoveContainer" containerID="b69fae7cb69fae7c"
+I0304 17:15:17.408690    2201 image_gc_manager.go:312] "Disk use is under the limit" usage=87 threshold=99
+I0304 17:15:17.723884    2201 prober.go:107] "Probe passed" probe="readiness" pod="default/shop-web-7d9c-m4tzr"

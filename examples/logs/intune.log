@@ -1,0 +1,252 @@
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:06:13.2754550" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example VPN 9.9 is there, nothing to do]LOG]!><time="17:06:13.5817120" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Checking whether Example Reader is there]LOG]!><time="17:06:28.4191280" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Reader 2.2 is there, nothing to do]LOG]!><time="17:06:29.1899600" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Running script b7a115ef-c2bf-468a-a91b-8be9fe19dbb5]LOG]!><time="17:06:41.2094800" date="3-4-2026" component="Scripts" context="" type="1" thread="18" file="">
+<![LOG[Script b7a115ef-c2bf-468a-a91b-8be9fe19dbb5 ended with code 0]LOG]!><time="17:06:41.2792040" date="3-4-2026" component="Scripts" context="" type="1" thread="7" file="">
+<![LOG[manage.example.com was slow: 4627 ms]LOG]!><time="17:07:04.3500500" date="3-4-2026" component="PolicySync" context="" type="2" thread="12" file="">
+<![LOG[Downloading Example Reader, 99MB]LOG]!><time="17:07:15.9755470" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Example Reader: 62% done]LOG]!><time="17:07:16.0589820" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Example Reader: the hash is right]LOG]!><time="17:07:16.7656260" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Installing Example Reader as SYSTEM]LOG]!><time="17:07:17.3003440" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example Reader ended with code 0, installed]LOG]!><time="17:07:18.1201090" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Downloading Shop Labels, 258MB]LOG]!><time="17:07:26.9799610" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Shop Labels: 59% done]LOG]!><time="17:07:27.6213510" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels: the hash is right]LOG]!><time="17:07:27.9964250" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Installing Shop Labels as SYSTEM]LOG]!><time="17:07:28.1276950" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Shop Labels ended with code 0, installed]LOG]!><time="17:07:28.6327670" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:07:35.6864060" date="3-4-2026" component="PolicySync" context="" type="1" thread="12" file="">
+<![LOG[Got 4 rules in 10 ms]LOG]!><time="17:07:35.9743620" date="3-4-2026" component="PolicySync" context="" type="1" thread="4" file="">
+<![LOG[Downloading Example Reader, 208MB]LOG]!><time="17:07:38.9108330" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Example Reader: 82% done]LOG]!><time="17:07:39.1561780" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Example Reader: the hash is right]LOG]!><time="17:07:39.6017520" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Installing Example Reader as SYSTEM]LOG]!><time="17:07:40.1406710" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example Reader ended with code 0, installed]LOG]!><time="17:07:40.2286820" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Running script 64683e05-fa5f-49ae-a1dc-b20ab1467740]LOG]!><time="17:08:00.4497310" date="3-4-2026" component="Scripts" context="" type="1" thread="7" file="">
+<![LOG[Script 64683e05-fa5f-49ae-a1dc-b20ab1467740 ended with code 0]LOG]!><time="17:08:00.5267140" date="3-4-2026" component="Scripts" context="" type="1" thread="18" file="">
+<![LOG[Script c43d0378-61d6-45a8-a703-aad3d55a717f failed: Access is denied.
+   at Shop.Manage.Script.Run()
+   at Shop.Manage.Agent.Loop()]LOG]!><time="17:08:21.2849400" date="3-4-2026" component="Scripts" context="" type="3" thread="18" file="">
+<![LOG[Checking whether Example Reader is there]LOG]!><time="17:08:27.9948270" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Example Reader 8.8 is there, nothing to do]LOG]!><time="17:08:28.2858560" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Downloading Shop Labels, 223MB]LOG]!><time="17:08:33.4712480" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Shop Labels: 86% done]LOG]!><time="17:08:34.3021050" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Shop Labels: the hash is right]LOG]!><time="17:08:34.9163940" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Installing Shop Labels as SYSTEM]LOG]!><time="17:08:35.6981190" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Shop Labels ended with code 0, installed]LOG]!><time="17:08:36.2858680" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:08:43.9766490" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Example VPN 7.7 is there, nothing to do]LOG]!><time="17:08:44.0342880" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Running script 618a7263-b164-4563-a6a8-14c086bbaaf4]LOG]!><time="17:09:09.6259110" date="3-4-2026" component="Scripts" context="" type="1" thread="4" file="">
+<![LOG[Script 618a7263-b164-4563-a6a8-14c086bbaaf4 ended with code 0]LOG]!><time="17:09:10.2722690" date="3-4-2026" component="Scripts" context="" type="1" thread="18" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:09:14.5433350" date="3-4-2026" component="PolicySync" context="" type="3" thread="18" file="">
+<![LOG[Next try in 2 minutes]LOG]!><time="17:09:14.7667120" date="3-4-2026" component="PolicySync" context="" type="1" thread="4" file="">
+<![LOG[Downloading Example Reader, 860MB]LOG]!><time="17:09:25.4788150" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Example Reader: 41% done]LOG]!><time="17:09:25.8301020" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Example Reader: the hash is right]LOG]!><time="17:09:26.1268380" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Installing Example Reader as SYSTEM]LOG]!><time="17:09:26.6607350" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example Reader ended with code 0, installed]LOG]!><time="17:09:27.2094730" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Script 3e22ac07-cc50-449c-a0b1-181ea052530b failed: Access is denied.
+   at Shop.Manage.Script.Run()
+   at Shop.Manage.Agent.Loop()]LOG]!><time="17:09:34.1345480" date="3-4-2026" component="Scripts" context="" type="3" thread="4" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:10:07.2133240" date="3-4-2026" component="PolicySync" context="" type="3" thread="12" file="">
+<![LOG[Next try in 4 minutes]LOG]!><time="17:10:07.4656470" date="3-4-2026" component="PolicySync" context="" type="1" thread="12" file="">
+<![LOG[Downloading Example Office, 393MB]LOG]!><time="17:10:20.9008740" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Example Office: 47% done]LOG]!><time="17:10:20.9205330" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Example Office: the hash is right]LOG]!><time="17:10:21.6798240" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Installing Example Office as SYSTEM]LOG]!><time="17:10:22.1787960" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example Office ended with code 0, installed]LOG]!><time="17:10:22.9995800" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:10:41.3176070" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example VPN 9.9 is there, nothing to do]LOG]!><time="17:10:42.1256070" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Checking whether Shop Labels is there]LOG]!><time="17:11:05.6887350" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Shop Labels 9.9 is there, nothing to do]LOG]!><time="17:11:06.1676040" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:11:25.8030340" date="3-4-2026" component="PolicySync" context="" type="1" thread="7" file="">
+<![LOG[Got 4 rules in 19 ms]LOG]!><time="17:11:26.6506490" date="3-4-2026" component="PolicySync" context="" type="1" thread="18" file="">
+<![LOG[manage.example.com was slow: 3454 ms]LOG]!><time="17:11:31.4402450" date="3-4-2026" component="PolicySync" context="" type="2" thread="12" file="">
+<![LOG[Checking whether Shop Till is there]LOG]!><time="17:11:31.7913720" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Shop Till 9.9 is there, nothing to do]LOG]!><time="17:11:32.3271770" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Downloading Shop Labels, 742MB]LOG]!><time="17:11:36.4292820" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Shop Labels: 97% done]LOG]!><time="17:11:36.9465460" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels: the hash is right]LOG]!><time="17:11:37.4381580" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Installing Shop Labels as SYSTEM]LOG]!><time="17:11:38.2727870" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels ended with code 0, installed]LOG]!><time="17:11:38.5785560" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Downloading Example VPN, 802MB]LOG]!><time="17:11:40.3018690" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Example VPN: 65% done]LOG]!><time="17:11:41.0595790" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Example VPN: the hash is right]LOG]!><time="17:11:41.3171890" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Installing Example VPN as SYSTEM]LOG]!><time="17:11:42.0674980" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example VPN ended with code 0, installed]LOG]!><time="17:11:42.4014190" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[The user omar is signed in, session 8]LOG]!><time="17:11:47.7220630" date="3-4-2026" component="Agent" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels ended with code 1603, not installed]LOG]!><time="17:11:50.6672230" date="3-4-2026" component="AppEnforce" context="" type="3" thread="4" file="">
+<![LOG[Shop Labels is tried again in 4 hours]LOG]!><time="17:11:50.9363980" date="3-4-2026" component="AppEnforce" context="" type="2" thread="4" file="">
+<![LOG[Script eed8e25e-04f3-4116-a1c1-de7948b508f2 failed: Access is denied.
+   at Shop.Manage.Script.Run()
+   at Shop.Manage.Agent.Loop()]LOG]!><time="17:11:52.7468830" date="3-4-2026" component="Scripts" context="" type="3" thread="4" file="">
+<![LOG[Checking whether Shop Labels is there]LOG]!><time="17:12:04.5021900" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels 8.8 is there, nothing to do]LOG]!><time="17:12:05.1877240" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[The user nils is signed in, session 6]LOG]!><time="17:12:29.4577050" date="3-4-2026" component="Agent" context="" type="1" thread="12" file="">
+<![LOG[Shop Labels ended with code 1603, not installed]LOG]!><time="17:12:39.5315610" date="3-4-2026" component="AppEnforce" context="" type="3" thread="7" file="">
+<![LOG[Shop Labels is tried again in 9 hours]LOG]!><time="17:12:40.3392150" date="3-4-2026" component="AppEnforce" context="" type="2" thread="18" file="">
+<![LOG[Example Office ended with code 1603, not installed]LOG]!><time="17:12:41.4005300" date="3-4-2026" component="AppEnforce" context="" type="3" thread="7" file="">
+<![LOG[Example Office is tried again in 7 hours]LOG]!><time="17:12:42.2042420" date="3-4-2026" component="AppEnforce" context="" type="2" thread="12" file="">
+<![LOG[manage.example.com was slow: 5240 ms]LOG]!><time="17:12:46.4344320" date="3-4-2026" component="PolicySync" context="" type="2" thread="7" file="">
+<![LOG[The user sam is signed in, session 2]LOG]!><time="17:13:01.5771830" date="3-4-2026" component="Agent" context="" type="1" thread="7" file="">
+<![LOG[Downloading Example VPN, 279MB]LOG]!><time="17:13:14.9613190" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Example VPN: 93% done]LOG]!><time="17:13:15.5683590" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Example VPN: the hash is right]LOG]!><time="17:13:16.3465500" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Installing Example VPN as SYSTEM]LOG]!><time="17:13:16.8509640" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example VPN ended with code 0, installed]LOG]!><time="17:13:17.1536880" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:13:19.0212430" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Example VPN 5.5 is there, nothing to do]LOG]!><time="17:13:19.5334550" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:13:54.9244920" date="3-4-2026" component="PolicySync" context="" type="3" thread="12" file="">
+<![LOG[Next try in 7 minutes]LOG]!><time="17:13:55.7593480" date="3-4-2026" component="PolicySync" context="" type="1" thread="4" file="">
+<![LOG[Example Reader ended with code 1603, not installed]LOG]!><time="17:14:02.2916880" date="3-4-2026" component="AppEnforce" context="" type="3" thread="7" file="">
+<![LOG[Example Reader is tried again in 2 hours]LOG]!><time="17:14:02.9011650" date="3-4-2026" component="AppEnforce" context="" type="2" thread="12" file="">
+<![LOG[Checking whether Example Office is there]LOG]!><time="17:14:12.7019500" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Office 3.3 is there, nothing to do]LOG]!><time="17:14:13.4852110" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels ended with code 1603, not installed]LOG]!><time="17:14:24.8366990" date="3-4-2026" component="AppEnforce" context="" type="3" thread="18" file="">
+<![LOG[Shop Labels is tried again in 6 hours]LOG]!><time="17:14:25.0433160" date="3-4-2026" component="AppEnforce" context="" type="2" thread="7" file="">
+<![LOG[The user sam is signed in, session 9]LOG]!><time="17:14:34.5747350" date="3-4-2026" component="Agent" context="" type="1" thread="7" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:14:37.6113750" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example VPN 8.8 is there, nothing to do]LOG]!><time="17:14:38.0490790" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Reader ended with code 1603, not installed]LOG]!><time="17:14:42.8582930" date="3-4-2026" component="AppEnforce" context="" type="3" thread="18" file="">
+<![LOG[Example Reader is tried again in 9 hours]LOG]!><time="17:14:43.0966970" date="3-4-2026" component="AppEnforce" context="" type="2" thread="18" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:15:02.7410400" date="3-4-2026" component="PolicySync" context="" type="1" thread="12" file="">
+<![LOG[Got 9 rules in 6 ms]LOG]!><time="17:15:03.3124080" date="3-4-2026" component="PolicySync" context="" type="1" thread="12" file="">
+<![LOG[Downloading Example VPN, 238MB]LOG]!><time="17:15:28.6604560" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Example VPN: 47% done]LOG]!><time="17:15:29.0366110" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Example VPN: the hash is right]LOG]!><time="17:15:29.8342970" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Installing Example VPN as SYSTEM]LOG]!><time="17:15:30.0619380" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example VPN ended with code 0, installed]LOG]!><time="17:15:30.3808950" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:15:46.9181840" date="3-4-2026" component="PolicySync" context="" type="3" thread="18" file="">
+<![LOG[Next try in 5 minutes]LOG]!><time="17:15:47.1684630" date="3-4-2026" component="PolicySync" context="" type="1" thread="7" file="">
+<![LOG[manage.example.com was slow: 3838 ms]LOG]!><time="17:15:51.0362830" date="3-4-2026" component="PolicySync" context="" type="2" thread="4" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:15:54.5640990" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Example VPN 3.3 is there, nothing to do]LOG]!><time="17:15:54.9800520" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Shop Labels ended with code 1603, not installed]LOG]!><time="17:15:55.9286950" date="3-4-2026" component="AppEnforce" context="" type="3" thread="7" file="">
+<![LOG[Shop Labels is tried again in 7 hours]LOG]!><time="17:15:55.9352250" date="3-4-2026" component="AppEnforce" context="" type="2" thread="7" file="">
+<![LOG[Checking whether Shop Labels is there]LOG]!><time="17:15:56.3661910" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Shop Labels 8.8 is there, nothing to do]LOG]!><time="17:15:56.4887330" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[manage.example.com was slow: 8101 ms]LOG]!><time="17:15:58.2150130" date="3-4-2026" component="PolicySync" context="" type="2" thread="18" file="">
+<![LOG[Checking whether Example Office is there]LOG]!><time="17:16:03.7413810" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Office 4.4 is there, nothing to do]LOG]!><time="17:16:04.1648750" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:16:04.2796440" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Example VPN 4.4 is there, nothing to do]LOG]!><time="17:16:04.7290190" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[The user priya is signed in, session 2]LOG]!><time="17:16:19.1653210" date="3-4-2026" component="Agent" context="" type="1" thread="18" file="">
+<![LOG[Checking whether Shop Till is there]LOG]!><time="17:16:35.6406940" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Shop Till 5.5 is there, nothing to do]LOG]!><time="17:16:36.4104590" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Downloading Shop Labels, 562MB]LOG]!><time="17:16:56.8557120" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Shop Labels: 54% done]LOG]!><time="17:16:57.6077590" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Shop Labels: the hash is right]LOG]!><time="17:16:58.4105840" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Installing Shop Labels as SYSTEM]LOG]!><time="17:16:59.1800620" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels ended with code 0, installed]LOG]!><time="17:16:59.4887150" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[The battery is at 9%, waiting]LOG]!><time="17:17:10.7341970" date="3-4-2026" component="Agent" context="" type="2" thread="4" file="">
+<![LOG[Checking whether Example Reader is there]LOG]!><time="17:17:13.0000930" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Reader 3.3 is there, nothing to do]LOG]!><time="17:17:13.3726160" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[manage.example.com was slow: 6251 ms]LOG]!><time="17:17:23.4674160" date="3-4-2026" component="PolicySync" context="" type="2" thread="4" file="">
+<![LOG[Checking whether Example Office is there]LOG]!><time="17:17:36.8976180" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example Office 4.4 is there, nothing to do]LOG]!><time="17:17:37.4923620" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Script e0d31008-8d5c-466d-a170-ca54eed665cc failed: Access is denied.
+   at Shop.Manage.Script.Run()
+   at Shop.Manage.Agent.Loop()]LOG]!><time="17:18:02.2493340" date="3-4-2026" component="Scripts" context="" type="3" thread="4" file="">
+<![LOG[Downloading Shop Labels, 501MB]LOG]!><time="17:18:09.0644030" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels: 75% done]LOG]!><time="17:18:09.3125400" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels: the hash is right]LOG]!><time="17:18:10.0313640" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Installing Shop Labels as SYSTEM]LOG]!><time="17:18:10.7707720" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels ended with code 0, installed]LOG]!><time="17:18:11.6634720" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:18:23.6088150" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example VPN 8.8 is there, nothing to do]LOG]!><time="17:18:24.4090550" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[The user grace is signed in, session 2]LOG]!><time="17:18:24.7314610" date="3-4-2026" component="Agent" context="" type="1" thread="4" file="">
+<![LOG[Checking whether Shop Labels is there]LOG]!><time="17:18:27.2572430" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Shop Labels 9.9 is there, nothing to do]LOG]!><time="17:18:27.2801090" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:18:29.6061890" date="3-4-2026" component="PolicySync" context="" type="1" thread="12" file="">
+<![LOG[Got 6 rules in 29 ms]LOG]!><time="17:18:29.8719540" date="3-4-2026" component="PolicySync" context="" type="1" thread="18" file="">
+<![LOG[Downloading Example Reader, 161MB]LOG]!><time="17:18:37.6264880" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Example Reader: 63% done]LOG]!><time="17:18:37.8637120" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Example Reader: the hash is right]LOG]!><time="17:18:38.2962100" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Installing Example Reader as SYSTEM]LOG]!><time="17:18:38.5267590" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Example Reader ended with code 0, installed]LOG]!><time="17:18:38.5690170" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:18:40.7777590" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Example VPN 7.7 is there, nothing to do]LOG]!><time="17:18:41.5589110" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:18:46.1807380" date="3-4-2026" component="PolicySync" context="" type="3" thread="18" file="">
+<![LOG[Next try in 8 minutes]LOG]!><time="17:18:46.6595940" date="3-4-2026" component="PolicySync" context="" type="1" thread="4" file="">
+<![LOG[Checking whether Example Reader is there]LOG]!><time="17:18:54.0459850" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Example Reader 3.3 is there, nothing to do]LOG]!><time="17:18:54.8245920" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:19:13.5507210" date="3-4-2026" component="PolicySync" context="" type="1" thread="4" file="">
+<![LOG[Got 5 rules in 5 ms]LOG]!><time="17:19:14.0652800" date="3-4-2026" component="PolicySync" context="" type="1" thread="7" file="">
+<![LOG[The battery is at 2%, waiting]LOG]!><time="17:19:21.8540600" date="3-4-2026" component="Agent" context="" type="2" thread="12" file="">
+<![LOG[Running script 28ba80d9-fb94-4569-a798-492cc8836cb3]LOG]!><time="17:19:23.3497870" date="3-4-2026" component="Scripts" context="" type="1" thread="4" file="">
+<![LOG[Script 28ba80d9-fb94-4569-a798-492cc8836cb3 ended with code 0]LOG]!><time="17:19:23.8229600" date="3-4-2026" component="Scripts" context="" type="1" thread="4" file="">
+<![LOG[Checking whether Example Office is there]LOG]!><time="17:19:26.3010670" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Example Office 4.4 is there, nothing to do]LOG]!><time="17:19:26.6723260" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Checking whether Example Reader is there]LOG]!><time="17:19:27.8406010" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Example Reader 4.4 is there, nothing to do]LOG]!><time="17:19:28.6240340" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[The battery is at 8%, waiting]LOG]!><time="17:19:37.2539700" date="3-4-2026" component="Agent" context="" type="2" thread="4" file="">
+<![LOG[Example Office ended with code 1603, not installed]LOG]!><time="17:19:42.6082530" date="3-4-2026" component="AppEnforce" context="" type="3" thread="7" file="">
+<![LOG[Example Office is tried again in 5 hours]LOG]!><time="17:19:43.2330590" date="3-4-2026" component="AppEnforce" context="" type="2" thread="18" file="">
+<![LOG[Downloading Shop Till, 677MB]LOG]!><time="17:19:43.4089240" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Shop Till: 89% done]LOG]!><time="17:19:43.7460580" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Shop Till: the hash is right]LOG]!><time="17:19:43.8470130" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Installing Shop Till as SYSTEM]LOG]!><time="17:19:43.9651370" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Shop Till ended with code 0, installed]LOG]!><time="17:19:43.9825480" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Reader ended with code 1603, not installed]LOG]!><time="17:20:09.2306930" date="3-4-2026" component="AppEnforce" context="" type="3" thread="12" file="">
+<![LOG[Example Reader is tried again in 9 hours]LOG]!><time="17:20:09.5115830" date="3-4-2026" component="AppEnforce" context="" type="2" thread="4" file="">
+<![LOG[Checking whether Example Reader is there]LOG]!><time="17:20:11.6435590" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Example Reader 8.8 is there, nothing to do]LOG]!><time="17:20:12.0667530" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Checking whether Example Office is there]LOG]!><time="17:20:14.8348950" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Example Office 9.9 is there, nothing to do]LOG]!><time="17:20:14.8972330" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Checking whether Shop Labels is there]LOG]!><time="17:20:21.1950440" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Shop Labels 6.6 is there, nothing to do]LOG]!><time="17:20:21.6773590" date="3-4-2026" component="AppEnforce" context="" type="1" thread="7" file="">
+<![LOG[Script 81e4b047-0c7e-45d3-ab12-33a924560a65 failed: Access is denied.
+   at Shop.Manage.Script.Run()
+   at Shop.Manage.Agent.Loop()]LOG]!><time="17:20:36.2973670" date="3-4-2026" component="Scripts" context="" type="3" thread="4" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:20:40.9217070" date="3-4-2026" component="PolicySync" context="" type="3" thread="4" file="">
+<![LOG[Next try in 5 minutes]LOG]!><time="17:20:41.2556880" date="3-4-2026" component="PolicySync" context="" type="1" thread="7" file="">
+<![LOG[Example Office ended with code 1603, not installed]LOG]!><time="17:20:43.8613180" date="3-4-2026" component="AppEnforce" context="" type="3" thread="4" file="">
+<![LOG[Example Office is tried again in 4 hours]LOG]!><time="17:20:44.6904710" date="3-4-2026" component="AppEnforce" context="" type="2" thread="18" file="">
+<![LOG[Checking whether Example Office is there]LOG]!><time="17:21:17.7499390" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Office 4.4 is there, nothing to do]LOG]!><time="17:21:18.5668460" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Downloading Shop Labels, 218MB]LOG]!><time="17:21:21.3582080" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Shop Labels: 83% done]LOG]!><time="17:21:21.4587140" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Shop Labels: the hash is right]LOG]!><time="17:21:22.0146320" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Installing Shop Labels as SYSTEM]LOG]!><time="17:21:22.7746020" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Shop Labels ended with code 0, installed]LOG]!><time="17:21:23.6044290" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:21:36.5435770" date="3-4-2026" component="PolicySync" context="" type="3" thread="12" file="">
+<![LOG[Next try in 8 minutes]LOG]!><time="17:21:36.7217390" date="3-4-2026" component="PolicySync" context="" type="1" thread="4" file="">
+<![LOG[Example Reader ended with code 1603, not installed]LOG]!><time="17:21:51.0324800" date="3-4-2026" component="AppEnforce" context="" type="3" thread="7" file="">
+<![LOG[Example Reader is tried again in 5 hours]LOG]!><time="17:21:51.7043110" date="3-4-2026" component="AppEnforce" context="" type="2" thread="4" file="">
+<![LOG[Shop Labels ended with code 1603, not installed]LOG]!><time="17:22:02.4953950" date="3-4-2026" component="AppEnforce" context="" type="3" thread="7" file="">
+<![LOG[Shop Labels is tried again in 4 hours]LOG]!><time="17:22:03.1458990" date="3-4-2026" component="AppEnforce" context="" type="2" thread="4" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:22:06.1280690" date="3-4-2026" component="PolicySync" context="" type="1" thread="18" file="">
+<![LOG[Got 3 rules in 139 ms]LOG]!><time="17:22:06.6718270" date="3-4-2026" component="PolicySync" context="" type="1" thread="18" file="">
+<![LOG[No answer from manage.example.com: status = 503]LOG]!><time="17:22:08.5615560" date="3-4-2026" component="PolicySync" context="" type="3" thread="12" file="">
+<![LOG[Next try in 3 minutes]LOG]!><time="17:22:08.9374220" date="3-4-2026" component="PolicySync" context="" type="1" thread="4" file="">
+<![LOG[Running script dedd45db-dbfb-4b3e-a6b6-ddb92c3f267f]LOG]!><time="17:22:17.2385310" date="3-4-2026" component="Scripts" context="" type="1" thread="4" file="">
+<![LOG[Script dedd45db-dbfb-4b3e-a6b6-ddb92c3f267f ended with code 0]LOG]!><time="17:22:17.7970500" date="3-4-2026" component="Scripts" context="" type="1" thread="7" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:22:21.4571350" date="3-4-2026" component="PolicySync" context="" type="1" thread="18" file="">
+<![LOG[Got 7 rules in 194 ms]LOG]!><time="17:22:21.5486370" date="3-4-2026" component="PolicySync" context="" type="1" thread="18" file="">
+<![LOG[Checking whether Example VPN is there]LOG]!><time="17:22:32.4941820" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Example VPN 6.6 is there, nothing to do]LOG]!><time="17:22:33.2096200" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Reader ended with code 1603, not installed]LOG]!><time="17:22:45.0445660" date="3-4-2026" component="AppEnforce" context="" type="3" thread="18" file="">
+<![LOG[Example Reader is tried again in 8 hours]LOG]!><time="17:22:45.4829980" date="3-4-2026" component="AppEnforce" context="" type="2" thread="4" file="">
+<![LOG[manage.example.com was slow: 3336 ms]LOG]!><time="17:22:53.1440480" date="3-4-2026" component="PolicySync" context="" type="2" thread="18" file="">
+<![LOG[Asking manage.example.com for new rules]LOG]!><time="17:22:54.8687470" date="3-4-2026" component="PolicySync" context="" type="1" thread="12" file="">
+<![LOG[Got 4 rules in 86 ms]LOG]!><time="17:22:55.3474240" date="3-4-2026" component="PolicySync" context="" type="1" thread="7" file="">
+<![LOG[Checking whether Example Office is there]LOG]!><time="17:23:00.0768810" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example Office 9.9 is there, nothing to do]LOG]!><time="17:23:00.3924840" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Downloading Example Office, 716MB]LOG]!><time="17:23:01.7897450" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Example Office: 88% done]LOG]!><time="17:23:01.8494700" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Example Office: the hash is right]LOG]!><time="17:23:02.6186660" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Installing Example Office as SYSTEM]LOG]!><time="17:23:03.4673600" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Example Office ended with code 0, installed]LOG]!><time="17:23:03.7654340" date="3-4-2026" component="AppEnforce" context="" type="1" thread="4" file="">
+<![LOG[Downloading Example Reader, 622MB]LOG]!><time="17:23:06.2908590" date="3-4-2026" component="AppDownload" context="" type="1" thread="4" file="">
+<![LOG[Example Reader: 45% done]LOG]!><time="17:23:06.8068840" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Example Reader: the hash is right]LOG]!><time="17:23:07.2856310" date="3-4-2026" component="AppDownload" context="" type="1" thread="18" file="">
+<![LOG[Installing Example Reader as SYSTEM]LOG]!><time="17:23:07.6849810" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[Example Reader ended with code 0, installed]LOG]!><time="17:23:08.3002600" date="3-4-2026" component="AppEnforce" context="" type="1" thread="18" file="">
+<![LOG[The battery is at 2%, waiting]LOG]!><time="17:23:27.1263250" date="3-4-2026" component="Agent" context="" type="2" thread="4" file="">
+<![LOG[Example VPN ended with code 1603, not installed]LOG]!><time="17:23:30.0415540" date="3-4-2026" component="AppEnforce" context="" type="3" thread="12" file="">
+<![LOG[Example VPN is tried again in 9 hours]LOG]!><time="17:23:30.6787630" date="3-4-2026" component="AppEnforce" context="" type="2" thread="18" file="">
+<![LOG[Downloading Example VPN, 843MB]LOG]!><time="17:23:55.9786520" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Example VPN: 70% done]LOG]!><time="17:23:56.2843540" date="3-4-2026" component="AppDownload" context="" type="1" thread="7" file="">
+<![LOG[Example VPN: the hash is right]LOG]!><time="17:23:56.8501430" date="3-4-2026" component="AppDownload" context="" type="1" thread="12" file="">
+<![LOG[Installing Example VPN as SYSTEM]LOG]!><time="17:23:57.4475230" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">
+<![LOG[Example VPN ended with code 0, installed]LOG]!><time="17:23:57.7099590" date="3-4-2026" component="AppEnforce" context="" type="1" thread="12" file="">

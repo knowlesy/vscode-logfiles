@@ -1,0 +1,241 @@
+[INFO] Scanning for projects...
+[WARNING] shop-web: the version of the plugin "example-war" is missing
+[INFO] ------------------------------------------------------------
+[INFO] Build order:
+[INFO] shop-model
+[INFO] shop-prices
+[INFO] shop-cart
+[INFO] shop-mail
+[INFO] shop-web
+[INFO]
+[INFO] ---------------< com.example.shop:shop-model >---------------
+[INFO] Building shop-model 1.4.3 [1/5]
+[INFO] --- resources:resources ---
+[INFO] Copying 6 files
+[INFO] --- compiler:compile ---
+[INFO] Compiling 37 source files to target/classes
+[INFO] Running com.example.shop.model.Part325Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time: 36.5 s
+[WARNING] src/main/java/com/example/shop/model/Part260.java:[125,7] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/model/Part261.java
+[INFO] Running com.example.shop.model.Part148Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time: 34.3 s
+[INFO] Downloaded https://repo.example.com/maven/part-6.43.jar (57 kB)
+[WARNING] src/main/java/com/example/shop/model/Part448.java:[179,3] unchecked cast
+[ERROR] com.example.shop.model.Part92Test.total: expected 6 but was 92
+java.lang.AssertionError: expected 6 but was 92
+	at com.example.shop.model.Part92Test.total(Part92Test.java:220)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time: 38.2 s
+[INFO] Running com.example.shop.model.Part184Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time: 42.3 s
+[WARNING] src/main/java/com/example/shop/model/Part446.java:[382,3] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/model/Part230.java
+[ERROR] com.example.shop.model.Part357Test.total: expected 4 but was 357
+java.lang.AssertionError: expected 4 but was 357
+	at com.example.shop.model.Part357Test.total(Part357Test.java:304)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time: 16.9 s
+[INFO] Running com.example.shop.model.Part479Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 0.4 s
+[DEBUG] Reading src/main/java/com/example/shop/model/Part143.java
+[INFO] Downloaded https://repo.example.com/maven/part-2.222.jar (743 kB)
+[INFO] Running com.example.shop.model.Part70Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time: 30.3 s
+[DEBUG] Reading src/main/java/com/example/shop/model/Part309.java
+[INFO] Downloaded https://repo.example.com/maven/part-5.34.jar (121 kB)
+[WARNING] src/main/java/com/example/shop/model/Part480.java:[57,8] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/model/Part235.java
+[INFO] --- jar:jar ---
+[INFO] Building jar: target/shop-model-1.4.3.jar
+[INFO]
+[INFO] ---------------< com.example.shop:shop-prices >---------------
+[INFO] Building shop-prices 1.4.3 [2/5]
+[INFO] --- resources:resources ---
+[INFO] Copying 3 files
+[INFO] --- compiler:compile ---
+[INFO] Compiling 224 source files to target/classes
+[ERROR] com.example.shop.prices.Part449Test.total: expected 5 but was 449
+java.lang.AssertionError: expected 5 but was 449
+	at com.example.shop.prices.Part449Test.total(Part449Test.java:79)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 14.2 s
+[DEBUG] Reading src/main/java/com/example/shop/prices/Part136.java
+[WARNING] src/main/java/com/example/shop/prices/Part112.java:[171,2] unchecked cast
+[INFO] Running com.example.shop.prices.Part404Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time: 32.1 s
+[DEBUG] Reading src/main/java/com/example/shop/prices/Part106.java
+[INFO] Downloaded https://repo.example.com/maven/part-2.202.jar (343 kB)
+[WARNING] src/main/java/com/example/shop/prices/Part149.java:[129,8] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/prices/Part317.java
+[INFO] Downloaded https://repo.example.com/maven/part-6.263.jar (456 kB)
+[WARNING] src/main/java/com/example/shop/prices/Part103.java:[86,2] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/prices/Part278.java
+[INFO] Running com.example.shop.prices.Part265Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time: 17.9 s
+[INFO] Downloaded https://repo.example.com/maven/part-9.334.jar (447 kB)
+[WARNING] src/main/java/com/example/shop/prices/Part198.java:[140,5] unchecked cast
+[INFO] Running com.example.shop.prices.Part52Test
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time: 36.4 s
+[DEBUG] Reading src/main/java/com/example/shop/prices/Part18.java
+[WARNING] src/main/java/com/example/shop/prices/Part15.java:[181,8] unchecked cast
+[INFO] Running com.example.shop.prices.Part365Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time: 28.3 s
+[ERROR] com.example.shop.prices.Part123Test.total: expected 5 but was 123
+java.lang.AssertionError: expected 5 but was 123
+	at com.example.shop.prices.Part123Test.total(Part123Test.java:298)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 18.3 s
+[DEBUG] Reading src/main/java/com/example/shop/prices/Part401.java
+[WARNING] src/main/java/com/example/shop/prices/Part218.java:[286,6] unchecked cast
+[ERROR] com.example.shop.prices.Part452Test.total: expected 9 but was 452
+java.lang.AssertionError: expected 9 but was 452
+	at com.example.shop.prices.Part452Test.total(Part452Test.java:158)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time: 35.8 s
+[INFO] --- jar:jar ---
+[INFO] Building jar: target/shop-prices-1.4.3.jar
+[INFO]
+[INFO] ---------------< com.example.shop:shop-cart >---------------
+[INFO] Building shop-cart 1.4.3 [3/5]
+[INFO] --- resources:resources ---
+[INFO] Copying 4 files
+[INFO] --- compiler:compile ---
+[INFO] Compiling 232 source files to target/classes
+[INFO] Running com.example.shop.cart.Part140Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time: 34.9 s
+[DEBUG] Reading src/main/java/com/example/shop/cart/Part23.java
+[ERROR] com.example.shop.cart.Part418Test.total: expected 7 but was 418
+java.lang.AssertionError: expected 7 but was 418
+	at com.example.shop.cart.Part418Test.total(Part418Test.java:118)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time: 13.7 s
+[WARNING] src/main/java/com/example/shop/cart/Part119.java:[170,2] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/cart/Part83.java
+[INFO] Running com.example.shop.cart.Part34Test
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time: 33.3 s
+[ERROR] com.example.shop.cart.Part132Test.total: expected 7 but was 132
+java.lang.AssertionError: expected 7 but was 132
+	at com.example.shop.cart.Part132Test.total(Part132Test.java:30)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time: 8.9 s
+[DEBUG] Reading src/main/java/com/example/shop/cart/Part328.java
+[WARNING] src/main/java/com/example/shop/cart/Part66.java:[279,4] unchecked cast
+[INFO] Running com.example.shop.cart.Part330Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time: 37.5 s
+[DEBUG] Reading src/main/java/com/example/shop/cart/Part114.java
+[WARNING] src/main/java/com/example/shop/cart/Part128.java:[117,4] unchecked cast
+[INFO] Running com.example.shop.cart.Part196Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time: 19.7 s
+[ERROR] com.example.shop.cart.Part43Test.total: expected 8 but was 43
+java.lang.AssertionError: expected 8 but was 43
+	at com.example.shop.cart.Part43Test.total(Part43Test.java:213)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time: 42.8 s
+[DEBUG] Reading src/main/java/com/example/shop/cart/Part323.java
+[INFO] Running com.example.shop.cart.Part143Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 11.1 s
+[INFO] Downloaded https://repo.example.com/maven/part-7.300.jar (235 kB)
+[INFO] --- jar:jar ---
+[INFO] Building jar: target/shop-cart-1.4.3.jar
+[INFO]
+[INFO] ---------------< com.example.shop:shop-mail >---------------
+[INFO] Building shop-mail 1.4.3 [4/5]
+[INFO] --- resources:resources ---
+[INFO] Copying 8 files
+[INFO] --- compiler:compile ---
+[INFO] Compiling 112 source files to target/classes
+[INFO] Running com.example.shop.mail.Part135Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 29.5 s
+[ERROR] com.example.shop.mail.Part199Test.total: expected 4 but was 199
+java.lang.AssertionError: expected 4 but was 199
+	at com.example.shop.mail.Part199Test.total(Part199Test.java:215)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time: 13.4 s
+[DEBUG] Reading src/main/java/com/example/shop/mail/Part441.java
+[WARNING] src/main/java/com/example/shop/mail/Part288.java:[395,8] unchecked cast
+[INFO] Running com.example.shop.mail.Part352Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 24.7 s
+[ERROR] com.example.shop.mail.Part186Test.total: expected 4 but was 186
+java.lang.AssertionError: expected 4 but was 186
+	at com.example.shop.mail.Part186Test.total(Part186Test.java:404)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time: 38.8 s
+[WARNING] src/main/java/com/example/shop/mail/Part92.java:[391,3] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/mail/Part322.java
+[INFO] Downloaded https://repo.example.com/maven/part-8.416.jar (208 kB)
+[WARNING] src/main/java/com/example/shop/mail/Part232.java:[166,7] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/mail/Part299.java
+[INFO] Running com.example.shop.mail.Part346Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time: 5.4 s
+[WARNING] src/main/java/com/example/shop/mail/Part110.java:[159,3] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/mail/Part313.java
+[INFO] Running com.example.shop.mail.Part254Test
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time: 33.4 s
+[WARNING] src/main/java/com/example/shop/mail/Part317.java:[103,3] unchecked cast
+[INFO] Downloaded https://repo.example.com/maven/part-9.329.jar (87 kB)
+[DEBUG] Reading src/main/java/com/example/shop/mail/Part453.java
+[WARNING] src/main/java/com/example/shop/mail/Part339.java:[104,8] unchecked cast
+[ERROR] com.example.shop.mail.Part352Test.total: expected 7 but was 352
+java.lang.AssertionError: expected 7 but was 352
+	at com.example.shop.mail.Part352Test.total(Part352Test.java:376)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time: 10.6 s
+[INFO] --- jar:jar ---
+[INFO] Building jar: target/shop-mail-1.4.3.jar
+[INFO]
+[INFO] ---------------< com.example.shop:shop-web >---------------
+[INFO] Building shop-web 1.4.3 [5/5]
+[INFO] --- resources:resources ---
+[INFO] Copying 8 files
+[INFO] --- compiler:compile ---
+[INFO] Compiling 336 source files to target/classes
+[DEBUG] Reading src/main/java/com/example/shop/web/Part302.java
+[ERROR] com.example.shop.web.Part263Test.total: expected 4 but was 263
+java.lang.AssertionError: expected 4 but was 263
+	at com.example.shop.web.Part263Test.total(Part263Test.java:116)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time: 4.3 s
+[INFO] Running com.example.shop.web.Part106Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time: 21.4 s
+[DEBUG] Reading src/main/java/com/example/shop/web/Part303.java
+[INFO] Downloaded https://repo.example.com/maven/part-9.459.jar (150 kB)
+[ERROR] com.example.shop.web.Part196Test.total: expected 5 but was 196
+java.lang.AssertionError: expected 5 but was 196
+	at com.example.shop.web.Part196Test.total(Part196Test.java:250)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 30.6 s
+[WARNING] src/main/java/com/example/shop/web/Part238.java:[390,7] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/web/Part56.java
+[INFO] Downloaded https://repo.example.com/maven/part-4.108.jar (355 kB)
+[WARNING] src/main/java/com/example/shop/web/Part112.java:[162,2] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/web/Part410.java
+[INFO] Running com.example.shop.web.Part238Test
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time: 33.5 s
+[ERROR] com.example.shop.web.Part426Test.total: expected 6 but was 426
+java.lang.AssertionError: expected 6 but was 426
+	at com.example.shop.web.Part426Test.total(Part426Test.java:295)
+[INFO] Running it again, try 2 of 2
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time: 9.1 s
+[DEBUG] Reading src/main/java/com/example/shop/web/Part226.java
+[WARNING] src/main/java/com/example/shop/web/Part99.java:[387,9] unchecked cast
+[INFO] Running com.example.shop.web.Part312Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time: 29.2 s
+[DEBUG] Reading src/main/java/com/example/shop/web/Part461.java
+[INFO] Downloaded https://repo.example.com/maven/part-8.159.jar (720 kB)
+[WARNING] src/main/java/com/example/shop/web/Part475.java:[142,9] unchecked cast
+[DEBUG] Reading src/main/java/com/example/shop/web/Part183.java
+[INFO] Running com.example.shop.web.Part451Test
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time: 12.6 s
+[INFO] --- jar:jar ---
+[INFO] Building jar: target/shop-web-1.4.3.jar
+[INFO] ------------------------------------------------------------
+[INFO] shop-model .................... SUCCESS [ 3.004 s]
+[INFO] shop-prices ................... SUCCESS [ 5.104 s]
+[INFO] shop-cart ..................... SUCCESS [ 7.204 s]
+[INFO] shop-mail ..................... SUCCESS [ 9.304 s]
+[INFO] shop-web ...................... FAILURE [ 12.250 s]
+[INFO] BUILD FAILURE
+[INFO] Total time: 34.114 s
+[ERROR] shop-web: 1 test failed twice, see target/reports
+[ERROR] Run again with -X for more

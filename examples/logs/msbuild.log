@@ -1,0 +1,225 @@
+Build started 04/03/2026 17:06:07.
+     1>Project "C:\src\Shop.sln" on node 1 (Restore;Build target(s)).
+     1>ValidateSolutionConfiguration:
+         Building solution configuration "Release|Any CPU".
+     1>Project "C:\src\Shop.sln" (1) is building "C:\src\Shop.Model\Shop.Model.csproj" (2) on node 3 (default targets).
+     2>PrepareForBuild:
+         Creating directory "obj\Release\net10.0\".
+     2>CoreCompile:
+         csc.exe /noconfig /nowarn:1701 /out:obj\Release\net10.0\Shop.Model.dll /target:library
+     2>ResolveAssemblyReferences:
+         Primary reference "Example.Tools7, Version=7.0.0.0".
+         Resolved file path is "C:\packages\example.tools7\7.0.0\Example.Tools7.dll".
+     2>C:\src\Shop.Model\Part222.cs(105,7): warning CS0168: The variable 'left7' is declared but never used [C:\src\Shop.Model\Shop.Model.csproj]
+     2>C:\src\Shop.Model\Part209.cs(236,2): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Model\Shop.Model.csproj]
+     2>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Model\img\LAMP-01.png" to "C:\src\Shop.Model\bin\Release\LAMP-01.png".
+     2>ResolveAssemblyReferences:
+         Primary reference "Example.Tools7, Version=7.0.0.0".
+         Resolved file path is "C:\packages\example.tools7\7.0.0\Example.Tools7.dll".
+     2>C:\src\Shop.Model\Part102.cs(155,3): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Model\Shop.Model.csproj]
+         Skipping target "Part8" because all output files are up-to-date.
+     2>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Model\img\MUG-44.png" to "C:\src\Shop.Model\bin\Release\MUG-44.png".
+     2>C:\src\Shop.Model\Part401.cs(104,3): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Model\Shop.Model.csproj]
+     2>C:\src\Shop.Model\Part113.cs(296,8): warning CS0168: The variable 'left8' is declared but never used [C:\src\Shop.Model\Shop.Model.csproj]
+     2>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Model\img\CHAIR-11.png" to "C:\src\Shop.Model\bin\Release\CHAIR-11.png".
+         Skipping target "Part4" because all output files are up-to-date.
+     2>C:\src\Shop.Model\Part355.cs(397,8): warning CS0168: The variable 'left8' is declared but never used [C:\src\Shop.Model\Shop.Model.csproj]
+     2>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Model\img\DESK-07.png" to "C:\src\Shop.Model\bin\Release\DESK-07.png".
+     2>C:\src\Shop.Model\Part90.cs(66,8): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Model\Shop.Model.csproj]
+     2>C:\src\Shop.Model\Part106.cs(292,4): warning CS0168: The variable 'left4' is declared but never used [C:\src\Shop.Model\Shop.Model.csproj]
+         Skipping target "Part5" because all output files are up-to-date.
+     2>C:\src\Shop.Model\Part110.cs(82,3): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Model\Shop.Model.csproj]
+     2>ResolveAssemblyReferences:
+         Primary reference "Example.Tools5, Version=5.0.0.0".
+         Resolved file path is "C:\packages\example.tools5\5.0.0\Example.Tools5.dll".
+         Shop.Model -> C:\src\Shop.Model\bin\Release\net10.0\Shop.Model.dll
+     2>Done Building Project "C:\src\Shop.Model\Shop.Model.csproj" (default targets).
+     1>Project "C:\src\Shop.sln" (1) is building "C:\src\Shop.Prices\Shop.Prices.csproj" (3) on node 4 (default targets).
+     3>PrepareForBuild:
+         Creating directory "obj\Release\net10.0\".
+     3>CoreCompile:
+         csc.exe /noconfig /nowarn:1701 /out:obj\Release\net10.0\Shop.Prices.dll /target:library
+     3>C:\src\Shop.Prices\Part15.cs(98,8): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Prices\Shop.Prices.csproj]
+     3>C:\src\Shop.Prices\Part370.cs(36,7): warning CS0168: The variable 'left7' is declared but never used [C:\src\Shop.Prices\Shop.Prices.csproj]
+         Skipping target "Part6" because all output files are up-to-date.
+     3>C:\src\Shop.Prices\Part295.cs(255,2): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Prices\Shop.Prices.csproj]
+     3>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Prices\img\LAMP-02.png" to "C:\src\Shop.Prices\bin\Release\LAMP-02.png".
+     3>ResolveAssemblyReferences:
+         Primary reference "Example.Tools3, Version=3.0.0.0".
+         Resolved file path is "C:\packages\example.tools3\3.0.0\Example.Tools3.dll".
+     3>C:\src\Shop.Prices\Part441.cs(277,4): warning CS0168: The variable 'left4' is declared but never used [C:\src\Shop.Prices\Shop.Prices.csproj]
+         Skipping target "Part5" because all output files are up-to-date.
+     3>C:\src\Shop.Prices\Part194.cs(83,2): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Prices\Shop.Prices.csproj]
+     3>C:\src\Shop.Prices\Part409.cs(109,6): warning CS0168: The variable 'left6' is declared but never used [C:\src\Shop.Prices\Shop.Prices.csproj]
+         Skipping target "Part6" because all output files are up-to-date.
+     3>ResolveAssemblyReferences:
+         Primary reference "Example.Tools2, Version=2.0.0.0".
+         Resolved file path is "C:\packages\example.tools2\2.0.0\Example.Tools2.dll".
+     3>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Prices\img\CHAIR-11.png" to "C:\src\Shop.Prices\bin\Release\CHAIR-11.png".
+     3>C:\src\Shop.Prices\Part252.cs(228,4): warning CS0168: The variable 'left4' is declared but never used [C:\src\Shop.Prices\Shop.Prices.csproj]
+     3>C:\src\Shop.Prices\Part221.cs(285,8): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Prices\Shop.Prices.csproj]
+     3>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Prices\img\RUG-20.png" to "C:\src\Shop.Prices\bin\Release\RUG-20.png".
+         Skipping target "Part8" because all output files are up-to-date.
+     3>ResolveAssemblyReferences:
+         Primary reference "Example.Tools3, Version=3.0.0.0".
+         Resolved file path is "C:\packages\example.tools3\3.0.0\Example.Tools3.dll".
+         Shop.Prices -> C:\src\Shop.Prices\bin\Release\net10.0\Shop.Prices.dll
+     3>Done Building Project "C:\src\Shop.Prices\Shop.Prices.csproj" (default targets).
+     1>Project "C:\src\Shop.sln" (1) is building "C:\src\Shop.Cart\Shop.Cart.csproj" (4) on node 1 (default targets).
+     4>PrepareForBuild:
+         Creating directory "obj\Release\net10.0\".
+     4>CoreCompile:
+         csc.exe /noconfig /nowarn:1701 /out:obj\Release\net10.0\Shop.Cart.dll /target:library
+     4>C:\src\Shop.Cart\Part342.cs(229,6): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Cart\Shop.Cart.csproj]
+     4>C:\src\Shop.Cart\Part399.cs(391,6): warning CS0168: The variable 'left6' is declared but never used [C:\src\Shop.Cart\Shop.Cart.csproj]
+     4>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Cart\img\MUG-44.png" to "C:\src\Shop.Cart\bin\Release\MUG-44.png".
+         Skipping target "Part8" because all output files are up-to-date.
+     4>C:\src\Shop.Cart\Part466.cs(181,8): warning CS0168: The variable 'left8' is declared but never used [C:\src\Shop.Cart\Shop.Cart.csproj]
+     4>C:\src\Shop.Cart\Part164.cs(77,9): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Cart\Shop.Cart.csproj]
+     4>ResolveAssemblyReferences:
+         Primary reference "Example.Tools3, Version=3.0.0.0".
+         Resolved file path is "C:\packages\example.tools3\3.0.0\Example.Tools3.dll".
+     4>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Cart\img\CHAIR-11.png" to "C:\src\Shop.Cart\bin\Release\CHAIR-11.png".
+         Skipping target "Part3" because all output files are up-to-date.
+     4>C:\src\Shop.Cart\Part213.cs(392,4): warning CS0168: The variable 'left4' is declared but never used [C:\src\Shop.Cart\Shop.Cart.csproj]
+     4>ResolveAssemblyReferences:
+         Primary reference "Example.Tools3, Version=3.0.0.0".
+         Resolved file path is "C:\packages\example.tools3\3.0.0\Example.Tools3.dll".
+     4>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Cart\img\LAMP-01.png" to "C:\src\Shop.Cart\bin\Release\LAMP-01.png".
+     4>C:\src\Shop.Cart\Part288.cs(377,2): warning CS0168: The variable 'left2' is declared but never used [C:\src\Shop.Cart\Shop.Cart.csproj]
+     4>C:\src\Shop.Cart\Part281.cs(161,6): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Cart\Shop.Cart.csproj]
+     4>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Cart\img\CHAIR-11.png" to "C:\src\Shop.Cart\bin\Release\CHAIR-11.png".
+     4>ResolveAssemblyReferences:
+         Primary reference "Example.Tools2, Version=2.0.0.0".
+         Resolved file path is "C:\packages\example.tools2\2.0.0\Example.Tools2.dll".
+     4>C:\src\Shop.Cart\Part278.cs(72,9): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Cart\Shop.Cart.csproj]
+         Shop.Cart -> C:\src\Shop.Cart\bin\Release\net10.0\Shop.Cart.dll
+     4>Done Building Project "C:\src\Shop.Cart\Shop.Cart.csproj" (default targets).
+     1>Project "C:\src\Shop.sln" (1) is building "C:\src\Shop.Mail\Shop.Mail.csproj" (5) on node 2 (default targets).
+     5>PrepareForBuild:
+         Creating directory "obj\Release\net10.0\".
+     5>CoreCompile:
+         csc.exe /noconfig /nowarn:1701 /out:obj\Release\net10.0\Shop.Mail.dll /target:library
+     5>C:\src\Shop.Mail\Part33.cs(213,9): warning CS0168: The variable 'left9' is declared but never used [C:\src\Shop.Mail\Shop.Mail.csproj]
+         Skipping target "Part9" because all output files are up-to-date.
+     5>ResolveAssemblyReferences:
+         Primary reference "Example.Tools9, Version=9.0.0.0".
+         Resolved file path is "C:\packages\example.tools9\9.0.0\Example.Tools9.dll".
+     5>C:\src\Shop.Mail\Part69.cs(339,2): warning CS0168: The variable 'left2' is declared but never used [C:\src\Shop.Mail\Shop.Mail.csproj]
+         Skipping target "Part3" because all output files are up-to-date.
+     5>ResolveAssemblyReferences:
+         Primary reference "Example.Tools5, Version=5.0.0.0".
+         Resolved file path is "C:\packages\example.tools5\5.0.0\Example.Tools5.dll".
+     5>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Mail\img\RUG-20.png" to "C:\src\Shop.Mail\bin\Release\RUG-20.png".
+         Skipping target "Part7" because all output files are up-to-date.
+     5>C:\src\Shop.Mail\Part376.cs(141,2): warning CS0168: The variable 'left2' is declared but never used [C:\src\Shop.Mail\Shop.Mail.csproj]
+     5>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Mail\img\MUG-44.png" to "C:\src\Shop.Mail\bin\Release\MUG-44.png".
+     5>C:\src\Shop.Mail\Part135.cs(230,5): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Mail\Shop.Mail.csproj]
+     5>C:\src\Shop.Mail\Part124.cs(68,9): warning CS0168: The variable 'left9' is declared but never used [C:\src\Shop.Mail\Shop.Mail.csproj]
+     5>ResolveAssemblyReferences:
+         Primary reference "Example.Tools6, Version=6.0.0.0".
+         Resolved file path is "C:\packages\example.tools6\6.0.0\Example.Tools6.dll".
+     5>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Mail\img\DESK-07.png" to "C:\src\Shop.Mail\bin\Release\DESK-07.png".
+     5>C:\src\Shop.Mail\Part266.cs(233,5): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Mail\Shop.Mail.csproj]
+     5>ResolveAssemblyReferences:
+         Primary reference "Example.Tools6, Version=6.0.0.0".
+         Resolved file path is "C:\packages\example.tools6\6.0.0\Example.Tools6.dll".
+         Shop.Mail -> C:\src\Shop.Mail\bin\Release\net10.0\Shop.Mail.dll
+     5>Done Building Project "C:\src\Shop.Mail\Shop.Mail.csproj" (default targets).
+     1>Project "C:\src\Shop.sln" (1) is building "C:\src\Shop.Web\Shop.Web.csproj" (6) on node 3 (default targets).
+     6>PrepareForBuild:
+         Creating directory "obj\Release\net10.0\".
+     6>CoreCompile:
+         csc.exe /noconfig /nowarn:1701 /out:obj\Release\net10.0\Shop.Web.dll /target:library
+     6>C:\src\Shop.Web\Checkout.cs(290,5): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Part221.cs(368,5): warning CS0168: The variable 'left5' is declared but never used [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Part117.cs(77,8): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Checkout.cs(294,8): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Part76.cs(179,7): warning CS0168: The variable 'left7' is declared but never used [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Part35.cs(300,9): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Checkout.cs(26,5): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+     6>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Web\img\CHAIR-11.png" to "C:\src\Shop.Web\bin\Release\CHAIR-11.png".
+     6>C:\src\Shop.Web\Part338.cs(205,6): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Part259.cs(365,3): warning CS0168: The variable 'left3' is declared but never used [C:\src\Shop.Web\Shop.Web.csproj]
+         Skipping target "Part8" because all output files are up-to-date.
+     6>C:\src\Shop.Web\Part230.cs(183,7): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Web\Shop.Web.csproj]
+     6>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Web\img\CHAIR-11.png" to "C:\src\Shop.Web\bin\Release\CHAIR-11.png".
+     6>C:\src\Shop.Web\Checkout.cs(325,8): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+         Skipping target "Part3" because all output files are up-to-date.
+     6>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Web\img\CLOCK-09.png" to "C:\src\Shop.Web\bin\Release\CLOCK-09.png".
+     6>ResolveAssemblyReferences:
+         Primary reference "Example.Tools2, Version=2.0.0.0".
+         Resolved file path is "C:\packages\example.tools2\2.0.0\Example.Tools2.dll".
+         Skipping target "Part3" because all output files are up-to-date.
+     6>C:\src\Shop.Web\Part234.cs(228,2): warning CS0168: The variable 'left2' is declared but never used [C:\src\Shop.Web\Shop.Web.csproj]
+     6>C:\src\Shop.Web\Checkout.cs(315,2): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+         Skipping target "Part7" because all output files are up-to-date.
+     6>ResolveAssemblyReferences:
+         Primary reference "Example.Tools2, Version=2.0.0.0".
+         Resolved file path is "C:\packages\example.tools2\2.0.0\Example.Tools2.dll".
+     6>Done Building Project "C:\src\Shop.Web\Shop.Web.csproj" (default targets) -- FAILED.
+     1>Project "C:\src\Shop.sln" (1) is building "C:\src\Shop.Tests\Shop.Tests.csproj" (7) on node 4 (default targets).
+     7>PrepareForBuild:
+         Creating directory "obj\Release\net10.0\".
+     7>CoreCompile:
+         csc.exe /noconfig /nowarn:1701 /out:obj\Release\net10.0\Shop.Tests.dll /target:library
+     7>C:\src\Shop.Tests\Part152.cs(322,7): warning CS0168: The variable 'left7' is declared but never used [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>C:\src\Shop.Tests\Part74.cs(241,5): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>ResolveAssemblyReferences:
+         Primary reference "Example.Tools2, Version=2.0.0.0".
+         Resolved file path is "C:\packages\example.tools2\2.0.0\Example.Tools2.dll".
+     7>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Tests\img\CHAIR-12.png" to "C:\src\Shop.Tests\bin\Release\CHAIR-12.png".
+     7>C:\src\Shop.Tests\Part386.cs(123,8): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Tests\Shop.Tests.csproj]
+         Skipping target "Part4" because all output files are up-to-date.
+     7>C:\src\Shop.Tests\Part83.cs(186,7): warning CS0168: The variable 'left7' is declared but never used [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>ResolveAssemblyReferences:
+         Primary reference "Example.Tools6, Version=6.0.0.0".
+         Resolved file path is "C:\packages\example.tools6\6.0.0\Example.Tools6.dll".
+     7>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Tests\img\SHELF-03.png" to "C:\src\Shop.Tests\bin\Release\SHELF-03.png".
+     7>C:\src\Shop.Tests\Part464.cs(308,9): warning CS0168: The variable 'left9' is declared but never used [C:\src\Shop.Tests\Shop.Tests.csproj]
+         Skipping target "Part6" because all output files are up-to-date.
+     7>C:\src\Shop.Tests\Part160.cs(30,3): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>C:\src\Shop.Tests\Part12.cs(42,2): warning CS0168: The variable 'left2' is declared but never used [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Tests\img\CLOCK-09.png" to "C:\src\Shop.Tests\bin\Release\CLOCK-09.png".
+     7>C:\src\Shop.Tests\Part371.cs(302,6): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>C:\src\Shop.Tests\Part137.cs(413,3): warning CS0168: The variable 'left3' is declared but never used [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>CopyFilesToOutputDirectory:
+         Copying file from "C:\src\Shop.Tests\img\CHAIR-12.png" to "C:\src\Shop.Tests\bin\Release\CHAIR-12.png".
+     7>C:\src\Shop.Tests\Part267.cs(349,3): warning CS0618: 'Price.Old()' is old: use Price.Now() [C:\src\Shop.Tests\Shop.Tests.csproj]
+     7>Done Building Project "C:\src\Shop.Tests\Shop.Tests.csproj" (default targets) -- FAILED.
+     1>Done Building Project "C:\src\Shop.sln" (Restore;Build target(s)) -- FAILED.
+
+Build FAILED.
+
+       "C:\src\Shop.sln" (Restore;Build target) (1) ->
+       (CoreCompile target) -> 
+         C:\src\Shop.Web\Checkout.cs(290,5): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+         C:\src\Shop.Web\Checkout.cs(294,8): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+         C:\src\Shop.Web\Checkout.cs(26,5): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+         C:\src\Shop.Web\Checkout.cs(325,8): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+         C:\src\Shop.Web\Checkout.cs(315,2): error CS1002: ; expected [C:\src\Shop.Web\Shop.Web.csproj]
+
+    49 Warning(s)
+    5 Error(s)
+
+Time Elapsed 00:00:41.27

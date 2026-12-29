@@ -12,29 +12,24 @@ export class StatusBar implements vscode.Disposable {
   private readonly span = item('span', 'Log Time Span', 2);
   private readonly dates = item('dates', 'Log Dates', 3, 'simpleLogViewer.chooseDateFormat');
   private readonly type = item('type', 'Log Type', 4, 'simpleLogViewer.chooseLogType');
-  /** Stands in for all the others. */
-  private readonly button = item('options', 'Log Options', 5, 'simpleLogViewer.showOptions');
   private readonly listener: vscode.Disposable;
 
-  constructor(states: LogStates, private readonly oneButton: () => boolean) {
-    this.button.text = '$(list-selection) Click to open pane';
-    this.button.tooltip = 'Open the log options in the Explorer.';
+  constructor(states: LogStates, private readonly wanted: () => boolean) {
     this.listener = states.onDidChange(state => this.show(state));
   }
 
-  dispose(): void { [this.listener, this.secrets, this.tail, this.span, this.dates, this.type, this.button].forEach(d => d.dispose()); }
+  dispose(): void { [this.listener, this.secrets, this.tail, this.span, this.dates, this.type].forEach(d => d.dispose()); }
 
   private show({ secrets, tail, span, dates, type }: LogState): void {
-    const one = this.oneButton();
+    const all = this.wanted();
     const { on, tooBig } = secrets;
-    // While hiding is on, this always shows, so that nobody has to guess.
-    put(this.secrets, on || (secrets.offered && !(one && type)), `$(${tooBig ? 'warning' : on ? 'eye-closed' : 'eye'}) ${secrets.text}`, secrets.tooltip);
+    // The warning always shows. While hiding is on, so does the button, unless the user wants no items here.
+    put(this.secrets, tooBig || (all && (on || secrets.offered)), `$(${tooBig ? 'warning' : on ? 'eye-closed' : 'eye'}) ${secrets.text}`, secrets.tooltip);
     this.secrets.backgroundColor = on ? new vscode.ThemeColor(tooBig ? 'statusBarItem.errorBackground' : 'statusBarItem.warningBackground') : undefined;
-    put(this.tail, tail && !one, `$(${!tail?.on || tail.running ? 'arrow-down' : 'debug-pause'}) Tail ${tail?.text}`, tail?.tooltip);
-    put(this.span, span && !one, `$(watch) ${span?.text}`, span?.tooltip);
-    put(this.dates, dates && !one, `$(calendar) ${dates?.text}`, dates?.tooltip);
-    put(this.type, type && !one, `$(output) Log: ${type?.text}`, type?.tooltip);
-    if (type && one) { this.button.show(); } else { this.button.hide(); }
+    put(this.tail, all && tail, `$(${!tail?.on || tail.running ? 'arrow-down' : 'debug-pause'}) Tail ${tail?.text}`, tail?.tooltip);
+    put(this.span, all && span, `$(watch) ${span?.text}`, span?.tooltip);
+    put(this.dates, all && dates, `$(calendar) ${dates?.text}`, dates?.tooltip);
+    put(this.type, all && type, `$(output) Log: ${type?.text}`, type?.tooltip);
   }
 }
 

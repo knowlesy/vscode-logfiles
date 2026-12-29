@@ -1,0 +1,324 @@
+=== Verbose logging started: 04/03/2026  17:06:07  Build type: SHIP UNICODE 5.00.10011.00  Calling process: C:\Windows\System32\msiexec.exe ===
+MSI (c) (7C:D8) [17:06:07:255]: Resetting cached policy values
+MSI (c) (7C:54) [17:06:07:259]: Package to be installed: C:\Setup\shop-till.msi
+MSI (c) (7C:54) [17:06:07:318]: Machine policy value 'DisableMsi' is 0
+MSI (s) (2A:54) [17:06:07:358]: Running installation inside multi-package transaction C:\Setup\shop-till.msi
+MSI (s) (2A:10) [17:06:07:362]: Grabbed execution mutex.
+MSI (s) (2A:10) [17:06:08:239]: Doing action: CostInitialize
+Action start 17:06:08: CostInitialize.
+MSI (s) (2A:D8) [17:06:08:395]: Component: Part259; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:08:520]: PROPERTY CHANGE: Adding Shop300 property. Its value is '4'.
+MSI (s) (2A:D8) [17:06:08:722]: Skipping action: SetPart229 (condition is false)
+MSI (s) (2A:10) [17:06:08:829]: Note: 1: 2205 2:  3: Part5
+MSI (s) (2A:54) [17:06:08:859]: PROPERTY CHANGE: Adding Shop17 property. Its value is '9'.
+MSI (s) (2A:D8) [17:06:08:929]: Component: Part34; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:08:981]: Skipping action: SetPart341 (condition is false)
+MSI (s) (2A:10) [17:06:08:984]: Note: 1: 2205 2:  3: Part4
+MSI (s) (2A:10) [17:06:09:123]: PROPERTY CHANGE: Adding Shop371 property. Its value is '4'.
+MSI (s) (2A:D8) [17:06:09:143]: Component: Part29; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:09:181]: Note: 1: 2205 2:  3: Part4
+MSI (s) (2A:10) [17:06:09:423]: PROPERTY CHANGE: Adding Shop305 property. Its value is '4'.
+MSI (s) (2A:54) [17:06:09:516]: Skipping action: SetPart51 (condition is false)
+MSI (s) (2A:D8) [17:06:09:744]: Component: Part225; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:09:809]: Note: 1: 2205 2:  3: Part8
+MSI (s) (2A:10) [17:06:09:816]: Skipping action: SetPart84 (condition is false)
+MSI (s) (2A:D8) [17:06:09:920]: PROPERTY CHANGE: Adding Shop393 property. Its value is '6'.
+MSI (s) (2A:54) [17:06:09:972]: Component: Part256; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:10:000]: Note: 1: 2205 2:  3: Part2
+MSI (s) (2A:10) [17:06:10:088]: Skipping action: SetPart233 (condition is false)
+MSI (s) (2A:D8) [17:06:10:150]: Component: Part149; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:10:273]: PROPERTY CHANGE: Adding Shop50 property. Its value is '2'.
+Action ended 17:06:10: CostInitialize. Return value 1.
+MSI (s) (2A:10) [17:06:10:807]: Doing action: FileCost
+Action start 17:06:10: FileCost.
+MSI (s) (2A:D8) [17:06:10:979]: PROPERTY CHANGE: Adding Shop413 property. Its value is '4'.
+MSI (s) (2A:10) [17:06:11:039]: Skipping action: SetPart293 (condition is false)
+MSI (s) (2A:54) [17:06:11:168]: Component: Part276; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:11:291]: PROPERTY CHANGE: Adding Shop20 property. Its value is '4'.
+MSI (s) (2A:54) [17:06:11:585]: Skipping action: SetPart421 (condition is false)
+MSI (s) (2A:D8) [17:06:11:679]: Component: Part153; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:11:950]: PROPERTY CHANGE: Adding Shop71 property. Its value is '7'.
+MSI (s) (2A:10) [17:06:11:981]: Skipping action: SetPart332 (condition is false)
+MSI (s) (2A:10) [17:06:12:076]: Component: Part270; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:12:261]: PROPERTY CHANGE: Adding Shop128 property. Its value is '5'.
+MSI (s) (2A:10) [17:06:12:405]: Skipping action: SetPart281 (condition is false)
+MSI (s) (2A:54) [17:06:12:464]: Component: Part159; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:12:521]: Note: 1: 2205 2:  3: Part3
+MSI (s) (2A:D8) [17:06:12:582]: PROPERTY CHANGE: Adding Shop79 property. Its value is '9'.
+MSI (s) (2A:54) [17:06:12:634]: Skipping action: SetPart47 (condition is false)
+MSI (s) (2A:54) [17:06:12:754]: Component: Part361; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:12:770]: Note: 1: 2205 2:  3: Part5
+MSI (s) (2A:D8) [17:06:12:810]: PROPERTY CHANGE: Adding Shop415 property. Its value is '6'.
+MSI (s) (2A:D8) [17:06:12:815]: Component: Part185; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:12:906]: Note: 1: 2205 2:  3: Part8
+MSI (s) (2A:10) [17:06:12:966]: PROPERTY CHANGE: Adding Shop390 property. Its value is '4'.
+MSI (s) (2A:10) [17:06:13:052]: Component: Part245; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:13:218]: Skipping action: SetPart391 (condition is false)
+MSI (s) (2A:54) [17:06:13:398]: Note: 1: 2205 2:  3: Part7
+MSI (s) (2A:10) [17:06:13:459]: PROPERTY CHANGE: Adding Shop290 property. Its value is '6'.
+MSI (s) (2A:D8) [17:06:13:536]: Component: Part68; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:13:871]: Skipping action: SetPart173 (condition is false)
+Action ended 17:06:13: FileCost. Return value 1.
+MSI (s) (2A:10) [17:06:14:973]: Doing action: CostFinalize
+Action start 17:06:14: CostFinalize.
+MSI (s) (2A:D8) [17:06:15:227]: Component: Part71; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:15:229]: PROPERTY CHANGE: Adding Shop68 property. Its value is '4'.
+MSI (s) (2A:10) [17:06:15:247]: Skipping action: SetPart103 (condition is false)
+MSI (s) (2A:10) [17:06:15:302]: Note: 1: 2205 2:  3: Part5
+MSI (s) (2A:D8) [17:06:15:520]: PROPERTY CHANGE: Adding Shop61 property. Its value is '7'.
+MSI (s) (2A:D8) [17:06:15:541]: Skipping action: SetPart49 (condition is false)
+MSI (s) (2A:54) [17:06:15:627]: Component: Part171; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:15:863]: PROPERTY CHANGE: Adding Shop250 property. Its value is '7'.
+MSI (s) (2A:D8) [17:06:15:885]: Note: 1: 2205 2:  3: Part5
+MSI (s) (2A:10) [17:06:16:320]: Component: Part163; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:16:320]: Skipping action: SetPart360 (condition is false)
+MSI (s) (2A:D8) [17:06:16:570]: PROPERTY CHANGE: Adding Shop436 property. Its value is '3'.
+MSI (s) (2A:54) [17:06:16:875]: Note: 1: 2205 2:  3: Part6
+MSI (s) (2A:10) [17:06:16:881]: Component: Part232; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:16:992]: PROPERTY CHANGE: Adding Shop400 property. Its value is '9'.
+MSI (s) (2A:D8) [17:06:17:423]: Note: 1: 2205 2:  3: Part7
+MSI (s) (2A:D8) [17:06:17:479]: Skipping action: SetPart445 (condition is false)
+MSI (s) (2A:10) [17:06:17:558]: Component: Part137; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:17:560]: Note: 1: 2205 2:  3: Part6
+MSI (s) (2A:54) [17:06:18:208]: PROPERTY CHANGE: Adding Shop312 property. Its value is '8'.
+MSI (s) (2A:D8) [17:06:18:281]: Component: Part420; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:18:391]: Note: 1: 2205 2:  3: Part3
+Action ended 17:06:18: CostFinalize. Return value 1.
+MSI (s) (2A:10) [17:06:19:422]: Doing action: InstallValidate
+Action start 17:06:19: InstallValidate.
+MSI (s) (2A:D8) [17:06:19:438]: Note: 1: 2205 2:  3: Part5
+MSI (s) (2A:54) [17:06:19:678]: Component: Part149; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:19:749]: PROPERTY CHANGE: Adding Shop221 property. Its value is '3'.
+MSI (s) (2A:54) [17:06:19:913]: Skipping action: SetPart43 (condition is false)
+MSI (s) (2A:10) [17:06:20:048]: Note: 1: 2205 2:  3: Part9
+MSI (s) (2A:10) [17:06:20:485]: Component: Part24; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:20:519]: PROPERTY CHANGE: Adding Shop479 property. Its value is '4'.
+MSI (s) (2A:D8) [17:06:20:605]: Skipping action: SetPart350 (condition is false)
+MSI (s) (2A:54) [17:06:20:782]: Component: Part247; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:20:914]: PROPERTY CHANGE: Adding Shop81 property. Its value is '3'.
+MSI (s) (2A:54) [17:06:21:099]: Skipping action: SetPart305 (condition is false)
+MSI (s) (2A:54) [17:06:21:150]: Note: 1: 2205 2:  3: Part3
+MSI (s) (2A:54) [17:06:21:242]: Component: Part465; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:21:280]: PROPERTY CHANGE: Adding Shop294 property. Its value is '4'.
+MSI (s) (2A:D8) [17:06:21:335]: Note: 1: 2205 2:  3: Part8
+MSI (s) (2A:10) [17:06:22:296]: Component: Part477; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:22:343]: PROPERTY CHANGE: Adding Shop442 property. Its value is '6'.
+MSI (s) (2A:54) [17:06:22:369]: Skipping action: SetPart356 (condition is false)
+MSI (s) (2A:54) [17:06:22:530]: Note: 1: 2205 2:  3: Part8
+MSI (s) (2A:D8) [17:06:22:750]: Component: Part274; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:22:762]: Skipping action: SetPart120 (condition is false)
+MSI (s) (2A:54) [17:06:23:096]: Note: 1: 2205 2:  3: Part4
+Action ended 17:06:23: InstallValidate. Return value 1.
+MSI (s) (2A:D8) [17:06:23:807]: Doing action: InstallInitialize
+Action start 17:06:23: InstallInitialize.
+MSI (s) (2A:D8) [17:06:24:078]: PROPERTY CHANGE: Adding Shop101 property. Its value is '2'.
+MSI (s) (2A:D8) [17:06:24:122]: Component: Part187; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:24:223]: Skipping action: SetPart20 (condition is false)
+MSI (s) (2A:54) [17:06:24:254]: PROPERTY CHANGE: Adding Shop103 property. Its value is '4'.
+MSI (s) (2A:10) [17:06:24:356]: Component: Part43; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:24:406]: Note: 1: 2205 2:  3: Part4
+MSI (s) (2A:D8) [17:06:24:436]: PROPERTY CHANGE: Adding Shop380 property. Its value is '3'.
+MSI (s) (2A:54) [17:06:24:540]: Component: Part242; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:24:575]: Skipping action: SetPart448 (condition is false)
+MSI (s) (2A:54) [17:06:25:469]: Note: 1: 2205 2:  3: Part2
+MSI (s) (2A:D8) [17:06:25:569]: Component: Part370; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:25:612]: Skipping action: SetPart75 (condition is false)
+MSI (s) (2A:10) [17:06:25:863]: Note: 1: 2205 2:  3: Part6
+MSI (s) (2A:54) [17:06:25:995]: Component: Part393; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:26:266]: PROPERTY CHANGE: Adding Shop235 property. Its value is '8'.
+MSI (s) (2A:10) [17:06:26:314]: Skipping action: SetPart212 (condition is false)
+MSI (s) (2A:D8) [17:06:26:560]: Component: Part225; Installed: Absent;   Request: Local;   Action: Local
+Action ended 17:06:26: InstallInitialize. Return value 1.
+MSI (s) (2A:54) [17:06:26:853]: Doing action: InstallFiles
+Action start 17:06:26: InstallFiles.
+MSI (s) (2A:D8) [17:06:26:952]: Note: 1: 2318 2: C:\Program Files\Shop Till\old469.dll
+MSI (s) (2A:10) [17:06:26:992]: Executing op: FileCopy(SourceName=part147.dll,,FileSize=3773900,)
+MSI (s) (2A:54) [17:06:27:035]: File: C:\Program Files\Shop Till\part147.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:27:061]: Note: 1: 2318 2: C:\Program Files\Shop Till\old249.dll
+MSI (s) (2A:54) [17:06:27:079]: Executing op: FileCopy(SourceName=part413.dll,,FileSize=6155900,)
+MSI (s) (2A:D8) [17:06:27:121]: File: C:\Program Files\Shop Till\part413.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:27:145]: Note: 1: 2318 2: C:\Program Files\Shop Till\old118.dll
+MSI (s) (2A:54) [17:06:27:372]: Executing op: FileCopy(SourceName=part396.dll,,FileSize=6106500,)
+MSI (s) (2A:D8) [17:06:27:423]: File: C:\Program Files\Shop Till\part396.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:54) [17:06:27:560]: Note: 1: 2318 2: C:\Program Files\Shop Till\old30.dll
+MSI (s) (2A:D8) [17:06:27:596]: Executing op: FileCopy(SourceName=part222.dll,,FileSize=934000,)
+MSI (s) (2A:54) [17:06:27:610]: File: C:\Program Files\Shop Till\part222.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:27:624]: Note: 1: 2318 2: C:\Program Files\Shop Till\old48.dll
+MSI (s) (2A:D8) [17:06:27:638]: Executing op: FileCopy(SourceName=part328.dll,,FileSize=2043300,)
+MSI (s) (2A:10) [17:06:27:674]: File: C:\Program Files\Shop Till\part328.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:27:722]: Note: 1: 2318 2: C:\Program Files\Shop Till\old432.dll
+MSI (s) (2A:D8) [17:06:27:872]: Executing op: FileCopy(SourceName=part431.dll,,FileSize=1459800,)
+MSI (s) (2A:D8) [17:06:27:911]: File: C:\Program Files\Shop Till\part431.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:27:919]: Note: 1: 2318 2: C:\Program Files\Shop Till\old272.dll
+MSI (s) (2A:54) [17:06:27:962]: Executing op: FileCopy(SourceName=part169.dll,,FileSize=8401200,)
+MSI (s) (2A:54) [17:06:28:003]: File: C:\Program Files\Shop Till\part169.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:54) [17:06:28:249]: Note: 1: 2318 2: C:\Program Files\Shop Till\old39.dll
+MSI (s) (2A:D8) [17:06:28:550]: Executing op: FileCopy(SourceName=part117.dll,,FileSize=3932900,)
+MSI (s) (2A:54) [17:06:28:591]: File: C:\Program Files\Shop Till\part117.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:28:781]: Note: 1: 2318 2: C:\Program Files\Shop Till\old434.dll
+MSI (s) (2A:54) [17:06:28:935]: Executing op: FileCopy(SourceName=part421.dll,,FileSize=1162600,)
+MSI (s) (2A:D8) [17:06:28:990]: File: C:\Program Files\Shop Till\part421.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:29:022]: Note: 1: 2318 2: C:\Program Files\Shop Till\old399.dll
+MSI (s) (2A:D8) [17:06:29:047]: Executing op: FileCopy(SourceName=part269.dll,,FileSize=2839900,)
+MSI (s) (2A:D8) [17:06:29:064]: File: C:\Program Files\Shop Till\part269.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:29:269]: Note: 1: 2318 2: C:\Program Files\Shop Till\old360.dll
+MSI (s) (2A:54) [17:06:29:402]: Executing op: FileCopy(SourceName=part292.dll,,FileSize=5891700,)
+MSI (s) (2A:10) [17:06:29:436]: File: C:\Program Files\Shop Till\part292.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:30:184]: Note: 1: 2318 2: C:\Program Files\Shop Till\old154.dll
+MSI (s) (2A:54) [17:06:30:327]: Executing op: FileCopy(SourceName=part210.dll,,FileSize=1918700,)
+MSI (s) (2A:10) [17:06:30:350]: File: C:\Program Files\Shop Till\part210.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:30:585]: Note: 1: 2318 2: C:\Program Files\Shop Till\old396.dll
+MSI (s) (2A:D8) [17:06:30:593]: Executing op: FileCopy(SourceName=part142.dll,,FileSize=6460100,)
+MSI (s) (2A:D8) [17:06:30:603]: File: C:\Program Files\Shop Till\part142.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:30:681]: Note: 1: 2318 2: C:\Program Files\Shop Till\old117.dll
+MSI (s) (2A:54) [17:06:30:732]: Executing op: FileCopy(SourceName=part16.dll,,FileSize=2612700,)
+MSI (s) (2A:10) [17:06:30:785]: File: C:\Program Files\Shop Till\part16.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:30:834]: Note: 1: 2318 2: C:\Program Files\Shop Till\old76.dll
+MSI (s) (2A:54) [17:06:31:160]: Executing op: FileCopy(SourceName=part334.dll,,FileSize=3234000,)
+MSI (s) (2A:54) [17:06:31:208]: File: C:\Program Files\Shop Till\part334.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:54) [17:06:31:334]: Note: 1: 2318 2: C:\Program Files\Shop Till\old318.dll
+MSI (s) (2A:10) [17:06:31:342]: Executing op: FileCopy(SourceName=part480.dll,,FileSize=3027500,)
+MSI (s) (2A:10) [17:06:31:347]: File: C:\Program Files\Shop Till\part480.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:31:381]: Note: 1: 2318 2: C:\Program Files\Shop Till\old182.dll
+MSI (s) (2A:D8) [17:06:31:398]: Executing op: FileCopy(SourceName=part115.dll,,FileSize=1427400,)
+MSI (s) (2A:10) [17:06:31:409]: File: C:\Program Files\Shop Till\part115.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:31:498]: Note: 1: 2318 2: C:\Program Files\Shop Till\old107.dll
+MSI (s) (2A:D8) [17:06:31:611]: Executing op: FileCopy(SourceName=part458.dll,,FileSize=9632000,)
+MSI (s) (2A:D8) [17:06:31:669]: File: C:\Program Files\Shop Till\part458.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:31:887]: Note: 1: 2318 2: C:\Program Files\Shop Till\old478.dll
+MSI (s) (2A:54) [17:06:31:915]: Executing op: FileCopy(SourceName=part296.dll,,FileSize=4779100,)
+MSI (s) (2A:10) [17:06:31:973]: File: C:\Program Files\Shop Till\part296.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:31:975]: Note: 1: 2318 2: C:\Program Files\Shop Till\old155.dll
+MSI (s) (2A:10) [17:06:32:089]: Executing op: FileCopy(SourceName=part342.dll,,FileSize=3572700,)
+MSI (s) (2A:D8) [17:06:32:110]: File: C:\Program Files\Shop Till\part342.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:54) [17:06:32:329]: Note: 1: 2318 2: C:\Program Files\Shop Till\old371.dll
+MSI (s) (2A:10) [17:06:32:388]: Executing op: FileCopy(SourceName=part471.dll,,FileSize=7671600,)
+MSI (s) (2A:54) [17:06:32:401]: File: C:\Program Files\Shop Till\part471.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:32:458]: Note: 1: 2318 2: C:\Program Files\Shop Till\old96.dll
+MSI (s) (2A:54) [17:06:32:590]: Executing op: FileCopy(SourceName=part352.dll,,FileSize=905100,)
+MSI (s) (2A:54) [17:06:32:641]: File: C:\Program Files\Shop Till\part352.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:32:653]: Note: 1: 2318 2: C:\Program Files\Shop Till\old383.dll
+MSI (s) (2A:54) [17:06:32:823]: Executing op: FileCopy(SourceName=part304.dll,,FileSize=2039900,)
+MSI (s) (2A:D8) [17:06:32:861]: File: C:\Program Files\Shop Till\part304.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:33:176]: Note: 1: 2318 2: C:\Program Files\Shop Till\old406.dll
+MSI (s) (2A:54) [17:06:33:416]: Executing op: FileCopy(SourceName=part377.dll,,FileSize=4055500,)
+MSI (s) (2A:D8) [17:06:33:435]: File: C:\Program Files\Shop Till\part377.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:33:540]: Note: 1: 2318 2: C:\Program Files\Shop Till\old19.dll
+MSI (s) (2A:D8) [17:06:33:762]: Executing op: FileCopy(SourceName=part332.dll,,FileSize=5592700,)
+MSI (s) (2A:D8) [17:06:33:814]: File: C:\Program Files\Shop Till\part332.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:D8) [17:06:34:367]: Note: 1: 2318 2: C:\Program Files\Shop Till\old288.dll
+MSI (s) (2A:54) [17:06:34:420]: Executing op: FileCopy(SourceName=part34.dll,,FileSize=1873200,)
+MSI (s) (2A:D8) [17:06:34:436]: File: C:\Program Files\Shop Till\part34.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:34:723]: Note: 1: 2318 2: C:\Program Files\Shop Till\old328.dll
+MSI (s) (2A:D8) [17:06:34:788]: Executing op: FileCopy(SourceName=part57.dll,,FileSize=8394300,)
+MSI (s) (2A:10) [17:06:34:806]: File: C:\Program Files\Shop Till\part57.dll;	To be installed;	Won't patch;	No existing file
+MSI (s) (2A:10) [17:06:34:961]: Note: 1: 2318 2: C:\Program Files\Shop Till\old401.dll
+Action ended 17:06:34: InstallFiles. Return value 1.
+MSI (s) (2A:10) [17:06:36:397]: Doing action: CreateShortcuts
+Action start 17:06:36: CreateShortcuts.
+MSI (s) (2A:54) [17:06:36:439]: PROPERTY CHANGE: Adding Shop26 property. Its value is '7'.
+MSI (s) (2A:54) [17:06:36:443]: Component: Part313; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:36:574]: Skipping action: SetPart339 (condition is false)
+MSI (s) (2A:D8) [17:06:36:602]: PROPERTY CHANGE: Adding Shop53 property. Its value is '2'.
+MSI (s) (2A:54) [17:06:36:773]: Component: Part65; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:36:812]: Skipping action: SetPart30 (condition is false)
+MSI (s) (2A:54) [17:06:36:938]: PROPERTY CHANGE: Adding Shop77 property. Its value is '4'.
+MSI (s) (2A:54) [17:06:37:116]: Component: Part106; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:37:122]: Note: 1: 2205 2:  3: Part6
+MSI (s) (2A:54) [17:06:37:131]: PROPERTY CHANGE: Adding Shop157 property. Its value is '2'.
+MSI (s) (2A:D8) [17:06:37:133]: Skipping action: SetPart138 (condition is false)
+MSI (s) (2A:D8) [17:06:37:141]: Note: 1: 2205 2:  3: Part3
+MSI (s) (2A:54) [17:06:37:290]: PROPERTY CHANGE: Adding Shop264 property. Its value is '2'.
+MSI (s) (2A:54) [17:06:37:336]: Component: Part19; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:37:454]: Skipping action: SetPart416 (condition is false)
+MSI (s) (2A:54) [17:06:37:472]: PROPERTY CHANGE: Adding Shop419 property. Its value is '9'.
+MSI (s) (2A:D8) [17:06:37:586]: Component: Part298; Installed: Absent;   Request: Local;   Action: Local
+Action ended 17:06:37: CreateShortcuts. Return value 1.
+MSI (s) (2A:D8) [17:06:38:923]: Doing action: WriteRegistryValues
+Action start 17:06:38: WriteRegistryValues.
+MSI (s) (2A:10) [17:06:39:332]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part3,)
+MSI (s) (2A:D8) [17:06:39:486]: Executing op: RegAddValue(Name=Part2,Value=78752b99,)
+MSI (s) (2A:D8) [17:06:39:498]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part2,)
+MSI (s) (2A:10) [17:06:39:775]: Executing op: RegAddValue(Name=Part5,Value=7307ac3e,)
+MSI (s) (2A:D8) [17:06:39:898]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part5,)
+MSI (s) (2A:54) [17:06:39:910]: Executing op: RegAddValue(Name=Part9,Value=1d1357d0,)
+MSI (s) (2A:54) [17:06:40:062]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part9,)
+MSI (s) (2A:54) [17:06:40:107]: Executing op: RegAddValue(Name=Part5,Value=588061bb,)
+MSI (s) (2A:10) [17:06:40:161]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part4,)
+MSI (s) (2A:10) [17:06:40:180]: Executing op: RegAddValue(Name=Part7,Value=c8a59837,)
+MSI (s) (2A:10) [17:06:40:436]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part5,)
+MSI (s) (2A:D8) [17:06:40:752]: Executing op: RegAddValue(Name=Part3,Value=894f3fc6,)
+MSI (s) (2A:54) [17:06:40:781]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part3,)
+MSI (s) (2A:54) [17:06:40:792]: Executing op: RegAddValue(Name=Part8,Value=dfe30bf1,)
+MSI (s) (2A:54) [17:06:40:833]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part3,)
+MSI (s) (2A:10) [17:06:40:895]: Executing op: RegAddValue(Name=Part2,Value=874f5090,)
+MSI (s) (2A:D8) [17:06:40:919]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part2,)
+MSI (s) (2A:D8) [17:06:41:030]: Executing op: RegAddValue(Name=Part3,Value=35c0db0d,)
+MSI (s) (2A:D8) [17:06:41:060]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part4,)
+MSI (s) (2A:D8) [17:06:41:132]: Executing op: RegAddValue(Name=Part8,Value=38ee548c,)
+MSI (s) (2A:54) [17:06:41:207]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part9,)
+MSI (s) (2A:54) [17:06:41:255]: Executing op: RegAddValue(Name=Part3,Value=0ab15c90,)
+MSI (s) (2A:54) [17:06:41:401]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part3,)
+MSI (s) (2A:10) [17:06:41:615]: Executing op: RegAddValue(Name=Part9,Value=dfc3c8a6,)
+MSI (s) (2A:10) [17:06:41:876]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part2,)
+MSI (s) (2A:54) [17:06:42:012]: Executing op: RegAddValue(Name=Part9,Value=218268e4,)
+MSI (s) (2A:10) [17:06:42:036]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part9,)
+MSI (s) (2A:54) [17:06:42:043]: Executing op: RegAddValue(Name=Part4,Value=64a4f133,)
+MSI (s) (2A:54) [17:06:42:066]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part9,)
+MSI (s) (2A:10) [17:06:42:103]: Executing op: RegAddValue(Name=Part7,Value=d63fa5dc,)
+MSI (s) (2A:10) [17:06:42:187]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part9,)
+MSI (s) (2A:10) [17:06:42:342]: Executing op: RegAddValue(Name=Part3,Value=b1722b24,)
+MSI (s) (2A:D8) [17:06:42:546]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part6,)
+MSI (s) (2A:10) [17:06:42:630]: Executing op: RegAddValue(Name=Part4,Value=235f387d,)
+MSI (s) (2A:D8) [17:06:42:652]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part8,)
+MSI (s) (2A:10) [17:06:42:723]: Executing op: RegAddValue(Name=Part5,Value=bc948b4f,)
+MSI (s) (2A:10) [17:06:42:737]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part4,)
+MSI (s) (2A:54) [17:06:43:006]: Executing op: RegAddValue(Name=Part5,Value=d7ddf65a,)
+MSI (s) (2A:10) [17:06:43:251]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part7,)
+MSI (s) (2A:D8) [17:06:43:364]: Executing op: RegAddValue(Name=Part5,Value=3294ef4b,)
+MSI (s) (2A:D8) [17:06:43:532]: Executing op: RegOpenKey(Root=-2147483646,Key=Software\Example\Shop Till\Part7,)
+MSI (s) (2A:54) [17:06:43:852]: Executing op: RegAddValue(Name=Part8,Value=febff120,)
+Action ended 17:06:43: WriteRegistryValues. Return value 1.
+MSI (s) (2A:D8) [17:06:44:480]: Doing action: StartServices
+Action start 17:06:44: StartServices.
+MSI (s) (2A:10) [17:06:44:576]: PROPERTY CHANGE: Adding Shop266 property. Its value is '9'.
+MSI (s) (2A:10) [17:06:44:680]: Skipping action: SetPart310 (condition is false)
+MSI (s) (2A:54) [17:06:44:924]: Note: 1: 2205 2:  3: Part2
+MSI (s) (2A:54) [17:06:45:360]: PROPERTY CHANGE: Adding Shop134 property. Its value is '9'.
+MSI (s) (2A:10) [17:06:45:447]: Skipping action: SetPart30 (condition is false)
+MSI (s) (2A:54) [17:06:45:526]: Component: Part46; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:45:603]: PROPERTY CHANGE: Adding Shop257 property. Its value is '3'.
+MSI (s) (2A:54) [17:06:45:900]: Skipping action: SetPart69 (condition is false)
+MSI (s) (2A:D8) [17:06:46:018]: Note: 1: 2205 2:  3: Part3
+MSI (s) (2A:D8) [17:06:46:197]: PROPERTY CHANGE: Adding Shop237 property. Its value is '9'.
+MSI (s) (2A:54) [17:06:46:272]: Component: Part338; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:46:403]: Skipping action: SetPart391 (condition is false)
+MSI (s) (2A:D8) [17:06:46:586]: PROPERTY CHANGE: Adding Shop209 property. Its value is '6'.
+MSI (s) (2A:10) [17:06:46:776]: Component: Part159; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:46:895]: Skipping action: SetPart68 (condition is false)
+MSI (s) (2A:54) [17:06:46:912]: PROPERTY CHANGE: Adding Shop328 property. Its value is '6'.
+MSI (s) (2A:D8) [17:06:46:986]: Component: Part18; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:10) [17:06:47:106]: Note: 1: 2205 2:  3: Part2
+MSI (s) (2A:54) [17:06:47:110]: PROPERTY CHANGE: Adding Shop116 property. Its value is '6'.
+MSI (s) (2A:54) [17:06:47:277]: Skipping action: SetPart148 (condition is false)
+MSI (s) (2A:D8) [17:06:47:312]: Component: Part160; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:D8) [17:06:47:333]: Note: 1: 2205 2:  3: Part7
+MSI (s) (2A:54) [17:06:47:358]: PROPERTY CHANGE: Adding Shop474 property. Its value is '3'.
+MSI (s) (2A:10) [17:06:47:438]: Skipping action: SetPart451 (condition is false)
+MSI (s) (2A:54) [17:06:47:506]: Component: Part335; Installed: Absent;   Request: Local;   Action: Local
+MSI (s) (2A:54) [17:06:47:679]: Note: 1: 2205 2:  3: Part5
+MSI (s) (2A:D8) [17:06:47:808]: Skipping action: SetPart112 (condition is false)
+MSI (s) (2A:54) [17:06:47:818]: Executing op: ServiceControl(,Name=ShopTill,Action=1,Wait=1,)
+MSI (s) (2A:10) [17:06:47:875]: Error 1920. Service 'Shop Till' (ShopTill) failed to start.
+MSI (s) (2A:10) [17:06:47:882]: User policy value 'DisableRollback' is 0
+Action ended 17:06:47: StartServices. Return value 3.
+Action ended 17:06:47: INSTALL. Return value 3.
+Property(S): ProductName = Shop Till
+Property(S): ProductVersion = 1.4.3
+Property(S): Manufacturer = Example
+Property(S): INSTALLDIR = C:\Program Files\Shop Till\
+Property(S): REBOOT = ReallySuppress
+MSI (s) (2A:10) [17:06:47:992]: Product: Shop Till -- Installation failed.
+MSI (s) (2A:D8) [17:06:48:032]: Windows Installer installed the product. Product Name: Shop Till. Product Version: 1.4.3. Installation success or error status: 1603.
+MSI (c) (7C:54) [17:06:48:090]: MainEngineThread is returning 1603
+=== Verbose logging stopped: 04/03/2026  17:06:48 ===

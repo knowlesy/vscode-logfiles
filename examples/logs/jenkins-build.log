@@ -1,0 +1,222 @@
+Started by user Sam
+Obtained Jenkinsfile from git https://git.example.com/shop.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on agent-2 in /var/jenkins/workspace/shop
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] sh
++ git fetch --all
+ * [new branch]      topic-284 -> origin/topic-284
+Fetching upstream changes from https://git.example.com/shop.git
+ > git rev-parse origin/main^{commit}
+Checking out Revision a8490f89a8490f89 (origin/main)
+ * [new branch]      topic-401 -> origin/topic-401
+Fetching upstream changes from https://git.example.com/shop.git
+ > git rev-parse origin/main^{commit}
+Checking out Revision ac198169ac198169 (origin/main)
+ * [new branch]      topic-291 -> origin/topic-291
+Fetching upstream changes from https://git.example.com/shop.git
+ > git rev-parse origin/main^{commit}
+Checking out Revision a19f4fe3a19f4fe3 (origin/main)
+ * [new branch]      topic-113 -> origin/topic-113
+Fetching upstream changes from https://git.example.com/shop.git
+ > git rev-parse origin/main^{commit}
+Checking out Revision 96fc6a8f96fc6a8f (origin/main)
+ * [new branch]      topic-126 -> origin/topic-126
+Fetching upstream changes from https://git.example.com/shop.git
+ > git rev-parse origin/main^{commit}
+Checking out Revision e9fba837e9fba837 (origin/main)
+ * [new branch]      topic-90 -> origin/topic-90
+Fetching upstream changes from https://git.example.com/shop.git
+ > git rev-parse origin/main^{commit}
+Checking out Revision 923c8000923c8000 (origin/main)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] sh
++ mvn -B compile
+[INFO] Compiling part8: 302 source files
+[WARNING] /var/jenkins/workspace/shop/part8/Cart8.java:[404,8] getTotal() is old
+[INFO] part6 .......... SUCCESS [ 2.2 s]
+[INFO] Compiling part7: 199 source files
+[WARNING] /var/jenkins/workspace/shop/part9/Cart9.java:[61,9] getTotal() is old
+Downloading from shop: https://repo.example.com/maven/part9-1.9.jar (166 kB)
+[INFO] Compiling part5: 447 source files
+[WARNING] /var/jenkins/workspace/shop/part9/Cart9.java:[174,9] getTotal() is old
+[INFO] part3 .......... SUCCESS [ 12.3 s]
+Downloading from shop: https://repo.example.com/maven/part6-1.6.jar (332 kB)
+[INFO] Compiling part8: 408 source files
+[WARNING] /var/jenkins/workspace/shop/part2/Cart2.java:[388,2] getTotal() is old
+[INFO] part3 .......... SUCCESS [ 6.7 s]
+[INFO] Compiling part6: 256 source files
+Downloading from shop: https://repo.example.com/maven/part9-1.9.jar (427 kB)
+[WARNING] /var/jenkins/workspace/shop/part4/Cart4.java:[122,4] getTotal() is old
+[INFO] part5 .......... SUCCESS [ 2.1 s]
+[INFO] Compiling part7: 64 source files
+[WARNING] /var/jenkins/workspace/shop/part3/Cart3.java:[66,3] getTotal() is old
+[INFO] part6 .......... SUCCESS [ 22.2 s]
+[INFO] Compiling part8: 217 source files
+[WARNING] /var/jenkins/workspace/shop/part7/Cart7.java:[420,7] getTotal() is old
+[INFO] part9 .......... SUCCESS [ 32.2 s]
+Downloading from shop: https://repo.example.com/maven/part6-1.6.jar (438 kB)
+[INFO] Compiling part9: 229 source files
+[WARNING] /var/jenkins/workspace/shop/part6/Cart6.java:[246,6] getTotal() is old
+Downloading from shop: https://repo.example.com/maven/part7-1.7.jar (828 kB)
+[INFO] Compiling part7: 450 source files
+[INFO] part8 .......... SUCCESS [ 4.1 s]
+Downloading from shop: https://repo.example.com/maven/part7-1.7.jar (427 kB)
+[INFO] Compiling part8: 91 source files
+[INFO] part3 .......... SUCCESS [ 27.1 s]
+[WARNING] /var/jenkins/workspace/shop/part9/Cart9.java:[187,9] getTotal() is old
+Downloading from shop: https://repo.example.com/maven/part8-1.8.jar (752 kB)
+[INFO] Compiling part9: 233 source files
+[INFO] part8 .......... SUCCESS [ 5.1 s]
+[WARNING] /var/jenkins/workspace/shop/part6/Cart6.java:[126,6] getTotal() is old
+[INFO] Compiling part8: 46 source files
+[INFO] part2 .......... SUCCESS [ 23.2 s]
+Downloading from shop: https://repo.example.com/maven/part3-1.3.jar (609 kB)
+[INFO] Compiling part5: 262 source files
+[INFO] part2 .......... SUCCESS [ 31.9 s]
+[WARNING] /var/jenkins/workspace/shop/part9/Cart9.java:[375,9] getTotal() is old
+[INFO] Compiling part3: 84 source files
+[INFO] part9 .......... SUCCESS [ 38.2 s]
+[WARNING] /var/jenkins/workspace/shop/part4/Cart4.java:[237,4] getTotal() is old
+[INFO] Compiling part3: 353 source files
+[INFO] part7 .......... SUCCESS [ 28.9 s]
+Downloading from shop: https://repo.example.com/maven/part6-1.6.jar (746 kB)
+[INFO] Compiling part4: 450 source files
+[INFO] part5 .......... SUCCESS [ 28.9 s]
+[WARNING] /var/jenkins/workspace/shop/part5/Cart5.java:[212,5] getTotal() is old
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] sh
++ mvn -B test
+[WARN] no mail server, 3 tests skipped
+Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 31.6 s <<< FAILURE! - in com.example.shop.Cart338Test
+java.lang.AssertionError: expected:<3> but was:<338>
+	at com.example.shop.Cart338Test.total(Cart338Test.java:168)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+INFO  test database ready in 26 ms
+[WARN] no mail server, 6 tests skipped
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 40.5 s - in com.example.shop.Part214Test
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 29.6 s <<< FAILURE! - in com.example.shop.Cart250Test
+java.lang.AssertionError: expected:<2> but was:<250>
+	at com.example.shop.Cart250Test.total(Cart250Test.java:210)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+INFO  test database ready in 27 ms
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.4 s - in com.example.shop.Part210Test
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 38.8 s <<< FAILURE! - in com.example.shop.Cart295Test
+java.lang.AssertionError: expected:<2> but was:<295>
+	at com.example.shop.Cart295Test.total(Cart295Test.java:133)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+INFO  test database ready in 10 ms
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.9 s - in com.example.shop.Part169Test
+[WARN] no mail server, 7 tests skipped
+INFO  test database ready in 47 ms
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.4 s - in com.example.shop.Part229Test
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 11.4 s <<< FAILURE! - in com.example.shop.Cart287Test
+java.lang.AssertionError: expected:<2> but was:<287>
+	at com.example.shop.Cart287Test.total(Cart287Test.java:79)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+[WARN] no mail server, 5 tests skipped
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.2 s - in com.example.shop.Part133Test
+Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 27.3 s <<< FAILURE! - in com.example.shop.Cart95Test
+java.lang.AssertionError: expected:<9> but was:<95>
+	at com.example.shop.Cart95Test.total(Cart95Test.java:186)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+[WARN] no mail server, 6 tests skipped
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.5 s - in com.example.shop.Part455Test
+INFO  test database ready in 236 ms
+Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 25.5 s <<< FAILURE! - in com.example.shop.Cart128Test
+java.lang.AssertionError: expected:<9> but was:<128>
+	at com.example.shop.Cart128Test.total(Cart128Test.java:241)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.5 s - in com.example.shop.Part46Test
+INFO  test database ready in 59 ms
+[WARN] no mail server, 8 tests skipped
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.4 s - in com.example.shop.Part230Test
+Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.2 s <<< FAILURE! - in com.example.shop.Cart43Test
+java.lang.AssertionError: expected:<5> but was:<43>
+	at com.example.shop.Cart43Test.total(Cart43Test.java:209)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+INFO  test database ready in 33 ms
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.6 s - in com.example.shop.Part69Test
+[WARN] no mail server, 8 tests skipped
+INFO  test database ready in 52 ms
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.1 s - in com.example.shop.Part246Test
+[WARN] no mail server, 3 tests skipped
+Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 23.3 s <<< FAILURE! - in com.example.shop.Cart36Test
+java.lang.AssertionError: expected:<7> but was:<36>
+	at com.example.shop.Cart36Test.total(Cart36Test.java:238)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.7 s - in com.example.shop.Part338Test
+INFO  test database ready in 10 ms
+Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 40.9 s <<< FAILURE! - in com.example.shop.Cart456Test
+java.lang.AssertionError: expected:<6> but was:<456>
+	at com.example.shop.Cart456Test.total(Cart456Test.java:411)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.4 s - in com.example.shop.Part249Test
+[WARN] no mail server, 5 tests skipped
+Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 36.5 s <<< FAILURE! - in com.example.shop.Cart207Test
+java.lang.AssertionError: expected:<6> but was:<207>
+	at com.example.shop.Cart207Test.total(Cart207Test.java:345)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.8 s - in com.example.shop.Part109Test
+INFO  test database ready in 21 ms
+[WARN] no mail server, 4 tests skipped
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.6 s - in com.example.shop.Part118Test
+INFO  test database ready in 24 ms
+[WARN] no mail server, 6 tests skipped
+Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 20.2 s <<< FAILURE! - in com.example.shop.Cart472Test
+java.lang.AssertionError: expected:<9> but was:<472>
+	at com.example.shop.Cart472Test.total(Cart472Test.java:303)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.6 s - in com.example.shop.Part401Test
+[WARN] no mail server, 9 tests skipped
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+[Pipeline] sh
++ docker build -t registry.example.com/shop:1.4.3 .
+Sending build context to Docker daemon  341kB
+Step 5/9 : COPY part5 /srv/shop/part5
+ ---> 40b3898540b38985
+Removing intermediate container 1af92e561af92e56
+Sending build context to Docker daemon  825kB
+Step 6/9 : COPY part6 /srv/shop/part6
+ ---> df5c81bfdf5c81bf
+Removing intermediate container b9c33c8eb9c33c8e
+Sending build context to Docker daemon  368kB
+Step 8/9 : COPY part8 /srv/shop/part8
+ ---> 7466069f7466069f
+Removing intermediate container 0700b2f70700b2f7
+Sending build context to Docker daemon  627kB
+Step 6/9 : COPY part6 /srv/shop/part6
+ ---> 23e52f9c23e52f9c
+Removing intermediate container dce4c596dce4c596
+Sending build context to Docker daemon  726kB
+Step 7/9 : COPY part7 /srv/shop/part7
+ ---> 8eab53ef8eab53ef
+Removing intermediate container 3111077d3111077d
+Sending build context to Docker daemon  473kB
+Step 2/9 : COPY part2 /srv/shop/part2
+ ---> 8e9168728e916872
+Removing intermediate container 19ccfe8919ccfe89
+Sending build context to Docker daemon  591kB
+Step 6/9 : COPY part6 /srv/shop/part6
+ ---> 7d47c6e17d47c6e1
+Removing intermediate container b84311fab84311fa
+Sending build context to Docker daemon  234kB
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: 6 tests failed
+Finished: FAILURE

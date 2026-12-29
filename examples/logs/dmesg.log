@@ -1,0 +1,283 @@
+[    0.000000] Linux version 6.0.0-example (build@example.com)
+[    0.000000] Command line: root=/dev/vda1 ro quiet
+[    0.002435] BIOS-e820: [mem 0x0000000000000000-0x0000000008ffffff] usable
+[    0.007457] BIOS-e820: [mem 0x0000000009000000-0x0000000011ffffff] reserved
+[    0.009077] BIOS-e820: [mem 0x0000000012000000-0x000000001affffff] usable
+[    0.017289] BIOS-e820: [mem 0x000000001b000000-0x0000000023ffffff] reserved
+[    0.019603] BIOS-e820: [mem 0x0000000024000000-0x000000002cffffff] usable
+[    0.025126] Memory: 8124416K/8388608K available
+[    0.034390] CPU0: Example Processor at 2.60GHz
+[    0.060285] smp: CPU1 is up
+[    0.109000] smp: CPU2 is up
+[    0.148258] smp: CPU3 is up
+[    0.180183] smp: CPU4 is up
+[    0.215340] smp: CPU5 is up
+[    0.248783] smp: CPU6 is up
+[    0.273191] smp: CPU7 is up
+[    0.323060] devtmpfs: initialized
+[    0.349216] NET: Registered protocol family 16
+[    0.398570] PCI: Using configuration type 1 for base access
+[    0.442673] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000
+[    0.453806] pci 0000:00:02.0: [1af4:1002] type 00 class 0x020000
+[    0.474135] pci 0000:00:03.0: [1af4:1003] type 00 class 0x030000
+[    0.503245] pci 0000:00:04.0: [1af4:1004] type 00 class 0x040000
+[    0.545829] pci 0000:00:05.0: [1af4:1005] type 00 class 0x050000
+[    0.562934] pci 0000:00:06.0: [1af4:1006] type 00 class 0x000000
+[    0.597568] pci 0000:00:07.0: [1af4:1007] type 00 class 0x010000
+[    0.622256] pci 0000:00:08.0: [1af4:1008] type 00 class 0x020000
+[    0.663683] pci 0000:00:09.0: [1af4:1009] type 00 class 0x030000
+[    0.710740] pci 0000:00:0a.0: [1af4:100a] type 00 class 0x040000
+[    0.751225] pci 0000:00:0b.0: [1af4:100b] type 00 class 0x050000
+[    0.768957] pci 0000:00:0c.0: [1af4:100c] type 00 class 0x000000
+[    0.809368] pci 0000:00:0d.0: [1af4:100d] type 00 class 0x010000
+[    0.836895] pci 0000:00:0e.0: [1af4:100e] type 00 class 0x020000
+[    0.880384] pci 0000:00:0f.0: [1af4:100f] type 00 class 0x030000
+[    0.909188] pci 0000:00:01.0: BAR 0: assigned [mem 0xfe010000-0xfe01ffff]
+[    0.955454] pci 0000:00:02.0: BAR 0: assigned [mem 0xfe020000-0xfe02ffff]
+[    1.004901] pci 0000:00:03.0: BAR 0: assigned [mem 0xfe030000-0xfe03ffff]
+[    1.047870] pci 0000:00:04.0: BAR 0: assigned [mem 0xfe040000-0xfe04ffff]
+[    1.090913] pci 0000:00:05.0: BAR 0: assigned [mem 0xfe050000-0xfe05ffff]
+[    1.133674] pci 0000:00:06.0: BAR 0: assigned [mem 0xfe060000-0xfe06ffff]
+[    1.167359] pci 0000:00:07.0: BAR 0: assigned [mem 0xfe070000-0xfe07ffff]
+[    1.184354] pci 0000:00:08.0: BAR 0: assigned [mem 0xfe080000-0xfe08ffff]
+[    1.233802] pci 0000:00:09.0: BAR 0: assigned [mem 0xfe090000-0xfe09ffff]
+[    1.262369] pci 0000:00:0a.0: BAR 0: assigned [mem 0xfe0a0000-0xfe0affff]
+[    1.273017] pci 0000:00:0b.0: BAR 0: assigned [mem 0xfe0b0000-0xfe0bffff]
+[    1.300395] pci 0000:00:0c.0: BAR 0: assigned [mem 0xfe0c0000-0xfe0cffff]
+[    1.326994] pci 0000:00:0d.0: BAR 0: assigned [mem 0xfe0d0000-0xfe0dffff]
+[    1.345029] pci 0000:00:0e.0: BAR 0: assigned [mem 0xfe0e0000-0xfe0effff]
+[    1.393444] pci 0000:00:0f.0: BAR 0: assigned [mem 0xfe0f0000-0xfe0fffff]
+[    1.407925] clocksource: Switched to clocksource kvm-clock
+[    1.454090] TCP: Hash tables configured
+[    1.486081] Freeing initrd memory: 24576K
+[    1.503225] ACPI: PWRF: Power Button [PWRF]
+[    1.527556] ACPI: SLPF: Power Button [SLPF]
+[    1.555569] tty: ttyS0 at I/O 0x3f8 (irq = 4) is a 16550A
+[    1.570273] tty: ttyS1 at I/O 0x2f8 (irq = 3) is a 16550A
+[    1.887329] virtio_blk virtio2: [vda] 104857600 512-byte logical blocks
+[    2.165388] vda: vda1 vda2
+[    2.559194] EXT4-fs (vda1): mounted filesystem, ordered data mode
+[    2.899660] EXT4-fs warning (device vda2): the last check was a long time ago
+[    3.224749] systemd[1]: Detected virtualization kvm
+[    3.623666] systemd[1]: Hostname set to <web1>
+[    3.999829] systemd[1]: Listening on Journal Socket.
+[    4.275222] systemd[1]: Listening on Network Service Socket.
+[    4.513965] systemd[1]: Listening on Device Events Socket.
+[    4.747272] systemd[1]: Listening on Shop Website Socket.
+[    5.082120] random: crng init done
+[    5.455985] input: Example USB Keyboard as /devices/usb1/1-1/input3
+[    5.796662] virtio_net virtio0 eth0: renamed from ens3
+[    6.140366] eth0: link is up at 1000 Mbps
+[  224.501344] usb 1-8: new high-speed USB device number 298 using xhci_hcd
+[  224.859377] usb 1-8: Product: Example Disk
+[  224.971415] usb-storage 1-8:1.0: USB Mass Storage device detected
+[  225.333863] sd 2:0:0:0: [sdb] 6268500 512-byte logical blocks
+[  225.568846] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[  225.654871] usb 1-8: USB disconnect, device number 298
+[  247.861040] br-shop: port 9(vethfb667e68) entered forwarding state
+[  421.927158] eth0: link is down
+[  422.029010] eth0: link is up at 1000 Mbps
+[  741.760475] shop[30200]: segfault at 40 ip 00007f1cc8e816 sp 00007ffd1cc8e816 error 4 in libshop.so
+[ 1583.124067] eth0: link is down
+[ 1583.392080] eth0: link is up at 1000 Mbps
+[ 1802.215256] usb 1-6: new high-speed USB device number 307 using xhci_hcd
+[ 1802.497042] usb 1-6: Product: Example Disk
+[ 1802.764759] usb-storage 1-6:1.0: USB Mass Storage device detected
+[ 1803.056360] sd 2:0:0:0: [sdb] 6383700 512-byte logical blocks
+[ 1803.209552] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[ 1803.465811] usb 1-6: USB disconnect, device number 307
+[ 1863.950039] CPU8: Core temperature is above the limit, clock is lower now
+[ 1864.111791] CPU8: Core temperature is normal
+[ 2059.279167] shop invoked oom-killer: order=0, oom_score_adj=0
+[ 2059.508029] Mem-Info: free:86846kB
+[ 2059.897759] Out of memory: Killed process 12000 (shop) total-vm:8684600kB
+[ 2270.389530] sd 2:0:0:0: [sdb] tag#7 FAILED Result: hostbyte=DID_OK
+[ 2270.581391] I/O error, dev sdb, sector 1752900
+[ 2270.584569] Buffer I/O error on dev sdb1, logical block 17529
+[ 3079.020992] usb 1-8: new high-speed USB device number 144 using xhci_hcd
+[ 3079.043264] usb 1-8: Product: Example Disk
+[ 3079.349528] usb-storage 1-8:1.0: USB Mass Storage device detected
+[ 3079.481577] sd 2:0:0:0: [sdb] 761100 512-byte logical blocks
+[ 3079.693760] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[ 3079.707973] usb 1-8: USB disconnect, device number 144
+[ 4127.470772] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=16009 comm="shop"
+[ 4392.480206] usb 1-4: new high-speed USB device number 189 using xhci_hcd
+[ 4392.810371] usb 1-4: Product: Example Disk
+[ 4392.920761] usb-storage 1-4:1.0: USB Mass Storage device detected
+[ 4393.216302] sd 2:0:0:0: [sdb] 6724000 512-byte logical blocks
+[ 4393.452752] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[ 4393.454489] usb 1-4: USB disconnect, device number 189
+[ 4622.308692] CPU3: Core temperature is above the limit, clock is lower now
+[ 4622.661781] CPU3: Core temperature is normal
+[ 5138.259518] perf: interrupt took too long (70682 ns), lowering the rate
+[ 5724.087409] sd 2:0:0:0: [sdb] tag#9 FAILED Result: hostbyte=DID_OK
+[ 5724.342229] I/O error, dev sdb, sector 2146900
+[ 5724.671173] Buffer I/O error on dev sdb1, logical block 21469
+[ 5941.323443] EXT4-fs warning (device vda2): directory 8293 is nearly full
+[ 6187.052765] shop invoked oom-killer: order=0, oom_score_adj=0
+[ 6187.446299] Mem-Info: free:16625kB
+[ 6187.565209] Out of memory: Killed process 3740 (shop) total-vm:1662500kB
+[ 6961.521637] sd 2:0:0:0: [sdb] tag#5 FAILED Result: hostbyte=DID_OK
+[ 6961.913004] I/O error, dev sdb, sector 5896000
+[ 6962.056142] Buffer I/O error on dev sdb1, logical block 58960
+[ 8141.945202] shop[3979]: segfault at 30 ip 00007f7b5705c3 sp 00007ffd7b5705c3 error 4 in libshop.so
+[ 8235.482224] br-shop: port 5(veth8cfd78a9) entered forwarding state
+[ 8305.818248] eth0: link is down
+[ 8305.855820] eth0: link is up at 1000 Mbps
+[ 8967.825120] EXT4-fs warning (device vda2): directory 2408 is nearly full
+[ 9128.673643] eth0: link is down
+[ 9128.793407] eth0: link is up at 1000 Mbps
+[ 9936.312737] usb 1-3: new high-speed USB device number 79 using xhci_hcd
+[ 9936.317263] usb 1-3: Product: Example Disk
+[ 9936.341798] usb-storage 1-3:1.0: USB Mass Storage device detected
+[ 9936.633770] sd 2:0:0:0: [sdb] 4386700 512-byte logical blocks
+[ 9936.667860] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[ 9936.972493] usb 1-3: USB disconnect, device number 79
+[10263.548023] CPU2: Core temperature is above the limit, clock is lower now
+[10263.802152] CPU2: Core temperature is normal
+[10423.076643] shop invoked oom-killer: order=0, oom_score_adj=0
+[10423.254715] Mem-Info: free:7079kB
+[10423.263174] Out of memory: Killed process 17147 (shop) total-vm:707900kB
+[10916.168789] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=22110 comm="shop"
+[11930.520797] eth0: link is down
+[11930.562561] eth0: link is up at 1000 Mbps
+[12506.861085] sd 2:0:0:0: [sdb] tag#6 FAILED Result: hostbyte=DID_OK
+[12507.196656] I/O error, dev sdb, sector 9040100
+[12507.278148] Buffer I/O error on dev sdb1, logical block 90401
+[12916.321841] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=6968 comm="shop"
+[13357.745713] EXT4-fs warning (device vda2): directory 84641 is nearly full
+[13500.628890] shop[17615]: segfault at 30 ip 00007f06a3de37 sp 00007ffd06a3de37 error 4 in libshop.so
+[14005.718176] usb 1-5: new high-speed USB device number 180 using xhci_hcd
+[14006.025719] usb 1-5: Product: Example Disk
+[14006.336432] usb-storage 1-5:1.0: USB Mass Storage device detected
+[14006.595437] sd 2:0:0:0: [sdb] 6168900 512-byte logical blocks
+[14006.854909] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[14006.879428] usb 1-5: USB disconnect, device number 180
+[14228.482452] br-shop: port 7(vethf0604ada) entered forwarding state
+[14326.375592] perf: interrupt took too long (40954 ns), lowering the rate
+[16206.083773] shop invoked oom-killer: order=0, oom_score_adj=0
+[16206.163666] Mem-Info: free:58021kB
+[16206.201527] Out of memory: Killed process 21780 (shop) total-vm:5802100kB
+[16380.894996] CPU2: Core temperature is above the limit, clock is lower now
+[16381.009015] CPU2: Core temperature is normal
+[16504.970439] usb 1-3: new high-speed USB device number 459 using xhci_hcd
+[16505.183836] usb 1-3: Product: Example Disk
+[16505.431819] usb-storage 1-3:1.0: USB Mass Storage device detected
+[16505.546692] sd 2:0:0:0: [sdb] 6185000 512-byte logical blocks
+[16505.646494] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[16505.705182] usb 1-3: USB disconnect, device number 459
+[17229.307809] CPU6: Core temperature is above the limit, clock is lower now
+[17229.474800] CPU6: Core temperature is normal
+[17728.098441] shop invoked oom-killer: order=0, oom_score_adj=0
+[17728.101345] Mem-Info: free:94696kB
+[17728.290027] Out of memory: Killed process 19239 (shop) total-vm:9469600kB
+[17748.528940] usb 1-6: new high-speed USB device number 163 using xhci_hcd
+[17748.534254] usb 1-6: Product: Example Disk
+[17748.874726] usb-storage 1-6:1.0: USB Mass Storage device detected
+[17748.951815] sd 2:0:0:0: [sdb] 3807500 512-byte logical blocks
+[17749.053060] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[17749.416500] usb 1-6: USB disconnect, device number 163
+[18466.969792] eth0: link is down
+[18467.231879] eth0: link is up at 1000 Mbps
+[18724.638364] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=20639 comm="shop"
+[18824.049901] CPU6: Core temperature is above the limit, clock is lower now
+[18824.390979] CPU6: Core temperature is normal
+[19034.855986] usb 1-9: new high-speed USB device number 31 using xhci_hcd
+[19034.862560] usb 1-9: Product: Example Disk
+[19035.208959] usb-storage 1-9:1.0: USB Mass Storage device detected
+[19035.455199] sd 2:0:0:0: [sdb] 4064600 512-byte logical blocks
+[19035.725289] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[19035.868496] usb 1-9: USB disconnect, device number 31
+[19536.484654] eth0: link is down
+[19536.516822] eth0: link is up at 1000 Mbps
+[20888.252836] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=28219 comm="shop"
+[21052.291383] shop[23905]: segfault at 50 ip 00007f5eea8ecb sp 00007ffd5eea8ecb error 4 in libshop.so
+[21104.466025] sd 2:0:0:0: [sdb] tag#2 FAILED Result: hostbyte=DID_OK
+[21104.839650] I/O error, dev sdb, sector 1405100
+[21105.145799] Buffer I/O error on dev sdb1, logical block 14051
+[21268.417824] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=13345 comm="shop"
+[21377.047619] usb 1-3: new high-speed USB device number 309 using xhci_hcd
+[21377.132532] usb 1-3: Product: Example Disk
+[21377.342258] usb-storage 1-3:1.0: USB Mass Storage device detected
+[21377.683641] sd 2:0:0:0: [sdb] 3886500 512-byte logical blocks
+[21377.763264] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[21377.890484] usb 1-3: USB disconnect, device number 309
+[21481.108691] eth0: link is down
+[21481.170475] eth0: link is up at 1000 Mbps
+[21777.689957] shop invoked oom-killer: order=0, oom_score_adj=0
+[21777.940317] Mem-Info: free:47838kB
+[21778.313471] Out of memory: Killed process 19143 (shop) total-vm:4783800kB
+[22912.009108] br-shop: port 4(vethd713e233) entered forwarding state
+[23505.600964] sd 2:0:0:0: [sdb] tag#2 FAILED Result: hostbyte=DID_OK
+[23505.814996] I/O error, dev sdb, sector 7555600
+[23505.961536] Buffer I/O error on dev sdb1, logical block 75556
+[23757.660951] eth0: link is down
+[23757.754652] eth0: link is up at 1000 Mbps
+[24126.192581] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=29725 comm="shop"
+[24289.050127] sd 2:0:0:0: [sdb] tag#2 FAILED Result: hostbyte=DID_OK
+[24289.058682] I/O error, dev sdb, sector 7409900
+[24289.149818] Buffer I/O error on dev sdb1, logical block 74099
+[24480.454592] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=3052 comm="shop"
+[25016.637416] sd 2:0:0:0: [sdb] tag#2 FAILED Result: hostbyte=DID_OK
+[25016.946459] I/O error, dev sdb, sector 4770100
+[25017.339383] Buffer I/O error on dev sdb1, logical block 47701
+[26633.895879] eth0: link is down
+[26634.084840] eth0: link is up at 1000 Mbps
+[27783.663075] EXT4-fs warning (device vda2): directory 77092 is nearly full
+[27883.184614] sd 2:0:0:0: [sdb] tag#9 FAILED Result: hostbyte=DID_OK
+[27883.431168] I/O error, dev sdb, sector 5214500
+[27883.593700] Buffer I/O error on dev sdb1, logical block 52145
+[28398.284990] shop[26166]: segfault at 50 ip 00007f3cba087a sp 00007ffd3cba087a error 4 in libshop.so
+[29373.441225] perf: interrupt took too long (88991 ns), lowering the rate
+[29563.873120] sd 2:0:0:0: [sdb] tag#6 FAILED Result: hostbyte=DID_OK
+[29564.237591] I/O error, dev sdb, sector 8664400
+[29564.462058] Buffer I/O error on dev sdb1, logical block 86644
+[30860.779079] usb 1-2: new high-speed USB device number 389 using xhci_hcd
+[30861.158217] usb 1-2: Product: Example Disk
+[30861.329009] usb-storage 1-2:1.0: USB Mass Storage device detected
+[30861.437718] sd 2:0:0:0: [sdb] 1153300 512-byte logical blocks
+[30861.683058] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[30861.914898] usb 1-2: USB disconnect, device number 389
+[33158.979003] sd 2:0:0:0: [sdb] tag#6 FAILED Result: hostbyte=DID_OK
+[33159.153802] I/O error, dev sdb, sector 6913500
+[33159.443530] Buffer I/O error on dev sdb1, logical block 69135
+[33231.011398] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=12887 comm="shop"
+[33757.242090] usb 1-5: new high-speed USB device number 456 using xhci_hcd
+[33757.296705] usb 1-5: Product: Example Disk
+[33757.379693] usb-storage 1-5:1.0: USB Mass Storage device detected
+[33757.412922] sd 2:0:0:0: [sdb] 6495500 512-byte logical blocks
+[33757.521812] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[33757.711855] usb 1-5: USB disconnect, device number 456
+[33826.543701] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=16585 comm="shop"
+[34255.150002] br-shop: port 7(veth9aba0ed3) entered forwarding state
+[34396.522100] INFO: task backup:1834 blocked for more than 120 seconds.
+[34396.874146] Not tainted 6.0.0-example #1
+[34409.793519] shop invoked oom-killer: order=0, oom_score_adj=0
+[34410.030021] Mem-Info: free:53648kB
+[34410.062580] Out of memory: Killed process 26403 (shop) total-vm:5364800kB
+[34459.859749] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=30316 comm="shop"
+[34868.973407] shop invoked oom-killer: order=0, oom_score_adj=0
+[34869.050889] Mem-Info: free:15596kB
+[34869.339780] Out of memory: Killed process 10456 (shop) total-vm:1559600kB
+[35763.388721] sd 2:0:0:0: [sdb] tag#4 FAILED Result: hostbyte=DID_OK
+[35763.693101] I/O error, dev sdb, sector 2181000
+[35763.716183] Buffer I/O error on dev sdb1, logical block 21810
+[37225.504756] eth0: link is down
+[37225.649511] eth0: link is up at 1000 Mbps
+[37263.623458] br-shop: port 9(vethea6409bc) entered forwarding state
+[37542.049454] audit: type=1400 apparmor="DENIED" operation="open" profile="shop" pid=20958 comm="shop"
+[37615.019843] usb 1-3: new high-speed USB device number 421 using xhci_hcd
+[37615.300983] usb 1-3: Product: Example Disk
+[37615.585071] usb-storage 1-3:1.0: USB Mass Storage device detected
+[37615.741319] sd 2:0:0:0: [sdb] 3311400 512-byte logical blocks
+[37616.074424] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[37616.409892] usb 1-3: USB disconnect, device number 421
+[37793.931432] eth0: link is down
+[37793.949756] eth0: link is up at 1000 Mbps
+[38126.029941] br-shop: port 6(veth7354ec19) entered forwarding state
+[38265.769356] usb 1-2: new high-speed USB device number 189 using xhci_hcd
+[38265.872551] usb 1-2: Product: Example Disk
+[38266.229801] usb-storage 1-2:1.0: USB Mass Storage device detected
+[38266.257974] sd 2:0:0:0: [sdb] 7961800 512-byte logical blocks
+[38266.528549] sd 2:0:0:0: [sdb] Attached SCSI removable disk
+[38266.732667] usb 1-2: USB disconnect, device number 189

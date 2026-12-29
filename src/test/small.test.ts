@@ -1,6 +1,8 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { CleanLine, readAnsi } from '../ansi';
+import { CloseChoice, ClosedPane, MAX_FILES, Store } from '../closedPane';
+import { shouldTick } from '../iconTick';
 import { findDates, guessOrder } from '../dates';
 import { findParts } from '../highlight';
 import { LineCache } from '../lineCache';
@@ -9,7 +11,7 @@ import { candidates, findPaths } from '../paths';
 import { checkPattern, PatternRunner, runPattern } from '../patterns';
 import { Revealed } from '../reveal';
 import { linesToRead } from '../scanWindow';
-import { isColor, readSettings } from '../settings';
+import { isColor, readSettings, Settings } from '../settings';
 import { merge } from '../spans';
 import { Tail } from '../tail';
 
@@ -206,7 +208,73 @@ test('palette and scroll bar marks are checked', () => {
   assert.equal(settings({ palette: 'pink' }).palette, 'standard');
 });
 
-test('the counts pane is on and the bottom bar shows all items, unless set otherwise', () => {
-  assert.deepEqual([settings({}).countsPane, settings({}).oneButton], [true, false]);
-  assert.deepEqual([settings({ countsPane: false }).countsPane, settings({ statusBar: 'oneButton' }).oneButton, settings({ statusBar: 'x' }).oneButton], [false, true, false]);
+test('settings for the panes and the status bar', () => {
+  const pick = ({ countsPane, statusBar, afterClosing, optionsInCountsPane }: Settings): unknown[] => [countsPane, statusBar, afterClosing, optionsInCountsPane];
+  assert.deepEqual(pick(settings({})), [true, true, 'reopen', false]);
+  assert.deepEqual(pick(settings({ countsPane: false, statusBar: 'off', afterClosing: 'perFile', optionsInCountsPane: true })), [false, false, 'perFile', true]);
+  assert.deepEqual(pick(settings({ statusBar: 'x', afterClosing: 'x' })), [true, true, 'reopen', false]);
+});
+
+test('turning the status bar off turns the icon on once', () => {
+  const off = { statusBar: 'off', activityBar: undefined };
+  assert.equal(shouldTick(off, 'on', false), true);
+  assert.equal(shouldTick(off, undefined, false), true);
+  assert.equal(shouldTick({ ...off, activityBar: false }, 'on', false), true, 'the icon was turned off long ago');
+  assert.equal(shouldTick(off, 'off', false), false, 'the user turned the icon off afterwards');
+  assert.equal(shouldTick({ ...off, activityBar: false }, 'on', true), false, 'both were set at once');
+  assert.equal(shouldTick(off, 'on', true), true, 'the icon was reset to its default at the same time');
+  assert.equal(shouldTick({ ...off, activityBar: true }, 'on', false), false, 'nothing to do');
+  for (const statusBar of ['on', undefined]) { assert.equal(shouldTick({ ...off, statusBar }, 'off', false), false); }
+});
+
+test('when VS Code starts, a setting changed while it was closed counts, but not over a clear no', () => {
+  assert.equal(shouldTick({ statusBar: 'off', activityBar: undefined }, 'on', undefined), true);
+  assert.equal(shouldTick({ statusBar: 'off', activityBar: false }, 'on', undefined), false);
+  assert.equal(shouldTick({ statusBar: 'off', activityBar: undefined }, 'off', undefined), false);
+});
+
+/** A counts pane whose storage outlives it, as after a restart. */
+function closable(choice: CloseChoice, saved = new Map<string, unknown>()): { pane: ClosedPane; again: () => ClosedPane; saved: Map<string, unknown> } {
+  const store: Store = { get: <T>(key: string, fallback: T) => (saved.has(key) ? saved.get(key) as T : fallback), update: async (key, value) => { saved.set(key, value); } };
+  const make = (): ClosedPane => new ClosedPane(store, () => choice);
+  return { pane: make(), again: make, saved };
+}
+
+test('always reopen: closed only while the user stays on that file', async () => {
+  const { pane, again } = closable('reopen');
+  pane.inFront('a');
+  await pane.close('a');
+  pane.inFront('a');
+  assert.equal(pane.isClosed('a'), true);
+  pane.inFront('b');
+  assert.deepEqual([pane.isClosed('b'), pane.isClosed('a')], [false, false]);
+  await pane.close('b');
+  pane.inFront(undefined);
+  assert.equal(pane.isClosed('b'), false);
+  await pane.close('b');
+  assert.equal(again().isClosed('b'), false);
+});
+
+test('remember for each file: also after a restart, until it is opened there', async () => {
+  const { pane, again, saved } = closable('perFile');
+  await pane.close('a');
+  pane.inFront('b');
+  assert.deepEqual([pane.isClosed('a'), pane.isClosed('b'), again().isClosed('a')], [true, false, true]);
+  await pane.open('a');
+  assert.equal(again().isClosed('a'), false);
+  for (let i = 0; i < MAX_FILES + 5; i++) { await pane.close(`file ${i}`); }
+  await pane.close('file 50');
+  await pane.close('untitled:1');
+  pane.inFront(undefined);
+  assert.equal((saved.get('countsClosedFiles') as string[]).length, MAX_FILES);
+  assert.deepEqual(['file 4', 'file 5', 'file 50', 'untitled:1'].map(f => pane.isClosed(f)), [false, true, true, false]);
+});
+
+test('stay closed: everywhere, also after a restart, until it is opened', async () => {
+  const { pane, again } = closable('stayClosed');
+  await pane.close('a');
+  pane.inFront('b');
+  assert.deepEqual([pane.isClosed('b'), again().isClosed('b')], [true, true]);
+  await pane.open('b');
+  assert.deepEqual([pane.isClosed('a'), again().isClosed('a')], [false, false]);
 });

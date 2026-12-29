@@ -10,9 +10,11 @@ flowchart LR
   events --> links[links.ts<br>file links]
   events --> states[logState.ts] --> status[statusBar.ts<br>optionsView.ts]
   events --> index[levelIndex.ts<br>level of every line]
-  index --> counts[countsPane.ts, sideBar.ts<br>Log Counts]
+  index --> counts[countsPane.ts, sideBar.ts<br>closedPane.ts<br>Log Counts]
   index --> marks[marks.ts<br>scroll bar]
   index --> lines[lineLevels.ts, levels.ts]
+  index --> landing[landing.ts<br>line after an arrow]
+  events --> icon[activityBar.ts, iconTick.ts<br>filesView.ts]
   mask --> secrets[secrets.ts<br>secretNames.ts]
   mask --> window[scanWindow.ts<br>reveal.ts]
   painter --> text[highlight.ts, palettes.ts<br>dates.ts, dateFormat.ts<br>ansi.ts, patterns.ts]
@@ -41,11 +43,21 @@ The logic is in files that don't import `vscode`, such as `levels.ts`, `lineLeve
 
 `levelIndex.ts` reads every line of a log once, a few milliseconds at a time, and keeps one byte for each line in `lineLevels.ts`. When a file grows, only its new lines are read. The counts, the arrows and the marks all use it. A long file gets at most 2,000 marks for each level, which is more than a scroll bar has room for.
 
+A click on a row in **Log Counts** marks that level across the whole scroll bar. `marks.ts` keeps the choice for each open document. VS Code has no event for a second click on a selected row, so the rows get new IDs when the choice is cleared.
+
 The colours of the palettes are theme colours in `package.json`, so they suit the theme. `palettes.test.ts` works out their contrast, and how different they look to people who are colour blind.
 
 ## The side bar on the right
 
 VS Code doesn't tell extensions what is open there. But its "next view" command does nothing while the side bar is closed. So `sideBar.ts` steps until **Log Counts** is on screen, and takes the same number of steps back when the log is no longer in front. If the side bar was closed, it closes it again.
+
+`closedPane.ts` remembers that the user closed it. VS Code only says that the view is no longer visible, and not why. So entering Zen Mode looks the same as closing it.
+
+## The icon in the Activity Bar
+
+Turning the status bar off turns the icon on, once. `iconTick.ts` decides when, and `activityBar.ts` remembers that it was done, so an icon that the user turned off stays off. It writes to the settings where the status bar was turned off. When VS Code starts, it never writes to a folder's settings.
+
+`filesView.ts` lists files itself, because VS Code's Explorer can't be shown in another pane. It reads one folder at a time, when it is opened.
 
 ## Log types
 

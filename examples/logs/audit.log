@@ -1,0 +1,300 @@
+type=DAEMON_START msg=audit(1772643971.379:401): op=start ver=0.0.0-example format=enriched auid=4294967295 pid=602 res=success
+type=SERVICE_START msg=audit(1772643971.709:401): pid=1 uid=0 auid=4294967295 msg='unit=shop comm="systemd" res=success'
+type=SYSCALL msg=audit(1772643975.555:402): arch=c000003e syscall=257 success=no exit=-13 pid=12015 uid=1003 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772643976.041:402): cwd="/srv/shop"
+type=PATH msg=audit(1772643976.651:402): item=0 name="/etc/shop/config.yaml" inode=21295 mode=0100600 ouid=0 ogid=0
+type=USER_LOGIN msg=audit(1772643979.213:403): pid=7392 uid=0 auid=1003 ses=3 msg='op=login acct="mei" exe="/usr/sbin/sshd" addr=203.0.113.232 terminal=ssh res=success'
+type=USER_START msg=audit(1772643979.761:403): pid=7392 uid=0 auid=1003 ses=3 msg='op=PAM:session_open acct="mei" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772643979.844:403): pid=7392 uid=0 auid=1003 ses=3 msg='op=PAM:session_close acct="mei" exe="/usr/sbin/sshd" res=success'
+type=ANOM_ABEND msg=audit(1772643986.933:404): auid=4294967295 uid=33 pid=12153 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=AVC msg=audit(1772643993.115:405): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow2" pid=8645 comm="shop"
+type=SYSCALL msg=audit(1772644002.736:406): arch=c000003e syscall=257 success=no exit=-13 pid=24139 uid=1003 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644002.919:406): cwd="/srv/shop"
+type=PATH msg=audit(1772644003.165:406): item=0 name="/etc/shop/config.yaml" inode=77376 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644005.050:407): arch=c000003e syscall=59 success=yes exit=0 pid=18701 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644005.573:407): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=CRED_ACQ msg=audit(1772644018.817:408): pid=28051 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=USER_LOGIN msg=audit(1772644045.892:409): pid=19019 uid=0 auid=1009 ses=9 msg='op=login acct="omar" exe="/usr/sbin/sshd" addr=203.0.113.212 terminal=ssh res=success'
+type=USER_START msg=audit(1772644046.372:409): pid=19019 uid=0 auid=1009 ses=9 msg='op=PAM:session_open acct="omar" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644046.487:409): pid=19019 uid=0 auid=1009 ses=9 msg='op=PAM:session_close acct="omar" exe="/usr/sbin/sshd" res=success'
+type=AVC msg=audit(1772644048.632:410): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow7" pid=26043 comm="shop"
+type=SYSCALL msg=audit(1772644048.673:411): arch=c000003e syscall=59 success=yes exit=0 pid=30844 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644049.203:411): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_AUTH msg=audit(1772644053.844:412): pid=8546 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test4" exe="/usr/sbin/sshd" addr=203.0.113.150 res=failed'
+type=USER_LOGIN msg=audit(1772644054.727:413): pid=27748 uid=0 auid=1005 ses=5 msg='op=login acct="mei" exe="/usr/sbin/sshd" addr=192.0.2.165 terminal=ssh res=success'
+type=USER_START msg=audit(1772644055.195:413): pid=27748 uid=0 auid=1005 ses=5 msg='op=PAM:session_open acct="mei" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644055.965:413): pid=27748 uid=0 auid=1005 ses=5 msg='op=PAM:session_close acct="mei" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644071.613:414): arch=c000003e syscall=257 success=no exit=-13 pid=15001 uid=1009 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644072.135:414): cwd="/srv/shop"
+type=PATH msg=audit(1772644072.874:414): item=0 name="/etc/shop/config.yaml" inode=12871 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644075.577:415): arch=c000003e syscall=59 success=yes exit=0 pid=26721 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644075.596:415): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_AUTH msg=audit(1772644080.614:416): pid=11581 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test7" exe="/usr/sbin/sshd" addr=203.0.113.169 res=failed'
+type=CRED_ACQ msg=audit(1772644093.915:417): pid=11079 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=USER_LOGIN msg=audit(1772644095.227:418): pid=22797 uid=0 auid=1003 ses=3 msg='op=login acct="bob" exe="/usr/sbin/sshd" addr=192.0.2.37 terminal=ssh res=success'
+type=USER_START msg=audit(1772644095.274:418): pid=22797 uid=0 auid=1003 ses=3 msg='op=PAM:session_open acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644095.303:418): pid=22797 uid=0 auid=1003 ses=3 msg='op=PAM:session_close acct="bob" exe="/usr/sbin/sshd" res=success'
+type=ANOM_ABEND msg=audit(1772644095.399:419): auid=4294967295 uid=33 pid=2930 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=SYSCALL msg=audit(1772644109.173:420): arch=c000003e syscall=257 success=no exit=-13 pid=24055 uid=1002 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644109.309:420): cwd="/srv/shop"
+type=PATH msg=audit(1772644109.700:420): item=0 name="/etc/shop/config.yaml" inode=21275 mode=0100600 ouid=0 ogid=0
+type=USER_LOGIN msg=audit(1772644115.274:421): pid=22494 uid=0 auid=1007 ses=7 msg='op=login acct="omar" exe="/usr/sbin/sshd" addr=198.51.100.15 terminal=ssh res=success'
+type=USER_START msg=audit(1772644115.407:421): pid=22494 uid=0 auid=1007 ses=7 msg='op=PAM:session_open acct="omar" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644116.142:421): pid=22494 uid=0 auid=1007 ses=7 msg='op=PAM:session_close acct="omar" exe="/usr/sbin/sshd" res=success'
+type=AVC msg=audit(1772644118.412:422): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow6" pid=18061 comm="shop"
+type=USER_AUTH msg=audit(1772644119.040:423): pid=2117 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test3" exe="/usr/sbin/sshd" addr=198.51.100.164 res=failed'
+type=SYSCALL msg=audit(1772644122.800:424): arch=c000003e syscall=59 success=yes exit=0 pid=26924 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644123.399:424): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=ANOM_ABEND msg=audit(1772644125.238:425): auid=4294967295 uid=33 pid=19992 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=USER_AUTH msg=audit(1772644126.569:426): pid=9301 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test2" exe="/usr/sbin/sshd" addr=203.0.113.131 res=failed'
+type=USER_LOGIN msg=audit(1772644127.301:427): pid=24931 uid=0 auid=1008 ses=8 msg='op=login acct="bob" exe="/usr/sbin/sshd" addr=203.0.113.76 terminal=ssh res=success'
+type=USER_START msg=audit(1772644127.807:427): pid=24931 uid=0 auid=1008 ses=8 msg='op=PAM:session_open acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644128.531:427): pid=24931 uid=0 auid=1008 ses=8 msg='op=PAM:session_close acct="bob" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644130.083:428): arch=c000003e syscall=59 success=yes exit=0 pid=26026 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644130.573:428): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=SERVICE_STOP msg=audit(1772644133.018:429): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=USER_LOGIN msg=audit(1772644134.300:430): pid=10657 uid=0 auid=1009 ses=9 msg='op=login acct="nils" exe="/usr/sbin/sshd" addr=203.0.113.247 terminal=ssh res=success'
+type=USER_START msg=audit(1772644134.407:430): pid=10657 uid=0 auid=1009 ses=9 msg='op=PAM:session_open acct="nils" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644134.443:430): pid=10657 uid=0 auid=1009 ses=9 msg='op=PAM:session_close acct="nils" exe="/usr/sbin/sshd" res=success'
+type=ANOM_ABEND msg=audit(1772644146.591:431): auid=4294967295 uid=33 pid=5977 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=AVC msg=audit(1772644147.361:432): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow9" pid=8128 comm="shop"
+type=USER_LOGIN msg=audit(1772644158.430:433): pid=3078 uid=0 auid=1003 ses=3 msg='op=login acct="alice" exe="/usr/sbin/sshd" addr=198.51.100.107 terminal=ssh res=success'
+type=USER_START msg=audit(1772644158.992:433): pid=3078 uid=0 auid=1003 ses=3 msg='op=PAM:session_open acct="alice" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644159.034:433): pid=3078 uid=0 auid=1003 ses=3 msg='op=PAM:session_close acct="alice" exe="/usr/sbin/sshd" res=success'
+type=USER_AUTH msg=audit(1772644162.337:434): pid=18423 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test9" exe="/usr/sbin/sshd" addr=198.51.100.67 res=failed'
+type=SYSCALL msg=audit(1772644179.273:435): arch=c000003e syscall=59 success=yes exit=0 pid=19199 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644179.750:435): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=AVC msg=audit(1772644180.528:436): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow4" pid=18681 comm="shop"
+type=USER_LOGIN msg=audit(1772644182.582:437): pid=11006 uid=0 auid=1008 ses=8 msg='op=login acct="nils" exe="/usr/sbin/sshd" addr=203.0.113.100 terminal=ssh res=success'
+type=USER_START msg=audit(1772644183.059:437): pid=11006 uid=0 auid=1008 ses=8 msg='op=PAM:session_open acct="nils" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644183.185:437): pid=11006 uid=0 auid=1008 ses=8 msg='op=PAM:session_close acct="nils" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644186.092:438): arch=c000003e syscall=257 success=no exit=-13 pid=23353 uid=1007 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644186.399:438): cwd="/srv/shop"
+type=PATH msg=audit(1772644186.677:438): item=0 name="/etc/shop/config.yaml" inode=21472 mode=0100600 ouid=0 ogid=0
+type=AVC msg=audit(1772644187.117:439): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow7" pid=19101 comm="shop"
+type=SERVICE_STOP msg=audit(1772644190.495:440): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=USER_AUTH msg=audit(1772644193.846:441): pid=21851 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test6" exe="/usr/sbin/sshd" addr=198.51.100.171 res=failed'
+type=SYSCALL msg=audit(1772644196.283:442): arch=c000003e syscall=257 success=no exit=-13 pid=9232 uid=1007 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644196.287:442): cwd="/srv/shop"
+type=PATH msg=audit(1772644197.031:442): item=0 name="/etc/shop/config.yaml" inode=13944 mode=0100600 ouid=0 ogid=0
+type=SERVICE_STOP msg=audit(1772644201.195:443): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=USER_AUTH msg=audit(1772644203.651:444): pid=23399 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test7" exe="/usr/sbin/sshd" addr=198.51.100.76 res=failed'
+type=SYSCALL msg=audit(1772644209.819:445): arch=c000003e syscall=59 success=yes exit=0 pid=29275 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644209.983:445): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=SERVICE_STOP msg=audit(1772644221.201:446): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=CRED_ACQ msg=audit(1772644224.902:447): pid=31721 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644227.715:448): arch=c000003e syscall=257 success=no exit=-13 pid=29419 uid=1008 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644228.301:448): cwd="/srv/shop"
+type=PATH msg=audit(1772644228.611:448): item=0 name="/etc/shop/config.yaml" inode=14173 mode=0100600 ouid=0 ogid=0
+type=USER_LOGIN msg=audit(1772644231.185:449): pid=25676 uid=0 auid=1009 ses=9 msg='op=login acct="bob" exe="/usr/sbin/sshd" addr=198.51.100.168 terminal=ssh res=success'
+type=USER_START msg=audit(1772644231.673:449): pid=25676 uid=0 auid=1009 ses=9 msg='op=PAM:session_open acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644231.921:449): pid=25676 uid=0 auid=1009 ses=9 msg='op=PAM:session_close acct="bob" exe="/usr/sbin/sshd" res=success'
+type=AVC msg=audit(1772644255.015:450): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow6" pid=21249 comm="shop"
+type=USER_AUTH msg=audit(1772644261.430:451): pid=3506 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test7" exe="/usr/sbin/sshd" addr=198.51.100.225 res=failed'
+type=USER_LOGIN msg=audit(1772644261.878:452): pid=3298 uid=0 auid=1006 ses=6 msg='op=login acct="omar" exe="/usr/sbin/sshd" addr=203.0.113.33 terminal=ssh res=success'
+type=USER_START msg=audit(1772644262.474:452): pid=3298 uid=0 auid=1006 ses=6 msg='op=PAM:session_open acct="omar" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644262.591:452): pid=3298 uid=0 auid=1006 ses=6 msg='op=PAM:session_close acct="omar" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644267.327:453): arch=c000003e syscall=59 success=yes exit=0 pid=31253 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644267.448:453): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=ANOM_ABEND msg=audit(1772644274.744:454): auid=4294967295 uid=33 pid=9407 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=SERVICE_STOP msg=audit(1772644278.087:455): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=SYSCALL msg=audit(1772644282.703:456): arch=c000003e syscall=59 success=yes exit=0 pid=31437 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644282.869:456): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=CRED_ACQ msg=audit(1772644293.095:457): pid=31283 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644299.460:458): arch=c000003e syscall=257 success=no exit=-13 pid=16368 uid=1009 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644300.236:458): cwd="/srv/shop"
+type=PATH msg=audit(1772644300.798:458): item=0 name="/etc/shop/config.yaml" inode=92487 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644306.055:459): arch=c000003e syscall=59 success=yes exit=0 pid=26495 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644306.651:459): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=AVC msg=audit(1772644310.961:460): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow6" pid=20731 comm="shop"
+type=USER_AUTH msg=audit(1772644311.553:461): pid=19301 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test7" exe="/usr/sbin/sshd" addr=203.0.113.231 res=failed'
+type=USER_LOGIN msg=audit(1772644312.229:462): pid=31721 uid=0 auid=1008 ses=8 msg='op=login acct="nils" exe="/usr/sbin/sshd" addr=198.51.100.238 terminal=ssh res=success'
+type=USER_START msg=audit(1772644312.454:462): pid=31721 uid=0 auid=1008 ses=8 msg='op=PAM:session_open acct="nils" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644312.738:462): pid=31721 uid=0 auid=1008 ses=8 msg='op=PAM:session_close acct="nils" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644313.804:463): arch=c000003e syscall=257 success=no exit=-13 pid=1500 uid=1002 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644314.031:463): cwd="/srv/shop"
+type=PATH msg=audit(1772644314.661:463): item=0 name="/etc/shop/config.yaml" inode=71835 mode=0100600 ouid=0 ogid=0
+type=SERVICE_STOP msg=audit(1772644318.181:464): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=AVC msg=audit(1772644327.560:465): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow2" pid=18999 comm="shop"
+type=CRED_ACQ msg=audit(1772644333.203:466): pid=25657 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=ANOM_ABEND msg=audit(1772644340.773:467): auid=4294967295 uid=33 pid=24674 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=USER_AUTH msg=audit(1772644344.768:468): pid=19214 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test2" exe="/usr/sbin/sshd" addr=203.0.113.5 res=failed'
+type=SYSCALL msg=audit(1772644348.074:469): arch=c000003e syscall=257 success=no exit=-13 pid=13933 uid=1004 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644348.428:469): cwd="/srv/shop"
+type=PATH msg=audit(1772644348.835:469): item=0 name="/etc/shop/config.yaml" inode=9934 mode=0100600 ouid=0 ogid=0
+type=CRED_ACQ msg=audit(1772644355.298:470): pid=19079 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644368.285:471): arch=c000003e syscall=59 success=yes exit=0 pid=24263 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644368.390:471): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_LOGIN msg=audit(1772644372.036:472): pid=21148 uid=0 auid=1009 ses=9 msg='op=login acct="bob" exe="/usr/sbin/sshd" addr=203.0.113.241 terminal=ssh res=success'
+type=USER_START msg=audit(1772644372.740:472): pid=21148 uid=0 auid=1009 ses=9 msg='op=PAM:session_open acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644372.864:472): pid=21148 uid=0 auid=1009 ses=9 msg='op=PAM:session_close acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_AUTH msg=audit(1772644382.027:473): pid=14937 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test7" exe="/usr/sbin/sshd" addr=198.51.100.86 res=failed'
+type=SYSCALL msg=audit(1772644385.708:474): arch=c000003e syscall=59 success=yes exit=0 pid=15551 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644386.011:474): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=SYSCALL msg=audit(1772644386.373:475): arch=c000003e syscall=257 success=no exit=-13 pid=4281 uid=1006 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644386.449:475): cwd="/srv/shop"
+type=PATH msg=audit(1772644386.887:475): item=0 name="/etc/shop/config.yaml" inode=71915 mode=0100600 ouid=0 ogid=0
+type=AVC msg=audit(1772644391.258:476): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow8" pid=14466 comm="shop"
+type=USER_LOGIN msg=audit(1772644391.907:477): pid=28306 uid=0 auid=1004 ses=4 msg='op=login acct="bob" exe="/usr/sbin/sshd" addr=192.0.2.185 terminal=ssh res=success'
+type=USER_START msg=audit(1772644392.260:477): pid=28306 uid=0 auid=1004 ses=4 msg='op=PAM:session_open acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644392.741:477): pid=28306 uid=0 auid=1004 ses=4 msg='op=PAM:session_close acct="bob" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644401.822:478): arch=c000003e syscall=257 success=no exit=-13 pid=20956 uid=1004 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644402.067:478): cwd="/srv/shop"
+type=PATH msg=audit(1772644402.802:478): item=0 name="/etc/shop/config.yaml" inode=64341 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644407.785:479): arch=c000003e syscall=59 success=yes exit=0 pid=3514 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644408.617:479): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_AUTH msg=audit(1772644411.126:480): pid=20050 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test9" exe="/usr/sbin/sshd" addr=192.0.2.82 res=failed'
+type=AVC msg=audit(1772644415.760:481): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow5" pid=17412 comm="shop"
+type=USER_LOGIN msg=audit(1772644418.170:482): pid=1398 uid=0 auid=1008 ses=8 msg='op=login acct="bob" exe="/usr/sbin/sshd" addr=203.0.113.33 terminal=ssh res=success'
+type=USER_START msg=audit(1772644418.553:482): pid=1398 uid=0 auid=1008 ses=8 msg='op=PAM:session_open acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644419.247:482): pid=1398 uid=0 auid=1008 ses=8 msg='op=PAM:session_close acct="bob" exe="/usr/sbin/sshd" res=success'
+type=USER_AUTH msg=audit(1772644422.655:483): pid=21276 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test6" exe="/usr/sbin/sshd" addr=192.0.2.215 res=failed'
+type=AVC msg=audit(1772644438.502:484): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow9" pid=17707 comm="shop"
+type=ANOM_ABEND msg=audit(1772644464.766:485): auid=4294967295 uid=33 pid=27848 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=SERVICE_STOP msg=audit(1772644465.447:486): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=SYSCALL msg=audit(1772644486.657:487): arch=c000003e syscall=257 success=no exit=-13 pid=28394 uid=1004 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644487.505:487): cwd="/srv/shop"
+type=PATH msg=audit(1772644487.511:487): item=0 name="/etc/shop/config.yaml" inode=50096 mode=0100600 ouid=0 ogid=0
+type=USER_LOGIN msg=audit(1772644497.269:488): pid=12775 uid=0 auid=1004 ses=4 msg='op=login acct="priya" exe="/usr/sbin/sshd" addr=203.0.113.126 terminal=ssh res=success'
+type=USER_START msg=audit(1772644497.925:488): pid=12775 uid=0 auid=1004 ses=4 msg='op=PAM:session_open acct="priya" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644498.384:488): pid=12775 uid=0 auid=1004 ses=4 msg='op=PAM:session_close acct="priya" exe="/usr/sbin/sshd" res=success'
+type=USER_AUTH msg=audit(1772644500.076:489): pid=18747 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test4" exe="/usr/sbin/sshd" addr=192.0.2.75 res=failed'
+type=AVC msg=audit(1772644501.064:490): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow6" pid=25218 comm="shop"
+type=SYSCALL msg=audit(1772644503.399:491): arch=c000003e syscall=257 success=no exit=-13 pid=15531 uid=1006 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644503.551:491): cwd="/srv/shop"
+type=PATH msg=audit(1772644503.603:491): item=0 name="/etc/shop/config.yaml" inode=58255 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644505.063:492): arch=c000003e syscall=59 success=yes exit=0 pid=18058 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644505.321:492): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=ANOM_ABEND msg=audit(1772644505.492:493): auid=4294967295 uid=33 pid=26373 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=SYSCALL msg=audit(1772644509.934:494): arch=c000003e syscall=257 success=no exit=-13 pid=1264 uid=1002 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644509.998:494): cwd="/srv/shop"
+type=PATH msg=audit(1772644510.187:494): item=0 name="/etc/shop/config.yaml" inode=72323 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644510.416:495): arch=c000003e syscall=59 success=yes exit=0 pid=8448 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644511.061:495): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_LOGIN msg=audit(1772644512.497:496): pid=6920 uid=0 auid=1008 ses=8 msg='op=login acct="omar" exe="/usr/sbin/sshd" addr=203.0.113.233 terminal=ssh res=success'
+type=USER_START msg=audit(1772644513.342:496): pid=6920 uid=0 auid=1008 ses=8 msg='op=PAM:session_open acct="omar" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644513.423:496): pid=6920 uid=0 auid=1008 ses=8 msg='op=PAM:session_close acct="omar" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644518.158:497): arch=c000003e syscall=257 success=no exit=-13 pid=11465 uid=1007 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644519.002:497): cwd="/srv/shop"
+type=PATH msg=audit(1772644519.668:497): item=0 name="/etc/shop/config.yaml" inode=70773 mode=0100600 ouid=0 ogid=0
+type=AVC msg=audit(1772644526.249:498): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow5" pid=20720 comm="shop"
+type=USER_AUTH msg=audit(1772644526.712:499): pid=27075 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test4" exe="/usr/sbin/sshd" addr=192.0.2.219 res=failed'
+type=SYSCALL msg=audit(1772644527.043:500): arch=c000003e syscall=257 success=no exit=-13 pid=12453 uid=1008 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644527.523:500): cwd="/srv/shop"
+type=PATH msg=audit(1772644528.053:500): item=0 name="/etc/shop/config.yaml" inode=43309 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644531.670:501): arch=c000003e syscall=59 success=yes exit=0 pid=23452 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644532.016:501): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_LOGIN msg=audit(1772644533.100:502): pid=27198 uid=0 auid=1009 ses=9 msg='op=login acct="tomas" exe="/usr/sbin/sshd" addr=198.51.100.104 terminal=ssh res=success'
+type=USER_START msg=audit(1772644533.926:502): pid=27198 uid=0 auid=1009 ses=9 msg='op=PAM:session_open acct="tomas" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644534.617:502): pid=27198 uid=0 auid=1009 ses=9 msg='op=PAM:session_close acct="tomas" exe="/usr/sbin/sshd" res=success'
+type=CRED_ACQ msg=audit(1772644544.289:503): pid=3948 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=AVC msg=audit(1772644549.005:504): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow7" pid=14321 comm="shop"
+type=SYSCALL msg=audit(1772644554.191:505): arch=c000003e syscall=59 success=yes exit=0 pid=20357 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644554.717:505): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_LOGIN msg=audit(1772644555.511:506): pid=15027 uid=0 auid=1009 ses=9 msg='op=login acct="alice" exe="/usr/sbin/sshd" addr=203.0.113.90 terminal=ssh res=success'
+type=USER_START msg=audit(1772644555.632:506): pid=15027 uid=0 auid=1009 ses=9 msg='op=PAM:session_open acct="alice" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644555.763:506): pid=15027 uid=0 auid=1009 ses=9 msg='op=PAM:session_close acct="alice" exe="/usr/sbin/sshd" res=success'
+type=AVC msg=audit(1772644563.828:507): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow4" pid=15290 comm="shop"
+type=CRED_ACQ msg=audit(1772644573.262:508): pid=8580 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644574.779:509): arch=c000003e syscall=59 success=yes exit=0 pid=18509 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644574.968:509): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=ANOM_ABEND msg=audit(1772644582.517:510): auid=4294967295 uid=33 pid=12071 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=SERVICE_STOP msg=audit(1772644586.345:511): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=SYSCALL msg=audit(1772644592.450:512): arch=c000003e syscall=257 success=no exit=-13 pid=5545 uid=1005 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644593.200:512): cwd="/srv/shop"
+type=PATH msg=audit(1772644593.455:512): item=0 name="/etc/shop/config.yaml" inode=8695 mode=0100600 ouid=0 ogid=0
+type=ANOM_ABEND msg=audit(1772644596.440:513): auid=4294967295 uid=33 pid=16475 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=USER_LOGIN msg=audit(1772644602.087:514): pid=10538 uid=0 auid=1007 ses=7 msg='op=login acct="nils" exe="/usr/sbin/sshd" addr=192.0.2.9 terminal=ssh res=success'
+type=USER_START msg=audit(1772644602.225:514): pid=10538 uid=0 auid=1007 ses=7 msg='op=PAM:session_open acct="nils" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644602.529:514): pid=10538 uid=0 auid=1007 ses=7 msg='op=PAM:session_close acct="nils" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644607.176:515): arch=c000003e syscall=257 success=no exit=-13 pid=4891 uid=1002 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644607.557:515): cwd="/srv/shop"
+type=PATH msg=audit(1772644607.979:515): item=0 name="/etc/shop/config.yaml" inode=68807 mode=0100600 ouid=0 ogid=0
+type=AVC msg=audit(1772644621.951:516): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow5" pid=24993 comm="shop"
+type=USER_LOGIN msg=audit(1772644627.398:517): pid=4590 uid=0 auid=1002 ses=2 msg='op=login acct="alice" exe="/usr/sbin/sshd" addr=198.51.100.123 terminal=ssh res=success'
+type=USER_START msg=audit(1772644627.879:517): pid=4590 uid=0 auid=1002 ses=2 msg='op=PAM:session_open acct="alice" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644628.008:517): pid=4590 uid=0 auid=1002 ses=2 msg='op=PAM:session_close acct="alice" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644629.117:518): arch=c000003e syscall=257 success=no exit=-13 pid=23505 uid=1006 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644629.478:518): cwd="/srv/shop"
+type=PATH msg=audit(1772644629.948:518): item=0 name="/etc/shop/config.yaml" inode=69117 mode=0100600 ouid=0 ogid=0
+type=CRED_ACQ msg=audit(1772644630.255:519): pid=20212 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=USER_AUTH msg=audit(1772644635.167:520): pid=18477 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test3" exe="/usr/sbin/sshd" addr=198.51.100.145 res=failed'
+type=USER_LOGIN msg=audit(1772644636.447:521): pid=6319 uid=0 auid=1004 ses=4 msg='op=login acct="priya" exe="/usr/sbin/sshd" addr=198.51.100.24 terminal=ssh res=success'
+type=USER_START msg=audit(1772644636.718:521): pid=6319 uid=0 auid=1004 ses=4 msg='op=PAM:session_open acct="priya" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644637.551:521): pid=6319 uid=0 auid=1004 ses=4 msg='op=PAM:session_close acct="priya" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644644.605:522): arch=c000003e syscall=257 success=no exit=-13 pid=13527 uid=1007 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644644.850:522): cwd="/srv/shop"
+type=PATH msg=audit(1772644645.354:522): item=0 name="/etc/shop/config.yaml" inode=82829 mode=0100600 ouid=0 ogid=0
+type=USER_AUTH msg=audit(1772644655.290:523): pid=23079 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test4" exe="/usr/sbin/sshd" addr=198.51.100.92 res=failed'
+type=ANOM_ABEND msg=audit(1772644667.012:524): auid=4294967295 uid=33 pid=26324 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=CRED_ACQ msg=audit(1772644680.088:525): pid=6986 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644681.291:526): arch=c000003e syscall=257 success=no exit=-13 pid=22978 uid=1007 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644681.643:526): cwd="/srv/shop"
+type=PATH msg=audit(1772644681.793:526): item=0 name="/etc/shop/config.yaml" inode=66668 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644685.836:527): arch=c000003e syscall=59 success=yes exit=0 pid=10535 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644686.577:527): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=AVC msg=audit(1772644691.008:528): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow3" pid=6351 comm="shop"
+type=USER_AUTH msg=audit(1772644694.037:529): pid=24402 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test6" exe="/usr/sbin/sshd" addr=192.0.2.64 res=failed'
+type=USER_LOGIN msg=audit(1772644695.314:530): pid=20387 uid=0 auid=1003 ses=3 msg='op=login acct="alice" exe="/usr/sbin/sshd" addr=203.0.113.199 terminal=ssh res=success'
+type=USER_START msg=audit(1772644696.192:530): pid=20387 uid=0 auid=1003 ses=3 msg='op=PAM:session_open acct="alice" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644696.856:530): pid=20387 uid=0 auid=1003 ses=3 msg='op=PAM:session_close acct="alice" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644701.179:531): arch=c000003e syscall=59 success=yes exit=0 pid=28644 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644701.903:531): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=SYSCALL msg=audit(1772644702.249:532): arch=c000003e syscall=257 success=no exit=-13 pid=23546 uid=1002 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644702.836:532): cwd="/srv/shop"
+type=PATH msg=audit(1772644703.036:532): item=0 name="/etc/shop/config.yaml" inode=30190 mode=0100600 ouid=0 ogid=0
+type=SERVICE_STOP msg=audit(1772644705.362:533): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=USER_LOGIN msg=audit(1772644710.834:534): pid=15291 uid=0 auid=1002 ses=2 msg='op=login acct="sam" exe="/usr/sbin/sshd" addr=198.51.100.90 terminal=ssh res=success'
+type=USER_START msg=audit(1772644711.331:534): pid=15291 uid=0 auid=1002 ses=2 msg='op=PAM:session_open acct="sam" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644711.709:534): pid=15291 uid=0 auid=1002 ses=2 msg='op=PAM:session_close acct="sam" exe="/usr/sbin/sshd" res=success'
+type=CRED_ACQ msg=audit(1772644722.111:535): pid=10065 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644724.631:536): arch=c000003e syscall=59 success=yes exit=0 pid=10997 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644725.460:536): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_AUTH msg=audit(1772644725.490:537): pid=3744 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test8" exe="/usr/sbin/sshd" addr=198.51.100.166 res=failed'
+type=SERVICE_STOP msg=audit(1772644731.979:538): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=CRED_ACQ msg=audit(1772644740.785:539): pid=3055 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644741.878:540): arch=c000003e syscall=257 success=no exit=-13 pid=4923 uid=1009 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644741.925:540): cwd="/srv/shop"
+type=PATH msg=audit(1772644742.719:540): item=0 name="/etc/shop/config.yaml" inode=13993 mode=0100600 ouid=0 ogid=0
+type=USER_LOGIN msg=audit(1772644748.267:541): pid=14592 uid=0 auid=1005 ses=5 msg='op=login acct="sam" exe="/usr/sbin/sshd" addr=198.51.100.218 terminal=ssh res=success'
+type=USER_START msg=audit(1772644748.599:541): pid=14592 uid=0 auid=1005 ses=5 msg='op=PAM:session_open acct="sam" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644749.045:541): pid=14592 uid=0 auid=1005 ses=5 msg='op=PAM:session_close acct="sam" exe="/usr/sbin/sshd" res=success'
+type=SERVICE_STOP msg=audit(1772644758.295:542): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=AVC msg=audit(1772644761.255:543): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow3" pid=15090 comm="shop"
+type=USER_AUTH msg=audit(1772644762.648:544): pid=8328 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test5" exe="/usr/sbin/sshd" addr=192.0.2.163 res=failed'
+type=SYSCALL msg=audit(1772644771.434:545): arch=c000003e syscall=59 success=yes exit=0 pid=28312 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644771.468:545): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=CRED_ACQ msg=audit(1772644774.008:546): pid=8689 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=AVC msg=audit(1772644786.493:547): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow5" pid=18388 comm="shop"
+type=SYSCALL msg=audit(1772644786.697:548): arch=c000003e syscall=59 success=yes exit=0 pid=1673 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644787.462:548): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=SYSCALL msg=audit(1772644789.516:549): arch=c000003e syscall=257 success=no exit=-13 pid=22288 uid=1006 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644790.240:549): cwd="/srv/shop"
+type=PATH msg=audit(1772644790.626:549): item=0 name="/etc/shop/config.yaml" inode=28750 mode=0100600 ouid=0 ogid=0
+type=ANOM_ABEND msg=audit(1772644802.924:550): auid=4294967295 uid=33 pid=24284 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=AVC msg=audit(1772644811.044:551): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow3" pid=10550 comm="shop"
+type=USER_LOGIN msg=audit(1772644817.540:552): pid=18109 uid=0 auid=1005 ses=5 msg='op=login acct="omar" exe="/usr/sbin/sshd" addr=203.0.113.56 terminal=ssh res=success'
+type=USER_START msg=audit(1772644817.801:552): pid=18109 uid=0 auid=1005 ses=5 msg='op=PAM:session_open acct="omar" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644818.071:552): pid=18109 uid=0 auid=1005 ses=5 msg='op=PAM:session_close acct="omar" exe="/usr/sbin/sshd" res=success'
+type=SERVICE_STOP msg=audit(1772644821.306:553): pid=1 uid=0 msg='unit=backup comm="systemd" res=success'
+type=USER_AUTH msg=audit(1772644833.680:554): pid=1710 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test3" exe="/usr/sbin/sshd" addr=198.51.100.140 res=failed'
+type=CRED_ACQ msg=audit(1772644838.829:555): pid=21862 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=ANOM_ABEND msg=audit(1772644845.386:556): auid=4294967295 uid=33 pid=13671 comm="shop" exe="/srv/shop/bin/shop" sig=11
+type=AVC msg=audit(1772644845.996:557): apparmor="DENIED" operation="open" profile="shop" name="/etc/shadow7" pid=17277 comm="shop"
+type=SYSCALL msg=audit(1772644855.288:558): arch=c000003e syscall=257 success=no exit=-13 pid=31706 uid=1003 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644855.510:558): cwd="/srv/shop"
+type=PATH msg=audit(1772644856.368:558): item=0 name="/etc/shop/config.yaml" inode=54673 mode=0100600 ouid=0 ogid=0
+type=SYSCALL msg=audit(1772644866.543:559): arch=c000003e syscall=59 success=yes exit=0 pid=6917 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644866.618:559): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=USER_AUTH msg=audit(1772644879.960:560): pid=25290 uid=0 auid=4294967295 msg='op=PAM:authentication acct="test8" exe="/usr/sbin/sshd" addr=198.51.100.249 res=failed'
+type=CRED_ACQ msg=audit(1772644886.238:561): pid=13799 uid=0 msg='op=PAM:setcred acct="root" exe="/usr/sbin/cron" res=success'
+type=SYSCALL msg=audit(1772644886.628:562): arch=c000003e syscall=59 success=yes exit=0 pid=27556 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644886.963:562): argc=3 a0="systemctl" a1="restart" a2="shop"
+type=SYSCALL msg=audit(1772644898.122:563): arch=c000003e syscall=257 success=no exit=-13 pid=6052 uid=1003 comm="cat" exe="/usr/bin/cat" key="shop-settings"
+type=CWD msg=audit(1772644898.725:563): cwd="/srv/shop"
+type=PATH msg=audit(1772644898.779:563): item=0 name="/etc/shop/config.yaml" inode=12632 mode=0100600 ouid=0 ogid=0
+type=USER_LOGIN msg=audit(1772644904.904:564): pid=26796 uid=0 auid=1004 ses=4 msg='op=login acct="tomas" exe="/usr/sbin/sshd" addr=203.0.113.239 terminal=ssh res=success'
+type=USER_START msg=audit(1772644905.446:564): pid=26796 uid=0 auid=1004 ses=4 msg='op=PAM:session_open acct="tomas" exe="/usr/sbin/sshd" res=success'
+type=USER_END msg=audit(1772644906.123:564): pid=26796 uid=0 auid=1004 ses=4 msg='op=PAM:session_close acct="tomas" exe="/usr/sbin/sshd" res=success'
+type=SYSCALL msg=audit(1772644907.756:565): arch=c000003e syscall=59 success=yes exit=0 pid=6492 uid=0 comm="systemctl" exe="/usr/bin/systemctl"
+type=EXECVE msg=audit(1772644907.835:565): argc=3 a0="systemctl" a1="restart" a2="shop"

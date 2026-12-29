@@ -1,0 +1,230 @@
+2026/03/04 17:06:08 price-sync 0.9.1 starting
+2026/03/04 17:06:08 reading prices from https://prices.example.com/v1
+2026/03/04 17:06:09 open on :9090
+2026/03/04 17:06:11 GET /metrics 200 31ms
+2026/03/04 17:06:12 sync 101: started
+2026/03/04 17:06:12 sync 101: 290 prices read in 21ms
+2026/03/04 17:06:13 sync 101: 7 changed, saved
+2026/03/04 17:06:16 SHELF-03: new price 291.99 GBP
+2026/03/04 17:06:16 [ERROR] sync 102: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:06:17 sync 102: trying again in 2s
+2026/03/04 17:06:17 sync 103: started
+2026/03/04 17:06:17 sync 103: 427 prices read in 10ms
+2026/03/04 17:06:18 sync 103: 7 changed, saved
+2026/03/04 17:06:22 [WARN] prices.example.com took 4893ms
+2026/03/04 17:06:23 CHAIR-11: no price, keeping 420.99 GBP
+2026/03/04 17:06:24 [DEBUG] 31 goroutines, heap 498MB
+2026/03/04 17:06:27 GET /metrics 200 178ms
+2026/03/04 17:06:28 sync 104: started
+2026/03/04 17:06:28 sync 104: 140 prices read in 43ms
+2026/03/04 17:06:29 sync 104: 3 changed, saved
+2026/03/04 17:06:31 RUG-20: new price 193.00 GBP
+2026/03/04 17:06:37 CLOCK-09: no price, keeping 351.95 GBP
+2026/03/04 17:06:39 [DEBUG] 172 goroutines, heap 852MB
+2026/03/04 17:06:40 sync 105: started
+2026/03/04 17:06:40 sync 105: 454 prices read in 54ms
+2026/03/04 17:06:41 sync 105: 3 changed, saved
+2026/03/04 17:06:42 [ERROR] sync 106: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:06:42 sync 106: trying again in 2s
+2026/03/04 17:06:43 LAMP-01: no price, keeping 141.00 GBP
+2026/03/04 17:06:47 sync 107: started
+2026/03/04 17:06:47 sync 107: 406 prices read in 113ms
+2026/03/04 17:06:47 sync 107: 3 changed, saved
+2026/03/04 17:06:50 CHAIR-11: new price 370.00 GBP
+2026/03/04 17:06:50 GET /metrics 200 6ms
+2026/03/04 17:06:55 sync 108: started
+2026/03/04 17:06:56 sync 108: 401 prices read in 2ms
+2026/03/04 17:06:56 sync 108: 9 changed, saved
+2026/03/04 17:06:58 [DEBUG] 261 goroutines, heap 615MB
+2026/03/04 17:06:58 http: panic serving 203.0.113.205:56634: runtime error: index out of range [2] with length 2
+goroutine 278 [running]:
+main.(*server).price(0xc000c817fe67)
+	/home/sam/price-sync/server.go:372 +0x1d
+main.main()
+	/home/sam/price-sync/main.go:41 +0x2f8
+2026/03/04 17:07:02 [ERROR] sync 109: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:07:02 sync 109: trying again in 9s
+2026/03/04 17:07:11 [DEBUG] 289 goroutines, heap 705MB
+2026/03/04 17:07:17 [WARN] prices.example.com took 6590ms
+2026/03/04 17:07:20 sync 110: started
+2026/03/04 17:07:21 sync 110: 258 prices read in 17ms
+2026/03/04 17:07:21 sync 110: 9 changed, saved
+2026/03/04 17:07:25 CHAIR-12: new price 216.49 GBP
+2026/03/04 17:07:25 [WARN] prices.example.com took 2842ms
+2026/03/04 17:07:32 GET /metrics 200 66ms
+2026/03/04 17:07:34 SHELF-03: no price, keeping 304.00 GBP
+2026/03/04 17:07:36 [DEBUG] 141 goroutines, heap 218MB
+2026/03/04 17:07:37 GET /metrics 200 24ms
+2026/03/04 17:07:38 LAMP-01: no price, keeping 20.95 GBP
+2026/03/04 17:07:40 [INFO] cache holds 34980 keys
+2026/03/04 17:07:40 GET /metrics 200 15ms
+2026/03/04 17:07:43 sync 111: started
+2026/03/04 17:07:43 sync 111: 322 prices read in 59ms
+2026/03/04 17:07:44 sync 111: 9 changed, saved
+2026/03/04 17:07:44 RUG-20: no price, keeping 27.49 GBP
+2026/03/04 17:07:45 GET /metrics 200 124ms
+2026/03/04 17:07:47 [WARN] prices.example.com took 5149ms
+2026/03/04 17:07:48 LAMP-02: new price 267.95 GBP
+2026/03/04 17:07:52 sync 112: started
+2026/03/04 17:07:53 sync 112: 64 prices read in 76ms
+2026/03/04 17:07:53 sync 112: 9 changed, saved
+2026/03/04 17:07:54 CLOCK-09: no price, keeping 173.95 GBP
+2026/03/04 17:07:54 [WARN] prices.example.com took 8945ms
+2026/03/04 17:08:01 sync 113: started
+2026/03/04 17:08:02 sync 113: 343 prices read in 9ms
+2026/03/04 17:08:03 sync 113: 2 changed, saved
+2026/03/04 17:08:16 GET /metrics 200 9ms
+2026/03/04 17:08:19 CHAIR-12: new price 262.99 GBP
+2026/03/04 17:08:21 sync 114: started
+2026/03/04 17:08:22 sync 114: 367 prices read in 11ms
+2026/03/04 17:08:22 sync 114: 8 changed, saved
+2026/03/04 17:08:24 SHELF-03: no price, keeping 416.00 GBP
+2026/03/04 17:08:24 GET /metrics 200 8ms
+2026/03/04 17:08:24 [WARN] prices.example.com took 6826ms
+2026/03/04 17:08:25 http: panic serving 192.0.2.177:54883: runtime error: index out of range [3] with length 2
+goroutine 29 [running]:
+main.(*server).price(0xc00022ae45e4)
+	/home/sam/price-sync/server.go:58 +0x1d
+main.main()
+	/home/sam/price-sync/main.go:41 +0x2f8
+2026/03/04 17:08:30 [DEBUG] 304 goroutines, heap 773MB
+2026/03/04 17:08:35 [ERROR] sync 115: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:08:36 sync 115: trying again in 9s
+2026/03/04 17:08:37 GET /metrics 200 124ms
+2026/03/04 17:08:37 RUG-20: new price 384.00 GBP
+2026/03/04 17:08:38 [ERROR] sync 116: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:08:38 sync 116: trying again in 9s
+2026/03/04 17:08:39 [WARN] prices.example.com took 3880ms
+2026/03/04 17:08:39 sync 117: started
+2026/03/04 17:08:39 sync 117: 356 prices read in 16ms
+2026/03/04 17:08:39 sync 117: 6 changed, saved
+2026/03/04 17:08:42 SHELF-03: no price, keeping 104.99 GBP
+2026/03/04 17:08:42 [DEBUG] 240 goroutines, heap 633MB
+2026/03/04 17:08:45 sync 118: started
+2026/03/04 17:08:46 sync 118: 226 prices read in 21ms
+2026/03/04 17:08:46 sync 118: 9 changed, saved
+2026/03/04 17:08:51 GET /metrics 200 14ms
+2026/03/04 17:08:52 SHELF-03: new price 231.00 GBP
+2026/03/04 17:08:52 http: panic serving 198.51.100.20:51858: runtime error: index out of range [5] with length 2
+goroutine 252 [running]:
+main.(*server).price(0xc000018535bf)
+	/home/sam/price-sync/server.go:18 +0x1d
+main.main()
+	/home/sam/price-sync/main.go:41 +0x2f8
+2026/03/04 17:08:55 [DEBUG] 477 goroutines, heap 42MB
+2026/03/04 17:08:57 CLOCK-09: no price, keeping 182.00 GBP
+2026/03/04 17:08:58 sync 119: started
+2026/03/04 17:08:58 sync 119: 431 prices read in 46ms
+2026/03/04 17:08:59 sync 119: 3 changed, saved
+2026/03/04 17:09:06 http: panic serving 203.0.113.231:55678: runtime error: index out of range [7] with length 2
+goroutine 166 [running]:
+main.(*server).price(0xc0000d51ef2f)
+	/home/sam/price-sync/server.go:249 +0x1d
+main.main()
+	/home/sam/price-sync/main.go:41 +0x2f8
+2026/03/04 17:09:09 [INFO] cache holds 14074 keys
+2026/03/04 17:09:10 [WARN] prices.example.com took 2245ms
+2026/03/04 17:09:19 sync 120: started
+2026/03/04 17:09:19 sync 120: 75 prices read in 41ms
+2026/03/04 17:09:20 sync 120: 8 changed, saved
+2026/03/04 17:09:20 RUG-20: new price 281.95 GBP
+2026/03/04 17:09:20 [ERROR] sync 121: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:09:21 sync 121: trying again in 4s
+2026/03/04 17:09:21 sync 122: started
+2026/03/04 17:09:22 sync 122: 324 prices read in 99ms
+2026/03/04 17:09:22 sync 122: 9 changed, saved
+2026/03/04 17:09:24 DESK-07: no price, keeping 406.99 GBP
+2026/03/04 17:09:28 DESK-07: new price 124.00 GBP
+2026/03/04 17:09:34 sync 123: started
+2026/03/04 17:09:34 sync 123: 344 prices read in 33ms
+2026/03/04 17:09:35 sync 123: 9 changed, saved
+2026/03/04 17:09:35 MUG-44: no price, keeping 256.95 GBP
+2026/03/04 17:09:37 GET /metrics 200 112ms
+2026/03/04 17:09:37 [ERROR] sync 124: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:09:38 sync 124: trying again in 9s
+2026/03/04 17:09:38 sync 125: started
+2026/03/04 17:09:38 sync 125: 185 prices read in 70ms
+2026/03/04 17:09:38 sync 125: 7 changed, saved
+2026/03/04 17:09:42 [INFO] cache holds 64236 keys
+2026/03/04 17:09:43 [WARN] prices.example.com took 4099ms
+2026/03/04 17:09:45 GET /metrics 200 262ms
+2026/03/04 17:09:46 sync 126: started
+2026/03/04 17:09:46 sync 126: 281 prices read in 26ms
+2026/03/04 17:09:47 sync 126: 4 changed, saved
+2026/03/04 17:09:49 [DEBUG] 287 goroutines, heap 868MB
+2026/03/04 17:09:51 SHELF-03: new price 333.99 GBP
+2026/03/04 17:09:53 sync 127: started
+2026/03/04 17:09:53 sync 127: 205 prices read in 83ms
+2026/03/04 17:09:54 sync 127: 4 changed, saved
+2026/03/04 17:09:54 [DEBUG] 383 goroutines, heap 688MB
+2026/03/04 17:10:00 GET /metrics 200 22ms
+2026/03/04 17:10:02 CHAIR-11: no price, keeping 146.99 GBP
+2026/03/04 17:10:04 sync 128: started
+2026/03/04 17:10:04 sync 128: 283 prices read in 19ms
+2026/03/04 17:10:05 sync 128: 7 changed, saved
+2026/03/04 17:10:08 CHAIR-11: new price 157.95 GBP
+2026/03/04 17:10:13 [ERROR] sync 129: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:10:13 sync 129: trying again in 4s
+2026/03/04 17:10:19 [INFO] cache holds 37112 keys
+2026/03/04 17:10:19 sync 130: started
+2026/03/04 17:10:20 sync 130: 344 prices read in 7ms
+2026/03/04 17:10:21 sync 130: 2 changed, saved
+2026/03/04 17:10:28 LAMP-02: no price, keeping 220.50 GBP
+2026/03/04 17:10:32 [DEBUG] 108 goroutines, heap 91MB
+2026/03/04 17:10:35 sync 131: started
+2026/03/04 17:10:35 sync 131: 295 prices read in 28ms
+2026/03/04 17:10:35 sync 131: 5 changed, saved
+2026/03/04 17:10:38 [ERROR] sync 132: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:10:39 sync 132: trying again in 9s
+2026/03/04 17:10:39 http: panic serving 203.0.113.192:60130: runtime error: index out of range [8] with length 2
+goroutine 41 [running]:
+main.(*server).price(0xc000810a74b9)
+	/home/sam/price-sync/server.go:260 +0x1d
+main.main()
+	/home/sam/price-sync/main.go:41 +0x2f8
+2026/03/04 17:10:45 SHELF-03: no price, keeping 298.49 GBP
+2026/03/04 17:10:49 [INFO] cache holds 32562 keys
+2026/03/04 17:10:50 [WARN] prices.example.com took 8974ms
+2026/03/04 17:10:55 CHAIR-12: new price 382.99 GBP
+2026/03/04 17:10:56 GET /metrics 200 54ms
+2026/03/04 17:10:57 [INFO] cache holds 44162 keys
+2026/03/04 17:11:00 sync 133: started
+2026/03/04 17:11:00 sync 133: 366 prices read in 29ms
+2026/03/04 17:11:00 sync 133: 9 changed, saved
+2026/03/04 17:11:05 [ERROR] sync 134: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:11:05 sync 134: trying again in 5s
+2026/03/04 17:11:10 [DEBUG] 49 goroutines, heap 264MB
+2026/03/04 17:11:11 DESK-07: no price, keeping 129.49 GBP
+2026/03/04 17:11:17 GET /metrics 200 11ms
+2026/03/04 17:11:17 sync 135: started
+2026/03/04 17:11:17 sync 135: 398 prices read in 39ms
+2026/03/04 17:11:18 sync 135: 3 changed, saved
+2026/03/04 17:11:21 [WARN] prices.example.com took 5632ms
+2026/03/04 17:11:23 CLOCK-09: no price, keeping 19.99 GBP
+2026/03/04 17:11:24 GET /metrics 200 18ms
+2026/03/04 17:11:32 [ERROR] sync 136: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:11:32 sync 136: trying again in 9s
+2026/03/04 17:11:35 CHAIR-12: new price 178.99 GBP
+2026/03/04 17:11:36 sync 137: started
+2026/03/04 17:11:36 sync 137: 126 prices read in 553ms
+2026/03/04 17:11:37 sync 137: 3 changed, saved
+2026/03/04 17:11:39 GET /metrics 200 14ms
+2026/03/04 17:11:43 [INFO] cache holds 67935 keys
+2026/03/04 17:11:49 sync 138: started
+2026/03/04 17:11:49 sync 138: 325 prices read in 26ms
+2026/03/04 17:11:50 sync 138: 5 changed, saved
+2026/03/04 17:11:53 DESK-07: no price, keeping 401.49 GBP
+2026/03/04 17:11:54 CHAIR-12: new price 350.95 GBP
+2026/03/04 17:11:55 [ERROR] sync 139: Get "https://prices.example.com/v1": context deadline exceeded
+2026/03/04 17:11:55 sync 139: trying again in 8s
+2026/03/04 17:12:00 sync 140: started
+2026/03/04 17:12:01 sync 140: 200 prices read in 54ms
+2026/03/04 17:12:01 sync 140: 4 changed, saved
+2026/03/04 17:12:02 GET /metrics 200 106ms
+2026/03/04 17:12:04 http: panic serving 198.51.100.64:54046: runtime error: index out of range [9] with length 2
+goroutine 166 [running]:
+main.(*server).price(0xc0004a9b76d3)
+	/home/sam/price-sync/server.go:169 +0x1d
+main.main()
+	/home/sam/price-sync/main.go:41 +0x2f8
+2026/03/04 17:12:09 DESK-07: no price, keeping 199.95 GBP

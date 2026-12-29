@@ -1,0 +1,387 @@
+2026-03-04T17:06:07.869Z [INFO]  Terraform version: 1.0.0-example
+2026-03-04T17:06:08.115Z [DEBUG] using github.example.com/shop/plugin-cloud v2.1.0
+2026-03-04T17:06:08.378Z [INFO]  Go runtime version: go1.0-example
+2026-03-04T17:06:08.768Z [INFO]  CLI args: []string{"terraform", "apply"}
+2026-03-04T17:06:08.929Z [TRACE] Stdout is a terminal of width 120
+2026-03-04T17:06:08.985Z [DEBUG] Attempting to open CLI config file: /home/sam/.terraformrc
+2026-03-04T17:06:09.171Z [INFO]  Loading CLI configuration from /home/sam/.terraform.d/credentials.example.json
+2026-03-04T17:06:09.393Z [DEBUG] provider: plugin process exited: path=.terraform/providers/plugin-cloud pid=6439
+2026-03-04T17:06:10.749Z [TRACE] statemgr.Filesystem: writing snapshot at terraform.tfstate
+2026-03-04T17:06:11.362Z [INFO]  cloud_role.deploy: Creating...
+2026-03-04T17:06:11.524Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/roles: status=201 ms=180
+2026-03-04T17:06:11.830Z [INFO]  cloud_role.deploy: Creation complete after 3s [id=rol-ac844d26]
+2026-03-04T17:06:12.492Z [TRACE] vertex "cloud_firewall.web": starting visit
+2026-03-04T17:06:12.539Z [DEBUG] Resource instance state found: cloud_firewall.web
+2026-03-04T17:06:12.913Z [TRACE] readResourceInstanceState: reading state for cloud_firewall.web
+2026-03-04T17:06:13.245Z [TRACE] vertex "cloud_firewall.web": visit complete
+2026-03-04T17:06:13.811Z [TRACE] vertex "cloud_bucket.pictures": starting visit
+2026-03-04T17:06:13.911Z [DEBUG] Resource instance state found: cloud_bucket.pictures
+2026-03-04T17:06:13.960Z [TRACE] readResourceInstanceState: reading state for cloud_bucket.pictures
+2026-03-04T17:06:14.126Z [TRACE] vertex "cloud_bucket.pictures": visit complete
+2026-03-04T17:06:14.284Z [INFO]  cloud_server.web[1]: Creating...
+2026-03-04T17:06:14.361Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/servers: status=201 ms=21
+2026-03-04T17:06:14.625Z [INFO]  cloud_server.web[1]: Creation complete after 7s [id=ser-117932d9]
+2026-03-04T17:06:15.479Z [TRACE] vertex "cloud_network.shop": starting visit
+2026-03-04T17:06:15.670Z [DEBUG] Resource instance state found: cloud_network.shop
+2026-03-04T17:06:15.777Z [TRACE] readResourceInstanceState: reading state for cloud_network.shop
+2026-03-04T17:06:15.880Z [TRACE] vertex "cloud_network.shop": visit complete
+2026-03-04T17:06:17.560Z [ERROR] provider.plugin-cloud: request failed: status=500 path=/v1/servers try=4
+2026-03-04T17:06:17.892Z [DEBUG] provider.plugin-cloud: trying again: try=4
+2026-03-04T17:06:18.769Z [TRACE] vertex "cloud_firewall.web": starting visit
+2026-03-04T17:06:18.856Z [DEBUG] Resource instance state found: cloud_firewall.web
+2026-03-04T17:06:19.231Z [TRACE] readResourceInstanceState: reading state for cloud_firewall.web
+2026-03-04T17:06:19.528Z [TRACE] vertex "cloud_firewall.web": visit complete
+2026-03-04T17:06:22.068Z [TRACE] vertex "cloud_bucket.pictures": starting visit
+2026-03-04T17:06:22.320Z [DEBUG] Resource instance state found: cloud_bucket.pictures
+2026-03-04T17:06:22.442Z [TRACE] readResourceInstanceState: reading state for cloud_bucket.pictures
+2026-03-04T17:06:22.701Z [TRACE] vertex "cloud_bucket.pictures": visit complete
+2026-03-04T17:06:22.999Z [INFO]  cloud_server.web[0]: Creating...
+2026-03-04T17:06:23.289Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/servers: status=201 ms=106
+2026-03-04T17:06:23.523Z [INFO]  cloud_server.web[0]: Creation complete after 6s [id=ser-d8d0b92c]
+2026-03-04T17:06:24.763Z [TRACE] vertex "cloud_role.deploy": starting visit
+2026-03-04T17:06:24.977Z [DEBUG] Resource instance state found: cloud_role.deploy
+2026-03-04T17:06:25.156Z [TRACE] readResourceInstanceState: reading state for cloud_role.deploy
+2026-03-04T17:06:25.215Z [TRACE] vertex "cloud_role.deploy": visit complete
+2026-03-04T17:06:26.736Z [INFO]  cloud_server.web[1]: Creating...
+2026-03-04T17:06:26.913Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/servers: status=201 ms=29
+2026-03-04T17:06:27.280Z [INFO]  cloud_server.web[1]: Creation complete after 2s [id=ser-31915a6b]
+2026-03-04T17:06:30.241Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:06:30.300Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=19
+2026-03-04T17:06:30.422Z [INFO]  cloud_network.shop: Creation complete after 2s [id=net-e6fd1e0a]
+2026-03-04T17:06:30.425Z [TRACE] vertex "cloud_bucket.pictures": starting visit
+2026-03-04T17:06:30.605Z [DEBUG] Resource instance state found: cloud_bucket.pictures
+2026-03-04T17:06:30.750Z [TRACE] readResourceInstanceState: reading state for cloud_bucket.pictures
+2026-03-04T17:06:31.056Z [TRACE] vertex "cloud_bucket.pictures": visit complete
+2026-03-04T17:06:31.157Z [INFO]  cloud_server.web[1]: Still creating... [90s elapsed]
+2026-03-04T17:06:31.330Z [TRACE] vertex "cloud_role.deploy": starting visit
+2026-03-04T17:06:31.627Z [DEBUG] Resource instance state found: cloud_role.deploy
+2026-03-04T17:06:31.786Z [TRACE] readResourceInstanceState: reading state for cloud_role.deploy
+2026-03-04T17:06:31.852Z [TRACE] vertex "cloud_role.deploy": visit complete
+2026-03-04T17:06:33.627Z [TRACE] vertex "cloud_queue.mail": starting visit
+2026-03-04T17:06:33.856Z [DEBUG] Resource instance state found: cloud_queue.mail
+2026-03-04T17:06:34.198Z [TRACE] readResourceInstanceState: reading state for cloud_queue.mail
+2026-03-04T17:06:34.489Z [TRACE] vertex "cloud_queue.mail": visit complete
+2026-03-04T17:06:34.658Z [INFO]  cloud_disk.data: Creating...
+2026-03-04T17:06:34.720Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/disks: status=201 ms=9
+2026-03-04T17:06:35.056Z [INFO]  cloud_disk.data: Creation complete after 9s [id=dis-1f57ac35]
+2026-03-04T17:06:35.258Z [INFO]  cloud_firewall.web: Creating...
+2026-03-04T17:06:35.460Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/firewalls: status=201 ms=13
+2026-03-04T17:06:35.577Z [INFO]  cloud_firewall.web: Creation complete after 8s [id=fir-bd1de3e8]
+2026-03-04T17:06:36.943Z [TRACE] vertex "cloud_firewall.web": starting visit
+2026-03-04T17:06:37.056Z [DEBUG] Resource instance state found: cloud_firewall.web
+2026-03-04T17:06:37.106Z [TRACE] readResourceInstanceState: reading state for cloud_firewall.web
+2026-03-04T17:06:37.493Z [TRACE] vertex "cloud_firewall.web": visit complete
+2026-03-04T17:06:37.992Z [INFO]  cloud_disk.data: Still creating... [90s elapsed]
+2026-03-04T17:06:38.055Z [WARN]  the argument "size" is old, use "server_type"
+2026-03-04T17:06:38.847Z [INFO]  cloud_dns_record.shop: Creating...
+2026-03-04T17:06:39.190Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/dns_records: status=201 ms=48
+2026-03-04T17:06:39.412Z [INFO]  cloud_dns_record.shop: Creation complete after 7s [id=dns-2ee87335]
+2026-03-04T17:06:39.723Z [INFO]  cloud_disk.data: Creating...
+2026-03-04T17:06:40.033Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/disks: status=201 ms=33
+2026-03-04T17:06:40.325Z [INFO]  cloud_disk.data: Creation complete after 2s [id=dis-9aa106b7]
+2026-03-04T17:06:40.385Z [INFO]  cloud_bucket.pictures: Creating...
+2026-03-04T17:06:40.637Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/buckets: status=201 ms=8
+2026-03-04T17:06:41.022Z [INFO]  cloud_bucket.pictures: Creation complete after 8s [id=buc-30c61cc1]
+2026-03-04T17:06:42.512Z [TRACE] vertex "cloud_subnet.web": starting visit
+2026-03-04T17:06:42.519Z [DEBUG] Resource instance state found: cloud_subnet.web
+2026-03-04T17:06:42.777Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.web
+2026-03-04T17:06:43.170Z [TRACE] vertex "cloud_subnet.web": visit complete
+2026-03-04T17:06:43.429Z [INFO]  cloud_subnet.web: Creating...
+2026-03-04T17:06:43.588Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/subnets: status=201 ms=31
+2026-03-04T17:06:43.817Z [INFO]  cloud_subnet.web: Creation complete after 7s [id=sub-ed61e0b8]
+2026-03-04T17:06:43.854Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:06:44.101Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=115
+2026-03-04T17:06:44.365Z [INFO]  cloud_network.shop: Creation complete after 4s [id=net-f81060d2]
+2026-03-04T17:06:45.214Z [INFO]  cloud_disk.data: Creating...
+2026-03-04T17:06:45.316Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/disks: status=201 ms=48
+2026-03-04T17:06:45.327Z [INFO]  cloud_disk.data: Creation complete after 9s [id=dis-a13bf158]
+2026-03-04T17:06:47.660Z [TRACE] vertex "cloud_dns_record.shop": starting visit
+2026-03-04T17:06:47.991Z [DEBUG] Resource instance state found: cloud_dns_record.shop
+2026-03-04T17:06:48.055Z [TRACE] readResourceInstanceState: reading state for cloud_dns_record.shop
+2026-03-04T17:06:48.086Z [TRACE] vertex "cloud_dns_record.shop": visit complete
+2026-03-04T17:06:48.400Z [INFO]  cloud_subnet.data: Still creating... [50s elapsed]
+2026-03-04T17:06:48.426Z [TRACE] vertex "cloud_subnet.web": starting visit
+2026-03-04T17:06:48.595Z [DEBUG] Resource instance state found: cloud_subnet.web
+2026-03-04T17:06:48.686Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.web
+2026-03-04T17:06:48.755Z [TRACE] vertex "cloud_subnet.web": visit complete
+2026-03-04T17:06:50.036Z [INFO]  cloud_queue.mail: Still creating... [70s elapsed]
+2026-03-04T17:06:55.066Z [TRACE] vertex "cloud_disk.data": starting visit
+2026-03-04T17:06:55.265Z [DEBUG] Resource instance state found: cloud_disk.data
+2026-03-04T17:06:55.581Z [TRACE] readResourceInstanceState: reading state for cloud_disk.data
+2026-03-04T17:06:55.674Z [TRACE] vertex "cloud_disk.data": visit complete
+2026-03-04T17:06:56.618Z [INFO]  cloud_bucket.pictures: Creating...
+2026-03-04T17:06:56.842Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/buckets: status=201 ms=16
+2026-03-04T17:06:57.126Z [INFO]  cloud_bucket.pictures: Creation complete after 3s [id=buc-3f550028]
+2026-03-04T17:06:57.310Z [INFO]  cloud_server.web[0]: Creating...
+2026-03-04T17:06:57.696Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/servers: status=201 ms=36
+2026-03-04T17:06:57.981Z [INFO]  cloud_server.web[0]: Creation complete after 9s [id=ser-09ea19aa]
+2026-03-04T17:06:58.520Z [TRACE] vertex "cloud_dns_record.shop": starting visit
+2026-03-04T17:06:58.913Z [DEBUG] Resource instance state found: cloud_dns_record.shop
+2026-03-04T17:06:58.980Z [TRACE] readResourceInstanceState: reading state for cloud_dns_record.shop
+2026-03-04T17:06:59.211Z [TRACE] vertex "cloud_dns_record.shop": visit complete
+2026-03-04T17:06:59.370Z [INFO]  cloud_server.web[1]: Still creating... [40s elapsed]
+2026-03-04T17:07:00.297Z [TRACE] vertex "cloud_subnet.data": starting visit
+2026-03-04T17:07:00.455Z [DEBUG] Resource instance state found: cloud_subnet.data
+2026-03-04T17:07:00.727Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.data
+2026-03-04T17:07:00.754Z [TRACE] vertex "cloud_subnet.data": visit complete
+2026-03-04T17:07:00.856Z [INFO]  cloud_disk.data: Creating...
+2026-03-04T17:07:01.038Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/disks: status=201 ms=62
+2026-03-04T17:07:01.189Z [INFO]  cloud_disk.data: Creation complete after 8s [id=dis-ec661397]
+2026-03-04T17:07:01.436Z [TRACE] vertex "cloud_server.web[1]": starting visit
+2026-03-04T17:07:01.553Z [DEBUG] Resource instance state found: cloud_server.web[1]
+2026-03-04T17:07:01.700Z [TRACE] readResourceInstanceState: reading state for cloud_server.web[1]
+2026-03-04T17:07:01.734Z [TRACE] vertex "cloud_server.web[1]": visit complete
+2026-03-04T17:07:01.843Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:07:01.865Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=215
+2026-03-04T17:07:02.232Z [INFO]  cloud_network.shop: Creation complete after 4s [id=net-73f804cd]
+2026-03-04T17:07:03.614Z [INFO]  cloud_network.shop: Still creating... [30s elapsed]
+2026-03-04T17:07:04.149Z [DEBUG] provider: plugin process exited: path=.terraform/providers/plugin-cloud pid=14378
+2026-03-04T17:07:04.702Z [INFO]  cloud_dns_record.shop: Still creating... [70s elapsed]
+2026-03-04T17:07:05.093Z [WARN]  provider.plugin-cloud: too many requests, waiting: seconds=6
+2026-03-04T17:07:05.195Z [TRACE] vertex "cloud_bucket.pictures": starting visit
+2026-03-04T17:07:05.408Z [DEBUG] Resource instance state found: cloud_bucket.pictures
+2026-03-04T17:07:05.679Z [TRACE] readResourceInstanceState: reading state for cloud_bucket.pictures
+2026-03-04T17:07:05.980Z [TRACE] vertex "cloud_bucket.pictures": visit complete
+2026-03-04T17:07:06.622Z [TRACE] statemgr.Filesystem: writing snapshot at terraform.tfstate
+2026-03-04T17:07:08.474Z [INFO]  cloud_disk.data: Creating...
+2026-03-04T17:07:08.852Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/disks: status=201 ms=213
+2026-03-04T17:07:09.217Z [INFO]  cloud_disk.data: Creation complete after 7s [id=dis-6e9c404e]
+2026-03-04T17:07:09.533Z [TRACE] vertex "cloud_network.shop": starting visit
+2026-03-04T17:07:09.724Z [DEBUG] Resource instance state found: cloud_network.shop
+2026-03-04T17:07:09.783Z [TRACE] readResourceInstanceState: reading state for cloud_network.shop
+2026-03-04T17:07:09.819Z [TRACE] vertex "cloud_network.shop": visit complete
+2026-03-04T17:07:10.617Z [TRACE] vertex "cloud_subnet.web": starting visit
+2026-03-04T17:07:10.706Z [DEBUG] Resource instance state found: cloud_subnet.web
+2026-03-04T17:07:10.939Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.web
+2026-03-04T17:07:10.945Z [TRACE] vertex "cloud_subnet.web": visit complete
+2026-03-04T17:07:11.498Z [WARN]  provider.plugin-cloud: too many requests, waiting: seconds=7
+2026-03-04T17:07:13.581Z [INFO]  cloud_database.orders: Creating...
+2026-03-04T17:07:13.965Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/databases: status=201 ms=89
+2026-03-04T17:07:14.227Z [INFO]  cloud_database.orders: Creation complete after 3s [id=dat-c7e979f2]
+2026-03-04T17:07:14.612Z [TRACE] vertex "cloud_role.deploy": starting visit
+2026-03-04T17:07:14.791Z [DEBUG] Resource instance state found: cloud_role.deploy
+2026-03-04T17:07:14.883Z [TRACE] readResourceInstanceState: reading state for cloud_role.deploy
+2026-03-04T17:07:15.279Z [TRACE] vertex "cloud_role.deploy": visit complete
+2026-03-04T17:07:16.549Z [TRACE] vertex "cloud_queue.mail": starting visit
+2026-03-04T17:07:16.598Z [DEBUG] Resource instance state found: cloud_queue.mail
+2026-03-04T17:07:16.759Z [TRACE] readResourceInstanceState: reading state for cloud_queue.mail
+2026-03-04T17:07:17.140Z [TRACE] vertex "cloud_queue.mail": visit complete
+2026-03-04T17:07:18.345Z [INFO]  cloud_disk.data: Creating...
+2026-03-04T17:07:18.371Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/disks: status=201 ms=44
+2026-03-04T17:07:18.588Z [INFO]  cloud_disk.data: Creation complete after 2s [id=dis-e37f2112]
+2026-03-04T17:07:20.737Z [INFO]  cloud_server.web[0]: Creating...
+2026-03-04T17:07:21.124Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/servers: status=201 ms=11
+2026-03-04T17:07:21.422Z [INFO]  cloud_server.web[0]: Creation complete after 3s [id=ser-34324907]
+2026-03-04T17:07:21.520Z [INFO]  cloud_network.shop: Still creating... [90s elapsed]
+2026-03-04T17:07:21.886Z [INFO]  cloud_bucket.pictures: Still creating... [80s elapsed]
+2026-03-04T17:07:23.559Z [TRACE] vertex "cloud_server.web[0]": starting visit
+2026-03-04T17:07:23.867Z [DEBUG] Resource instance state found: cloud_server.web[0]
+2026-03-04T17:07:24.168Z [TRACE] readResourceInstanceState: reading state for cloud_server.web[0]
+2026-03-04T17:07:24.339Z [TRACE] vertex "cloud_server.web[0]": visit complete
+2026-03-04T17:07:26.594Z [TRACE] vertex "cloud_bucket.pictures": starting visit
+2026-03-04T17:07:26.816Z [DEBUG] Resource instance state found: cloud_bucket.pictures
+2026-03-04T17:07:27.100Z [TRACE] readResourceInstanceState: reading state for cloud_bucket.pictures
+2026-03-04T17:07:27.200Z [TRACE] vertex "cloud_bucket.pictures": visit complete
+2026-03-04T17:07:27.523Z [INFO]  cloud_bucket.pictures: Creating...
+2026-03-04T17:07:27.609Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/buckets: status=201 ms=26
+2026-03-04T17:07:27.651Z [INFO]  cloud_bucket.pictures: Creation complete after 6s [id=buc-a1108dbd]
+2026-03-04T17:07:28.504Z [ERROR] provider.plugin-cloud: request failed: status=500 path=/v1/servers try=4
+2026-03-04T17:07:28.895Z [DEBUG] provider.plugin-cloud: trying again: try=4
+2026-03-04T17:07:29.907Z [TRACE] vertex "cloud_subnet.data": starting visit
+2026-03-04T17:07:30.161Z [DEBUG] Resource instance state found: cloud_subnet.data
+2026-03-04T17:07:30.316Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.data
+2026-03-04T17:07:30.587Z [TRACE] vertex "cloud_subnet.data": visit complete
+2026-03-04T17:07:30.869Z [INFO]  cloud_queue.mail: Creating...
+2026-03-04T17:07:31.254Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/queues: status=201 ms=46
+2026-03-04T17:07:31.517Z [INFO]  cloud_queue.mail: Creation complete after 5s [id=que-daa9ff84]
+2026-03-04T17:07:31.534Z [WARN]  the argument "size" is old, use "server_type"
+2026-03-04T17:07:31.785Z [TRACE] vertex "cloud_queue.mail": starting visit
+2026-03-04T17:07:32.030Z [DEBUG] Resource instance state found: cloud_queue.mail
+2026-03-04T17:07:32.041Z [TRACE] readResourceInstanceState: reading state for cloud_queue.mail
+2026-03-04T17:07:32.241Z [TRACE] vertex "cloud_queue.mail": visit complete
+2026-03-04T17:07:33.635Z [INFO]  cloud_bucket.pictures: Still creating... [40s elapsed]
+2026-03-04T17:07:34.353Z [TRACE] vertex "cloud_server.web[0]": starting visit
+2026-03-04T17:07:34.463Z [DEBUG] Resource instance state found: cloud_server.web[0]
+2026-03-04T17:07:34.799Z [TRACE] readResourceInstanceState: reading state for cloud_server.web[0]
+2026-03-04T17:07:34.813Z [TRACE] vertex "cloud_server.web[0]": visit complete
+2026-03-04T17:07:34.907Z [TRACE] vertex "cloud_subnet.web": starting visit
+2026-03-04T17:07:34.987Z [DEBUG] Resource instance state found: cloud_subnet.web
+2026-03-04T17:07:35.297Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.web
+2026-03-04T17:07:35.665Z [TRACE] vertex "cloud_subnet.web": visit complete
+2026-03-04T17:07:37.536Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:07:37.899Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=31
+2026-03-04T17:07:38.214Z [INFO]  cloud_network.shop: Creation complete after 4s [id=net-da7eead1]
+2026-03-04T17:07:38.393Z [TRACE] vertex "cloud_subnet.data": starting visit
+2026-03-04T17:07:38.406Z [DEBUG] Resource instance state found: cloud_subnet.data
+2026-03-04T17:07:38.786Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.data
+2026-03-04T17:07:39.161Z [TRACE] vertex "cloud_subnet.data": visit complete
+2026-03-04T17:07:43.368Z [TRACE] vertex "cloud_database.orders": starting visit
+2026-03-04T17:07:43.700Z [DEBUG] Resource instance state found: cloud_database.orders
+2026-03-04T17:07:43.822Z [TRACE] readResourceInstanceState: reading state for cloud_database.orders
+2026-03-04T17:07:44.188Z [TRACE] vertex "cloud_database.orders": visit complete
+2026-03-04T17:07:45.368Z [INFO]  cloud_queue.mail: Creating...
+2026-03-04T17:07:45.511Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/queues: status=201 ms=317
+2026-03-04T17:07:45.528Z [INFO]  cloud_queue.mail: Creation complete after 7s [id=que-bbbe48da]
+2026-03-04T17:07:45.608Z [TRACE] vertex "cloud_dns_record.shop": starting visit
+2026-03-04T17:07:45.730Z [DEBUG] Resource instance state found: cloud_dns_record.shop
+2026-03-04T17:07:45.771Z [TRACE] readResourceInstanceState: reading state for cloud_dns_record.shop
+2026-03-04T17:07:46.042Z [TRACE] vertex "cloud_dns_record.shop": visit complete
+2026-03-04T17:07:47.407Z [TRACE] vertex "cloud_disk.data": starting visit
+2026-03-04T17:07:47.652Z [DEBUG] Resource instance state found: cloud_disk.data
+2026-03-04T17:07:47.710Z [TRACE] readResourceInstanceState: reading state for cloud_disk.data
+2026-03-04T17:07:47.879Z [TRACE] vertex "cloud_disk.data": visit complete
+2026-03-04T17:07:47.895Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:07:48.082Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=19
+2026-03-04T17:07:48.364Z [INFO]  cloud_network.shop: Creation complete after 8s [id=net-ac2299a9]
+2026-03-04T17:07:48.398Z [TRACE] vertex "cloud_server.web[1]": starting visit
+2026-03-04T17:07:48.704Z [DEBUG] Resource instance state found: cloud_server.web[1]
+2026-03-04T17:07:48.957Z [TRACE] readResourceInstanceState: reading state for cloud_server.web[1]
+2026-03-04T17:07:49.300Z [TRACE] vertex "cloud_server.web[1]": visit complete
+2026-03-04T17:07:50.235Z [DEBUG] provider: plugin process exited: path=.terraform/providers/plugin-cloud pid=3227
+2026-03-04T17:07:51.742Z [INFO]  cloud_disk.data: Creating...
+2026-03-04T17:07:51.994Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/disks: status=201 ms=47
+2026-03-04T17:07:52.343Z [INFO]  cloud_disk.data: Creation complete after 6s [id=dis-26b8b5be]
+2026-03-04T17:07:54.078Z [TRACE] vertex "cloud_network.shop": starting visit
+2026-03-04T17:07:54.362Z [DEBUG] Resource instance state found: cloud_network.shop
+2026-03-04T17:07:54.419Z [TRACE] readResourceInstanceState: reading state for cloud_network.shop
+2026-03-04T17:07:54.448Z [TRACE] vertex "cloud_network.shop": visit complete
+2026-03-04T17:07:54.917Z [INFO]  cloud_subnet.web: Still creating... [50s elapsed]
+2026-03-04T17:07:55.063Z [TRACE] vertex "cloud_role.deploy": starting visit
+2026-03-04T17:07:55.447Z [DEBUG] Resource instance state found: cloud_role.deploy
+2026-03-04T17:07:55.571Z [TRACE] readResourceInstanceState: reading state for cloud_role.deploy
+2026-03-04T17:07:55.584Z [TRACE] vertex "cloud_role.deploy": visit complete
+2026-03-04T17:07:56.479Z [INFO]  cloud_subnet.data: Still creating... [30s elapsed]
+2026-03-04T17:08:00.622Z [ERROR] provider.plugin-cloud: request failed: status=500 path=/v1/servers try=5
+2026-03-04T17:08:00.721Z [DEBUG] provider.plugin-cloud: trying again: try=5
+2026-03-04T17:08:02.639Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:08:02.851Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=18
+2026-03-04T17:08:03.120Z [INFO]  cloud_network.shop: Creation complete after 7s [id=net-493e2a1e]
+2026-03-04T17:08:03.199Z [INFO]  cloud_network.shop: Still creating... [40s elapsed]
+2026-03-04T17:08:04.022Z [TRACE] vertex "cloud_subnet.data": starting visit
+2026-03-04T17:08:04.097Z [DEBUG] Resource instance state found: cloud_subnet.data
+2026-03-04T17:08:04.106Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.data
+2026-03-04T17:08:04.266Z [TRACE] vertex "cloud_subnet.data": visit complete
+2026-03-04T17:08:07.952Z [TRACE] vertex "cloud_bucket.pictures": starting visit
+2026-03-04T17:08:08.125Z [DEBUG] Resource instance state found: cloud_bucket.pictures
+2026-03-04T17:08:08.219Z [TRACE] readResourceInstanceState: reading state for cloud_bucket.pictures
+2026-03-04T17:08:08.356Z [TRACE] vertex "cloud_bucket.pictures": visit complete
+2026-03-04T17:08:08.795Z [WARN]  the argument "size" is old, use "server_type"
+2026-03-04T17:08:09.434Z [ERROR] provider.plugin-cloud: request failed: status=500 path=/v1/servers try=7
+2026-03-04T17:08:09.545Z [DEBUG] provider.plugin-cloud: trying again: try=7
+2026-03-04T17:08:10.787Z [TRACE] vertex "cloud_subnet.web": starting visit
+2026-03-04T17:08:10.985Z [DEBUG] Resource instance state found: cloud_subnet.web
+2026-03-04T17:08:11.253Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.web
+2026-03-04T17:08:11.348Z [TRACE] vertex "cloud_subnet.web": visit complete
+2026-03-04T17:08:11.882Z [TRACE] vertex "cloud_subnet.data": starting visit
+2026-03-04T17:08:12.113Z [DEBUG] Resource instance state found: cloud_subnet.data
+2026-03-04T17:08:12.341Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.data
+2026-03-04T17:08:12.448Z [TRACE] vertex "cloud_subnet.data": visit complete
+2026-03-04T17:08:12.542Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:08:12.673Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=40
+2026-03-04T17:08:12.687Z [INFO]  cloud_network.shop: Creation complete after 3s [id=net-540a9d32]
+2026-03-04T17:08:15.020Z [TRACE] vertex "cloud_database.orders": starting visit
+2026-03-04T17:08:15.335Z [DEBUG] Resource instance state found: cloud_database.orders
+2026-03-04T17:08:15.345Z [TRACE] readResourceInstanceState: reading state for cloud_database.orders
+2026-03-04T17:08:15.637Z [TRACE] vertex "cloud_database.orders": visit complete
+2026-03-04T17:08:16.554Z [TRACE] vertex "cloud_firewall.web": starting visit
+2026-03-04T17:08:16.603Z [DEBUG] Resource instance state found: cloud_firewall.web
+2026-03-04T17:08:16.789Z [TRACE] readResourceInstanceState: reading state for cloud_firewall.web
+2026-03-04T17:08:17.017Z [TRACE] vertex "cloud_firewall.web": visit complete
+2026-03-04T17:08:17.148Z [TRACE] vertex "cloud_server.web[1]": starting visit
+2026-03-04T17:08:17.508Z [DEBUG] Resource instance state found: cloud_server.web[1]
+2026-03-04T17:08:17.882Z [TRACE] readResourceInstanceState: reading state for cloud_server.web[1]
+2026-03-04T17:08:18.023Z [TRACE] vertex "cloud_server.web[1]": visit complete
+2026-03-04T17:08:18.747Z [INFO]  cloud_server.web[0]: Creating...
+2026-03-04T17:08:18.899Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/servers: status=201 ms=23
+2026-03-04T17:08:18.951Z [INFO]  cloud_server.web[0]: Creation complete after 6s [id=ser-34c16865]
+2026-03-04T17:08:19.002Z [INFO]  cloud_role.deploy: Still creating... [40s elapsed]
+2026-03-04T17:08:19.059Z [INFO]  cloud_dns_record.shop: Creating...
+2026-03-04T17:08:19.129Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/dns_records: status=201 ms=19
+2026-03-04T17:08:19.225Z [INFO]  cloud_dns_record.shop: Creation complete after 6s [id=dns-42404d9a]
+2026-03-04T17:08:19.703Z [TRACE] vertex "cloud_subnet.data": starting visit
+2026-03-04T17:08:19.888Z [DEBUG] Resource instance state found: cloud_subnet.data
+2026-03-04T17:08:20.271Z [TRACE] readResourceInstanceState: reading state for cloud_subnet.data
+2026-03-04T17:08:20.324Z [TRACE] vertex "cloud_subnet.data": visit complete
+2026-03-04T17:08:21.032Z [TRACE] vertex "cloud_server.web[1]": starting visit
+2026-03-04T17:08:21.316Z [DEBUG] Resource instance state found: cloud_server.web[1]
+2026-03-04T17:08:21.353Z [TRACE] readResourceInstanceState: reading state for cloud_server.web[1]
+2026-03-04T17:08:21.503Z [TRACE] vertex "cloud_server.web[1]": visit complete
+2026-03-04T17:08:21.710Z [TRACE] vertex "cloud_disk.data": starting visit
+2026-03-04T17:08:22.000Z [DEBUG] Resource instance state found: cloud_disk.data
+2026-03-04T17:08:22.195Z [TRACE] readResourceInstanceState: reading state for cloud_disk.data
+2026-03-04T17:08:22.429Z [TRACE] vertex "cloud_disk.data": visit complete
+2026-03-04T17:08:23.205Z [INFO]  cloud_subnet.data: Creating...
+2026-03-04T17:08:23.388Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/subnets: status=201 ms=150
+2026-03-04T17:08:23.412Z [INFO]  cloud_subnet.data: Creation complete after 3s [id=sub-25a40e4e]
+2026-03-04T17:08:23.563Z [TRACE] vertex "cloud_dns_record.shop": starting visit
+2026-03-04T17:08:23.578Z [DEBUG] Resource instance state found: cloud_dns_record.shop
+2026-03-04T17:08:23.748Z [TRACE] readResourceInstanceState: reading state for cloud_dns_record.shop
+2026-03-04T17:08:24.110Z [TRACE] vertex "cloud_dns_record.shop": visit complete
+2026-03-04T17:08:25.781Z [INFO]  cloud_network.shop: Creating...
+2026-03-04T17:08:25.920Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/networks: status=201 ms=18
+2026-03-04T17:08:26.052Z [INFO]  cloud_network.shop: Creation complete after 8s [id=net-26e3e49c]
+2026-03-04T17:08:26.518Z [INFO]  cloud_disk.data: Still creating... [40s elapsed]
+2026-03-04T17:08:26.807Z [TRACE] vertex "cloud_queue.mail": starting visit
+2026-03-04T17:08:27.014Z [DEBUG] Resource instance state found: cloud_queue.mail
+2026-03-04T17:08:27.315Z [TRACE] readResourceInstanceState: reading state for cloud_queue.mail
+2026-03-04T17:08:27.658Z [TRACE] vertex "cloud_queue.mail": visit complete
+2026-03-04T17:08:27.731Z [DEBUG] provider: plugin process exited: path=.terraform/providers/plugin-cloud pid=11698
+2026-03-04T17:08:28.758Z [INFO]  cloud_server.web[0]: Creating...
+2026-03-04T17:08:28.803Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/servers: status=201 ms=31
+2026-03-04T17:08:29.129Z [INFO]  cloud_server.web[0]: Creation complete after 7s [id=ser-c86e1465]
+2026-03-04T17:08:29.826Z [INFO]  cloud_firewall.web: Still creating... [30s elapsed]
+2026-03-04T17:08:30.031Z [INFO]  cloud_dns_record.shop: Creating...
+2026-03-04T17:08:30.310Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/dns_records: status=201 ms=131
+2026-03-04T17:08:30.647Z [INFO]  cloud_dns_record.shop: Creation complete after 3s [id=dns-e28a2ed6]
+2026-03-04T17:08:30.702Z [INFO]  cloud_role.deploy: Creating...
+2026-03-04T17:08:31.066Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/roles: status=201 ms=10
+2026-03-04T17:08:31.296Z [INFO]  cloud_role.deploy: Creation complete after 8s [id=rol-ae4007a3]
+2026-03-04T17:08:31.696Z [INFO]  cloud_bucket.pictures: Creating...
+2026-03-04T17:08:31.984Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/buckets: status=201 ms=15
+2026-03-04T17:08:32.296Z [INFO]  cloud_bucket.pictures: Creation complete after 4s [id=buc-17e21804]
+2026-03-04T17:08:34.160Z [DEBUG] provider: plugin process exited: path=.terraform/providers/plugin-cloud pid=20856
+2026-03-04T17:08:34.915Z [TRACE] vertex "cloud_disk.data": starting visit
+2026-03-04T17:08:35.097Z [DEBUG] Resource instance state found: cloud_disk.data
+2026-03-04T17:08:35.454Z [TRACE] readResourceInstanceState: reading state for cloud_disk.data
+2026-03-04T17:08:35.705Z [TRACE] vertex "cloud_disk.data": visit complete
+2026-03-04T17:08:35.795Z [INFO]  cloud_database.orders: Still creating... [80s elapsed]
+2026-03-04T17:08:36.488Z [TRACE] vertex "cloud_server.web[0]": starting visit
+2026-03-04T17:08:36.749Z [DEBUG] Resource instance state found: cloud_server.web[0]
+2026-03-04T17:08:36.920Z [TRACE] readResourceInstanceState: reading state for cloud_server.web[0]
+2026-03-04T17:08:37.092Z [TRACE] vertex "cloud_server.web[0]": visit complete
+2026-03-04T17:08:37.515Z [ERROR] provider.plugin-cloud: request failed: status=500 path=/v1/servers try=7
+2026-03-04T17:08:37.878Z [DEBUG] provider.plugin-cloud: trying again: try=7
+2026-03-04T17:08:38.058Z [TRACE] vertex "cloud_dns_record.shop": starting visit
+2026-03-04T17:08:38.145Z [DEBUG] Resource instance state found: cloud_dns_record.shop
+2026-03-04T17:08:38.472Z [TRACE] readResourceInstanceState: reading state for cloud_dns_record.shop
+2026-03-04T17:08:38.607Z [TRACE] vertex "cloud_dns_record.shop": visit complete
+2026-03-04T17:08:38.644Z [INFO]  cloud_role.deploy: Creating...
+2026-03-04T17:08:38.725Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/roles: status=201 ms=24
+2026-03-04T17:08:38.822Z [INFO]  cloud_role.deploy: Creation complete after 9s [id=rol-c3564b46]
+2026-03-04T17:08:39.184Z [INFO]  cloud_subnet.web: Creating...
+2026-03-04T17:08:39.309Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/subnets: status=201 ms=20
+2026-03-04T17:08:39.580Z [INFO]  cloud_subnet.web: Creation complete after 2s [id=sub-4a434af5]
+2026-03-04T17:08:41.461Z [INFO]  cloud_queue.mail: Still creating... [90s elapsed]
+2026-03-04T17:08:42.946Z [INFO]  cloud_bucket.pictures: Creating...
+2026-03-04T17:08:43.088Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/buckets: status=201 ms=8
+2026-03-04T17:08:43.412Z [INFO]  cloud_bucket.pictures: Creation complete after 2s [id=buc-d85ebc2c]
+2026-03-04T17:08:45.146Z [TRACE] vertex "cloud_disk.data": starting visit
+2026-03-04T17:08:45.206Z [DEBUG] Resource instance state found: cloud_disk.data
+2026-03-04T17:08:45.420Z [TRACE] readResourceInstanceState: reading state for cloud_disk.data
+2026-03-04T17:08:45.721Z [TRACE] vertex "cloud_disk.data": visit complete
+2026-03-04T17:08:46.479Z [TRACE] vertex "cloud_bucket.pictures": starting visit
+2026-03-04T17:08:46.517Z [DEBUG] Resource instance state found: cloud_bucket.pictures
+2026-03-04T17:08:46.564Z [TRACE] readResourceInstanceState: reading state for cloud_bucket.pictures
+2026-03-04T17:08:46.823Z [TRACE] vertex "cloud_bucket.pictures": visit complete
+2026-03-04T17:08:47.766Z [INFO]  cloud_subnet.web: Creating...
+2026-03-04T17:08:48.102Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/subnets: status=201 ms=163
+2026-03-04T17:08:48.282Z [INFO]  cloud_subnet.web: Creation complete after 7s [id=sub-ff8201e7]
+2026-03-04T17:08:48.413Z [INFO]  cloud_dns_record.shop: Still creating... [60s elapsed]
+2026-03-04T17:08:48.651Z [INFO]  cloud_bucket.pictures: Creating...
+2026-03-04T17:08:48.688Z [DEBUG] provider.plugin-cloud: POST https://cloud.example.com/v1/buckets: status=201 ms=145
+2026-03-04T17:08:49.061Z [INFO]  cloud_bucket.pictures: Creation complete after 4s [id=buc-8a8daed8]
+2026-03-04T17:08:49.396Z [ERROR] vertex "cloud_server.web[1]" error: no room in zone b
+2026-03-04T17:08:49.697Z [ERROR] Error: could not create the server
+  with cloud_server.web[1],
+  on servers.tf line 12, in resource "cloud_server" "web":
+2026-03-04T17:08:49.968Z [INFO]  Apply stopped: 11 added, 0 changed, 0 destroyed

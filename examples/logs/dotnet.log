@@ -1,0 +1,361 @@
+info: Shop.Host.Startup[14]
+      Listening on http://localhost:5001
+info: Shop.Host.Startup[0]
+      Orders worker started. Press Ctrl+C to stop.
+info: Shop.Host.Startup[0]
+      Environment: Test
+info: Shop.Orders.Worker[100]
+      Picked up order 48212 for omar
+dbug: Shop.Orders.Stock[210]
+      MUG-44: 243 in stock, 8 wanted
+info: Shop.Orders.Worker[101]
+      Order 48212 packed in 114 ms
+info: Shop.Labels.Printer[400]
+      Printed label 444adf42
+dbug: Shop.Data.Query[20100]
+      Ran in 14ms: SELECT * FROM Orders WHERE Id = @p0
+dbug: Shop.Cache.Prices[700]
+      Refreshed 435 prices
+warn: Shop.Orders.Stock[211]
+      LAMP-02 is nearly gone: 9 left
+info: Shop.Mail.Sender[600]
+      Told grace@example.com about order 48214
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 9 more labels
+warn: Shop.Orders.Stock[211]
+      MUG-44 is nearly gone: 9 left
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 8 s
+info: Shop.Orders.Worker[100]
+      Picked up order 48217 for mei
+dbug: Shop.Orders.Stock[210]
+      MUG-44: 268 in stock, 5 wanted
+info: Shop.Orders.Worker[101]
+      Order 48217 packed in 40 ms
+info: Shop.Mail.Sender[600]
+      Told nils@example.com about order 48219
+dbug: Shop.Data.Query[20100]
+      Ran in 25ms: SELECT * FROM Orders WHERE Id = @p0
+fail: Shop.Mail.Sender[601]
+      mail.example.com said: 451 try again later
+warn: Shop.Orders.Stock[211]
+      LAMP-01 is nearly gone: 5 left
+dbug: Shop.Cache.Prices[700]
+      Refreshed 17 prices
+fail: Shop.Orders.Worker[500]
+      Order 48221 could not be packed
+      System.InvalidOperationException: CHAIR-11 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 240
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48221 goes back in the queue
+warn: Shop.Data.Query[20101]
+      A query took 2873ms
+info: Shop.Labels.Printer[400]
+      Printed label 8142a736
+info: Shop.Orders.Worker[100]
+      Picked up order 48222 for sam
+dbug: Shop.Orders.Stock[210]
+      LAMP-02: 391 in stock, 6 wanted
+info: Shop.Orders.Worker[101]
+      Order 48222 packed in 19 ms
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 4 more labels
+dbug: Shop.Cache.Prices[700]
+      Refreshed 113 prices
+info: Shop.Labels.Printer[400]
+      Printed label 618ef7c4
+info: Shop.Orders.Worker[100]
+      Picked up order 48224 for julia
+dbug: Shop.Orders.Stock[210]
+      MUG-44: 299 in stock, 8 wanted
+info: Shop.Orders.Worker[101]
+      Order 48224 packed in 20 ms
+dbug: Shop.Data.Query[20100]
+      Ran in 276ms: SELECT * FROM Orders WHERE Id = @p0
+fail: Shop.Orders.Worker[500]
+      Order 48226 could not be packed
+      System.InvalidOperationException: CLOCK-09 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 343
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48226 goes back in the queue
+info: Shop.Orders.Worker[100]
+      Picked up order 48230 for priya
+dbug: Shop.Orders.Stock[210]
+      CLOCK-09: 225 in stock, 7 wanted
+info: Shop.Orders.Worker[101]
+      Order 48230 packed in 126 ms
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 6 more labels
+warn: Shop.Orders.Stock[211]
+      SHELF-03 is nearly gone: 8 left
+dbug: Shop.Cache.Prices[700]
+      Refreshed 116 prices
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 7 s
+fail: Shop.Orders.Worker[500]
+      Order 48234 could not be packed
+      System.InvalidOperationException: CLOCK-09 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 149
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48234 goes back in the queue
+dbug: Shop.Cache.Prices[700]
+      Refreshed 435 prices
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 6 s
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 5 more labels
+fail: Shop.Orders.Worker[500]
+      Order 48236 could not be packed
+      System.InvalidOperationException: CLOCK-09 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 266
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48236 goes back in the queue
+warn: Shop.Orders.Stock[211]
+      LAMP-01 is nearly gone: 4 left
+info: Shop.Orders.Worker[100]
+      Picked up order 48237 for alice
+dbug: Shop.Orders.Stock[210]
+      CHAIR-12: 300 in stock, 3 wanted
+info: Shop.Orders.Worker[101]
+      Order 48237 packed in 222 ms
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 3 s
+fail: Shop.Mail.Sender[601]
+      mail.example.com said: 451 try again later
+dbug: Shop.Cache.Prices[700]
+      Refreshed 382 prices
+info: Shop.Orders.Worker[100]
+      Picked up order 48240 for mei
+dbug: Shop.Orders.Stock[210]
+      CLOCK-09: 471 in stock, 3 wanted
+info: Shop.Orders.Worker[101]
+      Order 48240 packed in 26 ms
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 3 s
+warn: Shop.Data.Query[20101]
+      A query took 2469ms
+info: Shop.Labels.Printer[400]
+      Printed label 2bb5570c
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 9 s
+info: Shop.Orders.Worker[100]
+      Picked up order 48242 for sam
+dbug: Shop.Orders.Stock[210]
+      RUG-20: 100 in stock, 4 wanted
+info: Shop.Orders.Worker[101]
+      Order 48242 packed in 53 ms
+dbug: Shop.Data.Query[20100]
+      Ran in 123ms: SELECT * FROM Orders WHERE Id = @p0
+info: Shop.Labels.Printer[400]
+      Printed label 5dd6058c
+warn: Shop.Data.Query[20101]
+      A query took 4530ms
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 4 s
+fail: Shop.Mail.Sender[601]
+      mail.example.com said: 451 try again later
+dbug: Shop.Cache.Prices[700]
+      Refreshed 273 prices
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 8 s
+warn: Shop.Data.Query[20101]
+      A query took 5899ms
+info: Shop.Orders.Worker[100]
+      Picked up order 48245 for nils
+dbug: Shop.Orders.Stock[210]
+      RUG-20: 368 in stock, 2 wanted
+info: Shop.Orders.Worker[101]
+      Order 48245 packed in 101 ms
+dbug: Shop.Cache.Prices[700]
+      Refreshed 228 prices
+info: Shop.Labels.Printer[400]
+      Printed label 1ba8880d
+dbug: Shop.Data.Query[20100]
+      Ran in 65ms: SELECT * FROM Orders WHERE Id = @p0
+dbug: Shop.Cache.Prices[700]
+      Refreshed 343 prices
+info: Shop.Orders.Worker[100]
+      Picked up order 48247 for julia
+dbug: Shop.Orders.Stock[210]
+      SHELF-03: 396 in stock, 8 wanted
+info: Shop.Orders.Worker[101]
+      Order 48247 packed in 109 ms
+info: Shop.Mail.Sender[600]
+      Told mei@example.com about order 48248
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 9 s
+info: Shop.Labels.Printer[400]
+      Printed label 4436be51
+fail: Shop.Orders.Worker[500]
+      Order 48251 could not be packed
+      System.InvalidOperationException: MUG-44 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 218
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48251 goes back in the queue
+warn: Shop.Orders.Stock[211]
+      LAMP-02 is nearly gone: 7 left
+warn: Shop.Data.Query[20101]
+      A query took 5851ms
+info: Shop.Labels.Printer[400]
+      Printed label b5974620
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 2 more labels
+info: Shop.Orders.Worker[100]
+      Picked up order 48254 for priya
+dbug: Shop.Orders.Stock[210]
+      CHAIR-12: 462 in stock, 5 wanted
+info: Shop.Orders.Worker[101]
+      Order 48254 packed in 17 ms
+dbug: Shop.Cache.Prices[700]
+      Refreshed 76 prices
+info: Shop.Labels.Printer[400]
+      Printed label 0b504b14
+fail: Shop.Orders.Worker[500]
+      Order 48255 could not be packed
+      System.InvalidOperationException: LAMP-01 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 61
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48255 goes back in the queue
+warn: Shop.Data.Query[20101]
+      A query took 2917ms
+dbug: Shop.Data.Query[20100]
+      Ran in 124ms: SELECT * FROM Orders WHERE Id = @p0
+fail: Shop.Orders.Worker[500]
+      Order 48259 could not be packed
+      System.InvalidOperationException: RUG-20 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 26
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48259 goes back in the queue
+info: Shop.Orders.Worker[100]
+      Picked up order 48262 for tomas
+dbug: Shop.Orders.Stock[210]
+      LAMP-01: 218 in stock, 5 wanted
+info: Shop.Orders.Worker[101]
+      Order 48262 packed in 55 ms
+warn: Shop.Orders.Stock[211]
+      MUG-44 is nearly gone: 4 left
+warn: Shop.Data.Query[20101]
+      A query took 2675ms
+dbug: Shop.Data.Query[20100]
+      Ran in 296ms: SELECT * FROM Orders WHERE Id = @p0
+info: Shop.Mail.Sender[600]
+      Told mei@example.com about order 48264
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 7 more labels
+info: Shop.Orders.Worker[100]
+      Picked up order 48268 for grace
+dbug: Shop.Orders.Stock[210]
+      DESK-07: 299 in stock, 6 wanted
+info: Shop.Orders.Worker[101]
+      Order 48268 packed in 12 ms
+crit: Shop.Data.Connection[20000]
+      No connection to db.example.com:1433 for 60 s, stopping new work
+warn: Shop.Orders.Worker[102]
+      Paused with 6 orders waiting
+info: Shop.Data.Connection[20001]
+      Connected to db.example.com:1433 again
+info: Shop.Orders.Worker[103]
+      Working again
+warn: Shop.Orders.Stock[211]
+      LAMP-01 is nearly gone: 9 left
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 5 s
+info: Shop.Orders.Worker[100]
+      Picked up order 48271 for mei
+dbug: Shop.Orders.Stock[210]
+      LAMP-02: 324 in stock, 4 wanted
+info: Shop.Orders.Worker[101]
+      Order 48271 packed in 15 ms
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 7 more labels
+dbug: Shop.Data.Query[20100]
+      Ran in 64ms: SELECT * FROM Orders WHERE Id = @p0
+dbug: Shop.Cache.Prices[700]
+      Refreshed 255 prices
+fail: Shop.Mail.Sender[601]
+      mail.example.com said: 451 try again later
+info: Shop.Mail.Sender[600]
+      Told bob@example.com about order 48275
+dbug: Shop.Cache.Prices[700]
+      Refreshed 422 prices
+warn: Shop.Orders.Stock[211]
+      CLOCK-09 is nearly gone: 4 left
+info: Shop.Mail.Sender[600]
+      Told nils@example.com about order 48279
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 6 more labels
+info: Shop.Orders.Worker[100]
+      Picked up order 48282 for mei
+dbug: Shop.Orders.Stock[210]
+      RUG-20: 321 in stock, 6 wanted
+info: Shop.Orders.Worker[101]
+      Order 48282 packed in 49 ms
+warn: Shop.Orders.Stock[211]
+      CHAIR-11 is nearly gone: 9 left
+info: Shop.Labels.Printer[400]
+      Printed label d97cb126
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 3 s
+info: Shop.Orders.Worker[100]
+      Picked up order 48284 for priya
+dbug: Shop.Orders.Stock[210]
+      RUG-20: 26 in stock, 7 wanted
+info: Shop.Orders.Worker[101]
+      Order 48284 packed in 39 ms
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 6 more labels
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 9 s
+dbug: Shop.Data.Query[20100]
+      Ran in 11ms: SELECT * FROM Orders WHERE Id = @p0
+info: Shop.Labels.Printer[400]
+      Printed label 1c524847
+fail: Shop.Orders.Worker[500]
+      Order 48288 could not be packed
+      System.InvalidOperationException: LAMP-02 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 239
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48288 goes back in the queue
+fail: Shop.Mail.Sender[601]
+      mail.example.com said: 451 try again later
+dbug: Shop.Cache.Prices[700]
+      Refreshed 181 prices
+dbug: Shop.Data.Query[20100]
+      Ran in 5ms: SELECT * FROM Orders WHERE Id = @p0
+warn: Shop.Data.Query[20101]
+      A query took 2106ms
+warn: Shop.Labels.Printer[401]
+      The printer has paper for 3 more labels
+fail: Shop.Mail.Sender[601]
+      mail.example.com said: 451 try again later
+info: Shop.Labels.Printer[400]
+      Printed label 63256f58
+info: Shop.Orders.Worker[100]
+      Picked up order 48289 for omar
+dbug: Shop.Orders.Stock[210]
+      RUG-20: 182 in stock, 9 wanted
+info: Shop.Orders.Worker[101]
+      Order 48289 packed in 16 ms
+trce: Shop.Orders.Queue[300]
+      Nothing waiting, sleeping for 2 s
+warn: Shop.Orders.Stock[211]
+      CLOCK-09 is nearly gone: 9 left
+dbug: Shop.Cache.Prices[700]
+      Refreshed 37 prices
+warn: Shop.Data.Query[20101]
+      A query took 4047ms
+fail: Shop.Orders.Worker[500]
+      Order 48292 could not be packed
+      System.InvalidOperationException: CLOCK-09 is not on any shelf
+         at Shop.Orders.Stock.Take(String sku, Int32 count) in /src/Orders/Stock.cs:line 135
+         at Shop.Orders.Worker.RunAsync(CancellationToken stop) in /src/Orders/Worker.cs:line 48
+info: Shop.Orders.Queue[301]
+      Order 48292 goes back in the queue

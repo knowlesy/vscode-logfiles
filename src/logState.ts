@@ -1,4 +1,4 @@
-// What the log items say about the file in front. The bottom bar and the options view both show this.
+// What the log items say about the file in front. The status bar and the lists of log options show this.
 
 import * as vscode from 'vscode';
 import { CleanLine } from './ansi';

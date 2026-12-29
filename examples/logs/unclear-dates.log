@@ -1,2 +1,232 @@
 03/04/2026 09:15:30 INFO  3 April or 4 March? Point at the date to see why it is left as written
+03/04/2026 09:22:16 INFO  Parcel 48214 delivered to grace
+03/04/2026 09:22:23 INFO  Van 9 left for 143 stops
+03/04/2026 09:24:09 WARN  Nobody home for parcel 48218, trying again tomorrow
+03/04/2026 09:40:36 INFO  Parcel 48220 loaded on van 8
+03/04/2026 09:49:53 INFO  Route for van 4 planned in 108ms
+03/04/2026 09:50:08 INFO  Parcel 48223 delivered to julia
+03/04/2026 10:11:12 ERROR Parcel 48227 has no address
+03/04/2026 10:24:39 INFO  Parcel 48229 loaded on van 7
+03/04/2026 10:25:52 INFO  Van 6 left for 355 stops
+03/04/2026 10:34:05 WARN  Van 8 is 270 minutes late
+03/04/2026 10:41:12 DEBUG Map tile 95c76ab4 read
+03/04/2026 10:43:24 INFO  Parcel 48230 loaded on van 6
+03/04/2026 10:52:40 DEBUG Weather for the depot: 7 degrees
+03/04/2026 10:59:41 INFO  priya signed in at the depot
+03/04/2026 11:36:35 ERROR Lost contact with van 6
+03/04/2026 11:36:36 INFO  Van 6 is back after 30ms
+03/04/2026 11:48:48 INFO  Parcel 48231 delivered to bob
+03/04/2026 12:00:45 ERROR Parcel 48234 has no address
+03/04/2026 12:22:00 WARN  Nobody home for parcel 48236, trying again tomorrow
+03/04/2026 12:25:05 DEBUG Weather for the depot: 3 degrees
+03/04/2026 12:25:21 ERROR Parcel 48240 has no address
+03/04/2026 12:27:54 INFO  Parcel 48241 delivered to mei
+03/04/2026 12:54:27 INFO  Parcel 48245 loaded on van 8
+04/04/2026 09:50:42 INFO  Parcel 48246 loaded on van 6
+04/04/2026 10:03:27 WARN  Van 6 is 234 minutes late
+04/04/2026 10:10:48 DEBUG Weather for the depot: 7 degrees
+04/04/2026 10:16:10 INFO  Van 7 left for 21 stops
+04/04/2026 10:25:04 INFO  Parcel 48247 loaded on van 7
+04/04/2026 10:36:26 WARN  Van 6 is 388 minutes late
+04/04/2026 11:07:25 ERROR Parcel 48250 has no address
+04/04/2026 11:13:31 INFO  Parcel 48253 delivered to sam
+04/04/2026 11:17:16 INFO  Parcel 48256 loaded on van 6
+04/04/2026 11:18:22 DEBUG Map tile 06e44edf read
+04/04/2026 11:29:53 DEBUG Weather for the depot: 6 degrees
+04/04/2026 11:40:29 WARN  Nobody home for parcel 48258, trying again tomorrow
+04/04/2026 11:51:49 INFO  Parcel 48259 loaded on van 3
+04/04/2026 12:21:36 ERROR Parcel 48261 has no address
+04/04/2026 12:40:57 WARN  Van 3 is 183 minutes late
+04/04/2026 12:43:25 INFO  Route for van 9 planned in 5ms
+04/04/2026 13:15:01 INFO  Van 4 left for 453 stops
+04/04/2026 13:31:29 INFO  Parcel 48262 delivered to grace
+04/04/2026 13:32:52 INFO  Parcel 48265 loaded on van 9
+04/04/2026 13:38:19 WARN  Van 2 is 222 minutes late
+04/04/2026 13:38:21 INFO  Parcel 48269 delivered to nils
+04/04/2026 14:04:35 INFO  Van 2 is back at the depot, 766 km driven
+04/04/2026 14:18:35 WARN  Van 6 is 289 minutes late
 05/04/2026 10:20:00 ERROR Nothing in this file settles it
+05/04/2026 10:39:40 INFO  tomas signed in at the depot
+05/04/2026 10:42:28 INFO  Van 5 left for 470 stops
+05/04/2026 10:42:58 WARN  Van 3 is 98 minutes late
+05/04/2026 10:45:42 WARN  Nobody home for parcel 48273, trying again tomorrow
+05/04/2026 11:10:08 INFO  Van 7 left for 75 stops
+05/04/2026 11:29:55 INFO  Parcel 48274 delivered to mei
+05/04/2026 11:31:11 INFO  tomas signed in at the depot
+05/04/2026 11:47:35 INFO  Van 2 is back at the depot, 502 km driven
+05/04/2026 12:07:26 ERROR Lost contact with van 6
+05/04/2026 12:07:26 INFO  Van 6 is back after 39ms
+05/04/2026 12:22:25 WARN  Van 2 is 407 minutes late
+05/04/2026 12:23:45 INFO  Van 9 left for 27 stops
+05/04/2026 12:24:39 INFO  julia signed in at the depot
+05/04/2026 12:28:25 INFO  Parcel 48278 loaded on van 8
+05/04/2026 12:32:54 ERROR Parcel 48281 has no address
+05/04/2026 12:34:16 WARN  Van 8 is 418 minutes late
+05/04/2026 12:36:14 INFO  Van 9 left for 320 stops
+05/04/2026 12:44:02 ERROR Lost contact with van 2
+05/04/2026 12:44:02 INFO  Van 2 is back after 70ms
+05/04/2026 12:49:27 INFO  Van 5 is back at the depot, 226 km driven
+05/04/2026 13:01:20 WARN  Nobody home for parcel 48285, trying again tomorrow
+05/04/2026 13:02:44 INFO  Parcel 48288 delivered to mei
+05/04/2026 13:10:55 DEBUG Weather for the depot: 6 degrees
+06/04/2026 08:36:27 INFO  Route for van 8 planned in 107ms
+06/04/2026 08:37:33 WARN  Nobody home for parcel 48289, trying again tomorrow
+06/04/2026 08:40:14 WARN  Van 2 is 280 minutes late
+06/04/2026 08:41:17 INFO  Van 8 left for 102 stops
+06/04/2026 08:45:27 DEBUG Map tile 1f0c6f07 read
+06/04/2026 08:57:23 WARN  Van 6 is 419 minutes late
+06/04/2026 09:53:13 INFO  Van 5 left for 65 stops
+06/04/2026 09:54:17 WARN  Nobody home for parcel 48290, trying again tomorrow
+06/04/2026 09:56:16 INFO  priya signed in at the depot
+06/04/2026 10:06:39 DEBUG Weather for the depot: 8 degrees
+06/04/2026 10:15:48 INFO  Parcel 48293 delivered to nils
+06/04/2026 10:16:40 WARN  Van 5 is 222 minutes late
+06/04/2026 10:50:49 DEBUG Map tile b0dac43a read
+06/04/2026 10:59:29 ERROR Parcel 48297 has no address
+06/04/2026 11:04:36 INFO  Parcel 48299 delivered to sam
+06/04/2026 11:18:24 INFO  Van 9 left for 311 stops
+06/04/2026 11:20:27 INFO  Route for van 5 planned in 10ms
+06/04/2026 11:39:32 INFO  Van 6 is back at the depot, 690 km driven
+06/04/2026 11:58:45 INFO  Parcel 48302 loaded on van 5
+06/04/2026 12:15:03 INFO  Parcel 48304 delivered to grace
+06/04/2026 12:16:36 DEBUG Map tile 7ac666bf read
+06/04/2026 12:18:54 INFO  Route for van 2 planned in 32ms
+06/04/2026 12:24:01 INFO  bob signed in at the depot
+07/04/2026 09:40:40 INFO  alice signed in at the depot
+07/04/2026 09:59:54 INFO  Van 5 is back at the depot, 797 km driven
+07/04/2026 10:01:59 INFO  Parcel 48305 delivered to tomas
+07/04/2026 10:04:00 INFO  Van 3 left for 71 stops
+07/04/2026 10:07:27 DEBUG Map tile 73cdaa08 read
+07/04/2026 10:18:43 ERROR Parcel 48306 has no address
+07/04/2026 10:24:26 INFO  Parcel 48307 loaded on van 5
+07/04/2026 10:38:00 ERROR Lost contact with van 8
+07/04/2026 10:38:00 INFO  Van 8 is back after 14ms
+07/04/2026 10:39:12 INFO  Route for van 6 planned in 14ms
+07/04/2026 10:50:28 INFO  Parcel 48310 delivered to alice
+07/04/2026 11:01:38 INFO  Van 3 is back at the depot, 685 km driven
+07/04/2026 11:05:59 WARN  Nobody home for parcel 48313, trying again tomorrow
+07/04/2026 11:14:20 INFO  Route for van 4 planned in 49ms
+07/04/2026 11:15:51 INFO  Van 8 is back at the depot, 571 km driven
+07/04/2026 11:17:56 INFO  Parcel 48316 delivered to sam
+07/04/2026 11:19:04 INFO  Route for van 8 planned in 26ms
+07/04/2026 11:39:40 INFO  Parcel 48320 loaded on van 6
+07/04/2026 11:54:19 INFO  Parcel 48323 delivered to omar
+07/04/2026 12:10:53 WARN  Van 7 is 265 minutes late
+07/04/2026 12:12:04 DEBUG Map tile 971206d6 read
+07/04/2026 12:13:16 INFO  Van 3 left for 105 stops
+07/04/2026 12:21:38 INFO  Route for van 8 planned in 315ms
+08/04/2026 10:43:42 INFO  Van 4 left for 302 stops
+08/04/2026 11:04:00 INFO  Parcel 48326 delivered to bob
+08/04/2026 11:09:53 DEBUG Map tile f306d192 read
+08/04/2026 11:33:33 INFO  Parcel 48330 loaded on van 6
+08/04/2026 11:44:34 INFO  grace signed in at the depot
+08/04/2026 11:54:37 INFO  Parcel 48332 delivered to julia
+08/04/2026 11:56:50 ERROR Lost contact with van 5
+08/04/2026 11:56:50 INFO  Van 5 is back after 14ms
+08/04/2026 11:57:46 WARN  Van 2 is 24 minutes late
+08/04/2026 12:00:25 INFO  Parcel 48336 loaded on van 2
+08/04/2026 12:04:19 INFO  Van 7 is back at the depot, 714 km driven
+08/04/2026 12:05:10 INFO  Route for van 2 planned in 151ms
+08/04/2026 12:21:36 INFO  Parcel 48337 loaded on van 5
+08/04/2026 12:35:44 WARN  Van 7 is 66 minutes late
+08/04/2026 12:40:59 DEBUG Map tile 33470abf read
+08/04/2026 12:45:57 INFO  Route for van 3 planned in 40ms
+08/04/2026 12:49:35 ERROR Lost contact with van 9
+08/04/2026 12:49:36 INFO  Van 9 is back after 30ms
+08/04/2026 12:52:34 INFO  Van 7 left for 240 stops
+08/04/2026 13:01:38 WARN  Nobody home for parcel 48338, trying again tomorrow
+08/04/2026 13:04:38 DEBUG Map tile 24baeb6f read
+08/04/2026 13:12:16 INFO  priya signed in at the depot
+08/04/2026 13:21:03 INFO  Van 4 left for 336 stops
+09/04/2026 08:03:58 INFO  Van 4 left for 41 stops
+09/04/2026 08:09:08 DEBUG Map tile 6861d7f6 read
+09/04/2026 08:11:52 INFO  Route for van 8 planned in 32ms
+09/04/2026 08:14:38 INFO  julia signed in at the depot
+09/04/2026 08:18:41 INFO  Parcel 48341 delivered to alice
+09/04/2026 08:35:09 ERROR Parcel 48344 has no address
+09/04/2026 09:03:37 DEBUG Weather for the depot: 6 degrees
+09/04/2026 09:11:51 WARN  Van 7 is 333 minutes late
+09/04/2026 09:12:26 INFO  Parcel 48345 loaded on van 2
+09/04/2026 09:23:52 INFO  Van 4 left for 268 stops
+09/04/2026 09:46:55 ERROR Lost contact with van 9
+09/04/2026 09:46:55 INFO  Van 9 is back after 11ms
+09/04/2026 10:16:13 ERROR Parcel 48348 has no address
+09/04/2026 10:21:32 INFO  Parcel 48352 delivered to nils
+09/04/2026 10:32:56 INFO  Parcel 48356 loaded on van 4
+09/04/2026 10:52:55 DEBUG Map tile d5eda282 read
+09/04/2026 10:57:22 INFO  Van 7 is back at the depot, 823 km driven
+09/04/2026 10:59:59 INFO  Parcel 48360 loaded on van 7
+09/04/2026 11:01:50 INFO  Parcel 48364 delivered to julia
+09/04/2026 11:03:43 INFO  Van 2 left for 432 stops
+09/04/2026 11:17:56 WARN  Van 3 is 174 minutes late
+09/04/2026 11:36:29 INFO  Parcel 48365 delivered to grace
+09/04/2026 11:42:28 INFO  mei signed in at the depot
+10/04/2026 09:29:05 INFO  Van 3 left for 184 stops
+10/04/2026 09:30:15 ERROR Parcel 48367 has no address
+10/04/2026 09:30:45 INFO  Parcel 48369 delivered to grace
+10/04/2026 09:31:57 DEBUG Weather for the depot: 5 degrees
+10/04/2026 09:37:23 WARN  Nobody home for parcel 48372, trying again tomorrow
+10/04/2026 09:45:03 DEBUG Map tile 77ad167b read
+10/04/2026 09:45:52 INFO  Parcel 48373 delivered to grace
+10/04/2026 10:19:49 INFO  Van 6 left for 54 stops
+10/04/2026 10:37:16 INFO  Parcel 48374 loaded on van 9
+10/04/2026 10:57:48 INFO  Route for van 8 planned in 50ms
+10/04/2026 11:15:50 INFO  Van 9 left for 428 stops
+10/04/2026 11:17:05 INFO  Parcel 48378 loaded on van 6
+10/04/2026 11:17:53 INFO  Route for van 5 planned in 35ms
+10/04/2026 11:31:11 WARN  Nobody home for parcel 48379, trying again tomorrow
+10/04/2026 11:33:35 ERROR Parcel 48380 has no address
+10/04/2026 11:39:14 INFO  Parcel 48383 loaded on van 5
+10/04/2026 11:41:33 INFO  Route for van 9 planned in 180ms
+10/04/2026 12:11:07 WARN  Van 8 is 258 minutes late
+10/04/2026 12:51:54 INFO  grace signed in at the depot
+10/04/2026 12:55:21 INFO  Van 2 is back at the depot, 192 km driven
+10/04/2026 12:56:59 INFO  Van 2 left for 338 stops
+10/04/2026 12:59:09 WARN  Van 6 is 262 minutes late
+10/04/2026 13:12:42 INFO  Parcel 48386 loaded on van 4
+11/04/2026 10:12:45 INFO  Parcel 48388 delivered to sam
+11/04/2026 10:29:22 WARN  Van 8 is 423 minutes late
+11/04/2026 10:34:01 INFO  omar signed in at the depot
+11/04/2026 10:40:14 INFO  Parcel 48390 loaded on van 7
+11/04/2026 10:43:39 INFO  Van 9 is back at the depot, 385 km driven
+11/04/2026 11:00:06 INFO  priya signed in at the depot
+11/04/2026 11:00:15 WARN  Nobody home for parcel 48392, trying again tomorrow
+11/04/2026 11:00:46 INFO  Parcel 48396 delivered to mei
+11/04/2026 11:16:09 DEBUG Weather for the depot: 2 degrees
+11/04/2026 11:18:53 WARN  Van 8 is 474 minutes late
+11/04/2026 11:19:25 INFO  Parcel 48397 loaded on van 9
+11/04/2026 11:35:37 INFO  Parcel 48400 delivered to mei
+11/04/2026 11:41:14 INFO  Van 4 left for 478 stops
+11/04/2026 11:49:31 INFO  Route for van 4 planned in 510ms
+11/04/2026 12:03:24 INFO  Parcel 48402 loaded on van 6
+11/04/2026 12:03:52 INFO  Van 2 left for 470 stops
+11/04/2026 12:10:02 DEBUG Map tile aa5d54be read
+11/04/2026 12:29:43 INFO  Route for van 8 planned in 20ms
+11/04/2026 12:30:29 INFO  Parcel 48403 delivered to omar
+11/04/2026 12:36:21 DEBUG Map tile cd8de1e3 read
+11/04/2026 12:44:57 WARN  Nobody home for parcel 48404, trying again tomorrow
+11/04/2026 13:04:00 INFO  Parcel 48408 loaded on van 6
+11/04/2026 13:12:33 INFO  Van 3 left for 260 stops
+12/04/2026 08:23:17 DEBUG Map tile 1a3aa730 read
+12/04/2026 08:24:05 WARN  Van 9 is 469 minutes late
+12/04/2026 08:41:36 INFO  Route for van 5 planned in 22ms
+12/04/2026 09:09:59 ERROR Lost contact with van 7
+12/04/2026 09:09:59 INFO  Van 7 is back after 21ms
+12/04/2026 09:11:24 INFO  Parcel 48412 delivered to alice
+12/04/2026 09:42:49 WARN  Nobody home for parcel 48413, trying again tomorrow
+12/04/2026 09:44:02 INFO  Route for van 3 planned in 125ms
+12/04/2026 09:47:21 INFO  Van 3 left for 231 stops
+12/04/2026 09:53:57 INFO  Parcel 48416 delivered to nils
+12/04/2026 09:55:52 WARN  Nobody home for parcel 48418, trying again tomorrow
+12/04/2026 10:19:28 INFO  Van 9 left for 356 stops
+12/04/2026 10:19:33 INFO  Parcel 48419 loaded on van 4
+12/04/2026 10:21:29 INFO  Route for van 4 planned in 200ms
+12/04/2026 10:26:25 INFO  Van 6 left for 64 stops
+12/04/2026 10:51:04 INFO  Parcel 48421 loaded on van 2
+12/04/2026 11:48:50 INFO  Van 5 is back at the depot, 68 km driven
+12/04/2026 12:00:59 WARN  Van 9 is 21 minutes late
+12/04/2026 12:08:33 INFO  Route for van 9 planned in 45ms
+12/04/2026 12:14:24 WARN  Nobody home for parcel 48425, trying again tomorrow
+12/04/2026 12:16:38 DEBUG Map tile 4bab0432 read
+12/04/2026 12:35:30 INFO  Van 6 is back at the depot, 882 km driven
+12/04/2026 12:38:35 INFO  Parcel 48427 delivered to bob
