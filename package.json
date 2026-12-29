@@ -59,6 +59,11 @@
         "category": "Simple Log Viewer"
       },
       {
+        "command": "simpleLogViewer.chooseDateFormat",
+        "title": "Choose Date Format",
+        "category": "Simple Log Viewer"
+      },
+      {
         "command": "simpleLogViewer.toggleStandardDates",
         "title": "Toggle Standard Dates",
         "category": "Simple Log Viewer"
@@ -101,6 +106,10 @@
     ],
     "menus": {
       "commandPalette": [
+        {
+          "command": "simpleLogViewer.chooseDateFormat",
+          "when": "simpleLogViewer.isLog"
+        },
         {
           "command": "simpleLogViewer.toggleStandardDates",
           "when": "simpleLogViewer.isLog"

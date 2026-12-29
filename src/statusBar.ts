@@ -18,7 +18,7 @@ const MAX_SEARCH = 500;
 export class StatusBar implements vscode.Disposable {
   private readonly secrets = item('secrets', 'Hide Secrets', 104, 'simpleLogViewer.toggleHideSecrets');
   private readonly type = item('type', 'Log Type', 103, 'simpleLogViewer.chooseLogType');
-  private readonly dates = item('dates', 'Log Dates', 102, 'simpleLogViewer.toggleStandardDates');
+  private readonly dates = item('dates', 'Log Dates', 102, 'simpleLogViewer.chooseDateFormat');
   private readonly tail = item('tail', 'Log Tail', 101, 'simpleLogViewer.toggleTail');
   private readonly span = item('span', 'Log Time Span', 100);
   private readonly listeners: vscode.Disposable[];
@@ -51,8 +51,8 @@ export class StatusBar implements vscode.Disposable {
     this.type.tooltip = 'Kind of log. Click to choose another.';
     this.dates.text = `$(calendar) ${this.painter.standardDates ? this.dateFormatName() : 'as written'}`;
     this.dates.tooltip = this.painter.standardDates
-      ? 'Dates are shown in this format. The file is not changed. Click to show them as written.'
-      : 'Dates are shown as written. Click to show them in the standard format.';
+      ? 'Dates are shown in this format. The file is not changed. Click to choose another format, or your own.'
+      : 'Dates are shown as written. Click to choose a format.';
     this.showTail(editor.document);
     this.showSpan(editor);
   }
@@ -111,7 +111,7 @@ function item(id: string, name: string, priority: number, command?: string): vsc
 }
 
 /** The first date that can be read, going from one line towards another. */
-function findDate(document: vscode.TextDocument, from: number, to: number, step: 1 | -1, reading: DateReading): { line: number; date: LogDate } | undefined {
+export function findDate(document: vscode.TextDocument, from: number, to: number, step: 1 | -1, reading: DateReading): { line: number; date: LogDate } | undefined {
   for (let line = from, n = 0; n < MAX_SEARCH && (to - line) * step >= 0; line += step, n++) {
     const date = findDates(new CleanLine(document.lineAt(line).text.slice(0, 1000)).text, reading).find(d => !d.doubt);
     if (date) { return { line, date }; }

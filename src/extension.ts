@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { goToError, openConvertedCopy } from './commands';
+import { chooseDateFormat, FORMAT_NAMES } from './dateMenu';
 import { Links } from './links';
 import { LogFiles } from './logFiles';
 import { LOG_TYPES, LogType } from './logTypes';
@@ -7,13 +8,10 @@ import { Mask } from './mask';
 import { guardMinimap, minimapShowsLetters } from './minimap';
 import { Painter } from './painter';
 import { readSettings, Settings } from './settings';
-import { StatusBar } from './statusBar';
+import { findDate, StatusBar } from './statusBar';
 import { Tailer } from './tailer';
 
 const NAME = 'Simple Log Viewer';
-const FORMAT_NAMES: Record<string, string> = {
-  iso: 'ISO 8601', isoWithSpace: 'ISO with a space', dayMonthYear: 'Day Month Year', monthDayYear: 'Month Day, Year', custom: 'Custom format',
-};
 
 export function activate(context: vscode.ExtensionContext): void {
   const config = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('simpleLogViewer');
@@ -76,6 +74,22 @@ export function activate(context: vscode.ExtensionContext): void {
     picked?.run();
   }
 
+  function showDates(standard: boolean): void {
+    painter.standardDates = standard;
+    painter.paintAll();
+    status.update();
+  }
+
+  async function pickDateFormat({ document, visibleRanges }: vscode.TextEditor): Promise<void> {
+    const example = findDate(document, visibleRanges[0]?.start.line ?? 0, document.lineCount - 1, 1, logs.dateReading(document));
+    try {
+      const standard = await chooseDateFormat(settings, painter.standardDates, example?.date);
+      if (standard !== undefined) { showDates(standard); }
+    } catch {
+      void vscode.window.showWarningMessage(`${NAME}: your settings couldn't be saved, so the date format is not changed.`);
+    }
+  }
+
   const command = (id: string, run: () => unknown): vscode.Disposable => vscode.commands.registerCommand(`simpleLogViewer.${id}`, run);
   /** A command for the file in front. If that isn't a text file, or isn't a log when it has to be, it says so. */
   const inEditor = (id: string, run: (editor: vscode.TextEditor) => unknown, logOnly = true): vscode.Disposable => command(id, () => {
@@ -104,11 +118,8 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
     vscode.window.onDidChangeActiveTextEditor(checkMinimap),
     inEditor('chooseLogType', chooseLogType, false),
-    inEditor('toggleStandardDates', () => {
-      painter.standardDates = !painter.standardDates;
-      painter.paintAll();
-      status.update();
-    }),
+    inEditor('toggleStandardDates', () => showDates(!painter.standardDates)),
+    inEditor('chooseDateFormat', pickDateFormat),
     inEditor('openConvertedCopy', ({ document }) => openConvertedCopy(document, logs.dateReading(document), settings)),
     inEditor('toggleTail', ({ document }) => tailer.toggle(document)),
     inEditor('nextError', editor => goToError(editor, 1)),

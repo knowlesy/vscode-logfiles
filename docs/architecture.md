@@ -34,7 +34,7 @@ Files on the right of the arrows hold the logic. Except for `logFiles.ts`, they 
 
 ## Dates
 
-`dates.ts` turns text into a `LogDate`, with a `doubt` when it could mean two things. `dateFormat.ts` turns a `LogDate` into text. On screen, the written date is squeezed to no width and the new one is drawn before it.
+`dates.ts` turns text into a `LogDate`, with a `doubt` when it could mean two things. `dateFormat.ts` turns a `LogDate` into text, and `dateMenu.ts` is the list of formats that opens from the status bar. On screen, the written date is squeezed to no width and the new one is drawn before it.
 
 ## The user's patterns
 

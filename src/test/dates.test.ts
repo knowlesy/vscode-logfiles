@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { formatDate, PRESETS } from '../dateFormat';
+import { checkFormat, formatDate, PRESETS } from '../dateFormat';
 import { DateReading, findDates, guessOrder } from '../dates';
 import { describeTime, timeBetween } from '../timeSpan';
 
@@ -87,6 +87,11 @@ test('writes the other formats, and custom ones', () => {
   assert.equal(show(PRESETS.monthDayYear), 'Mar 04, 2026 05:06:07.25 PM +01:00');
   assert.equal(show('DD/MM [at] HH:mm:ss.SSS'), '04/03 at 17:06:07.250');
   assert.equal(formatDate(findDates('2026-03-04 00:06:07')[0], PRESETS.monthDayYear, 'asWritten'), 'Mar 04, 2026 12:06:07 AM');
+});
+
+test('a typed format needs a part of a date, and has a limit', () => {
+  assert.deepEqual(['DD/MM/YYYY', 'HH', '[at] mm', ...Object.values(PRESETS)].map(checkFormat).filter(Boolean), []);
+  for (const wrong of ['', '   ', 'xx', '[YYYY]', 'YYYY'.padEnd(101)]) { assert.ok(checkFormat(wrong), JSON.stringify(wrong)); }
 });
 
 test('measures the time between dates, but not when only one has a zone', () => {

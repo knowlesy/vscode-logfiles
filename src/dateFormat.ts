@@ -13,6 +13,14 @@ export const PRESETS: Record<string, string> = {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const TOKEN = /\[([^\]]*)\]|YYYY|MMM|MM|DD|HH|hh|mm|ss|SSS|F|A|Z/g;
+export const MAX_FORMAT = 100;
+
+/** Why a format the user typed can't be used, or undefined if it can. */
+export function checkFormat(pattern: string): string | undefined {
+  if (pattern.length > MAX_FORMAT) { return `Use up to ${MAX_FORMAT} characters.`; }
+  return [...pattern.matchAll(TOKEN)].some(([, literal]) => literal === undefined) ? undefined : 'Use at least one part of a date, such as YYYY or HH.';
+}
+
 const two = (n: number): string => String(n).padStart(2, '0');
 
 /** Writes a date. One that has no time zone is never shifted, and nothing is added to say it has one. */

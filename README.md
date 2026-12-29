@@ -25,6 +25,7 @@ Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated 
 | To | Do this |
 | --- | --- |
 | Choose the kind of log, or say it isn't one | **Choose Log Type**, or click the type in the status bar |
+| Change how dates look | Click the date format in the status bar, or run **Choose Date Format**. Pick one or type your own. |
 | Switch between standard dates and dates as written | **Toggle Standard Dates** |
 | Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab |
 | Follow a growing file | **Toggle Tail Mode**. Scroll up to pause, and to the bottom to go on. |

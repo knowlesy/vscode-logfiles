@@ -1,6 +1,6 @@
 // Reads the settings and checks each one. A bad value is replaced by its default and reported.
 
-import { PRESETS, ZoneChoice } from './dateFormat';
+import { MAX_FORMAT, PRESETS, ZoneChoice } from './dateFormat';
 import { DayOrder } from './dates';
 import { Kind, KINDS } from './highlight';
 import { checkPattern, Pattern } from './patterns';
@@ -32,7 +32,6 @@ export interface Settings {
 }
 
 const MAX_PATTERNS = 50;
-const MAX_DATE_FORMAT = 100;
 const SINGLE_WORD_COLORS = ['foreground', 'errorForeground', 'descriptionForeground', 'disabledForeground', 'focusBorder'];
 
 /** A hex colour or the ID of a theme colour. Nothing else, because VS Code puts the text straight into its style sheet. */
@@ -85,7 +84,7 @@ export function readSettings(get: (name: string) => unknown): Settings {
       color: color(entry.color, `customHighlights: color of pattern ${pattern.position}`),
     })),
     standardDates: get('standardDates') !== false,
-    datePattern: format === 'custom' && typeof custom === 'string' && custom.trim() ? custom.slice(0, MAX_DATE_FORMAT) : PRESETS[format] ?? PRESETS.iso,
+    datePattern: format === 'custom' && typeof custom === 'string' && custom.trim() ? custom.slice(0, MAX_FORMAT) : PRESETS[format] ?? PRESETS.iso,
     timeZone: oneOf('timeZone', ['asWritten', 'local', 'utc']),
     dateOrder: oneOf('dateOrder', ['auto', 'dayFirst', 'monthFirst']),
     guessYear: get('guessYear') === true,
