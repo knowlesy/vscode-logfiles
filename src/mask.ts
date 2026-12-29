@@ -8,7 +8,7 @@ import { Lines, linesToRead } from './scanWindow';
 import { MAX_LINE, SecretFinder } from './secrets';
 import { Span } from './spans';
 
-/** Extra lines read around the window, to see where private keys and open blocks begin and end. */
+/** Extra lines read around the window, to see where private keys and quoted values begin and end. */
 const CONTEXT_LINES = 400;
 /** Long enough to tell a click from the start of a drag or a double-click. */
 const CLICK_MS = 200;
@@ -146,7 +146,8 @@ export class Mask implements vscode.Disposable {
     for (const { first, last } of windows) {
       const from = Math.max(0, first - CONTEXT_LINES), to = Math.min(document.lineCount - 1, last + CONTEXT_LINES);
       const lines = Array.from({ length: to - from + 1 }, (_, i) => document.lineAt(from + i).text);
-      const found = this.finder.find(lines);
+      const open = this.finder.blockBefore(line => document.lineAt(line).text, document.lineCount, from);
+      const found = this.finder.find(lines, open);
       for (let line = first; line <= last; line++) { values.set(line, found.spans[line - from]); }
       blocks.push(...found.blocks.map(b => ({ first: Math.max(first, b.first + from), last: Math.min(last, b.last + from) })));
     }

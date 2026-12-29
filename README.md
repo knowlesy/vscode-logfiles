@@ -30,7 +30,7 @@ Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated 
 | Choose the kind of log, or say it isn't one | **Choose Log Type**, or click **Log type** in **Log Options**. You can type a product, such as Ansible. |
 | Change how dates look | Click **Date format** in **Log Options**, or run **Choose Date Format**. Pick one or type your own. |
 | Switch between standard dates and dates as written | **Toggle Standard Dates** |
-| Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab |
+| Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab, named such as `app (standard dates).log`. Saving it puts it beside the original |
 | Follow a growing file | **Toggle Tail Mode**. Scroll up to pause, and to the bottom to go on. |
 | See how much time some lines cover | Select them. **Log Options** shows it. |
 | Go to an error or fatal line | The arrows at the top right of the log, or **Next Error** (Ctrl+', or Cmd+' on a Mac) and **Previous Error** (add Shift). The line you land on is highlighted until you click, move or type. |
@@ -130,17 +130,17 @@ While it is on, it covers every window, also one you open or reload afterwards. 
 
 With the status bar off, nothing at the bottom of the window says that hiding is on. Look at **Log Options**, or at the file. To see the button only in logs, turn off `simpleLogViewer.secretsButtonInAllFiles`. While something is hidden it shows everywhere.
 
-It covers the values of names such as `password`, `token` and `api_key`, private keys, connection strings, credentials in links, `Authorization` and `Cookie` headers, JSON Web Tokens, the key formats of common services, and long random-looking text. When it can't be sure, it hides. So hashes and trace IDs are often covered too.
+It covers the values of names such as `password`, `token` and `api_key` (also in a table row such as `| password | x |`, and in a list or block of any length under the name), private keys, connection strings, credentials in links, `Authorization` and `Cookie` headers, JSON Web Tokens, the key formats of common services, and long random-looking text. When it can't be sure, it hides. So hashes and trace IDs are often covered too.
 
 A value you clicked is covered again when you click it again, edit it, or leave its tab.
 
 **It is a screen cover, not protection.** Please know its limits:
 
-- **It can miss a secret.** It can't know a password that nothing marks as one, such as one in a sentence, in another language, in a picture, or in a short option such as `-p`. An unquoted value with spaces may be covered only in part. Names of people and card numbers aren't covered.
+- **It can miss a secret.** It can't know a password that nothing marks as one, such as one in a sentence, in another language, in a picture, or in a short option such as `-p`. An unquoted value with spaces may be covered only in part. A quoted value or an XML element is followed over later lines only if it starts its line and ends within 400 lines. In a table, only the cell next to the name is covered, not the column under a heading. Names of people and card numbers aren't covered.
 - **New text can show for a moment.** VS Code draws a file first and asks extensions second, so a secret can be on screen for a moment when you open a file, switch to it, type or paste it. In tests on one Mac that was up to 0.1 seconds for small files and 0.3 seconds for a 9 MB one. When VS Code starts it takes longer. Open your files first, then share your screen. Text you scroll to, and lines added to the end of a file, are covered before they are drawn.
-- **Only text editors are covered.** Search results, the Find box, peek windows, the outline, suggestions while typing, the terminal, previews, notebook output, file names and other extensions can still show a secret.
+- **Only text editors are covered.** These can still show a secret: the removed lines in a diff's inline view (you get one warning when a diff is open while things are hidden), hovers such as the one over a variable in code, breadcrumbs, the tab and window title of an unsaved file (VS Code names it after its first line), search results, the Find box, peek windows, the outline, suggestions while typing, the terminal, previews, notebook output, file names and other extensions.
 - **The text is still there.** Copying, saving and screen readers get the real text. The size of the cover shows how long a value is.
-- **Files over 50 MB can't be covered.** VS Code keeps them from extensions. The status bar then warns that things are **NOT hidden here**, also when the other status bar items are off.
+- **Files over 50 MB can't be covered.** VS Code keeps them from extensions. While one is on screen, the status bar warns that things are **NOT hidden in a file on screen**, also when the other status bar items are off.
 
 While anything is hidden, VS Code's own setting `editor.minimap.renderCharacters` is switched off, because small letters in the minimap could be read. Your value is put back afterwards.
 

@@ -587,7 +587,7 @@
       },
       {
         "id": "simpleLogViewer.levelLineBorder",
-        "description": "The bar at the start of each line of the level that you clicked in Log Counts.",
+        "description": "The lines above and below each line of the level that you clicked in Log Counts.",
         "defaults": {
           "dark": "#e07be0",
           "light": "#8e2c8e",

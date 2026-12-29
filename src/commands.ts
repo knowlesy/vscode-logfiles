@@ -1,5 +1,7 @@
 // Commands that work through a whole file: going to the next line of a level, and the copy with standard dates.
 
+import { homedir } from 'node:os';
+import { posix } from 'node:path';
 import * as vscode from 'vscode';
 import { CleanLine } from './ansi';
 import { formatDate } from './dateFormat';
@@ -69,7 +71,31 @@ export async function openConvertedCopy(document: vscode.TextDocument, reading: 
     return lines.join('\n');
   });
   if (content === undefined) { return; }
-  await vscode.window.showTextDocument(await vscode.workspace.openTextDocument({ content, language: document.languageId }), { preview: false });
+  // VS Code names a new tab after its first line, which may hold a secret. So the copy gets a name of its own.
+  let copy = await vscode.workspace.openTextDocument(await unusedName(document.uri));
+  const edit = new vscode.WorkspaceEdit();
+  edit.insert(copy.uri, new vscode.Position(0, 0), content);
+  await vscode.workspace.applyEdit(edit);
+  copy = await vscode.languages.setTextDocumentLanguage(copy, document.languageId);
+  await vscode.window.showTextDocument(copy, { preview: false });
+}
+
+/** A new, unsaved file beside the original, such as `app (standard dates).log`. Saving it writes it there. */
+async function unusedName(source: vscode.Uri): Promise<vscode.Uri> {
+  const { dir, name, ext } = posix.parse(source.path);
+  const folder = source.scheme === 'untitled'
+    ? vscode.workspace.workspaceFolders?.[0]?.uri ?? vscode.Uri.file(homedir())
+    : source.with({ path: dir, query: '', fragment: '' });
+  for (let n = 1; ; n++) {
+    const file = vscode.Uri.joinPath(folder, `${name} (standard dates${n > 1 ? ` ${n}` : ''})${ext || '.log'}`);
+    const uri = vscode.Uri.from({ scheme: 'untitled', path: file.path });
+    if (vscode.workspace.textDocuments.some(d => d.uri.path === uri.path)) { continue; }
+    try {
+      await vscode.workspace.fs.stat(file.with({ scheme: source.scheme === 'untitled' ? 'file' : source.scheme }));
+    } catch {
+      return uri;
+    }
+  }
 }
 
 function convertDates(raw: string, reading: DateReading, { datePattern, timeZone }: Settings): string {

@@ -57,6 +57,15 @@ export function activate(context: vscode.ExtensionContext): void {
   const activityBar = new ActivityBar(context.globalState, context.workspaceState);
   states.update();
 
+  let diffWarned = false;
+  /** VS Code shows the removed lines of an inline diff where extensions can't cover them. Said once each time hiding is on. */
+  function checkDiff(): void {
+    if (!mask.on) { diffWarned = false; return; }
+    if (diffWarned || !vscode.window.tabGroups.all.some(g => g.tabs.some(t => t.input instanceof vscode.TabInputTextDiff))) { return; }
+    diffWarned = true;
+    void vscode.window.showWarningMessage(`${NAME}: removed lines in a diff's inline view are not hidden, so they can still show secrets.`);
+  }
+
   let minimapWarned = false, minimapWork: Promise<void> = Promise.resolve();
   function checkMinimap(): void {
     // Another window may have just switched hiding off and put the minimap back.
@@ -70,6 +79,7 @@ export function activate(context: vscode.ExtensionContext): void {
   function applyHiding(): void {
     mask.use(hidden().now, settings.hidePatterns);
     states.update();
+    checkDiff();
     minimapWarned = false;
     // One at a time, so that fast toggles can't save the wrong value as the user's own.
     minimapWork = minimapWork.then(() => guardMinimap(context.globalState, mask.on)).then(checkMinimap, () => {
@@ -115,6 +125,8 @@ export function activate(context: vscode.ExtensionContext): void {
       { label: 'Not a log', description: current ? '' : 'now', run: () => logs.choose(editor.document, undefined) },
     ], { title: 'Choose Log Type', matchOnDetail: true });
     picked?.run();
+    // Nothing on screen could clear a level's highlight in a file that isn't a log.
+    if (picked && !logs.isLog(editor.document)) { marks.clear(editor.document); }
   }
 
   function showDates(standard: boolean): void {
@@ -184,6 +196,7 @@ export function activate(context: vscode.ExtensionContext): void {
       reportProblems();
     }),
     vscode.window.onDidChangeActiveTextEditor(checkMinimap),
+    vscode.window.tabGroups.onDidChangeTabs(checkDiff),
     inEditor('chooseLogType', chooseLogType, false),
     inEditor('toggleStandardDates', () => showDates(!painter.standardDates)),
     inEditor('chooseDateFormat', pickDateFormat),

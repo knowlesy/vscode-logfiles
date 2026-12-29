@@ -22,20 +22,24 @@ export interface AnsiLine {
 }
 
 const ESC = '\x1b';
-/** Colour and cursor codes, such as ESC [ 31 m. */
-const CSI = /\x1b\[[0-?]*[ -/]*[@-~]/g;
-/** The same, and titles and links, such as ESC ] 8 ; ; url BEL. */
+/** Colour and cursor codes, such as ESC [ 31 m, and titles and links, such as ESC ] 8 ; ; url BEL. */
 const ANY_CODE = /\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\))/g;
 
 export const hasAnsi = (line: string): boolean => line.includes(ESC);
 
-/** A line without its colour codes, so that a code in the middle of a word can't hide the word. */
+/** Every terminal code, and characters that take no room, such as a zero-width space. */
+const UNSEEN = /\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[P^_X][^\x1b]*\x1b\\|[ -/]*[0-~])|[\u00ad\u200b-\u200f\u2060\ufeff]/g;
+const HAS_UNSEEN = /[\x1b\u00ad\u200b-\u200f\u2060\ufeff]/;
+
+/** A line without what can't be seen on screen, so that nothing in the middle of a word can hide the word. */
 export class CleanLine {
   readonly text: string;
+  /** The words inside codes that carry some, such as the address of a terminal link, and where each starts. */
+  readonly payloads: { start: number; text: string }[] = [];
   private readonly columns: number[] | undefined;
 
   constructor(raw: string) {
-    if (!hasAnsi(raw)) {
+    if (!HAS_UNSEEN.test(raw)) {
       this.text = raw;
       return;
     }
@@ -45,7 +49,8 @@ export class CleanLine {
       text += raw.slice(from, to);
       for (let i = from; i < to; i++) { columns.push(i); }
     };
-    for (const m of raw.matchAll(CSI)) {
+    for (const m of raw.matchAll(UNSEEN)) {
+      if (/^\x1b[\]P^_X]./.test(m[0])) { this.payloads.push({ start: m.index + 2, text: m[0].slice(2).replace(/(?:\x07|\x1b\\)$/, '') }); }
       keep(m.index);
       from = m.index + m[0].length;
     }

@@ -53,7 +53,7 @@ export class LogStates implements vscode.Disposable {
   ) {
     const soon = (): void => { this.timer ??= setTimeout(() => this.update(), DELAY_MS); };
     this.listeners = [
-      vscode.window.onDidChangeActiveTextEditor(soon), vscode.window.tabGroups.onDidChangeTabs(soon), vscode.window.tabGroups.onDidChangeTabGroups(soon),
+      vscode.window.onDidChangeActiveTextEditor(soon), vscode.window.onDidChangeVisibleTextEditors(soon), vscode.window.tabGroups.onDidChangeTabs(soon), vscode.window.tabGroups.onDidChangeTabGroups(soon),
       vscode.window.onDidChangeTextEditorSelection(soon), vscode.workspace.onDidChangeTextDocument(soon), logs.onDidChange(soon), tailer.onDidChange(soon),
     ];
   }
@@ -87,7 +87,7 @@ export class LogStates implements vscode.Disposable {
   /** A file VS Code keeps from extensions gets a warning. */
   private secrets(offered: boolean): LogState['secrets'] {
     const hidden = this.hidden();
-    const tooBig = this.mask.on && activeFileIsOutOfReach();
+    const tooBig = this.mask.on && fileOnScreenIsOutOfReach();
     return { on: hidden.sharing, hiding: this.mask.on, what: list(hidden.now), tooBig, offered, ...buttonWords(hidden, tooBig) };
   }
 
@@ -125,9 +125,13 @@ export function findDate(document: vscode.TextDocument, from: number, to: number
   return undefined;
 }
 
-/** The tab in front is a text file, but VS Code gave extensions no editor for it. */
-function activeFileIsOutOfReach(): boolean {
-  const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
-  return input instanceof vscode.TabInputText
-    && !vscode.window.visibleTextEditors.some(e => e.document.uri.toString() === input.uri.toString());
+/** A tab on screen is a text file, but VS Code gave extensions no editor for it. */
+function fileOnScreenIsOutOfReach(): boolean {
+  const reached = new Set(vscode.window.visibleTextEditors.map(e => e.document.uri.toString()));
+  return vscode.window.tabGroups.all.some(({ activeTab }) => {
+    const input = activeTab?.input;
+    // An inline diff has no editor for its old side, so only the new side is looked at.
+    const uri = input instanceof vscode.TabInputText ? input.uri : input instanceof vscode.TabInputTextDiff ? input.modified : undefined;
+    return uri !== undefined && !reached.has(uri.toString());
+  });
 }

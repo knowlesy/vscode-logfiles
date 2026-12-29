@@ -8,7 +8,7 @@
 - Marks errors in the scroll bar for the whole file. You choose which levels are marked. Click a level in **Log Counts** to highlight its lines in the file.
 - Goes to the next or previous error with buttons above the log, or with Ctrl+' (Cmd+' on a Mac), and highlights that line.
 - **Log Options** are below the counts, or in a pane with your files behind an icon in the Activity Bar. The same items can be shown in the status bar, which is off to start with.
-- Shows dates in one standard format, and can open a copy with the dates changed. Click the format to pick another or type your own.
+- Shows dates in one standard format, and can open a copy with the dates changed, under a name of its own. Click the format to pick another or type your own.
 - Shows the time that selected lines cover.
 - Follows growing files, shows terminal colours, and opens `file:line` references.
 - Hides secrets and email addresses on screen in every text file while you share your screen, with one tick or one command. It is off again after a restart. You choose what it hides, including IP addresses and your own patterns, and what is hidden all the time.

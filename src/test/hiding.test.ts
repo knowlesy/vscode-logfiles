@@ -65,7 +65,7 @@ test('the words say what is really hidden', () => {
   assert.match(words(nothing, false).tooltip, /Nothing is ticked/);
   assert.match(nothingToShare(settings(nothing)), /Your list of patterns is empty\.$/);
   assert.match(nothingToShare(settings({ ...nothing, ...always })), /stays hidden\.$/);
-  assert.equal(buttonWords(hiding(settings(always), false), true).text, 'Emails NOT hidden here');
+  assert.equal(buttonWords(hiding(settings(always), false), true).text, 'Emails NOT hidden in a file on screen');
 });
 
 test('the button stays on until a new run, and stays on when the run is unknown', () => {

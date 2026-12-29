@@ -37,7 +37,8 @@ The logic is in files that don't import `vscode`, such as `levels.ts`, `lineLeve
 - **No delay.** The mask runs inside the event. Everything else waits a few hundredths of a second and asks the mask what is hidden, so dates, links and hovers never repeat a hidden value.
 - **Two locks on the text.** Hidden text is both transparent and at zero opacity, so another decoration that changes one of them doesn't show it.
 - **Unknown means hidden.** A pattern that runs out of time, a line that is too long, or a changed document that hasn't been read again all count as hidden.
-- **Whole documents, line by line.** `SecretFinder` keeps the result for each line's text. Private keys and indented blocks need the lines around them, so the mask passes 400 more on each side.
+- **Whole documents, line by line.** `SecretFinder` keeps the result for each line's text. Private keys, quoted values and XML elements need the lines around them, so the mask passes 400 more on each side. An indented list or block can start any distance up, so `blockBefore` looks back for it, reading only the lines that are indented less than the ones below them.
+- **Terminal codes and zero-width characters** are taken out before a line is read. The words inside a code, such as a link's address, are read on their own.
 
 ## What is hidden, and the button
 

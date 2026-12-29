@@ -42,8 +42,8 @@ const capital = (text: string): string => text.charAt(0).toUpperCase() + text.sl
 export function buttonWords({ now, sharing, always, share }: Hiding, tooBig: boolean): { text: string; tooltip: string } {
   if (tooBig) {
     return {
-      text: `${capital(list(now))} NOT hidden here`,
-      tooltip: 'VS Code does not let extensions see this file, usually because it is over 50 MB. Nothing in it is hidden.',
+      text: `${capital(list(now))} NOT hidden in a file on screen`,
+      tooltip: 'VS Code does not let extensions see one of the files on screen, usually because it is over 50 MB. Nothing in it is hidden.',
     };
   }
   const text = any(now) ? `${capital(list(now))} hidden` : 'Secrets shown';

@@ -20,8 +20,9 @@ export class Marks implements vscode.Disposable {
   /** For the lines of the level that was clicked. */
   private readonly lineType = vscode.window.createTextEditorDecorationType({
     isWholeLine: true, backgroundColor: new vscode.ThemeColor('simpleLogViewer.levelLineBackground'),
-    // A pale background is all that light themes leave readable, so a bar at the start of the line makes it plain.
-    borderColor: new vscode.ThemeColor('simpleLogViewer.levelLineBorder'), borderStyle: 'solid', borderWidth: '0 0 0 4px',
+    // A pale background is all that light themes leave readable, so lines above and below make it plain. A bar at the
+    // start of the line would cover part of the first letter.
+    borderColor: new vscode.ThemeColor('simpleLogViewer.levelLineBorder'), borderStyle: 'solid', borderWidth: '1px 0',
   });
   private readonly picks = new WeakMap<vscode.TextDocument, Level>();
   private timer: NodeJS.Timeout | undefined;
@@ -56,6 +57,12 @@ export class Marks implements vscode.Disposable {
   toggle(document: vscode.TextDocument, level: Level): void {
     if (this.picks.get(document) === level) { this.picks.delete(document); } else { this.picks.set(document, level); }
     vscode.window.visibleTextEditors.filter(e => e.document === document).forEach(e => this.highlight(e));
+  }
+
+  /** Stops highlighting in a file. */
+  clear(document: vscode.TextDocument): void {
+    const pick = this.picks.get(document);
+    if (pick) { this.toggle(document, pick); }
   }
 
   dispose(): void {
