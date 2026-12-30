@@ -58,6 +58,14 @@ export function buttonWords({ now, sharing, always, share }: Hiding, tooBig: boo
   return { text, tooltip: shown + next };
 }
 
+/**
+ * Whether the button is in the status bar. The other items there have no say in it. The warning about a file that isn't
+ * covered always shows. `offered` is false where the button stays away while nothing is hidden.
+ */
+export function buttonShows(wanted: boolean, { tooBig, hiding, offered }: { tooBig: boolean; hiding: boolean; offered: boolean }): boolean {
+  return tooBig || (wanted && (hiding || offered));
+}
+
 /** What to say when the button is pressed and it has nothing to hide. */
 export function nothingToShare(settings: HideSettings): string {
   const empty = settings.hideWhenSharing.patterns && !settings.hidePatterns.length ? ' Your list of patterns is empty.' : '';

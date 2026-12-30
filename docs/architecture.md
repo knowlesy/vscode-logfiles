@@ -11,7 +11,7 @@ flowchart LR
   events --> states[logState.ts] --> status[statusBar.ts<br>optionsView.ts]
   events --> index[levelIndex.ts<br>level of every line]
   index --> counts[countsPane.ts, sideBar.ts<br>closedPane.ts<br>Log Counts]
-  index --> marks[marks.ts<br>scroll bar, level lines]
+  index --> marks[marks.ts, highlighted.ts<br>scroll bar, level lines]
   index --> lines[lineLevels.ts, levels.ts]
   index --> landing[landing.ts<br>line after an arrow]
   events --> icon[activityBar.ts, iconTick.ts<br>filesView.ts]
@@ -42,7 +42,7 @@ The logic is in files that don't import `vscode`, such as `levels.ts`, `lineLeve
 
 ## What is hidden, and the button
 
-`hiding.ts` adds the ticks of **When you share your screen** to those of **Hide all the time** while the button is on, and words what the button says.
+`hiding.ts` adds the ticks of **When you share your screen** to those of **Hide all the time** while the button is on, words what the button says, and decides whether it is in the status bar. That depends on `secretsButton` and not on `statusBar`, and the warning about a file that isn't covered shows either way.
 
 `sharing.ts` keeps whether the button is on. VS Code has no event for this, so each window looks five times a second. It saves the process ID of VS Code with it, which every window of one run shares and a restart changes. It is kept in the extension's memory, which remote windows share, and in a file in the default profile's storage, which other profiles can reach. In a remote window the process ID can't be known, so it stays on until it is switched off.
 
@@ -50,7 +50,7 @@ The logic is in files that don't import `vscode`, such as `levels.ts`, `lineLeve
 
 `levelIndex.ts` reads every line of a log once, a few milliseconds at a time, and keeps one byte for each line in `lineLevels.ts`. When a file grows, only its new lines are read. The counts, the arrows and the marks all use it. A long file gets at most 2,000 marks for each level, which is more than a scroll bar has room for.
 
-A click on a row in **Log Counts** highlights the lines of that level in the file. Only the lines near the screen are drawn, so a large file costs no more than a small one, and the scroll bar is left alone. `marks.ts` keeps the choice for each open document. VS Code has no event for a second click on a selected row, so the rows get new IDs when the choice is cleared.
+A click on a row in **Log Counts** highlights the lines of that level in the file. Only the lines near the screen are drawn, so a large file costs no more than a small one, and the scroll bar is left alone. `marks.ts` keeps one choice for the whole window, and `highlighted.ts` says when it goes, so only one thing is highlighted: a click on a level clears the landed line, and an arrow that lands on another level, or in another file, clears the level. VS Code has no event for a second click on a selected row, so the rows get new IDs when the choice is cleared.
 
 The colours of the palettes are theme colours in `package.json`, so they suit the theme. `palettes.test.ts` works out their contrast, and how different they look to people who are colour blind.
 

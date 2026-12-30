@@ -21,7 +21,7 @@ It never changes your files. It only changes how they look in the editor.
 
 ## Use it
 
-Open a log file. **Log Counts** opens on the right, with **Log Options** below it: hide for sharing, tail mode, the kind of log, the date format and the time covered by the selected lines. Nothing is added to the status bar unless you ask for it.
+Open a log file. **Log Counts** opens on the right, with **Log Options** below it: hide for sharing, tail mode, the kind of log, the date format and the time covered by the selected lines. The status bar gets one item, the secrets button (an eye). The other log items are added only if you ask for them.
 
 Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated as logs. So are plain text files whose first lines clearly are one. For anything else, run **Choose Log Type**.
 
@@ -33,12 +33,12 @@ Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated 
 | Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab, named such as `app (standard dates).log`. Saving it puts it beside the original |
 | Follow a growing file | **Toggle Tail Mode**. Scroll up to pause, and to the bottom to go on. |
 | See how much time some lines cover | Select them. **Log Options** shows it. |
-| Go to an error or fatal line | The arrows at the top right of the log, or **Next Error** (Ctrl+', or Cmd+' on a Mac) and **Previous Error** (add Shift). The line you land on is highlighted until you click, move or type. |
+| Go to an error or fatal line | The arrows at the top right of the log, or **Next Error** (Ctrl+', or Cmd+' on a Mac) and **Previous Error** (add Shift). The line you land on is highlighted until you click, move or type, or click a level in **Log Counts**. |
 | See how many lines each level has | **Show Log Counts** |
-| Highlight all lines of a level | Click its row in **Log Counts**. Click it again to clear. |
+| Highlight all lines of a level | Click its row in **Log Counts**. Click it again to clear. Only one thing is highlighted at a time. |
 | Have the log options in a pane | **Show Log Options** |
 | Open a file named in the log | Ctrl+click it, or Cmd+click on a Mac |
-| Hide secrets and emails before you share your screen | Tick **Hide for sharing** in **Log Options**, or run **Toggle Hide While Sharing** |
+| Hide secrets and emails before you share your screen | Click the eye in the status bar, tick **Hide for sharing** in **Log Options**, or run **Toggle Hide While Sharing** |
 | Show or hide one value | Click it, or run **Show or Hide Value at Cursor** |
 | Hide everything you have shown | **Hide All Shown Values Again** |
 
@@ -50,8 +50,9 @@ This pane opens on the right when a log is in front, and goes away when it isn't
 
 ![The Log Counts pane beside a log, with a count for each level and arrows on the Error row](images/screenshots/counts.png)
 
-- Click a row to highlight every line of that level in the file. Click it again to clear it, or click another row to switch. Each file has its own. The scroll bar and the minimap stay as they are.
+- Click a row to highlight every line of that level in the file. Click it again to clear it, or click another row to switch. The scroll bar and the minimap stay as they are.
 - The arrows on a row go to the next and previous line of that level.
+- Only one thing is highlighted at a time, in one file. Clicking a level clears the line an arrow landed on. An arrow that lands on a line of another level clears the level's highlight. Stepping through the highlighted level keeps it.
 - The arrows at the top go through the log one entry at a time, whatever its level. They skip stack traces.
 - **Show Log Counts** opens the pane, also in a file that isn't a log.
 - If another pane was open there, such as chat, it comes back when you leave the log.
@@ -74,14 +75,14 @@ The options are below the counts:
 
 To have the counts alone, turn off `simpleLogViewer.optionsInCountsPane`.
 
-**Log Counts** only opens by itself for logs. In another file, run **Toggle Hide While Sharing** from the Command Palette.
+**Log Counts** only opens by itself for logs. In another file, click the eye in the status bar, or run **Toggle Hide While Sharing** from the Command Palette.
 
 You can also have the options in a pane of their own with your files. Turn on `simpleLogViewer.activityBar` for an icon in the Activity Bar, or run **Show Log Options**:
 
 ![The Simple Log Viewer pane with files above Log Options](images/screenshots/options.png)
 
 - The files are those of the open folders, without what `files.exclude` hides. Click one to open it. To rename, move or delete files, use the Explorer.
-- Turn `simpleLogViewer.statusBar` to `on` for the log items at the bottom of the window. Switching it from `on` back to `off` turns the Activity Bar icon on. Turn off `simpleLogViewer.activityBar` if you don't want it. It stays off.
+- The secrets button is at the bottom of the window from the start. Turn `simpleLogViewer.statusBar` to `on` for the other log items there. Switching it from `on` back to `off` turns the Activity Bar icon on. Turn off `simpleLogViewer.activityBar` if you don't want it. It stays off.
 
 ## Colours
 
@@ -118,9 +119,9 @@ There are two sets of tick boxes in the settings:
 | IP addresses | off | off |
 | Your own patterns | off | on |
 
-Both work in every text file, not only logs. Switch the second set on and off with **Hide for sharing** in **Log Options**, with **Toggle Hide While Sharing** in the Command Palette, or with the button in the status bar if you have it on. Switching it off never shows anything that is hidden all the time.
+Both work in every text file, not only logs. Switch the second set on and off with **Hide for sharing** in **Log Options**, with **Toggle Hide While Sharing** in the Command Palette, or with the secrets button in the status bar. Switching it off never shows anything that is hidden all the time.
 
-With `simpleLogViewer.statusBar` set to `on`, the button says what is hidden now:
+The button in the status bar says what is hidden now (these pictures also have `simpleLogViewer.statusBar` on):
 
 ![A settings file with its secrets readable, and the Secrets shown button in the status bar](images/screenshots/secrets-shown.png)
 
@@ -128,7 +129,7 @@ With `simpleLogViewer.statusBar` set to `on`, the button says what is hidden now
 
 While it is on, it covers every window, also one you open or reload afterwards. After you quit VS Code and start it again, it is off. On a Mac, closing the last window doesn't quit VS Code. In a remote window, such as SSH or WSL, VS Code can't tell the extension about a restart, so it can stay on until you switch it off. If you switched it on in a remote window, it can stay on in local windows too.
 
-With the status bar off, nothing at the bottom of the window says that hiding is on. Look at **Log Options**, or at the file. To see the button only in logs, turn off `simpleLogViewer.secretsButtonInAllFiles`. While something is hidden it shows everywhere.
+To remove the button, untick `simpleLogViewer.secretsButton`. Then nothing at the bottom of the window says that hiding is on, so look at **Log Options**, or at the file. To see the button only in logs, turn off `simpleLogViewer.secretsButtonInAllFiles`. While something is hidden it shows everywhere. Both settings come from your user settings, so a folder can't change them.
 
 It covers the values of names such as `password`, `token` and `api_key` (also in a table row such as `| password | x |`, and in a list or block of any length under the name), private keys, connection strings, credentials in links, `Authorization` and `Cookie` headers, JSON Web Tokens, the key formats of common services, and long random-looking text. When it can't be sure, it hides. So hashes and trace IDs are often covered too.
 
@@ -140,7 +141,7 @@ Click a hidden value to show it. In a list or block under one name, that shows t
 - **New text can show for a moment.** VS Code draws a file first and asks extensions second, so a secret can be on screen for a moment when you open a file, switch to it, type or paste it. In tests on one Mac that was up to 0.1 seconds for small files and 0.3 seconds for a 9 MB one. When VS Code starts it takes longer. Open your files first, then share your screen. Text you scroll to, and lines added to the end of a file, are covered before they are drawn.
 - **Only text editors are covered.** These can still show a secret: the removed lines in a diff's inline view (you get one warning when a diff is open while things are hidden), hovers such as the one over a variable in code, breadcrumbs, the tab and window title of an unsaved file (VS Code names it after its first line), search results, the Find box, peek windows, the outline, suggestions while typing, the terminal, previews, notebook output, file names and other extensions.
 - **The text is still there.** Copying, saving and screen readers get the real text. The size of the cover shows how long a value is.
-- **Files over 50 MB can't be covered.** VS Code keeps them from extensions. While one is on screen, the status bar warns that things are **NOT hidden in a file on screen**, also when the other status bar items are off.
+- **Files over 50 MB can't be covered.** VS Code keeps them from extensions. While one is on screen, the status bar warns that things are **NOT hidden in a file on screen**, also when the secrets button and the other status bar items are off.
 
 While anything is hidden, VS Code's own setting `editor.minimap.renderCharacters` is switched off, because small letters in the minimap could be read. Your value is put back afterwards.
 
@@ -151,6 +152,7 @@ While anything is hidden, VS Code's own setting `editor.minimap.renderCharacters
 | Setting | Default | Effect |
 | --- | --- | --- |
 | `simpleLogViewer.statusBar` | `off` | Shows the log items in the status bar |
+| `simpleLogViewer.secretsButton` | `true` | Shows the secrets button in the status bar |
 | `simpleLogViewer.activityBar` | `false` | Shows an icon in the Activity Bar for your files and **Log Options** |
 | `simpleLogViewer.countsPane` | `true` | Shows **Log Counts** beside a log |
 | `simpleLogViewer.afterClosing` | `reopen` | What happens after you close **Log Counts** |

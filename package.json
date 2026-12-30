@@ -813,26 +813,33 @@
               "Off"
             ],
             "enumDescriptions": [
-              "Hiding, tail, time covered, date format and log type, next to each other.",
-              "No log items. The one thing that still shows is the warning that something is **NOT hidden here**. Switching from on to off also turns on the icon in the Activity Bar, which you can turn off again."
+              "Tail, time covered, date format and log type, next to each other, with the secrets button.",
+              "No tail, time, date format or log type. The secrets button has its own box below, and the warning that something is **NOT hidden here** still shows. Switching from on to off also turns on the icon in the Activity Bar, which you can turn off again."
             ],
             "default": "off",
             "description": "Show the log items in the status bar."
           },
-          "simpleLogViewer.activityBar": {
+          "simpleLogViewer.secretsButton": {
             "order": 2,
+            "scope": "application",
+            "type": "boolean",
+            "default": true,
+            "markdownDescription": "Show the secrets button (an eye) in the status bar, also while `#simpleLogViewer.statusBar#` is off. It hides and shows for screen sharing with one click. Untick to remove it. The warning that something is **NOT hidden here** still shows."
+          },
+          "simpleLogViewer.activityBar": {
+            "order": 3,
             "type": "boolean",
             "default": false,
             "markdownDescription": "Show an icon in the Activity Bar, beside Explorer and Search. It opens a pane with your files and **Log Options**: hide for sharing, tail, log type, date format, and the time covered by the selected lines."
           },
           "simpleLogViewer.countsPane": {
-            "order": 3,
+            "order": 4,
             "type": "boolean",
             "default": true,
             "markdownDescription": "Show a **Log Counts** pane in the side bar on the right while a log is in front. It shows how many lines of each level the file has, and takes you to them."
           },
           "simpleLogViewer.afterClosing": {
-            "order": 4,
+            "order": 5,
             "type": "string",
             "enum": [
               "reopen",
@@ -853,7 +860,7 @@
             "markdownDescription": "What happens after you close **Log Counts**. **Show Log Counts** always brings it back."
           },
           "simpleLogViewer.optionsInCountsPane": {
-            "order": 5,
+            "order": 6,
             "type": "boolean",
             "default": true,
             "markdownDescription": "Show the log options in the **Log Counts** pane too: hide for sharing, tail, log type, date format, and the time covered by the selected lines."
@@ -1376,7 +1383,7 @@
             "scope": "application",
             "type": "boolean",
             "default": true,
-            "markdownDescription": "Hide passwords, tokens, keys and the like while you share your screen. Switch this on and off with the **Hide for sharing** box in **Log Options**, with **Toggle Hide While Sharing** in the Command Palette, or with the button in the status bar when `#simpleLogViewer.statusBar#` is on. It is off again after a restart."
+            "markdownDescription": "Hide passwords, tokens, keys and the like while you share your screen. Switch this on and off with the **Hide for sharing** box in **Log Options**, with **Toggle Hide While Sharing** in the Command Palette, or with the secrets button in the status bar (`#simpleLogViewer.secretsButton#`). It is off again after a restart."
           },
           "simpleLogViewer.hideWhenSharing.emails": {
             "order": 2,
@@ -1404,7 +1411,7 @@
             "scope": "application",
             "type": "boolean",
             "default": true,
-            "markdownDescription": "Show the button in the status bar for every text file, so you can hide things in any file with one click. When off, the button shows only in logs, and everywhere while something is hidden. Either way, hiding covers every kind of file. The button needs `#simpleLogViewer.statusBar#` to be on."
+            "markdownDescription": "Show the button in the status bar for every text file, so you can hide things in any file with one click. When off, the button shows only in logs, and everywhere while something is hidden. Either way, hiding covers every kind of file. This does nothing while `#simpleLogViewer.secretsButton#` is unticked."
           }
         }
       }

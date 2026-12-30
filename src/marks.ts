@@ -2,6 +2,7 @@
 // that the user clicked. A click never changes the scroll bar or the minimap.
 
 import * as vscode from 'vscode';
+import { afterArrow, afterClick, Clicked } from './highlighted';
 import { Landing } from './landing';
 import { BAD, Level, LEVELS } from './levels';
 import { LevelIndex } from './levelIndex';
@@ -24,7 +25,11 @@ export class Marks implements vscode.Disposable {
     // start of the line would cover part of the first letter.
     borderColor: new vscode.ThemeColor('simpleLogViewer.levelLineBorder'), borderStyle: 'solid', borderWidth: '1px 0',
   });
-  private readonly picks = new WeakMap<vscode.TextDocument, Level>();
+  /** The level that was clicked, and in which file. There is one for the whole window. */
+  private pick: Clicked<vscode.TextDocument> | undefined;
+  private readonly picking = new vscode.EventEmitter<void>();
+  /** Fires when the clicked level changes. */
+  readonly onDidPick = this.picking.event;
   private timer: NodeJS.Timeout | undefined;
   private readonly marked = new WeakSet<vscode.TextEditor>();
   private readonly listeners: vscode.Disposable[];
@@ -33,8 +38,13 @@ export class Marks implements vscode.Disposable {
     this.makeTypes();
     this.listeners = [
       vscode.window.onDidChangeVisibleTextEditors(() => this.markSoon()),
-      // The line that an arrow went to keeps its own colour.
-      landing.onDidMove(editor => this.highlight(editor)),
+      // The line that an arrow went to keeps its own colour. One that isn't of the clicked level ends that highlight.
+      landing.onDidMove(editor => {
+        const line = landing.lineIn(editor);
+        if (line !== undefined && this.pick) { this.set(afterArrow(this.pick, editor.document, this.index.at(editor.document, line))); }
+        this.highlight(editor);
+      }),
+      vscode.workspace.onDidCloseTextDocument(document => this.clear(document)),
       logs.onDidChange(() => this.markSoon()),
       index.onDidChange(() => this.markSoon()),
       vscode.window.onDidChangeTextEditorVisibleRanges(e => this.highlight(e.textEditor)),
@@ -50,19 +60,23 @@ export class Marks implements vscode.Disposable {
     this.markSoon();
   }
 
-  /** The level the user clicked for this file. */
-  picked(document: vscode.TextDocument): Level | undefined { return this.picks.get(document); }
+  /** The level the user clicked, if it was in this file. */
+  picked(document: vscode.TextDocument): Level | undefined { return this.pick?.document === document ? this.pick.level : undefined; }
 
-  /** Highlights a level, instead of the one before, or stops if it is that one. */
-  toggle(document: vscode.TextDocument, level: Level): void {
-    if (this.picks.get(document) === level) { this.picks.delete(document); } else { this.picks.set(document, level); }
-    vscode.window.visibleTextEditors.filter(e => e.document === document).forEach(e => this.highlight(e));
-  }
+  /** Highlights a level, instead of any other, or stops if it is that one. */
+  toggle(document: vscode.TextDocument, level: Level): void { this.set(afterClick(this.pick, document, level)); }
 
   /** Stops highlighting in a file. */
   clear(document: vscode.TextDocument): void {
-    const pick = this.picks.get(document);
-    if (pick) { this.toggle(document, pick); }
+    if (this.pick?.document === document) { this.set(undefined); }
+  }
+
+  private set(pick: Clicked<vscode.TextDocument> | undefined): void {
+    const before = this.pick;
+    if (pick === before) { return; }
+    this.pick = pick;
+    vscode.window.visibleTextEditors.filter(e => e.document === before?.document || e.document === pick?.document).forEach(e => this.highlight(e));
+    this.picking.fire();
   }
 
   dispose(): void {
@@ -70,6 +84,7 @@ export class Marks implements vscode.Disposable {
     this.listeners.forEach(l => l.dispose());
     this.clearTypes();
     this.lineType.dispose();
+    this.picking.dispose();
   }
 
   private markSoon(): void {
@@ -84,7 +99,7 @@ export class Marks implements vscode.Disposable {
 
   private highlight(editor: vscode.TextEditor): void {
     const { document } = editor;
-    const pick = this.picks.get(document);
+    const pick = this.picked(document);
     const ranges: vscode.Range[] = [];
     if (pick) {
       for (const { start, end } of editor.visibleRanges) {

@@ -28,6 +28,8 @@ export interface Settings {
   alwaysHide: Ticks;
   /** Hidden too while the screen sharing button is on. */
   hideWhenSharing: Ticks;
+  /** The secrets button is in the status bar. */
+  secretsButton: boolean;
   secretsButtonInAllFiles: boolean;
   hidePatterns: Pattern[];
   countsPane: boolean;
@@ -111,6 +113,7 @@ export function readSettings(get: (name: string) => unknown): Settings {
     guessYear: get('guessYear') === true,
     alwaysHide: ticks('alwaysHide', { secrets: false, emails: false, ipAddresses: false, patterns: false }),
     hideWhenSharing: ticks('hideWhenSharing', { secrets: true, emails: true, ipAddresses: false, patterns: true }),
+    secretsButton: get('secretsButton') !== false,
     secretsButtonInAllFiles: get('secretsButtonInAllFiles') !== false,
     hidePatterns: patterns('hidePatterns').map(p => p.pattern),
     countsPane: get('countsPane') !== false,

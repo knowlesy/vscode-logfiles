@@ -5,6 +5,8 @@ import { CloseChoice, ClosedPane, MAX_FILES, Store } from '../closedPane';
 import { shouldTick } from '../iconTick';
 import { findDates, guessOrder } from '../dates';
 import { findParts } from '../highlight';
+import { afterArrow, afterClick } from '../highlighted';
+import { buttonShows } from '../hiding';
 import { LineCache } from '../lineCache';
 import { recognise } from '../logTypes';
 import { candidates, findPaths } from '../paths';
@@ -213,6 +215,34 @@ test('settings for the panes and the status bar', () => {
   assert.deepEqual(pick(settings({})), [true, false, 'reopen', true]);
   assert.deepEqual(pick(settings({ countsPane: false, statusBar: 'on', afterClosing: 'perFile', optionsInCountsPane: false })), [false, true, 'perFile', false]);
   assert.deepEqual(pick(settings({ statusBar: 'x', afterClosing: 'x' })), [true, false, 'reopen', true]);
+});
+
+test('the secrets button has a setting of its own, and the warning always shows', () => {
+  assert.deepEqual([undefined, true, false].map(v => settings({ secretsButton: v }).secretsButton), [true, true, false]);
+  for (let bits = 0; bits < 16; bits++) {
+    const [wanted, tooBig, hiding, offered] = [1, 2, 4, 8].map(bit => (bits & bit) !== 0);
+    assert.equal(buttonShows(wanted, { tooBig, hiding, offered }), tooBig || (wanted && (hiding || offered)), String(bits));
+  }
+  // The status bar setting has no part in it.
+  assert.equal(buttonShows(settings({ statusBar: 'off' }).secretsButton, { tooBig: false, hiding: false, offered: true }), true);
+  assert.equal(buttonShows(settings({ statusBar: 'on', secretsButton: false }).secretsButton, { tooBig: false, hiding: true, offered: true }), false);
+});
+
+test('only one level is highlighted, in one file', () => {
+  const warning = afterClick(undefined, 'a.log', 'warning');
+  assert.deepEqual(warning, { document: 'a.log', level: 'warning' });
+  assert.deepEqual(afterClick(warning, 'a.log', 'error'), { document: 'a.log', level: 'error' });
+  assert.deepEqual(afterClick(warning, 'b.log', 'warning'), { document: 'b.log', level: 'warning' });
+  assert.equal(afterClick(warning, 'a.log', 'warning'), undefined);
+});
+
+test('an arrow to a line that is not of the highlighted level ends the highlight', () => {
+  const warning = { document: 'a.log', level: 'warning' as const };
+  assert.equal(afterArrow(warning, 'a.log', 'warning'), warning);
+  assert.equal(afterArrow(warning, 'a.log', 'fatal'), undefined);
+  assert.equal(afterArrow(warning, 'a.log', undefined), undefined);
+  assert.equal(afterArrow(warning, 'b.log', 'warning'), undefined);
+  assert.equal(afterArrow(undefined, 'a.log', 'warning'), undefined);
 });
 
 test('turning the status bar off turns the icon on once', () => {

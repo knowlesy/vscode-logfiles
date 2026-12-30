@@ -68,7 +68,8 @@ export class Landing implements vscode.Disposable {
     this.moved.fire(this.at.editor);
   }
 
-  private clear(): void {
+  /** Takes the highlight off the line. */
+  clear(): void {
     const { at } = this;
     if (!at) { return; }
     this.at = undefined;

@@ -35,9 +35,10 @@ test('settings with choices match the code', () => {
   assert.deepEqual(setting('palette').enum, [...PALETTES]);
 });
 
-test('a fresh install shows the counts pane with the log options, and nothing else', () => {
+test('a fresh install shows the counts pane with the log options and the secrets button, and nothing else', () => {
   const s = readSettings(() => undefined);
-  assert.deepEqual([s.statusBar, s.countsPane, s.optionsInCountsPane], [false, true, true]);
+  assert.deepEqual([s.statusBar, s.secretsButton, s.countsPane, s.optionsInCountsPane], [false, true, true, true]);
+  assert.deepEqual([setting('secretsButton').default, setting('secretsButton').scope], [true, 'application']);
   assert.deepEqual(['statusBar', 'activityBar', 'countsPane', 'optionsInCountsPane'].map(n => setting(n).default), ['off', false, true, true]);
 });
 
@@ -60,7 +61,7 @@ test('the settings are in groups, in order, and the arrow line colours can be se
   for (const { title, properties } of groups) {
     assert.deepEqual(Object.values(properties).map(p => p.order), Object.keys(properties).map((_, i) => i + 1), title);
   }
-  assert.deepEqual(Object.keys(groups[0].properties).map(k => k.split('.')[1]), ['statusBar', 'activityBar', 'countsPane', 'afterClosing', 'optionsInCountsPane']);
+  assert.deepEqual(Object.keys(groups[0].properties).map(k => k.split('.')[1]), ['statusBar', 'secretsButton', 'activityBar', 'countsPane', 'afterClosing', 'optionsInCountsPane']);
   const colors = setting('colors') as unknown as { properties: object };
   assert.ok('arrivedLineBackground' in colors.properties && 'arrivedLineBorder' in colors.properties);
   assert.deepEqual(readSettings(name => (name === 'colors' ? { arrivedLineBorder: '#ff0000' } : undefined)).colors, { arrivedLineBorder: '#ff0000' });

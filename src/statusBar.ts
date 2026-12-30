@@ -1,6 +1,7 @@
 // The items in the bottom bar.
 
 import * as vscode from 'vscode';
+import { buttonShows } from './hiding';
 import { LogState, LogStates } from './logState';
 
 /** VS Code's own items have priorities up to 100.8. Close numbers above that keep these together, in this order from the left. */
@@ -14,7 +15,8 @@ export class StatusBar implements vscode.Disposable {
   private readonly type = item('type', 'Log Type', 4, 'simpleLogViewer.chooseLogType');
   private readonly listener: vscode.Disposable;
 
-  constructor(states: LogStates, private readonly wanted: () => boolean) {
+  /** `wanted` is for the log items, and `button` for the secrets button, which has a setting of its own. */
+  constructor(states: LogStates, private readonly wanted: () => boolean, private readonly button: () => boolean) {
     this.listener = states.onDidChange(state => this.show(state));
   }
 
@@ -23,8 +25,7 @@ export class StatusBar implements vscode.Disposable {
   private show({ secrets, tail, span, dates, type }: LogState): void {
     const all = this.wanted();
     const { on, hiding, tooBig } = secrets;
-    // The warning always shows. While something is hidden, so does the button, unless the user wants no items here.
-    put(this.secrets, tooBig || (all && (hiding || secrets.offered)), `$(${tooBig ? 'warning' : hiding ? 'eye-closed' : 'eye'}) ${secrets.text}`, secrets.tooltip);
+    put(this.secrets, buttonShows(this.button(), secrets), `$(${tooBig ? 'warning' : hiding ? 'eye-closed' : 'eye'}) ${secrets.text}`, secrets.tooltip);
     const background = tooBig ? 'statusBarItem.errorBackground' : on ? 'statusBarItem.warningBackground' : undefined;
     this.secrets.backgroundColor = background ? new vscode.ThemeColor(background) : undefined;
     put(this.tail, all && tail, `$(${!tail?.on || tail.running ? 'arrow-down' : 'debug-pause'}) Tail ${tail?.text}`, tail?.tooltip);

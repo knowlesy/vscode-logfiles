@@ -50,7 +50,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const links = new Links(logs, mask);
   const states = new LogStates(logs, mask, painter, tailer,
     () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso, () => settings.secretsButtonInAllFiles, hidden);
-  const status = new StatusBar(states, () => settings.statusBar);
+  const status = new StatusBar(states, () => settings.statusBar, () => settings.secretsButton);
   const options = new OptionsView(states), files = new FilesView();
   const landing = new Landing(settings.colors), marks = new Marks(settings, logs, index, landing);
   const counts = new CountsPane(logs, index, marks, states, context.globalState, context.workspaceState, () => settings);
@@ -212,8 +212,8 @@ export function activate(context: vscode.ExtensionContext): void {
       inPane(`next.${level}`, editor => goToLevel(editor, index, landing, [level], 1, true)),
       inPane(`previous.${level}`, editor => goToLevel(editor, index, landing, [level], -1, true)),
       inPane(`mark.${level}`, ({ document }) => {
+        landing.clear();
         marks.toggle(document, level);
-        counts.updateSoon();
       }),
     ]),
     command('toggleHideSecrets', toggleSharing),

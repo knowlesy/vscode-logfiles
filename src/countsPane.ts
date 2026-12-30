@@ -54,6 +54,7 @@ export class CountsPane implements vscode.TreeDataProvider<vscode.TreeItem>, vsc
       vscode.window.onDidChangeActiveTextEditor(() => this.updateSoon()),
       logs.onDidChange(() => this.updateSoon()),
       index.onDidChange(document => { if (document === this.shown) { this.updateSoon(); } }),
+      marks.onDidPick(() => this.updateSoon()),
       this.view.onDidChangeVisibility(({ visible }) => this.onVisibility(visible)),
       this.view.onDidChangeCheckboxState(runTicked),
       states.onDidChange(state => this.showOptions(state)),
