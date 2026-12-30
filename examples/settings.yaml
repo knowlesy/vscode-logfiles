@@ -1,0 +1,12 @@
+# Hiding works in any file. Every value here is made up.
+database:
+  host: db.example.com
+  user: shop
+  password: made-up-password
+api:
+  url: https://api.example.com
+  client_secret: "made-up-client-secret"
+signing_key: |
+  made-up-line-one
+  made-up-line-two
+log_level: info

@@ -1,0 +1,270 @@
+2026-03-04T17:06:07Z I! Loading config: /etc/telegraf/telegraf.conf
+2026-03-04T17:06:07Z I! Starting Telegraf 1.0.0-example
+2026-03-04T17:06:08Z I! Loaded inputs: cpu disk mem net nginx redis
+2026-03-04T17:06:08Z I! Loaded outputs: influxdb
+2026-03-04T17:06:09Z I! Tags enabled: host=web1
+2026-03-04T17:06:09Z I! [agent] Config: Interval:10s, Flush Interval:10s
+2026-03-04T17:06:13Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:06:16Z D! [outputs.influxdb] Buffer fullness: 230 / 10000 metrics
+2026-03-04T17:06:25Z I! [inputs.disk] Found a new disk: /dev/sd6
+2026-03-04T17:06:27Z D! [outputs.influxdb] Wrote batch of 18 metrics in 77ms
+2026-03-04T17:06:35Z W! [inputs.cpu] Collection took longer than expected; not complete after 10s
+2026-03-04T17:06:35Z D! [outputs.influxdb] Buffer fullness: 221 / 10000 metrics
+2026-03-04T17:06:39Z D! [outputs.influxdb] Wrote batch of 95 metrics in 12ms
+2026-03-04T17:06:42Z D! [inputs.nginx] Read 3 values in 22ms
+2026-03-04T17:06:43Z D! [outputs.influxdb] Buffer fullness: 223 / 10000 metrics
+2026-03-04T17:06:47Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:06:48Z W! [inputs.mem] Collection took longer than expected; not complete after 10s
+2026-03-04T17:06:51Z D! [outputs.influxdb] Buffer fullness: 100 / 10000 metrics
+2026-03-04T17:06:51Z D! [inputs.cpu] Read 7 values in 85ms
+2026-03-04T17:06:51Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:06:52Z W! [outputs.influxdb] 261 metrics stay in the buffer
+2026-03-04T17:06:52Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:06:57Z D! [outputs.influxdb] Buffer fullness: 341 / 10000 metrics
+2026-03-04T17:07:09Z D! [inputs.disk] Read 5 values in 102ms
+2026-03-04T17:07:34Z D! [outputs.influxdb] Wrote batch of 61 metrics in 45ms
+2026-03-04T17:07:40Z D! [outputs.influxdb] Buffer fullness: 73 / 10000 metrics
+2026-03-04T17:07:49Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:07:51Z D! [inputs.nginx] Read 9 values in 85ms
+2026-03-04T17:07:51Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:07:54Z D! [outputs.influxdb] Buffer fullness: 292 / 10000 metrics
+2026-03-04T17:07:57Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:07:58Z D! [outputs.influxdb] Wrote batch of 397 metrics in 39ms
+2026-03-04T17:08:05Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:08:08Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:08:14Z D! [inputs.disk] Read 8 values in 40ms
+2026-03-04T17:08:18Z D! [outputs.influxdb] Wrote batch of 193 metrics in 18ms
+2026-03-04T17:08:22Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:08:24Z D! [inputs.redis] Read 6 values in 44ms
+2026-03-04T17:08:25Z W! [inputs.cpu] Collection took longer than expected; not complete after 10s
+2026-03-04T17:08:29Z D! [outputs.influxdb] Wrote batch of 173 metrics in 190ms
+2026-03-04T17:08:36Z W! [inputs.nginx] Collection took longer than expected; not complete after 10s
+2026-03-04T17:08:55Z D! [inputs.cpu] Read 3 values in 21ms
+2026-03-04T17:09:09Z D! [inputs.disk] Read 9 values in 23ms
+2026-03-04T17:09:09Z D! [inputs.mem] Read 4 values in 87ms
+2026-03-04T17:09:13Z D! [outputs.influxdb] Buffer fullness: 47 / 10000 metrics
+2026-03-04T17:09:17Z D! [outputs.influxdb] Wrote batch of 310 metrics in 5ms
+2026-03-04T17:09:34Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:09:37Z I! [inputs.disk] Found a new disk: /dev/sd4
+2026-03-04T17:09:40Z D! [outputs.influxdb] Wrote batch of 189 metrics in 31ms
+2026-03-04T17:09:45Z D! [inputs.redis] Read 7 values in 215ms
+2026-03-04T17:09:47Z D! [outputs.influxdb] Buffer fullness: 372 / 10000 metrics
+2026-03-04T17:09:50Z D! [outputs.influxdb] Wrote batch of 129 metrics in 6ms
+2026-03-04T17:09:51Z W! [inputs.mem] Collection took longer than expected; not complete after 10s
+2026-03-04T17:09:59Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:10:09Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:10:15Z W! [inputs.disk] Collection took longer than expected; not complete after 10s
+2026-03-04T17:10:15Z D! [inputs.disk] Read 9 values in 14ms
+2026-03-04T17:10:16Z D! [outputs.influxdb] Wrote batch of 291 metrics in 129ms
+2026-03-04T17:10:19Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:10:22Z I! [inputs.disk] Found a new disk: /dev/sd2
+2026-03-04T17:10:22Z D! [outputs.influxdb] Buffer fullness: 374 / 10000 metrics
+2026-03-04T17:10:28Z W! [inputs.nginx] Collection took longer than expected; not complete after 10s
+2026-03-04T17:10:30Z I! [inputs.disk] Found a new disk: /dev/sd3
+2026-03-04T17:10:31Z D! [outputs.influxdb] Buffer fullness: 79 / 10000 metrics
+2026-03-04T17:10:32Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:10:38Z D! [outputs.influxdb] Wrote batch of 282 metrics in 84ms
+2026-03-04T17:10:41Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:10:53Z D! [outputs.influxdb] Buffer fullness: 343 / 10000 metrics
+2026-03-04T17:11:00Z I! [inputs.disk] Found a new disk: /dev/sd5
+2026-03-04T17:11:12Z D! [inputs.redis] Read 6 values in 21ms
+2026-03-04T17:11:14Z D! [outputs.influxdb] Wrote batch of 279 metrics in 7ms
+2026-03-04T17:11:15Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:11:21Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:11:26Z D! [outputs.influxdb] Buffer fullness: 420 / 10000 metrics
+2026-03-04T17:11:29Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:11:34Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:11:41Z D! [outputs.influxdb] Buffer fullness: 224 / 10000 metrics
+2026-03-04T17:11:47Z D! [inputs.mem] Read 5 values in 16ms
+2026-03-04T17:11:53Z D! [outputs.influxdb] Wrote batch of 142 metrics in 180ms
+2026-03-04T17:12:17Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:12:18Z D! [inputs.net] Read 6 values in 51ms
+2026-03-04T17:12:20Z D! [outputs.influxdb] Buffer fullness: 311 / 10000 metrics
+2026-03-04T17:12:22Z D! [outputs.influxdb] Wrote batch of 459 metrics in 24ms
+2026-03-04T17:12:25Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:12:30Z D! [inputs.cpu] Read 7 values in 48ms
+2026-03-04T17:12:43Z D! [outputs.influxdb] Buffer fullness: 107 / 10000 metrics
+2026-03-04T17:12:51Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:12:52Z W! [outputs.influxdb] 269 metrics stay in the buffer
+2026-03-04T17:12:52Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:12:56Z W! [inputs.redis] Collection took longer than expected; not complete after 10s
+2026-03-04T17:13:00Z D! [outputs.influxdb] Wrote batch of 365 metrics in 38ms
+2026-03-04T17:13:17Z D! [outputs.influxdb] Buffer fullness: 333 / 10000 metrics
+2026-03-04T17:13:28Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:13:29Z W! [outputs.influxdb] 320 metrics stay in the buffer
+2026-03-04T17:13:29Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:13:35Z D! [outputs.influxdb] Wrote batch of 456 metrics in 29ms
+2026-03-04T17:13:39Z D! [inputs.net] Read 5 values in 194ms
+2026-03-04T17:13:39Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:13:48Z D! [outputs.influxdb] Wrote batch of 254 metrics in 60ms
+2026-03-04T17:13:59Z D! [outputs.influxdb] Buffer fullness: 190 / 10000 metrics
+2026-03-04T17:14:00Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:14:21Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:14:33Z D! [inputs.mem] Read 2 values in 137ms
+2026-03-04T17:14:35Z D! [outputs.influxdb] Buffer fullness: 113 / 10000 metrics
+2026-03-04T17:14:37Z D! [outputs.influxdb] Wrote batch of 324 metrics in 45ms
+2026-03-04T17:14:40Z I! [inputs.disk] Found a new disk: /dev/sd2
+2026-03-04T17:14:42Z D! [outputs.influxdb] Buffer fullness: 231 / 10000 metrics
+2026-03-04T17:14:43Z D! [outputs.influxdb] Wrote batch of 242 metrics in 41ms
+2026-03-04T17:14:47Z D! [inputs.net] Read 5 values in 122ms
+2026-03-04T17:14:50Z D! [inputs.mem] Read 3 values in 34ms
+2026-03-04T17:14:51Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:15:01Z D! [outputs.influxdb] Wrote batch of 205 metrics in 154ms
+2026-03-04T17:15:13Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:15:13Z W! [outputs.influxdb] 377 metrics stay in the buffer
+2026-03-04T17:15:14Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:15:15Z D! [outputs.influxdb] Buffer fullness: 177 / 10000 metrics
+2026-03-04T17:15:29Z D! [outputs.influxdb] Wrote batch of 271 metrics in 13ms
+2026-03-04T17:15:37Z W! [inputs.mem] Collection took longer than expected; not complete after 10s
+2026-03-04T17:15:49Z W! [inputs.nginx] Collection took longer than expected; not complete after 10s
+2026-03-04T17:15:49Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:15:52Z W! [inputs.mem] Collection took longer than expected; not complete after 10s
+2026-03-04T17:15:54Z D! [inputs.net] Read 9 values in 78ms
+2026-03-04T17:16:08Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:16:12Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:16:17Z W! [inputs.nginx] Collection took longer than expected; not complete after 10s
+2026-03-04T17:16:25Z D! [inputs.redis] Read 7 values in 9ms
+2026-03-04T17:16:31Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:16:38Z D! [inputs.net] Read 4 values in 97ms
+2026-03-04T17:16:49Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:16:50Z W! [outputs.influxdb] 356 metrics stay in the buffer
+2026-03-04T17:16:50Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:16:55Z D! [outputs.influxdb] Wrote batch of 464 metrics in 32ms
+2026-03-04T17:16:59Z D! [inputs.disk] Read 4 values in 21ms
+2026-03-04T17:17:01Z I! [inputs.disk] Found a new disk: /dev/sd9
+2026-03-04T17:17:03Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:17:10Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:17:10Z W! [outputs.influxdb] 346 metrics stay in the buffer
+2026-03-04T17:17:11Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:17:11Z D! [outputs.influxdb] Wrote batch of 293 metrics in 106ms
+2026-03-04T17:17:18Z D! [outputs.influxdb] Buffer fullness: 202 / 10000 metrics
+2026-03-04T17:17:18Z W! [inputs.nginx] Collection took longer than expected; not complete after 10s
+2026-03-04T17:17:20Z D! [outputs.influxdb] Wrote batch of 432 metrics in 79ms
+2026-03-04T17:17:30Z W! [inputs.cpu] Collection took longer than expected; not complete after 10s
+2026-03-04T17:17:32Z W! [inputs.net] Collection took longer than expected; not complete after 10s
+2026-03-04T17:17:34Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:17:34Z W! [outputs.influxdb] 34 metrics stay in the buffer
+2026-03-04T17:17:35Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:17:35Z D! [outputs.influxdb] Buffer fullness: 379 / 10000 metrics
+2026-03-04T17:17:44Z W! [inputs.net] Collection took longer than expected; not complete after 10s
+2026-03-04T17:17:45Z I! [inputs.disk] Found a new disk: /dev/sd7
+2026-03-04T17:17:52Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:17:53Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:17:54Z D! [outputs.influxdb] Wrote batch of 334 metrics in 107ms
+2026-03-04T17:17:56Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:18:06Z D! [outputs.influxdb] Buffer fullness: 200 / 10000 metrics
+2026-03-04T17:18:10Z D! [outputs.influxdb] Wrote batch of 415 metrics in 14ms
+2026-03-04T17:18:11Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:18:17Z D! [outputs.influxdb] Buffer fullness: 274 / 10000 metrics
+2026-03-04T17:18:32Z D! [outputs.influxdb] Wrote batch of 221 metrics in 26ms
+2026-03-04T17:18:38Z W! [inputs.cpu] Collection took longer than expected; not complete after 10s
+2026-03-04T17:18:40Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:18:40Z W! [outputs.influxdb] 69 metrics stay in the buffer
+2026-03-04T17:18:41Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:18:48Z D! [outputs.influxdb] Buffer fullness: 74 / 10000 metrics
+2026-03-04T17:18:52Z W! [inputs.mem] Collection took longer than expected; not complete after 10s
+2026-03-04T17:19:02Z I! Reloading Telegraf config
+2026-03-04T17:19:02Z I! Stopping running outputs
+2026-03-04T17:19:02Z I! Loaded inputs: cpu disk mem net nginx redis
+2026-03-04T17:19:03Z W! [agent] The option "round_time" is old, see the docs
+2026-03-04T17:19:07Z D! [outputs.influxdb] Wrote batch of 375 metrics in 29ms
+2026-03-04T17:19:20Z I! [inputs.disk] Found a new disk: /dev/sd5
+2026-03-04T17:19:27Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:19:28Z W! [outputs.influxdb] 416 metrics stay in the buffer
+2026-03-04T17:19:28Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:19:30Z D! [outputs.influxdb] Wrote batch of 85 metrics in 7ms
+2026-03-04T17:19:32Z W! [inputs.net] Collection took longer than expected; not complete after 10s
+2026-03-04T17:19:38Z W! [inputs.redis] Collection took longer than expected; not complete after 10s
+2026-03-04T17:19:41Z D! [inputs.redis] Read 9 values in 11ms
+2026-03-04T17:19:43Z D! [outputs.influxdb] Buffer fullness: 71 / 10000 metrics
+2026-03-04T17:19:53Z W! [inputs.disk] Collection took longer than expected; not complete after 10s
+2026-03-04T17:19:57Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:19:57Z W! [outputs.influxdb] 398 metrics stay in the buffer
+2026-03-04T17:19:57Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:20:04Z D! [outputs.influxdb] Buffer fullness: 14 / 10000 metrics
+2026-03-04T17:20:12Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:20:19Z D! [inputs.disk] Read 2 values in 31ms
+2026-03-04T17:20:22Z D! [outputs.influxdb] Buffer fullness: 249 / 10000 metrics
+2026-03-04T17:20:36Z I! [inputs.disk] Found a new disk: /dev/sd3
+2026-03-04T17:20:49Z W! [inputs.disk] Collection took longer than expected; not complete after 10s
+2026-03-04T17:20:56Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:20:57Z W! [outputs.influxdb] 422 metrics stay in the buffer
+2026-03-04T17:20:57Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:20:58Z D! [outputs.influxdb] Wrote batch of 126 metrics in 28ms
+2026-03-04T17:20:59Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:21:00Z D! [outputs.influxdb] Buffer fullness: 257 / 10000 metrics
+2026-03-04T17:21:11Z W! [inputs.nginx] Collection took longer than expected; not complete after 10s
+2026-03-04T17:21:21Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:21:21Z W! [outputs.influxdb] 394 metrics stay in the buffer
+2026-03-04T17:21:21Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:21:23Z I! [inputs.disk] Found a new disk: /dev/sd9
+2026-03-04T17:21:28Z D! [outputs.influxdb] Buffer fullness: 451 / 10000 metrics
+2026-03-04T17:21:29Z W! [inputs.net] Collection took longer than expected; not complete after 10s
+2026-03-04T17:21:46Z D! [outputs.influxdb] Wrote batch of 478 metrics in 15ms
+2026-03-04T17:21:49Z D! [inputs.net] Read 2 values in 44ms
+2026-03-04T17:21:49Z W! [inputs.nginx] Collection took longer than expected; not complete after 10s
+2026-03-04T17:21:50Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:21:51Z W! [outputs.influxdb] 216 metrics stay in the buffer
+2026-03-04T17:21:51Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:21:52Z D! [inputs.mem] Read 6 values in 22ms
+2026-03-04T17:22:01Z D! [outputs.influxdb] Buffer fullness: 295 / 10000 metrics
+2026-03-04T17:22:06Z I! [inputs.disk] Found a new disk: /dev/sd7
+2026-03-04T17:22:10Z D! [outputs.influxdb] Wrote batch of 399 metrics in 388ms
+2026-03-04T17:22:13Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:22:19Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:22:20Z W! [outputs.influxdb] 373 metrics stay in the buffer
+2026-03-04T17:22:20Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:22:28Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:22:32Z D! [outputs.influxdb] Wrote batch of 216 metrics in 22ms
+2026-03-04T17:22:33Z D! [outputs.influxdb] Buffer fullness: 13 / 10000 metrics
+2026-03-04T17:22:46Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:22:47Z W! [outputs.influxdb] 372 metrics stay in the buffer
+2026-03-04T17:22:48Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:22:50Z D! [outputs.influxdb] Wrote batch of 377 metrics in 133ms
+2026-03-04T17:22:58Z D! [inputs.net] Read 8 values in 27ms
+2026-03-04T17:23:02Z W! [inputs.cpu] Collection took longer than expected; not complete after 10s
+2026-03-04T17:23:09Z I! [inputs.disk] Found a new disk: /dev/sd5
+2026-03-04T17:23:22Z D! [outputs.influxdb] Wrote batch of 379 metrics in 8ms
+2026-03-04T17:23:23Z D! [outputs.influxdb] Buffer fullness: 207 / 10000 metrics
+2026-03-04T17:23:29Z D! [inputs.disk] Read 9 values in 51ms
+2026-03-04T17:23:34Z W! [inputs.net] Collection took longer than expected; not complete after 10s
+2026-03-04T17:23:34Z D! [outputs.influxdb] Wrote batch of 146 metrics in 5ms
+2026-03-04T17:23:38Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:23:55Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:23:58Z W! [inputs.net] Collection took longer than expected; not complete after 10s
+2026-03-04T17:24:02Z W! [inputs.redis] Collection took longer than expected; not complete after 10s
+2026-03-04T17:24:20Z D! [outputs.influxdb] Wrote batch of 444 metrics in 13ms
+2026-03-04T17:24:20Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:24:22Z I! [inputs.disk] Found a new disk: /dev/sd9
+2026-03-04T17:24:33Z W! [inputs.redis] Collection took longer than expected; not complete after 10s
+2026-03-04T17:24:37Z D! [outputs.influxdb] Wrote batch of 222 metrics in 65ms
+2026-03-04T17:24:39Z W! [inputs.net] Collection took longer than expected; not complete after 10s
+2026-03-04T17:24:39Z D! [outputs.influxdb] Buffer fullness: 315 / 10000 metrics
+2026-03-04T17:24:43Z D! [outputs.influxdb] Wrote batch of 404 metrics in 79ms
+2026-03-04T17:24:53Z D! [inputs.disk] Read 9 values in 26ms
+2026-03-04T17:24:54Z I! [inputs.disk] Found a new disk: /dev/sd5
+2026-03-04T17:25:04Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:25:05Z W! [outputs.influxdb] 185 metrics stay in the buffer
+2026-03-04T17:25:06Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:25:08Z D! [outputs.influxdb] Wrote batch of 383 metrics in 13ms
+2026-03-04T17:25:11Z D! [inputs.disk] Read 8 values in 13ms
+2026-03-04T17:25:14Z I! [inputs.disk] Found a new disk: /dev/sd2
+2026-03-04T17:25:22Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:25:23Z D! [outputs.influxdb] Wrote batch of 200 metrics in 59ms
+2026-03-04T17:25:23Z D! [outputs.influxdb] Buffer fullness: 75 / 10000 metrics
+2026-03-04T17:25:31Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503
+2026-03-04T17:25:32Z W! [inputs.cpu] Collection took longer than expected; not complete after 10s
+2026-03-04T17:25:35Z D! [outputs.influxdb] Buffer fullness: 378 / 10000 metrics
+2026-03-04T17:25:42Z I! [inputs.disk] Found a new disk: /dev/sd4
+2026-03-04T17:25:43Z D! [inputs.disk] Read 6 values in 7ms
+2026-03-04T17:25:52Z E! [inputs.redis] Error in plugin: dial tcp 127.0.0.1:6379: connect: connection refused
+2026-03-04T17:26:40Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:26:41Z W! [outputs.influxdb] 455 metrics stay in the buffer
+2026-03-04T17:26:41Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:26:50Z D! [outputs.influxdb] Buffer fullness: 429 / 10000 metrics
+2026-03-04T17:26:53Z I! [inputs.disk] Found a new disk: /dev/sd6
+2026-03-04T17:27:01Z E! [outputs.influxdb] Failed to write to http://metrics.example.com:8086: timeout
+2026-03-04T17:27:01Z W! [outputs.influxdb] 296 metrics stay in the buffer
+2026-03-04T17:27:01Z I! [outputs.influxdb] metrics.example.com:8086 is back
+2026-03-04T17:27:03Z W! [inputs.redis] Collection took longer than expected; not complete after 10s
+2026-03-04T17:27:12Z E! [inputs.nginx] Error in plugin: http://localhost/status answered 503

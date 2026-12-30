@@ -1,0 +1,423 @@
+2026-03-04 17:06:07,250 INFO  [main] Shop started on http://localhost:8080 in 1.8s
+2026-03-04 17:06:08,114 DEBUG [db-1] Connected to 192.0.2.10:5432 as shop
+2026-03-04 17:06:09,002 INFO  [web-3] Order 550e8400-e29b-41d4-a716-446655440000 received from 192.0.2.44
+2026-03-04 17:06:09,871 WARN  [web-3] Payment took 2450ms, "slow" limit is 2000ms
+2026-03-04 17:06:12,430 ERROR [web-5] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:06:12,431 INFO  [web-5] Sent status 500 to 203.0.113.7
+2026-03-04 17:06:15,008 TRACE [cache] 128 keys, 64KB, hit rate 97%
+2026-03-04 17:07:01,560 FATAL [main] java.lang.OutOfMemoryError: Java heap space
+Caused by: com.example.shop.CacheFullException: 5000 items
+    at com.example.shop.Cache.put(Cache.java:88)
+    ... 12 more
+2026-03-04 17:07:02,000 INFO  [main] Stopped after 54.75s
+2026-03-04 17:07:09,302 INFO  [main] Starting Shop 1.4.3 with a 1GB heap
+2026-03-04 17:07:09,864 DEBUG [main] Read 41 settings from config/shop.yaml
+2026-03-04 17:07:10,045 INFO  [db-1] Connected to 192.0.2.10:5432 as shop
+2026-03-04 17:07:10,579 INFO  [cache] Cache is empty, limit is 20000 keys
+2026-03-04 17:07:11,036 INFO  [main] Shop started on http://localhost:8080 in 2.1s
+2026-03-04 17:07:11,974 INFO  [web-4] Order c4647159-c324-4985-ab81-0e766ec9d286 received from 192.0.2.182
+2026-03-04 17:07:12,288 INFO  [web-4] Order c4647159-c324-4985-ab81-0e766ec9d286 cancelled by priya
+2026-03-04 17:07:12,439 TRACE [cache] 5209 keys, 25KB, hit rate 42%
+2026-03-04 17:07:12,453 TRACE [cache] Removed 206 old keys in 83ms
+2026-03-04 17:07:16,373 WARN  [web-2] Payment took 4832ms, "slow" limit is 2000ms
+2026-03-04 17:07:16,719 DEBUG [web-3] GET / from 198.51.100.218
+2026-03-04 17:07:20,294 INFO  [stock] DESK-07 is back in stock: 333 left
+2026-03-04 17:07:23,046 ERROR [web-6] Could not read the price of SHELF-03: java.lang.NumberFormatException: For input string: "375.99 GBP"
+    at com.example.shop.Prices.parse(Prices.java:271)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:07:27,417 TRACE [cache] 67428 keys, 405KB, hit rate 78%
+2026-03-04 17:07:28,334 INFO  [mail] Sent "Your order is on its way" to omar@example.com
+2026-03-04 17:07:28,601 INFO  [web-6] mei signed in from 192.0.2.116
+2026-03-04 17:07:28,761 DEBUG [db-5] Query took 92ms, 386 rows
+2026-03-04 17:07:28,824 INFO  [web-5] Order a5ac06d8-64c2-42e3-a403-560d97dae38d received from 192.0.2.47
+2026-03-04 17:07:29,176 DEBUG [web-5] Reserved 5 of CLOCK-09
+2026-03-04 17:07:29,821 INFO  [web-5] Payment for order a5ac06d8-64c2-42e3-a403-560d97dae38d accepted in 14ms
+2026-03-04 17:07:30,489 INFO  [web-5] Order a5ac06d8-64c2-42e3-a403-560d97dae38d sent to the warehouse
+2026-03-04 17:07:33,857 INFO  [web-5] grace signed in from 203.0.113.5
+2026-03-04 17:07:38,188 INFO  [mail] Sent "Your order is on its way" to nils@example.com
+2026-03-04 17:07:39,212 WARN  [web-2] omar typed a wrong password, 2 tries left
+2026-03-04 17:07:39,848 DEBUG [web-2] Cart of nils now has 8 items, total 254.50 GBP
+2026-03-04 17:07:39,851 INFO  [web-5] grace signed in from 198.51.100.121
+2026-03-04 17:07:42,137 TRACE [cache] 24427 keys, 566KB, hit rate 78%
+2026-03-04 17:07:42,272 INFO  [web-3] Order ac512b01-f18d-41ee-a77c-96c0084f3dd6 received from 192.0.2.25
+2026-03-04 17:07:42,881 INFO  [web-3] Order ac512b01-f18d-41ee-a77c-96c0084f3dd6 cancelled by bob
+2026-03-04 17:07:43,343 WARN  [db-1] Slow query took 8532ms: select * from orders where customer = ?
+2026-03-04 17:07:43,934 TRACE [cache] Removed 96 old keys in 10ms
+2026-03-04 17:07:44,381 INFO  [web-3] Order 7f1a355e-526e-4523-a3df-44a47467537a received from 198.51.100.33
+2026-03-04 17:07:44,400 INFO  [web-3] Order 7f1a355e-526e-4523-a3df-44a47467537a cancelled by mei
+2026-03-04 17:07:44,692 INFO  [web-3] nils signed in from 192.0.2.159
+2026-03-04 17:07:49,888 INFO  [web-1] omar signed out
+2026-03-04 17:07:51,664 INFO  [web-4] Order 6d39eb43-ad9c-4dde-a19d-7ca7b46108cc received from 203.0.113.217
+2026-03-04 17:07:51,821 INFO  [web-4] Order 6d39eb43-ad9c-4dde-a19d-7ca7b46108cc cancelled by nils
+2026-03-04 17:07:51,865 DEBUG [web-5] Cart of mei now has 8 items, total 36.50 GBP
+2026-03-04 17:07:52,199 INFO  [web-3] Order 4f73fd94-1391-49b9-abc7-99b0121b2800 received from 198.51.100.194
+2026-03-04 17:07:52,312 DEBUG [web-3] Reserved 6 of DESK-07
+2026-03-04 17:07:52,321 INFO  [web-3] Payment for order 4f73fd94-1391-49b9-abc7-99b0121b2800 accepted in 158ms
+2026-03-04 17:07:52,476 INFO  [web-3] Order 4f73fd94-1391-49b9-abc7-99b0121b2800 sent to the warehouse
+2026-03-04 17:07:52,740 TRACE [cache] 93477 keys, 640KB, hit rate 73%
+2026-03-04 17:07:52,887 INFO  [web-6] Order 31b1c27e-9766-49cc-aed5-d1bfe585552f received from 198.51.100.30
+2026-03-04 17:07:53,544 INFO  [web-6] Order 31b1c27e-9766-49cc-aed5-d1bfe585552f cancelled by tomas
+2026-03-04 17:07:53,569 DEBUG [web-4] Cart of tomas now has 2 items, total 86.49 GBP
+2026-03-04 17:07:55,903 INFO  [mail] Sent "Your order is on its way" to sam@example.com
+2026-03-04 17:07:56,239 INFO  [web-1] omar signed in from 203.0.113.92
+2026-03-04 17:07:58,785 INFO  [stock] MUG-44 is back in stock: 404 left
+2026-03-04 17:07:59,160 ERROR [web-1] Could not read the price of LAMP-02: java.lang.NumberFormatException: For input string: "74.49 GBP"
+    at com.example.shop.Prices.parse(Prices.java:121)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:08:00,469 DEBUG [web-3] GET /products/desk from 203.0.113.203
+2026-03-04 17:08:03,525 WARN  [stock] Only 3 of SHELF-03 left
+2026-03-04 17:08:03,633 INFO  [web-2] Order 1d5c4825-5745-4e65-a001-2170d418f7af received from 203.0.113.154
+2026-03-04 17:08:04,181 DEBUG [web-2] Reserved 3 of CLOCK-09
+2026-03-04 17:08:04,339 INFO  [web-2] Payment for order 1d5c4825-5745-4e65-a001-2170d418f7af accepted in 124ms
+2026-03-04 17:08:04,548 INFO  [web-2] Order 1d5c4825-5745-4e65-a001-2170d418f7af sent to the warehouse
+2026-03-04 17:08:05,405 INFO  [stock] LAMP-02 is back in stock: 413 left
+2026-03-04 17:08:06,737 DEBUG [web-1] GET /help from 192.0.2.215
+2026-03-04 17:08:06,794 WARN  [mail] mail.example.com is busy, trying again in 8s
+2026-03-04 17:08:06,910 INFO  [mail] Sent "Your receipt" to sam@example.com on the second try
+2026-03-04 17:08:07,153 DEBUG [db-1] Query took 1ms, 423 rows
+2026-03-04 17:08:10,512 ERROR [web-5] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:08:11,370 INFO  [web-5] Sent status 500 to 192.0.2.6
+2026-03-04 17:08:15,009 WARN  [web-5] Payment took 4624ms, "slow" limit is 2000ms
+2026-03-04 17:08:15,535 INFO  [web-1] mei signed out
+2026-03-04 17:08:20,435 ERROR [web-3] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:08:21,515 INFO  [web-3] Sent status 500 to 198.51.100.173
+2026-03-04 17:08:21,799 INFO  [web-3] priya signed in from 192.0.2.96
+2026-03-04 17:08:22,261 INFO  [web-4] Order a4ba3161-9309-4287-a6ea-2981172a4012 received from 198.51.100.244
+2026-03-04 17:08:22,423 DEBUG [web-4] Reserved 6 of LAMP-01
+2026-03-04 17:08:22,654 INFO  [web-4] Payment for order a4ba3161-9309-4287-a6ea-2981172a4012 accepted in 120ms
+2026-03-04 17:08:23,299 INFO  [web-4] Order a4ba3161-9309-4287-a6ea-2981172a4012 sent to the warehouse
+2026-03-04 17:08:24,511 DEBUG [web-1] Cart of priya now has 5 items, total 16.49 GBP
+2026-03-04 17:08:24,948 INFO  [web-1] alice signed in from 192.0.2.166
+2026-03-04 17:08:26,894 INFO  [web-4] Order 2778507c-dbee-477a-acd6-9029780587f0 received from 192.0.2.132
+2026-03-04 17:08:27,439 DEBUG [web-4] Reserved 3 of CLOCK-09
+2026-03-04 17:08:28,104 INFO  [web-4] Payment for order 2778507c-dbee-477a-acd6-9029780587f0 accepted in 19ms
+2026-03-04 17:08:28,205 INFO  [web-4] Order 2778507c-dbee-477a-acd6-9029780587f0 sent to the warehouse
+2026-03-04 17:08:28,364 DEBUG [web-5] GET /search?q=lamp from 192.0.2.232
+2026-03-04 17:08:29,469 INFO  [web-1] Order e730cb28-d22f-42f3-a0e9-e079c79d4440 received from 203.0.113.209
+2026-03-04 17:08:29,941 INFO  [web-1] Order e730cb28-d22f-42f3-a0e9-e079c79d4440 cancelled by priya
+2026-03-04 17:08:30,182 INFO  [web-6] priya signed out
+2026-03-04 17:08:30,276 DEBUG [web-4] GET /help from 203.0.113.68
+2026-03-04 17:08:32,945 DEBUG [web-1] Cart of omar now has 7 items, total 93.50 GBP
+2026-03-04 17:08:36,722 WARN  [web-1] Payment took 2511ms, "slow" limit is 2000ms
+2026-03-04 17:08:37,937 DEBUG [db-2] Query took 15ms, 99 rows
+2026-03-04 17:08:38,310 TRACE [cache] Removed 101 old keys in 40ms
+2026-03-04 17:08:39,934 INFO  [web-2] priya signed out
+2026-03-04 17:08:41,561 DEBUG [web-2] GET /help from 198.51.100.147
+2026-03-04 17:08:43,386 TRACE [cache] Removed 151 old keys in 54ms
+2026-03-04 17:08:45,588 DEBUG [web-3] Cart of tomas now has 6 items, total 288.50 GBP
+2026-03-04 17:08:47,280 INFO  [web-5] Order e587dd21-1f8c-497a-ab34-fa8d15c0cdd5 received from 203.0.113.249
+2026-03-04 17:08:47,641 INFO  [web-5] Order e587dd21-1f8c-497a-ab34-fa8d15c0cdd5 cancelled by sam
+2026-03-04 17:08:51,620 INFO  [web-1] julia signed out
+2026-03-04 17:08:53,389 DEBUG [db-4] Query took 37ms, 384 rows
+2026-03-04 17:08:54,429 ERROR [web-3] Could not read the price of LAMP-02: java.lang.NumberFormatException: For input string: "142.00 GBP"
+    at com.example.shop.Prices.parse(Prices.java:409)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:08:58,662 INFO  [web-4] Order 6ed3f30b-e746-4beb-ad7e-80a2f0a3a668 received from 198.51.100.46
+2026-03-04 17:08:59,300 DEBUG [web-4] Reserved 4 of MUG-44
+2026-03-04 17:08:59,972 INFO  [web-4] Payment for order 6ed3f30b-e746-4beb-ad7e-80a2f0a3a668 accepted in 28ms
+2026-03-04 17:09:00,609 INFO  [web-4] Order 6ed3f30b-e746-4beb-ad7e-80a2f0a3a668 sent to the warehouse
+2026-03-04 17:09:01,010 DEBUG [web-5] GET / from 192.0.2.139
+2026-03-04 17:09:01,040 INFO  [web-5] priya signed out
+2026-03-04 17:09:01,364 INFO  [mail] Sent "Your order is on its way" to sam@example.com
+2026-03-04 17:09:01,812 DEBUG [web-3] Cart of julia now has 4 items, total 285.50 GBP
+2026-03-04 17:09:02,995 WARN  [web-2] Payment took 4327ms, "slow" limit is 2000ms
+2026-03-04 17:09:06,276 WARN  [web-1] grace typed a wrong password, 2 tries left
+2026-03-04 17:09:10,968 TRACE [cache] 96137 keys, 667KB, hit rate 49%
+2026-03-04 17:09:11,624 INFO  [web-3] Order 5b58796a-ad61-4a3e-a0c6-bcbd6fea51ca received from 203.0.113.86
+2026-03-04 17:09:11,627 DEBUG [web-3] Reserved 9 of SHELF-03
+2026-03-04 17:09:11,843 INFO  [web-3] Payment for order 5b58796a-ad61-4a3e-a0c6-bcbd6fea51ca accepted in 13ms
+2026-03-04 17:09:12,244 INFO  [web-3] Order 5b58796a-ad61-4a3e-a0c6-bcbd6fea51ca sent to the warehouse
+2026-03-04 17:09:12,907 TRACE [cache] Removed 296 old keys in 151ms
+2026-03-04 17:09:13,910 WARN  [web-4] grace typed a wrong password, 8 tries left
+2026-03-04 17:09:15,654 WARN  [stock] Only 4 of MUG-44 left
+2026-03-04 17:09:16,714 TRACE [cache] Removed 280 old keys in 9ms
+2026-03-04 17:09:17,442 INFO  [web-5] grace signed out
+2026-03-04 17:09:19,126 ERROR [web-6] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:09:19,808 INFO  [web-6] Sent status 500 to 192.0.2.108
+2026-03-04 17:09:20,046 WARN  [db-4] Slow query took 8411ms: select * from orders where customer = ?
+2026-03-04 17:09:20,321 DEBUG [web-5] GET / from 198.51.100.237
+2026-03-04 17:09:23,221 DEBUG [db-3] Query took 34ms, 34 rows
+2026-03-04 17:09:24,471 INFO  [web-3] Order 050dc58c-7146-49bd-a826-e5f11126d71a received from 192.0.2.133
+2026-03-04 17:09:24,969 DEBUG [web-3] Reserved 3 of RUG-20
+2026-03-04 17:09:25,415 INFO  [web-3] Payment for order 050dc58c-7146-49bd-a826-e5f11126d71a accepted in 45ms
+2026-03-04 17:09:25,563 INFO  [web-3] Order 050dc58c-7146-49bd-a826-e5f11126d71a sent to the warehouse
+2026-03-04 17:09:25,663 INFO  [web-5] mei signed in from 198.51.100.134
+2026-03-04 17:09:25,735 TRACE [cache] 86798 keys, 755KB, hit rate 86%
+2026-03-04 17:09:26,873 ERROR [web-5] Could not read the price of CHAIR-11: java.lang.NumberFormatException: For input string: "206.99 GBP"
+    at com.example.shop.Prices.parse(Prices.java:416)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:09:27,990 INFO  [jobs] Nightly report started
+2026-03-04 17:09:28,487 DEBUG [jobs] Read 87817 orders
+2026-03-04 17:09:28,511 INFO  [jobs] Wrote reports/2026-03-04.csv, 892KB
+2026-03-04 17:09:28,948 INFO  [jobs] Nightly report done in 27.4s
+2026-03-04 17:09:29,243 WARN  [web-6] Payment took 3357ms, "slow" limit is 2000ms
+2026-03-04 17:09:30,455 INFO  [mail] Sent "Your order is on its way" to sam@example.com
+2026-03-04 17:09:30,881 TRACE [cache] Removed 94 old keys in 17ms
+2026-03-04 17:09:31,509 WARN  [db-4] Slow query took 3971ms: select * from orders where customer = ?
+2026-03-04 17:09:31,833 INFO  [web-3] Order 65a24e8a-3a45-48f2-ab3c-137b11774618 received from 198.51.100.130
+2026-03-04 17:09:32,484 DEBUG [web-3] Reserved 4 of LAMP-01
+2026-03-04 17:09:32,525 INFO  [web-3] Payment for order 65a24e8a-3a45-48f2-ab3c-137b11774618 accepted in 68ms
+2026-03-04 17:09:32,897 INFO  [web-3] Order 65a24e8a-3a45-48f2-ab3c-137b11774618 sent to the warehouse
+2026-03-04 17:09:34,227 ERROR [web-6] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:09:35,313 INFO  [web-6] Sent status 500 to 192.0.2.130
+2026-03-04 17:09:37,259 INFO  [web-2] priya signed out
+2026-03-04 17:09:38,128 WARN  [web-4] priya typed a wrong password, 9 tries left
+2026-03-04 17:09:38,690 WARN  [db-1] Slow query took 3752ms: select * from orders where customer = ?
+2026-03-04 17:09:38,757 ERROR [web-1] Could not read the price of MUG-44: java.lang.NumberFormatException: For input string: "169.95 GBP"
+    at com.example.shop.Prices.parse(Prices.java:112)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:09:43,641 INFO  [web-4] Order 8ae63ab1-aa31-4156-a055-af1c252a66d8 received from 192.0.2.148
+2026-03-04 17:09:43,908 INFO  [web-4] Order 8ae63ab1-aa31-4156-a055-af1c252a66d8 cancelled by alice
+2026-03-04 17:09:46,474 INFO  [web-1] bob signed out
+2026-03-04 17:09:47,516 DEBUG [web-1] Cart of tomas now has 3 items, total 227.00 GBP
+2026-03-04 17:09:48,486 INFO  [web-6] Order d87abbff-d12f-44bf-afd0-3fb9477e4a80 received from 192.0.2.173
+2026-03-04 17:09:48,801 INFO  [web-6] Order d87abbff-d12f-44bf-afd0-3fb9477e4a80 cancelled by tomas
+2026-03-04 17:09:50,237 ERROR [web-2] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:09:51,081 INFO  [web-2] Sent status 500 to 203.0.113.147
+2026-03-04 17:09:55,952 TRACE [cache] Removed 191 old keys in 43ms
+2026-03-04 17:09:57,029 WARN  [db-6] Slow query took 2575ms: select * from orders where customer = ?
+2026-03-04 17:10:02,274 DEBUG [web-1] GET /products/lamp from 198.51.100.222
+2026-03-04 17:10:03,695 INFO  [web-5] Order 196a8d84-5ec8-49d7-a049-e97a781b5120 received from 198.51.100.14
+2026-03-04 17:10:03,785 DEBUG [web-5] Reserved 9 of DESK-07
+2026-03-04 17:10:04,413 INFO  [web-5] Payment for order 196a8d84-5ec8-49d7-a049-e97a781b5120 accepted in 6ms
+2026-03-04 17:10:04,479 INFO  [web-5] Order 196a8d84-5ec8-49d7-a049-e97a781b5120 sent to the warehouse
+2026-03-04 17:10:04,563 INFO  [mail] Sent "Your order is on its way" to mei@example.com
+2026-03-04 17:10:04,985 WARN  [db-1] Slow query took 9012ms: select * from orders where customer = ?
+2026-03-04 17:10:05,124 DEBUG [db-2] Query took 36ms, 184 rows
+2026-03-04 17:10:05,820 DEBUG [web-5] Cart of julia now has 3 items, total 72.95 GBP
+2026-03-04 17:10:08,422 TRACE [cache] 93118 keys, 535KB, hit rate 75%
+2026-03-04 17:10:13,884 INFO  [web-6] Order 63a522e3-5ecf-415d-a331-824728333e0e received from 203.0.113.87
+2026-03-04 17:10:13,954 DEBUG [web-6] Reserved 4 of LAMP-02
+2026-03-04 17:10:13,987 INFO  [web-6] Payment for order 63a522e3-5ecf-415d-a331-824728333e0e accepted in 109ms
+2026-03-04 17:10:14,281 INFO  [web-6] Order 63a522e3-5ecf-415d-a331-824728333e0e sent to the warehouse
+2026-03-04 17:10:14,833 INFO  [web-5] nils signed in from 192.0.2.138
+2026-03-04 17:10:16,650 DEBUG [web-3] GET /orders/new from 198.51.100.75
+2026-03-04 17:10:20,068 DEBUG [web-6] Cart of omar now has 3 items, total 302.00 GBP
+2026-03-04 17:10:21,107 INFO  [web-3] Order 92e38012-b3f2-413d-aed0-3c49c8b0da28 received from 203.0.113.90
+2026-03-04 17:10:21,362 DEBUG [web-3] Reserved 7 of RUG-20
+2026-03-04 17:10:21,579 INFO  [web-3] Payment for order 92e38012-b3f2-413d-aed0-3c49c8b0da28 accepted in 18ms
+2026-03-04 17:10:22,062 INFO  [web-3] Order 92e38012-b3f2-413d-aed0-3c49c8b0da28 sent to the warehouse
+2026-03-04 17:10:25,982 WARN  [web-1] Payment took 8650ms, "slow" limit is 2000ms
+2026-03-04 17:10:26,415 TRACE [cache] 27983 keys, 270KB, hit rate 45%
+2026-03-04 17:10:27,461 TRACE [cache] Removed 448 old keys in 49ms
+2026-03-04 17:10:27,493 INFO  [mail] Sent "Your order is on its way" to julia@example.com
+2026-03-04 17:10:27,961 DEBUG [db-2] Query took 127ms, 468 rows
+2026-03-04 17:10:28,804 DEBUG [web-5] GET /products/lamp from 198.51.100.189
+2026-03-04 17:10:31,377 INFO  [web-4] Order 883062fa-bf2d-488b-a21e-a0e2338c9127 received from 198.51.100.135
+2026-03-04 17:10:31,990 DEBUG [web-4] Reserved 8 of CLOCK-09
+2026-03-04 17:10:32,549 INFO  [web-4] Payment for order 883062fa-bf2d-488b-a21e-a0e2338c9127 accepted in 30ms
+2026-03-04 17:10:33,240 INFO  [web-4] Order 883062fa-bf2d-488b-a21e-a0e2338c9127 sent to the warehouse
+2026-03-04 17:10:33,739 INFO  [web-6] Order d265bcd7-1ebb-4ef7-aa70-103f0168e969 received from 198.51.100.135
+2026-03-04 17:10:34,361 INFO  [web-6] Order d265bcd7-1ebb-4ef7-aa70-103f0168e969 cancelled by mei
+2026-03-04 17:10:35,458 ERROR [web-5] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:10:36,688 INFO  [web-5] Sent status 500 to 198.51.100.158
+2026-03-04 17:10:37,203 TRACE [cache] Removed 78 old keys in 37ms
+2026-03-04 17:10:42,459 TRACE [cache] 34327 keys, 654KB, hit rate 41%
+2026-03-04 17:10:44,325 ERROR [web-1] Could not read the price of SHELF-03: java.lang.NumberFormatException: For input string: "221.95 GBP"
+    at com.example.shop.Prices.parse(Prices.java:396)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:10:45,737 INFO  [mail] Sent "Your order is on its way" to tomas@example.com
+2026-03-04 17:10:46,391 WARN  [web-4] Payment took 8297ms, "slow" limit is 2000ms
+2026-03-04 17:10:46,966 WARN  [db-2] No answer from 192.0.2.10:5432 for 5000ms
+2026-03-04 17:10:47,529 ERROR [db-2] Lost the connection to 192.0.2.10:5432: java.net.SocketException: Connection reset
+    at com.example.shop.Database.read(Database.java:204)
+    at com.example.shop.Orders.find(Orders.java:61)
+Caused by: java.io.IOException: Broken pipe
+    ... 9 more
+2026-03-04 17:10:49,608 ERROR [web-1] Order f065df4a-4207-458a-a9b4-8c0eff6b0446 could not be saved, it will be tried again
+2026-03-04 17:10:49,970 INFO  [db-2] Trying 192.0.2.10:5432 again, try 1 of 5
+2026-03-04 17:10:50,266 WARN  [db-2] Still no answer, waiting 2s
+2026-03-04 17:10:50,571 INFO  [db-2] Trying 192.0.2.10:5432 again, try 2 of 5
+2026-03-04 17:10:51,211 INFO  [db-2] Connected to 192.0.2.10:5432 as shop
+2026-03-04 17:10:51,713 INFO  [web-1] Order f065df4a-4207-458a-a9b4-8c0eff6b0446 saved on the second try
+2026-03-04 17:10:52,433 WARN  [stock] Only 3 of LAMP-02 left
+2026-03-04 17:10:57,189 INFO  [web-6] Order 27dccbb0-40d3-458c-aa6f-936506b0da21 received from 198.51.100.202
+2026-03-04 17:10:57,856 DEBUG [web-6] Reserved 4 of LAMP-01
+2026-03-04 17:10:57,921 INFO  [web-6] Payment for order 27dccbb0-40d3-458c-aa6f-936506b0da21 accepted in 15ms
+2026-03-04 17:10:57,956 INFO  [web-6] Order 27dccbb0-40d3-458c-aa6f-936506b0da21 sent to the warehouse
+2026-03-04 17:10:58,109 ERROR [web-6] Checkout failed: Error: An order needs an ID
+    at loadOrder (src/orders.js:4:11)
+    at checkout (src/orders.js:10:17)
+2026-03-04 17:10:59,404 INFO  [web-6] Sent status 500 to 198.51.100.210
+2026-03-04 17:11:02,136 WARN  [web-2] Payment took 7545ms, "slow" limit is 2000ms
+2026-03-04 17:11:04,954 TRACE [cache] Removed 353 old keys in 27ms
+2026-03-04 17:11:05,654 DEBUG [web-4] Cart of alice now has 4 items, total 203.99 GBP
+2026-03-04 17:11:05,969 INFO  [stock] CHAIR-12 is back in stock: 224 left
+2026-03-04 17:11:09,800 WARN  [db-3] Slow query took 9119ms: select * from orders where customer = ?
+2026-03-04 17:11:12,956 DEBUG [web-2] Cart of grace now has 7 items, total 254.00 GBP
+2026-03-04 17:11:19,266 INFO  [web-3] Order b573f61a-f7fb-4221-a299-d75eed02121d received from 198.51.100.18
+2026-03-04 17:11:19,646 DEBUG [web-3] Reserved 6 of LAMP-02
+2026-03-04 17:11:19,808 INFO  [web-3] Payment for order b573f61a-f7fb-4221-a299-d75eed02121d accepted in 21ms
+2026-03-04 17:11:19,913 INFO  [web-3] Order b573f61a-f7fb-4221-a299-d75eed02121d sent to the warehouse
+2026-03-04 17:11:21,066 INFO  [web-1] Order 8265c978-9be6-49db-a59e-3e5388644451 received from 192.0.2.246
+2026-03-04 17:11:21,357 INFO  [web-1] Order 8265c978-9be6-49db-a59e-3e5388644451 cancelled by julia
+2026-03-04 17:11:21,792 DEBUG [db-4] Query took 23ms, 184 rows
+2026-03-04 17:11:23,675 WARN  [web-6] Payment took 5696ms, "slow" limit is 2000ms
+2026-03-04 17:11:23,759 DEBUG [web-5] Cart of sam now has 5 items, total 167.99 GBP
+2026-03-04 17:11:23,951 DEBUG [web-6] GET /products/chair from 192.0.2.26
+2026-03-04 17:11:26,423 TRACE [cache] Removed 299 old keys in 19ms
+2026-03-04 17:11:27,403 TRACE [cache] 41552 keys, 435KB, hit rate 61%
+2026-03-04 17:11:27,432 INFO  [web-5] Order 39798287-be38-415f-a5a6-148638636231 received from 198.51.100.178
+2026-03-04 17:11:27,871 DEBUG [web-5] Reserved 7 of CHAIR-12
+2026-03-04 17:11:28,293 INFO  [web-5] Payment for order 39798287-be38-415f-a5a6-148638636231 accepted in 28ms
+2026-03-04 17:11:28,538 INFO  [web-5] Order 39798287-be38-415f-a5a6-148638636231 sent to the warehouse
+2026-03-04 17:11:30,596 DEBUG [web-5] GET /orders from 198.51.100.23
+2026-03-04 17:11:31,095 ERROR [web-3] Could not read the price of CLOCK-09: java.lang.NumberFormatException: For input string: "31.50 GBP"
+    at com.example.shop.Prices.parse(Prices.java:216)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:11:32,388 INFO  [web-5] Order f2dc18c6-f57d-46ab-a263-4c8ae3608ec6 received from 192.0.2.94
+2026-03-04 17:11:33,035 DEBUG [web-5] Reserved 4 of CHAIR-12
+2026-03-04 17:11:33,320 INFO  [web-5] Payment for order f2dc18c6-f57d-46ab-a263-4c8ae3608ec6 accepted in 59ms
+2026-03-04 17:11:33,655 INFO  [web-5] Order f2dc18c6-f57d-46ab-a263-4c8ae3608ec6 sent to the warehouse
+2026-03-04 17:11:34,356 DEBUG [web-2] Cart of tomas now has 4 items, total 33.99 GBP
+2026-03-04 17:11:34,696 INFO  [web-3] Order 89f0f4a1-401b-4277-a51d-cf528bc3d38a received from 198.51.100.245
+2026-03-04 17:11:35,068 INFO  [web-3] Order 89f0f4a1-401b-4277-a51d-cf528bc3d38a cancelled by sam
+2026-03-04 17:11:35,222 INFO  [web-1] nils signed in from 198.51.100.143
+2026-03-04 17:11:37,507 TRACE [cache] 90930 keys, 597KB, hit rate 42%
+2026-03-04 17:11:38,333 TRACE [cache] Removed 90 old keys in 6ms
+2026-03-04 17:11:40,789 DEBUG [db-3] Query took 26ms, 90 rows
+2026-03-04 17:11:41,462 INFO  [mail] Sent "Your order is on its way" to omar@example.com
+2026-03-04 17:11:42,749 INFO  [web-3] Order a38d1ead-cca4-402b-afdc-47c4aab89a16 received from 203.0.113.247
+2026-03-04 17:11:42,758 DEBUG [web-3] Reserved 2 of DESK-07
+2026-03-04 17:11:43,025 INFO  [web-3] Payment for order a38d1ead-cca4-402b-afdc-47c4aab89a16 accepted in 8ms
+2026-03-04 17:11:43,501 INFO  [web-3] Order a38d1ead-cca4-402b-afdc-47c4aab89a16 sent to the warehouse
+2026-03-04 17:11:44,237 WARN  [stock] Only 9 of LAMP-01 left
+2026-03-04 17:11:45,692 WARN  [web-1] Payment took 8654ms, "slow" limit is 2000ms
+2026-03-04 17:11:45,857 INFO  [web-5] Order 8d103fa1-5b35-4769-a361-442e82116c71 received from 198.51.100.204
+2026-03-04 17:11:46,546 DEBUG [web-5] Reserved 7 of MUG-44
+2026-03-04 17:11:47,121 INFO  [web-5] Payment for order 8d103fa1-5b35-4769-a361-442e82116c71 accepted in 254ms
+2026-03-04 17:11:47,197 INFO  [web-5] Order 8d103fa1-5b35-4769-a361-442e82116c71 sent to the warehouse
+2026-03-04 17:11:47,440 INFO  [web-1] mei signed in from 198.51.100.229
+2026-03-04 17:11:47,850 WARN  [db-1] Slow query took 7055ms: select * from orders where customer = ?
+2026-03-04 17:11:48,511 INFO  [web-3] julia signed out
+2026-03-04 17:11:48,893 WARN  [web-5] Payment took 3183ms, "slow" limit is 2000ms
+2026-03-04 17:11:50,459 INFO  [web-5] Order a03b4b0b-a48a-45e0-ab04-45512c154307 received from 198.51.100.232
+2026-03-04 17:11:50,699 DEBUG [web-5] Reserved 3 of LAMP-01
+2026-03-04 17:11:51,037 INFO  [web-5] Payment for order a03b4b0b-a48a-45e0-ab04-45512c154307 accepted in 10ms
+2026-03-04 17:11:51,161 INFO  [web-5] Order a03b4b0b-a48a-45e0-ab04-45512c154307 sent to the warehouse
+2026-03-04 17:11:51,562 DEBUG [web-3] GET /products/desk from 203.0.113.122
+2026-03-04 17:11:52,209 WARN  [db-6] Slow query took 7925ms: select * from orders where customer = ?
+2026-03-04 17:11:53,001 WARN  [stock] Only 3 of MUG-44 left
+2026-03-04 17:11:55,564 INFO  [stock] LAMP-01 is back in stock: 203 left
+2026-03-04 17:11:57,811 INFO  [web-1] sam signed in from 198.51.100.200
+2026-03-04 17:12:00,174 DEBUG [web-2] Cart of sam now has 3 items, total 136.00 GBP
+2026-03-04 17:12:02,506 INFO  [web-6] priya signed out
+2026-03-04 17:12:02,515 INFO  [web-2] omar signed in from 192.0.2.173
+2026-03-04 17:12:04,035 INFO  [web-5] Order 2933eb1c-f5d7-4e4d-aecf-afe3ef784c8f received from 192.0.2.100
+2026-03-04 17:12:04,446 INFO  [web-5] Order 2933eb1c-f5d7-4e4d-aecf-afe3ef784c8f cancelled by priya
+2026-03-04 17:12:06,662 INFO  [web-5] priya signed out
+2026-03-04 17:12:08,305 DEBUG [db-5] Query took 10ms, 249 rows
+2026-03-04 17:12:09,751 INFO  [web-1] Order d0a40d77-a435-4c10-a837-1c678f59b481 received from 198.51.100.15
+2026-03-04 17:12:10,436 DEBUG [web-1] Reserved 2 of LAMP-01
+2026-03-04 17:12:11,105 INFO  [web-1] Payment for order d0a40d77-a435-4c10-a837-1c678f59b481 accepted in 29ms
+2026-03-04 17:12:11,223 INFO  [web-1] Order d0a40d77-a435-4c10-a837-1c678f59b481 sent to the warehouse
+2026-03-04 17:12:12,945 ERROR [web-5] Could not read the price of MUG-44: java.lang.NumberFormatException: For input string: "262.95 GBP"
+    at com.example.shop.Prices.parse(Prices.java:214)
+    at com.example.shop.Basket.total(Basket.java:57)
+    at com.example.shop.web.CartPage.show(CartPage.java:112)
+2026-03-04 17:12:17,655 DEBUG [web-5] GET /products/chair from 192.0.2.203
+2026-03-04 17:12:17,777 WARN  [db-3] Slow query took 3170ms: select * from orders where customer = ?
+2026-03-04 17:12:18,944 INFO  [web-2] sam signed in from 198.51.100.61
+2026-03-04 17:12:21,210 INFO  [web-5] Order b752f9c6-6de1-4c08-ab02-d63632cb13fa received from 192.0.2.151
+2026-03-04 17:12:21,310 INFO  [web-5] Order b752f9c6-6de1-4c08-ab02-d63632cb13fa cancelled by omar
+2026-03-04 17:12:21,431 WARN  [db-1] Slow query took 3255ms: select * from orders where customer = ?
+2026-03-04 17:12:21,515 WARN  [web-4] Payment took 5135ms, "slow" limit is 2000ms
+2026-03-04 17:12:21,723 INFO  [web-2] nils signed in from 203.0.113.22
+2026-03-04 17:12:24,378 INFO  [stock] CHAIR-12 is back in stock: 114 left
+2026-03-04 17:12:30,441 DEBUG [db-6] Query took 77ms, 374 rows
+2026-03-04 17:12:31,389 INFO  [web-1] Order 35763838-4c87-432c-a3cd-6bb883a828e2 received from 203.0.113.122
+2026-03-04 17:12:31,407 INFO  [web-1] Order 35763838-4c87-432c-a3cd-6bb883a828e2 cancelled by grace
+2026-03-04 17:12:32,745 TRACE [cache] 59342 keys, 264KB, hit rate 80%
+2026-03-04 17:12:35,214 INFO  [web-2] Order ec5eeb42-f4e6-4212-a1e2-ed95cff10031 received from 203.0.113.214
+2026-03-04 17:12:35,289 DEBUG [web-2] Reserved 8 of CHAIR-11
+2026-03-04 17:12:35,812 INFO  [web-2] Payment for order ec5eeb42-f4e6-4212-a1e2-ed95cff10031 accepted in 37ms
+2026-03-04 17:12:36,447 INFO  [web-2] Order ec5eeb42-f4e6-4212-a1e2-ed95cff10031 sent to the warehouse
+2026-03-04 17:12:40,566 DEBUG [web-5] GET /checkout from 203.0.113.152
+2026-03-04 17:12:42,584 INFO  [web-6] Order 3b0d1139-9d13-42fb-ab84-e5417b665c24 received from 198.51.100.13
+2026-03-04 17:12:43,032 INFO  [web-6] Order 3b0d1139-9d13-42fb-ab84-e5417b665c24 cancelled by nils
+2026-03-04 17:12:45,739 DEBUG [web-3] Cart of omar now has 8 items, total 145.95 GBP
+2026-03-04 17:12:48,229 INFO  [web-2] Order c0f84205-7434-4daa-a410-26058f3c3cd2 received from 192.0.2.129
+2026-03-04 17:12:48,381 DEBUG [web-2] Reserved 7 of CHAIR-11
+2026-03-04 17:12:48,449 INFO  [web-2] Payment for order c0f84205-7434-4daa-a410-26058f3c3cd2 accepted in 74ms
+2026-03-04 17:12:48,573 INFO  [web-2] Order c0f84205-7434-4daa-a410-26058f3c3cd2 sent to the warehouse
+2026-03-04 17:12:49,571 INFO  [web-3] Order a89c4b65-5c17-4a9a-ab93-712832737af7 received from 203.0.113.197
+2026-03-04 17:12:50,116 INFO  [web-3] Order a89c4b65-5c17-4a9a-ab93-712832737af7 cancelled by mei
+2026-03-04 17:12:50,975 INFO  [stock] DESK-07 is back in stock: 467 left
+2026-03-04 17:12:51,037 DEBUG [web-1] GET /account/orders from 192.0.2.106
+2026-03-04 17:12:53,622 WARN  [web-3] Payment took 5231ms, "slow" limit is 2000ms
+2026-03-04 17:12:58,165 INFO  [web-5] julia signed in from 192.0.2.113
+2026-03-04 17:13:00,100 DEBUG [web-2] GET /api/cart from 198.51.100.20
+2026-03-04 17:13:02,267 INFO  [mail] Sent "Your order is on its way" to mei@example.com
+2026-03-04 17:13:11,634 INFO  [web-1] grace signed in from 203.0.113.33
+2026-03-04 17:13:12,689 INFO  [web-3] Order c012c0ac-5e4b-4956-aed1-75405631ca9f received from 203.0.113.12
+2026-03-04 17:13:13,137 DEBUG [web-3] Reserved 3 of MUG-44
+2026-03-04 17:13:13,765 INFO  [web-3] Payment for order c012c0ac-5e4b-4956-aed1-75405631ca9f accepted in 107ms
+2026-03-04 17:13:14,116 INFO  [web-3] Order c012c0ac-5e4b-4956-aed1-75405631ca9f sent to the warehouse
+2026-03-04 17:13:17,700 DEBUG [web-3] Cart of mei now has 5 items, total 80.99 GBP
+2026-03-04 17:13:17,860 INFO  [web-5] Order fee2fd5e-5c2b-42ec-a24c-91c66bbd6a3c received from 198.51.100.222
+2026-03-04 17:13:18,043 INFO  [web-5] Order fee2fd5e-5c2b-42ec-a24c-91c66bbd6a3c cancelled by bob
+2026-03-04 17:13:20,086 DEBUG [db-3] Query took 75ms, 156 rows
+2026-03-04 17:13:21,436 TRACE [cache] 94078 keys, 177KB, hit rate 58%
+2026-03-04 17:13:21,626 INFO  [web-6] tomas signed in from 192.0.2.57
+2026-03-04 17:13:23,416 INFO  [web-6] Order df9e5384-c993-45c8-ad23-8065831c27ce received from 192.0.2.214
+2026-03-04 17:13:23,798 DEBUG [web-6] Reserved 7 of SHELF-03
+2026-03-04 17:13:24,447 INFO  [web-6] Payment for order df9e5384-c993-45c8-ad23-8065831c27ce accepted in 37ms
+2026-03-04 17:13:25,018 INFO  [web-6] Order df9e5384-c993-45c8-ad23-8065831c27ce sent to the warehouse
+2026-03-04 17:13:25,060 WARN  [db-4] Slow query took 8143ms: select * from orders where customer = ?
+2026-03-04 17:13:26,200 INFO  [web-5] Order df777ac9-a122-41bd-a9e2-3fe1b3ba5d0e received from 203.0.113.112
+2026-03-04 17:13:26,332 INFO  [web-5] Order df777ac9-a122-41bd-a9e2-3fe1b3ba5d0e cancelled by priya
+2026-03-04 17:13:27,572 DEBUG [web-5] GET /api/prices from 192.0.2.188
+2026-03-04 17:13:32,165 INFO  [web-5] Order ecf50b6e-3842-4bf3-aacc-5117b925dd5a received from 203.0.113.6
+2026-03-04 17:13:32,177 DEBUG [web-5] Reserved 2 of DESK-07
+2026-03-04 17:13:32,357 INFO  [web-5] Payment for order ecf50b6e-3842-4bf3-aacc-5117b925dd5a accepted in 147ms
+2026-03-04 17:13:32,481 INFO  [web-5] Order ecf50b6e-3842-4bf3-aacc-5117b925dd5a sent to the warehouse
+2026-03-04 17:13:32,810 DEBUG [web-2] Cart of julia now has 7 items, total 172.95 GBP
+2026-03-04 17:13:32,917 WARN  [stock] Only 4 of CHAIR-11 left
+2026-03-04 17:13:33,412 DEBUG [db-5] Query took 28ms, 22 rows
+2026-03-04 17:13:37,136 DEBUG [web-6] Cart of grace now has 8 items, total 368.99 GBP
+2026-03-04 17:13:37,244 INFO  [web-2] nils signed in from 198.51.100.247
+2026-03-04 17:13:38,556 INFO  [mail] Sent "Your order is on its way" to nils@example.com
+2026-03-04 17:13:41,261 WARN  [stock] Only 9 of MUG-44 left
+2026-03-04 17:13:41,699 INFO  [web-5] Order ce429edd-c3d3-461f-a03e-07b54d308418 received from 198.51.100.159
+2026-03-04 17:13:42,078 INFO  [web-5] Order ce429edd-c3d3-461f-a03e-07b54d308418 cancelled by tomas
+2026-03-04 17:13:44,062 INFO  [web-4] Order 3b6dc6ab-5b04-4c42-a454-021a7521269b received from 203.0.113.117
+2026-03-04 17:13:44,210 DEBUG [web-4] Reserved 7 of DESK-07
+2026-03-04 17:13:44,480 INFO  [web-4] Payment for order 3b6dc6ab-5b04-4c42-a454-021a7521269b accepted in 14ms
+2026-03-04 17:13:44,521 INFO  [web-4] Order 3b6dc6ab-5b04-4c42-a454-021a7521269b sent to the warehouse
+2026-03-04 17:13:45,767 INFO  [web-1] priya signed in from 203.0.113.24
+2026-03-04 17:13:47,326 DEBUG [web-6] GET /orders/new from 192.0.2.203
+2026-03-04 17:13:51,815 DEBUG [db-3] Query took 55ms, 403 rows
+2026-03-04 17:13:53,756 WARN  [web-3] Payment took 4479ms, "slow" limit is 2000ms
+2026-03-04 17:13:54,520 DEBUG [web-4] GET /orders/new from 192.0.2.108
+2026-03-04 17:13:55,831 WARN  [stock] Only 5 of CHAIR-11 left
+2026-03-04 17:13:56,161 INFO  [web-6] tomas signed in from 203.0.113.188
+2026-03-04 17:13:56,164 WARN  [mail] mail.example.com is busy, trying again in 6s
+2026-03-04 17:13:56,476 INFO  [mail] Sent "Your receipt" to sam@example.com on the second try
+2026-03-04 17:13:57,126 INFO  [web-3] Order 7d5ca2ed-8361-4765-ad1a-fcf4dfd74033 received from 198.51.100.244
+2026-03-04 17:13:57,550 DEBUG [web-3] Reserved 6 of CLOCK-09
+2026-03-04 17:13:58,015 INFO  [web-3] Payment for order 7d5ca2ed-8361-4765-ad1a-fcf4dfd74033 accepted in 10ms
+2026-03-04 17:13:58,077 INFO  [web-3] Order 7d5ca2ed-8361-4765-ad1a-fcf4dfd74033 sent to the warehouse
+2026-03-04 17:13:58,249 INFO  [main] Asked to stop, waiting for 6 open requests
+2026-03-04 17:13:58,556 INFO  [db-1] Closed 6 connections
+2026-03-04 17:13:58,719 INFO  [main] Stopped after 31m 12s

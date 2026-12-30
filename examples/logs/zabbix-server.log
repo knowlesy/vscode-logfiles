@@ -1,0 +1,254 @@
+  6329:20260304:170616.812 Starting Zabbix Server. Zabbix 7.0.0-example.
+  6329:20260304:170617.478 ****** Enabled features ******
+  6329:20260304:170617.661 SNMP monitoring:           YES
+  6329:20260304:170618.067 Web monitoring:            YES
+  6329:20260304:170618.917 TLS support:               YES
+  6329:20260304:170619.707 ******************************
+  6329:20260304:170620.114 using configuration file: /etc/zabbix/zabbix_server.conf
+  6329:20260304:170620.493 server #0 started [main process]
+  6401:20260304:170630.036 server #1 started [poller #1]
+  6402:20260304:170630.478 server #2 started [poller #2]
+  6403:20260304:170631.158 server #3 started [poller #3]
+  6404:20260304:170631.657 server #4 started [trapper #1]
+  6405:20260304:170632.252 server #5 started [trapper #2]
+  6406:20260304:170632.345 server #6 started [history syncer #1]
+  6407:20260304:170633.046 server #7 started [alerter #1]
+  6408:20260304:170633.080 server #8 started [housekeeper #1]
+  6409:20260304:170633.346 server #9 started [timer #1]
+  6410:20260304:170633.898 server #10 started [discoverer #1]
+  6402:20260304:170646.426 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6401:20260304:170652.969 enabling Zabbix agent checks on host "till-04": interface became available
+  6407:20260304:170653.310 failed to send email: mail.example.com did not answer
+  6402:20260304:170707.267 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6403:20260304:170719.471 Zabbix agent item "system.cpu.load7" on host "web3" failed: first network error, wait for 70 seconds
+  6403:20260304:170720.981 Zabbix agent item "system.cpu.load5" on host "till-09" failed: first network error, wait for 50 seconds
+  6403:20260304:170723.418 Zabbix agent item "system.cpu.load9" on host "web2" failed: first network error, wait for 90 seconds
+  6408:20260304:170724.480 executing housekeeper
+  6408:20260304:170725.272 housekeeper [deleted 95736 hist/trends, 163 items/triggers, 7 events in 28.8 sec, idle for 1 hour(s)]
+  6402:20260304:170732.655 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6405:20260304:170756.146 item "web1:shop.orders.count" became supported
+  6403:20260304:170756.528 Zabbix agent item "system.cpu.load2" on host "db1" failed: first network error, wait for 20 seconds
+  6402:20260304:170757.316 temporarily disabling Zabbix agent checks on host "web1": interface unavailable
+  6401:20260304:170757.939 enabling Zabbix agent checks on host "web2": interface became available
+  6406:20260304:170801.544 slow query: 38.6 sec, "select itemid from items where hostid=42512"
+  6403:20260304:170820.870 Zabbix agent item "system.cpu.load3" on host "db1" failed: first network error, wait for 30 seconds
+  6405:20260304:170822.404 item "web3:shop.orders.count" became supported
+  6402:20260304:170842.347 temporarily disabling Zabbix agent checks on host "web1": interface unavailable
+  6401:20260304:170911.208 enabling Zabbix agent checks on host "db1": interface became available
+  6403:20260304:170913.707 Zabbix agent item "system.cpu.load5" on host "web3" failed: first network error, wait for 50 seconds
+  6406:20260304:170914.202 slow query: 3.6 sec, "select itemid from items where hostid=56072"
+  6402:20260304:170933.073 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6408:20260304:170938.081 executing housekeeper
+  6408:20260304:170938.910 housekeeper [deleted 81641 hist/trends, 379 items/triggers, 8 events in 29.7 sec, idle for 1 hour(s)]
+  6401:20260304:170940.340 enabling Zabbix agent checks on host "web3": interface became available
+  6402:20260304:170945.566 temporarily disabling Zabbix agent checks on host "web1": interface unavailable
+  6405:20260304:170946.996 item "web3:shop.orders.count" became not supported: value "none" is not a number
+  6402:20260304:170948.345 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6402:20260304:170956.121 temporarily disabling Zabbix agent checks on host "web1": interface unavailable
+  6402:20260304:171012.313 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6405:20260304:171051.035 item "web2:shop.orders.count" became not supported: value "none" is not a number
+  6403:20260304:171051.605 Zabbix agent item "system.cpu.load3" on host "till-04" failed: first network error, wait for 30 seconds
+  6401:20260304:171114.845 enabling Zabbix agent checks on host "db1": interface became available
+  6408:20260304:171132.436 executing housekeeper
+  6408:20260304:171132.618 housekeeper [deleted 15099 hist/trends, 198 items/triggers, 7 events in 8.4 sec, idle for 1 hour(s)]
+  6402:20260304:171138.666 temporarily disabling Zabbix agent checks on host "db1": interface unavailable
+  6405:20260304:171149.800 item "web2:shop.orders.count" became not supported: value "none" is not a number
+  6403:20260304:171154.813 Zabbix agent item "system.cpu.load8" on host "till-04" failed: first network error, wait for 80 seconds
+  6408:20260304:171228.174 executing housekeeper
+  6408:20260304:171228.183 housekeeper [deleted 47972 hist/trends, 94 items/triggers, 3 events in 42.6 sec, idle for 1 hour(s)]
+  6403:20260304:171254.131 Zabbix agent item "system.cpu.load9" on host "db1" failed: first network error, wait for 90 seconds
+  6402:20260304:171256.872 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6404:20260304:171257.154 cannot send list of active checks to "198.51.100.136": host [till-99] not found
+  6403:20260304:171303.779 Zabbix agent item "system.cpu.load2" on host "till-04" failed: first network error, wait for 20 seconds
+  6401:20260304:171313.901 enabling Zabbix agent checks on host "till-09": interface became available
+  6402:20260304:171405.139 temporarily disabling Zabbix agent checks on host "db1": interface unavailable
+  6401:20260304:171417.211 enabling Zabbix agent checks on host "web3": interface became available
+  6403:20260304:171457.048 Zabbix agent item "system.cpu.load7" on host "web2" failed: first network error, wait for 70 seconds
+  6403:20260304:171503.882 Zabbix agent item "system.cpu.load8" on host "web1" failed: first network error, wait for 80 seconds
+  6401:20260304:171529.263 enabling Zabbix agent checks on host "db1": interface became available
+  6408:20260304:171537.151 executing housekeeper
+  6408:20260304:171537.882 housekeeper [deleted 12246 hist/trends, 262 items/triggers, 6 events in 22.4 sec, idle for 1 hour(s)]
+  6404:20260304:171539.940 cannot send list of active checks to "198.51.100.137": host [till-44] not found
+  6403:20260304:171546.639 Zabbix agent item "system.cpu.load4" on host "web2" failed: first network error, wait for 40 seconds
+  6401:20260304:171549.256 enabling Zabbix agent checks on host "till-09": interface became available
+  6401:20260304:171552.698 enabling Zabbix agent checks on host "web3": interface became available
+  6401:20260304:171600.487 enabling Zabbix agent checks on host "web1": interface became available
+  6403:20260304:171601.349 Zabbix agent item "system.cpu.load9" on host "till-04" failed: first network error, wait for 90 seconds
+  6401:20260304:171607.612 enabling Zabbix agent checks on host "till-04": interface became available
+  6402:20260304:171612.322 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6406:20260304:171634.331 slow query: 11.1 sec, "select itemid from items where hostid=53456"
+  6407:20260304:171722.966 failed to send email: mail.example.com did not answer
+  6405:20260304:171727.045 item "web1:shop.orders.count" became supported
+  6405:20260304:171735.955 item "web1:shop.orders.count" became not supported: value "none" is not a number
+  6403:20260304:171739.490 Zabbix agent item "system.cpu.load4" on host "db1" failed: first network error, wait for 40 seconds
+  6402:20260304:171804.578 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6402:20260304:171839.469 temporarily disabling Zabbix agent checks on host "web1": interface unavailable
+  6405:20260304:171841.170 item "web1:shop.orders.count" became supported
+  6403:20260304:171859.157 Zabbix agent item "system.cpu.load4" on host "web3" failed: first network error, wait for 40 seconds
+  6402:20260304:171934.729 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6408:20260304:171942.599 executing housekeeper
+  6408:20260304:171942.811 housekeeper [deleted 67135 hist/trends, 353 items/triggers, 4 events in 9.7 sec, idle for 1 hour(s)]
+  6402:20260304:172000.938 temporarily disabling Zabbix agent checks on host "web3": interface unavailable
+  6402:20260304:172003.131 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6402:20260304:172007.881 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6401:20260304:172027.574 enabling Zabbix agent checks on host "web2": interface became available
+  6401:20260304:172027.656 enabling Zabbix agent checks on host "till-04": interface became available
+  6402:20260304:172038.146 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6406:20260304:172051.614 slow query: 12.1 sec, "select itemid from items where hostid=67585"
+  6401:20260304:172054.465 enabling Zabbix agent checks on host "web2": interface became available
+  6404:20260304:172101.386 cannot send list of active checks to "198.51.100.153": host [till-22] not found
+  6405:20260304:172106.056 item "web3:shop.orders.count" became supported
+  6401:20260304:172111.378 enabling Zabbix agent checks on host "web2": interface became available
+  6401:20260304:172115.971 enabling Zabbix agent checks on host "web3": interface became available
+  6408:20260304:172117.547 executing housekeeper
+  6408:20260304:172118.375 housekeeper [deleted 9538 hist/trends, 240 items/triggers, 8 events in 13.9 sec, idle for 1 hour(s)]
+  6404:20260304:172121.633 cannot send list of active checks to "192.0.2.30": host [till-22] not found
+  6406:20260304:172132.501 slow query: 7.7 sec, "select itemid from items where hostid=30511"
+  6402:20260304:172144.479 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6403:20260304:172148.755 Zabbix agent item "system.cpu.load9" on host "web2" failed: first network error, wait for 90 seconds
+  6408:20260304:172213.683 executing housekeeper
+  6408:20260304:172213.953 housekeeper [deleted 85369 hist/trends, 75 items/triggers, 9 events in 31.7 sec, idle for 1 hour(s)]
+  6406:20260304:172236.170 slow query: 12.3 sec, "select itemid from items where hostid=27821"
+  6404:20260304:172321.463 cannot send list of active checks to "192.0.2.52": host [till-55] not found
+  6401:20260304:172336.348 enabling Zabbix agent checks on host "web1": interface became available
+  6408:20260304:172337.770 executing housekeeper
+  6408:20260304:172338.286 housekeeper [deleted 91464 hist/trends, 450 items/triggers, 8 events in 30.3 sec, idle for 1 hour(s)]
+  6405:20260304:172359.206 item "web2:shop.orders.count" became not supported: value "none" is not a number
+  6402:20260304:172407.315 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6402:20260304:172451.838 temporarily disabling Zabbix agent checks on host "web3": interface unavailable
+  6405:20260304:172455.036 item "web1:shop.orders.count" became not supported: value "none" is not a number
+  6403:20260304:172457.144 Zabbix agent item "system.cpu.load5" on host "web1" failed: first network error, wait for 50 seconds
+  6403:20260304:172458.653 Zabbix agent item "system.cpu.load8" on host "web2" failed: first network error, wait for 80 seconds
+  6408:20260304:172458.752 executing housekeeper
+  6408:20260304:172459.616 housekeeper [deleted 44799 hist/trends, 310 items/triggers, 4 events in 24.1 sec, idle for 1 hour(s)]
+  6402:20260304:172510.208 temporarily disabling Zabbix agent checks on host "web3": interface unavailable
+  6403:20260304:172515.035 Zabbix agent item "system.cpu.load9" on host "web1" failed: first network error, wait for 90 seconds
+  6401:20260304:172518.208 enabling Zabbix agent checks on host "web2": interface became available
+  6405:20260304:172530.222 item "web3:shop.orders.count" became supported
+  6408:20260304:172532.694 executing housekeeper
+  6408:20260304:172532.981 housekeeper [deleted 74800 hist/trends, 228 items/triggers, 6 events in 37.9 sec, idle for 1 hour(s)]
+  6402:20260304:172539.935 temporarily disabling Zabbix agent checks on host "web3": interface unavailable
+  6406:20260304:172545.590 slow query: 8.5 sec, "select itemid from items where hostid=75786"
+  6402:20260304:172548.834 temporarily disabling Zabbix agent checks on host "db1": interface unavailable
+  6403:20260304:172549.375 Zabbix agent item "system.cpu.load2" on host "till-09" failed: first network error, wait for 20 seconds
+  6404:20260304:172613.813 cannot send list of active checks to "192.0.2.80": host [till-22] not found
+  6408:20260304:172615.142 executing housekeeper
+  6408:20260304:172615.612 housekeeper [deleted 43692 hist/trends, 346 items/triggers, 5 events in 22.1 sec, idle for 1 hour(s)]
+  6402:20260304:172625.701 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6402:20260304:172632.112 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6408:20260304:172637.438 executing housekeeper
+  6408:20260304:172637.530 housekeeper [deleted 68632 hist/trends, 224 items/triggers, 3 events in 18.5 sec, idle for 1 hour(s)]
+  6401:20260304:172654.718 enabling Zabbix agent checks on host "web3": interface became available
+  6402:20260304:172656.572 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6403:20260304:172701.384 Zabbix agent item "system.cpu.load9" on host "db1" failed: first network error, wait for 90 seconds
+  6402:20260304:172701.705 temporarily disabling Zabbix agent checks on host "web3": interface unavailable
+  6405:20260304:172713.247 item "web3:shop.orders.count" became supported
+  6405:20260304:172722.675 item "web2:shop.orders.count" became not supported: value "none" is not a number
+  6401:20260304:172748.895 enabling Zabbix agent checks on host "till-09": interface became available
+  6402:20260304:172755.038 temporarily disabling Zabbix agent checks on host "web1": interface unavailable
+  6403:20260304:172815.164 Zabbix agent item "system.cpu.load7" on host "till-09" failed: first network error, wait for 70 seconds
+  6408:20260304:172816.339 executing housekeeper
+  6408:20260304:172816.956 housekeeper [deleted 85386 hist/trends, 114 items/triggers, 8 events in 21.2 sec, idle for 1 hour(s)]
+  6403:20260304:172822.660 Zabbix agent item "system.cpu.load8" on host "db1" failed: first network error, wait for 80 seconds
+  6402:20260304:172836.096 temporarily disabling Zabbix agent checks on host "db1": interface unavailable
+  6401:20260304:172841.104 enabling Zabbix agent checks on host "till-09": interface became available
+  6408:20260304:172842.242 executing housekeeper
+  6408:20260304:172842.341 housekeeper [deleted 42464 hist/trends, 428 items/triggers, 5 events in 3.3 sec, idle for 1 hour(s)]
+  6402:20260304:172846.667 temporarily disabling Zabbix agent checks on host "db1": interface unavailable
+  6403:20260304:172908.729 Zabbix agent item "system.cpu.load9" on host "db1" failed: first network error, wait for 90 seconds
+  6406:20260304:172909.352 [Z3005] query failed: [2006] the database server has gone away
+  6329:20260304:172909.937 database is down: reconnecting in 10 seconds
+  6329:20260304:172910.655 database connection re-established
+  6407:20260304:172940.586 failed to send email: mail.example.com did not answer
+  6402:20260304:173013.033 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6402:20260304:173014.669 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6406:20260304:173026.432 slow query: 41.6 sec, "select itemid from items where hostid=74740"
+  6403:20260304:173048.349 Zabbix agent item "system.cpu.load9" on host "web2" failed: first network error, wait for 90 seconds
+  6408:20260304:173055.308 executing housekeeper
+  6408:20260304:173055.925 housekeeper [deleted 22878 hist/trends, 24 items/triggers, 6 events in 4.9 sec, idle for 1 hour(s)]
+  6406:20260304:173104.836 slow query: 19.3 sec, "select itemid from items where hostid=68275"
+  6405:20260304:173135.282 item "web2:shop.orders.count" became not supported: value "none" is not a number
+  6402:20260304:173152.031 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6406:20260304:173203.389 slow query: 21.2 sec, "select itemid from items where hostid=75844"
+  6408:20260304:173208.803 executing housekeeper
+  6408:20260304:173209.498 housekeeper [deleted 15466 hist/trends, 61 items/triggers, 9 events in 23.7 sec, idle for 1 hour(s)]
+  6401:20260304:173215.004 enabling Zabbix agent checks on host "till-04": interface became available
+  6401:20260304:173217.303 enabling Zabbix agent checks on host "web1": interface became available
+  6403:20260304:173236.691 Zabbix agent item "system.cpu.load2" on host "web2" failed: first network error, wait for 20 seconds
+  6401:20260304:173302.753 enabling Zabbix agent checks on host "db1": interface became available
+  6401:20260304:173302.864 enabling Zabbix agent checks on host "web2": interface became available
+  6405:20260304:173308.973 item "web2:shop.orders.count" became supported
+  6401:20260304:173314.301 enabling Zabbix agent checks on host "till-09": interface became available
+  6401:20260304:173404.679 enabling Zabbix agent checks on host "till-04": interface became available
+  6402:20260304:173408.685 temporarily disabling Zabbix agent checks on host "db1": interface unavailable
+  6408:20260304:173409.788 executing housekeeper
+  6408:20260304:173410.196 housekeeper [deleted 93087 hist/trends, 255 items/triggers, 4 events in 39.5 sec, idle for 1 hour(s)]
+  6405:20260304:173420.931 item "web3:shop.orders.count" became not supported: value "none" is not a number
+  6401:20260304:173433.091 enabling Zabbix agent checks on host "till-09": interface became available
+  6403:20260304:173458.104 Zabbix agent item "system.cpu.load5" on host "till-04" failed: first network error, wait for 50 seconds
+  6405:20260304:173525.849 item "web1:shop.orders.count" became not supported: value "none" is not a number
+  6404:20260304:173533.931 cannot send list of active checks to "198.51.100.142": host [till-88] not found
+  6403:20260304:173540.409 Zabbix agent item "system.cpu.load3" on host "till-04" failed: first network error, wait for 30 seconds
+  6401:20260304:173548.655 enabling Zabbix agent checks on host "web2": interface became available
+  6403:20260304:173551.641 Zabbix agent item "system.cpu.load8" on host "web3" failed: first network error, wait for 80 seconds
+  6401:20260304:173628.465 enabling Zabbix agent checks on host "db1": interface became available
+  6401:20260304:173630.661 enabling Zabbix agent checks on host "web3": interface became available
+  6402:20260304:173636.074 temporarily disabling Zabbix agent checks on host "till-04": interface unavailable
+  6402:20260304:173651.633 temporarily disabling Zabbix agent checks on host "web3": interface unavailable
+  6408:20260304:173701.390 executing housekeeper
+  6408:20260304:173701.943 housekeeper [deleted 34181 hist/trends, 426 items/triggers, 3 events in 24.2 sec, idle for 1 hour(s)]
+  6403:20260304:173704.288 Zabbix agent item "system.cpu.load3" on host "till-04" failed: first network error, wait for 30 seconds
+  6407:20260304:173723.678 failed to send email: mail.example.com did not answer
+  6403:20260304:173734.390 Zabbix agent item "system.cpu.load6" on host "db1" failed: first network error, wait for 60 seconds
+  6402:20260304:173743.976 temporarily disabling Zabbix agent checks on host "web1": interface unavailable
+  6402:20260304:173746.736 temporarily disabling Zabbix agent checks on host "web3": interface unavailable
+  6404:20260304:173755.762 cannot send list of active checks to "203.0.113.86": host [till-88] not found
+  6401:20260304:173810.379 enabling Zabbix agent checks on host "db1": interface became available
+  6405:20260304:173816.432 item "web2:shop.orders.count" became not supported: value "none" is not a number
+  6404:20260304:173830.014 cannot send list of active checks to "192.0.2.50": host [till-88] not found
+  6405:20260304:173854.296 item "web1:shop.orders.count" became supported
+  6408:20260304:173856.271 executing housekeeper
+  6408:20260304:173856.738 housekeeper [deleted 59081 hist/trends, 435 items/triggers, 8 events in 35.7 sec, idle for 1 hour(s)]
+  6404:20260304:173858.637 cannot send list of active checks to "198.51.100.151": host [till-44] not found
+  6402:20260304:173914.704 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6408:20260304:173919.605 executing housekeeper
+  6408:20260304:173920.317 housekeeper [deleted 76818 hist/trends, 43 items/triggers, 5 events in 26.1 sec, idle for 1 hour(s)]
+  6406:20260304:173927.664 slow query: 22.5 sec, "select itemid from items where hostid=89979"
+  6405:20260304:173953.863 item "web3:shop.orders.count" became supported
+  6408:20260304:174000.501 executing housekeeper
+  6408:20260304:174001.130 housekeeper [deleted 26534 hist/trends, 444 items/triggers, 2 events in 41.1 sec, idle for 1 hour(s)]
+  6402:20260304:174003.908 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6406:20260304:174022.652 slow query: 36.8 sec, "select itemid from items where hostid=77298"
+  6408:20260304:174028.716 executing housekeeper
+  6408:20260304:174029.239 housekeeper [deleted 88718 hist/trends, 271 items/triggers, 4 events in 18.1 sec, idle for 1 hour(s)]
+  6402:20260304:174033.162 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6401:20260304:174039.046 enabling Zabbix agent checks on host "db1": interface became available
+  6402:20260304:174103.799 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6403:20260304:174115.061 Zabbix agent item "system.cpu.load9" on host "till-09" failed: first network error, wait for 90 seconds
+  6401:20260304:174154.942 enabling Zabbix agent checks on host "db1": interface became available
+  6403:20260304:174209.131 Zabbix agent item "system.cpu.load8" on host "db1" failed: first network error, wait for 80 seconds
+  6407:20260304:174210.561 failed to send email: mail.example.com did not answer
+  6401:20260304:174230.274 enabling Zabbix agent checks on host "till-04": interface became available
+  6403:20260304:174233.017 Zabbix agent item "system.cpu.load8" on host "web3" failed: first network error, wait for 80 seconds
+  6405:20260304:174251.388 item "web1:shop.orders.count" became not supported: value "none" is not a number
+  6406:20260304:174259.723 slow query: 41.2 sec, "select itemid from items where hostid=18239"
+  6402:20260304:174319.258 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6405:20260304:174409.006 item "web3:shop.orders.count" became not supported: value "none" is not a number
+  6403:20260304:174423.449 Zabbix agent item "system.cpu.load7" on host "db1" failed: first network error, wait for 70 seconds
+  6407:20260304:174426.493 failed to send email: mail.example.com did not answer
+  6408:20260304:174429.101 executing housekeeper
+  6408:20260304:174429.992 housekeeper [deleted 86747 hist/trends, 287 items/triggers, 9 events in 9.7 sec, idle for 1 hour(s)]
+  6401:20260304:174438.548 enabling Zabbix agent checks on host "web1": interface became available
+  6402:20260304:174443.923 temporarily disabling Zabbix agent checks on host "web2": interface unavailable
+  6401:20260304:174445.914 enabling Zabbix agent checks on host "till-04": interface became available
+  6405:20260304:174447.839 item "web1:shop.orders.count" became supported
+  6402:20260304:174503.879 temporarily disabling Zabbix agent checks on host "till-09": interface unavailable
+  6401:20260304:174506.152 enabling Zabbix agent checks on host "till-04": interface became available
+  6405:20260304:174528.277 item "web2:shop.orders.count" became supported
+  6408:20260304:174539.433 executing housekeeper
+  6408:20260304:174539.855 housekeeper [deleted 81013 hist/trends, 242 items/triggers, 3 events in 24.6 sec, idle for 1 hour(s)]
+  6406:20260304:174542.662 slow query: 16.9 sec, "select itemid from items where hostid=55404"
+  6329:20260304:174544.266 Got signal [signal:15(SIGTERM)]. Exiting ...
+  6329:20260304:174545.090 syncing history data...
+  6329:20260304:174545.491 syncing history data done
+  6329:20260304:174546.076 Zabbix Server stopped. Zabbix 7.0.0-example.

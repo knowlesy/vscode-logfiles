@@ -1,0 +1,330 @@
+{"level":30,"time":1772643967250,"msg":"Shop started","port":8080}
+{"level":40,"time":1772643969871,"msg":"Payment was slow","ms":2450}
+{"level":50,"time":1772643972430,"msg":"Checkout failed","err":"An order needs an ID"}
+{"level":50,"time":1772643976034,"msg":"Checkout failed","order":48213,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":30,"time":1772643976302,"msg":"Request done","method":"GET","path":"/api/stock","status":200,"ms":35,"ip":"198.51.100.237"}
+{"level":30,"time":1772643978250,"msg":"User signed in","user":"grace","ip":"203.0.113.183"}
+{"level":50,"time":1772643978775,"msg":"Checkout failed","order":48214,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":10,"time":1772643979471,"msg":"Timer fired","job":"tidy-carts","next":196}
+{"level":30,"time":1772643979638,"msg":"Order received","order":48217,"user":"alice","items":2}
+{"level":20,"time":1772643980139,"msg":"Stock reserved","order":48217,"sku":"SHELF-03"}
+{"level":30,"time":1772643980555,"msg":"Payment accepted","order":48217,"amount":"105.99","ms":142}
+{"level":30,"time":1772643981335,"msg":"Order packed","order":48217,"box":"5c832a51"}
+{"level":20,"time":1772643982290,"msg":"Read from the cache","key":"cart:grace","hit":true}
+{"level":30,"time":1772643983469,"msg":"Request done","method":"GET","path":"/api/prices","status":200,"ms":9,"ip":"198.51.100.83"}
+{"level":40,"time":1772643984282,"msg":"Low stock","sku":"DESK-07","left":5}
+{"level":50,"time":1772643987831,"msg":"Mail not sent","to":"bob@example.com","err":"mail.example.com did not answer","retryIn":5}
+{"level":30,"time":1772643988492,"msg":"Mail sent","to":"bob@example.com","tries":2}
+{"level":40,"time":1772643989880,"msg":"Wrong password","user":"grace","ip":"203.0.113.82","triesLeft":7}
+{"level":30,"time":1772643990718,"msg":"Order received","order":48221,"user":"bob","items":4}
+{"level":20,"time":1772643991080,"msg":"Stock reserved","order":48221,"sku":"RUG-20"}
+{"level":30,"time":1772643991163,"msg":"Payment accepted","order":48221,"amount":"131.00","ms":281}
+{"level":30,"time":1772643991920,"msg":"Order packed","order":48221,"box":"c8ae360c"}
+{"level":50,"time":1772643994624,"msg":"Mail not sent","to":"omar@example.com","err":"mail.example.com did not answer","retryIn":9}
+{"level":30,"time":1772643994884,"msg":"Mail sent","to":"omar@example.com","tries":2}
+{"level":30,"time":1772643997218,"msg":"Request done","method":"GET","path":"/help/returns","status":200,"ms":33,"ip":"192.0.2.8"}
+{"level":30,"time":1772643997979,"msg":"User signed in","user":"nils","ip":"198.51.100.88"}
+{"level":30,"time":1772643998480,"msg":"Carts tidied","removed":461,"ms":28}
+{"level":40,"time":1772643999632,"msg":"Wrong password","user":"omar","ip":"198.51.100.82","triesLeft":9}
+{"level":20,"time":1772644001463,"msg":"Read from the cache","key":"price:RUG-20","hit":false}
+{"level":20,"time":1772644002054,"msg":"Query done","table":"prices","rows":1,"ms":21}
+{"level":30,"time":1772644004736,"msg":"Order received","order":48224,"user":"nils","items":2}
+{"level":20,"time":1772644005268,"msg":"Stock reserved","order":48224,"sku":"LAMP-01"}
+{"level":30,"time":1772644005426,"msg":"Payment accepted","order":48224,"amount":"402.99","ms":51}
+{"level":30,"time":1772644006092,"msg":"Order packed","order":48224,"box":"865d2258"}
+{"level":30,"time":1772644006856,"msg":"Request done","method":"GET","path":"/products/desk","status":200,"ms":45,"ip":"203.0.113.175"}
+{"level":40,"time":1772644007913,"msg":"Wrong password","user":"alice","ip":"203.0.113.11","triesLeft":4}
+{"level":30,"time":1772644008212,"msg":"Carts tidied","removed":477,"ms":3}
+{"level":30,"time":1772644008248,"msg":"Order received","order":48226,"user":"priya","items":9}
+{"level":20,"time":1772644008656,"msg":"Stock reserved","order":48226,"sku":"MUG-44"}
+{"level":30,"time":1772644009133,"msg":"Payment accepted","order":48226,"amount":"370.99","ms":115}
+{"level":30,"time":1772644009932,"msg":"Order packed","order":48226,"box":"809da3d2"}
+{"level":10,"time":1772644010491,"msg":"Timer fired","job":"tidy-carts","next":253}
+{"level":30,"time":1772644010546,"msg":"Carts tidied","removed":138,"ms":164}
+{"level":30,"time":1772644010603,"msg":"User signed in","user":"mei","ip":"198.51.100.12"}
+{"level":30,"time":1772644019048,"msg":"Request done","method":"GET","path":"/products/lamp","status":200,"ms":61,"ip":"192.0.2.44"}
+{"level":40,"time":1772644019255,"msg":"Low stock","sku":"DESK-07","left":9}
+{"level":40,"time":1772644019488,"msg":"Wrong password","user":"nils","ip":"192.0.2.51","triesLeft":4}
+{"level":30,"time":1772644021772,"msg":"Request done","method":"GET","path":"/account/orders","status":200,"ms":118,"ip":"192.0.2.111"}
+{"level":40,"time":1772644024179,"msg":"Payment was slow","order":48227,"ms":8443}
+{"level":50,"time":1772644025011,"msg":"Checkout failed","order":48230,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":10,"time":1772644026281,"msg":"Timer fired","job":"tidy-carts","next":214}
+{"level":30,"time":1772644029507,"msg":"User signed in","user":"priya","ip":"203.0.113.143"}
+{"level":50,"time":1772644030299,"msg":"Checkout failed","order":48232,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":20,"time":1772644030604,"msg":"Memory","usedMb":140,"pct":65}
+{"level":30,"time":1772644030626,"msg":"Request done","method":"GET","path":"/orders","status":200,"ms":12,"ip":"192.0.2.19"}
+{"level":30,"time":1772644033250,"msg":"User signed in","user":"grace","ip":"203.0.113.240"}
+{"level":20,"time":1772644033416,"msg":"Memory","usedMb":744,"pct":77}
+{"level":10,"time":1772644033730,"msg":"Timer fired","job":"tidy-carts","next":235}
+{"level":30,"time":1772644033933,"msg":"Request done","method":"GET","path":"/orders","status":200,"ms":50,"ip":"203.0.113.190"}
+{"level":30,"time":1772644036028,"msg":"Order received","order":48236,"user":"priya","items":5}
+{"level":20,"time":1772644036722,"msg":"Stock reserved","order":48236,"sku":"CLOCK-09"}
+{"level":30,"time":1772644037392,"msg":"Payment accepted","order":48236,"amount":"148.99","ms":20}
+{"level":30,"time":1772644037891,"msg":"Order packed","order":48236,"box":"0861b9e7"}
+{"level":20,"time":1772644039889,"msg":"Read from the cache","key":"price:LAMP-01","hit":false}
+{"level":20,"time":1772644040198,"msg":"Query done","table":"prices","rows":1,"ms":142}
+{"level":50,"time":1772644040288,"msg":"Mail not sent","to":"bob@example.com","err":"mail.example.com did not answer","retryIn":2}
+{"level":30,"time":1772644040576,"msg":"Mail sent","to":"bob@example.com","tries":2}
+{"level":30,"time":1772644043572,"msg":"Request done","method":"GET","path":"/products/chair","status":200,"ms":21,"ip":"203.0.113.50"}
+{"level":20,"time":1772644045421,"msg":"Read from the cache","key":"cart:omar","hit":true}
+{"level":30,"time":1772644047097,"msg":"User signed in","user":"tomas","ip":"198.51.100.39"}
+{"level":20,"time":1772644047155,"msg":"Read from the cache","key":"price:MUG-44","hit":false}
+{"level":20,"time":1772644047246,"msg":"Query done","table":"prices","rows":1,"ms":451}
+{"level":50,"time":1772644048471,"msg":"Mail not sent","to":"sam@example.com","err":"mail.example.com did not answer","retryIn":8}
+{"level":30,"time":1772644048876,"msg":"Mail sent","to":"sam@example.com","tries":2}
+{"level":10,"time":1772644051354,"msg":"Timer fired","job":"tidy-carts","next":426}
+{"level":50,"time":1772644051767,"msg":"Checkout failed","order":48240,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":30,"time":1772644056044,"msg":"Request done","method":"GET","path":"/","status":200,"ms":25,"ip":"192.0.2.77"}
+{"level":30,"time":1772644059327,"msg":"Order received","order":48242,"user":"bob","items":6}
+{"level":20,"time":1772644059480,"msg":"Stock reserved","order":48242,"sku":"CHAIR-11"}
+{"level":30,"time":1772644060267,"msg":"Payment accepted","order":48242,"amount":"105.95","ms":19}
+{"level":30,"time":1772644061044,"msg":"Order packed","order":48242,"box":"8511f171"}
+{"level":30,"time":1772644061132,"msg":"Carts tidied","removed":408,"ms":97}
+{"level":40,"time":1772644061972,"msg":"Payment was slow","order":48243,"ms":4143}
+{"level":30,"time":1772644062170,"msg":"Request done","method":"GET","path":"/checkout","status":200,"ms":111,"ip":"203.0.113.199"}
+{"level":50,"time":1772644062324,"msg":"Checkout failed","order":48244,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":20,"time":1772644063028,"msg":"Read from the cache","key":"cart:priya","hit":true}
+{"level":30,"time":1772644063374,"msg":"Request done","method":"GET","path":"/checkout","status":200,"ms":33,"ip":"203.0.113.38"}
+{"level":30,"time":1772644066143,"msg":"Order received","order":48247,"user":"sam","items":7}
+{"level":20,"time":1772644066677,"msg":"Stock reserved","order":48247,"sku":"LAMP-02"}
+{"level":30,"time":1772644066911,"msg":"Payment accepted","order":48247,"amount":"37.00","ms":33}
+{"level":30,"time":1772644067183,"msg":"Order packed","order":48247,"box":"464fff79"}
+{"level":10,"time":1772644067366,"msg":"Timer fired","job":"tidy-carts","next":330}
+{"level":20,"time":1772644069640,"msg":"Read from the cache","key":"price:SHELF-03","hit":false}
+{"level":20,"time":1772644069763,"msg":"Query done","table":"prices","rows":1,"ms":5}
+{"level":30,"time":1772644070644,"msg":"Order received","order":48249,"user":"alice","items":9}
+{"level":20,"time":1772644070964,"msg":"Stock reserved","order":48249,"sku":"DESK-07"}
+{"level":30,"time":1772644071542,"msg":"Payment accepted","order":48249,"amount":"141.00","ms":34}
+{"level":30,"time":1772644071713,"msg":"Order packed","order":48249,"box":"fd3471dd"}
+{"level":20,"time":1772644072030,"msg":"Memory","usedMb":264,"pct":92}
+{"level":30,"time":1772644072752,"msg":"User signed in","user":"tomas","ip":"198.51.100.146"}
+{"level":40,"time":1772644072832,"msg":"Low stock","sku":"CHAIR-11","left":2}
+{"level":30,"time":1772644075725,"msg":"Order received","order":48252,"user":"sam","items":2}
+{"level":20,"time":1772644075999,"msg":"Stock reserved","order":48252,"sku":"CHAIR-11"}
+{"level":30,"time":1772644076485,"msg":"Payment accepted","order":48252,"amount":"84.50","ms":6}
+{"level":30,"time":1772644076992,"msg":"Order packed","order":48252,"box":"d0ad9d10"}
+{"level":10,"time":1772644077743,"msg":"Timer fired","job":"tidy-carts","next":190}
+{"level":30,"time":1772644082132,"msg":"Request done","method":"GET","path":"/api/stock","status":200,"ms":23,"ip":"198.51.100.35"}
+{"level":40,"time":1772644082289,"msg":"Wrong password","user":"bob","ip":"203.0.113.232","triesLeft":5}
+{"level":20,"time":1772644084018,"msg":"Read from the cache","key":"cart:bob","hit":true}
+{"level":30,"time":1772644085774,"msg":"Order received","order":48255,"user":"nils","items":6}
+{"level":20,"time":1772644086320,"msg":"Stock reserved","order":48255,"sku":"CHAIR-12"}
+{"level":30,"time":1772644086989,"msg":"Payment accepted","order":48255,"amount":"195.00","ms":82}
+{"level":30,"time":1772644087227,"msg":"Order packed","order":48255,"box":"810c78e6"}
+{"level":20,"time":1772644089078,"msg":"Read from the cache","key":"price:LAMP-01","hit":false}
+{"level":20,"time":1772644089147,"msg":"Query done","table":"prices","rows":1,"ms":9}
+{"level":30,"time":1772644091117,"msg":"Request done","method":"GET","path":"/","status":200,"ms":23,"ip":"203.0.113.222"}
+{"level":50,"time":1772644091255,"msg":"Mail not sent","to":"tomas@example.com","err":"mail.example.com did not answer","retryIn":9}
+{"level":30,"time":1772644091636,"msg":"Mail sent","to":"tomas@example.com","tries":2}
+{"level":10,"time":1772644092104,"msg":"Timer fired","job":"tidy-carts","next":37}
+{"level":50,"time":1772644093431,"msg":"Checkout failed","order":48257,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":20,"time":1772644094025,"msg":"Read from the cache","key":"cart:bob","hit":true}
+{"level":30,"time":1772644096709,"msg":"Request done","method":"GET","path":"/api/cart","status":200,"ms":12,"ip":"198.51.100.58"}
+{"level":20,"time":1772644097635,"msg":"Read from the cache","key":"price:MUG-44","hit":false}
+{"level":20,"time":1772644098157,"msg":"Query done","table":"prices","rows":1,"ms":3}
+{"level":30,"time":1772644100899,"msg":"Order received","order":48258,"user":"priya","items":4}
+{"level":20,"time":1772644101233,"msg":"Stock reserved","order":48258,"sku":"SHELF-03"}
+{"level":30,"time":1772644101631,"msg":"Payment accepted","order":48258,"amount":"337.50","ms":54}
+{"level":30,"time":1772644101797,"msg":"Order packed","order":48258,"box":"39cf6d61"}
+{"level":40,"time":1772644102685,"msg":"Low stock","sku":"LAMP-02","left":2}
+{"level":30,"time":1772644103455,"msg":"Carts tidied","removed":341,"ms":26}
+{"level":40,"time":1772644104248,"msg":"Payment was slow","order":48259,"ms":5369}
+{"level":40,"time":1772644104585,"msg":"Wrong password","user":"grace","ip":"203.0.113.124","triesLeft":5}
+{"level":30,"time":1772644108322,"msg":"Request done","method":"GET","path":"/account","status":200,"ms":54,"ip":"198.51.100.208"}
+{"level":20,"time":1772644109350,"msg":"Read from the cache","key":"price:LAMP-01","hit":false}
+{"level":20,"time":1772644110080,"msg":"Query done","table":"prices","rows":1,"ms":52}
+{"level":40,"time":1772644111816,"msg":"Wrong password","user":"nils","ip":"203.0.113.93","triesLeft":7}
+{"level":30,"time":1772644112154,"msg":"Request done","method":"GET","path":"/orders/new","status":200,"ms":24,"ip":"192.0.2.92"}
+{"level":50,"time":1772644112605,"msg":"Mail not sent","to":"nils@example.com","err":"mail.example.com did not answer","retryIn":6}
+{"level":30,"time":1772644113311,"msg":"Mail sent","to":"nils@example.com","tries":2}
+{"level":30,"time":1772644116849,"msg":"Order received","order":48262,"user":"omar","items":7}
+{"level":20,"time":1772644117453,"msg":"Stock reserved","order":48262,"sku":"SHELF-03"}
+{"level":30,"time":1772644117810,"msg":"Payment accepted","order":48262,"amount":"258.50","ms":6}
+{"level":30,"time":1772644117986,"msg":"Order packed","order":48262,"box":"0b7168cf"}
+{"level":30,"time":1772644118899,"msg":"Request done","method":"GET","path":"/api/stock","status":200,"ms":16,"ip":"192.0.2.32"}
+{"level":30,"time":1772644122334,"msg":"Carts tidied","removed":224,"ms":14}
+{"level":40,"time":1772644126066,"msg":"Payment was slow","order":48265,"ms":8887}
+{"level":30,"time":1772644128946,"msg":"Request done","method":"GET","path":"/orders","status":200,"ms":36,"ip":"203.0.113.242"}
+{"level":30,"time":1772644130851,"msg":"Carts tidied","removed":23,"ms":89}
+{"level":30,"time":1772644133511,"msg":"User signed in","user":"alice","ip":"203.0.113.149"}
+{"level":20,"time":1772644137184,"msg":"Memory","usedMb":454,"pct":54}
+{"level":40,"time":1772644139688,"msg":"Low stock","sku":"CHAIR-11","left":7}
+{"level":20,"time":1772644141112,"msg":"Read from the cache","key":"cart:grace","hit":true}
+{"level":30,"time":1772644141700,"msg":"Request done","method":"GET","path":"/api/prices","status":200,"ms":256,"ip":"203.0.113.109"}
+{"level":30,"time":1772644143032,"msg":"User signed in","user":"grace","ip":"198.51.100.26"}
+{"level":30,"time":1772644146492,"msg":"Order received","order":48267,"user":"sam","items":5}
+{"level":20,"time":1772644147030,"msg":"Stock reserved","order":48267,"sku":"CHAIR-12"}
+{"level":30,"time":1772644147390,"msg":"Payment accepted","order":48267,"amount":"211.00","ms":9}
+{"level":30,"time":1772644147700,"msg":"Order packed","order":48267,"box":"a6f47b6c"}
+{"level":30,"time":1772644148466,"msg":"Carts tidied","removed":218,"ms":28}
+{"level":50,"time":1772644151061,"msg":"Mail not sent","to":"grace@example.com","err":"mail.example.com did not answer","retryIn":6}
+{"level":30,"time":1772644151620,"msg":"Mail sent","to":"grace@example.com","tries":2}
+{"level":30,"time":1772644151944,"msg":"Order received","order":48268,"user":"sam","items":3}
+{"level":20,"time":1772644152136,"msg":"Stock reserved","order":48268,"sku":"MUG-44"}
+{"level":30,"time":1772644152652,"msg":"Payment accepted","order":48268,"amount":"114.99","ms":27}
+{"level":30,"time":1772644152770,"msg":"Order packed","order":48268,"box":"8a1ae033"}
+{"level":20,"time":1772644157007,"msg":"Memory","usedMb":816,"pct":90}
+{"level":10,"time":1772644157540,"msg":"Timer fired","job":"tidy-carts","next":55}
+{"level":40,"time":1772644158822,"msg":"Low stock","sku":"LAMP-02","left":2}
+{"level":20,"time":1772644160487,"msg":"Read from the cache","key":"cart:priya","hit":true}
+{"level":30,"time":1772644167385,"msg":"Request done","method":"GET","path":"/account","status":200,"ms":204,"ip":"198.51.100.101"}
+{"level":50,"time":1772644169705,"msg":"Checkout failed","order":48269,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":30,"time":1772644177150,"msg":"User signed in","user":"nils","ip":"192.0.2.78"}
+{"level":30,"time":1772644177481,"msg":"Request done","method":"GET","path":"/account","status":200,"ms":6,"ip":"192.0.2.22"}
+{"level":50,"time":1772644178505,"msg":"Checkout failed","order":48270,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":50,"time":1772644178574,"msg":"Mail not sent","to":"julia@example.com","err":"mail.example.com did not answer","retryIn":8}
+{"level":30,"time":1772644178812,"msg":"Mail sent","to":"julia@example.com","tries":2}
+{"level":20,"time":1772644183268,"msg":"Read from the cache","key":"cart:omar","hit":true}
+{"level":20,"time":1772644184997,"msg":"Read from the cache","key":"price:CLOCK-09","hit":false}
+{"level":20,"time":1772644185457,"msg":"Query done","table":"prices","rows":1,"ms":28}
+{"level":30,"time":1772644186676,"msg":"Request done","method":"GET","path":"/products","status":200,"ms":86,"ip":"203.0.113.247"}
+{"level":40,"time":1772644189264,"msg":"Low stock","sku":"SHELF-03","left":4}
+{"level":10,"time":1772644189324,"msg":"Timer fired","job":"tidy-carts","next":155}
+{"level":40,"time":1772644191406,"msg":"Payment was slow","order":48271,"ms":3646}
+{"level":30,"time":1772644191413,"msg":"Order received","order":48274,"user":"priya","items":4}
+{"level":20,"time":1772644191791,"msg":"Stock reserved","order":48274,"sku":"CLOCK-09"}
+{"level":30,"time":1772644191995,"msg":"Payment accepted","order":48274,"amount":"365.49","ms":61}
+{"level":30,"time":1772644192679,"msg":"Order packed","order":48274,"box":"76d52232"}
+{"level":40,"time":1772644192764,"msg":"Low stock","sku":"CHAIR-12","left":3}
+{"level":30,"time":1772644193201,"msg":"User signed in","user":"mei","ip":"203.0.113.97"}
+{"level":10,"time":1772644193747,"msg":"Timer fired","job":"tidy-carts","next":337}
+{"level":30,"time":1772644194758,"msg":"Carts tidied","removed":113,"ms":11}
+{"level":50,"time":1772644194904,"msg":"Mail not sent","to":"nils@example.com","err":"mail.example.com did not answer","retryIn":2}
+{"level":30,"time":1772644194973,"msg":"Mail sent","to":"nils@example.com","tries":2}
+{"level":30,"time":1772644198170,"msg":"Request done","method":"GET","path":"/api/prices","status":200,"ms":22,"ip":"192.0.2.53"}
+{"level":40,"time":1772644199677,"msg":"Low stock","sku":"LAMP-01","left":7}
+{"level":40,"time":1772644200541,"msg":"Wrong password","user":"bob","ip":"203.0.113.96","triesLeft":4}
+{"level":10,"time":1772644205539,"msg":"Timer fired","job":"tidy-carts","next":86}
+{"level":20,"time":1772644207149,"msg":"Memory","usedMb":287,"pct":44}
+{"level":30,"time":1772644207973,"msg":"User signed in","user":"grace","ip":"198.51.100.166"}
+{"level":40,"time":1772644210476,"msg":"Wrong password","user":"grace","ip":"203.0.113.249","triesLeft":2}
+{"level":40,"time":1772644212195,"msg":"Database is slow to answer","host":"db.example.com","ms":4397}
+{"level":50,"time":1772644212323,"msg":"Database connection lost","host":"db.example.com","err":"read ECONNRESET"}
+{"level":60,"time":1772644212577,"msg":"No database, stopping","code":1}
+{"level":30,"time":1772644213113,"msg":"Shop started","port":8080}
+{"level":30,"time":1772644213797,"msg":"Database connected","host":"db.example.com","ms":15}
+{"level":50,"time":1772644215517,"msg":"Mail not sent","to":"mei@example.com","err":"mail.example.com did not answer","retryIn":3}
+{"level":30,"time":1772644215682,"msg":"Mail sent","to":"mei@example.com","tries":2}
+{"level":30,"time":1772644217160,"msg":"Request done","method":"GET","path":"/search?q=blue+chair","status":200,"ms":17,"ip":"192.0.2.110"}
+{"level":10,"time":1772644219225,"msg":"Timer fired","job":"tidy-carts","next":22}
+{"level":20,"time":1772644229301,"msg":"Memory","usedMb":283,"pct":58}
+{"level":40,"time":1772644229785,"msg":"Low stock","sku":"SHELF-03","left":6}
+{"level":50,"time":1772644234608,"msg":"Checkout failed","order":48276,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":30,"time":1772644240748,"msg":"Order received","order":48280,"user":"omar","items":7}
+{"level":20,"time":1772644240862,"msg":"Stock reserved","order":48280,"sku":"LAMP-02"}
+{"level":30,"time":1772644240990,"msg":"Payment accepted","order":48280,"amount":"27.49","ms":64}
+{"level":30,"time":1772644241013,"msg":"Order packed","order":48280,"box":"a18e41d9"}
+{"level":20,"time":1772644241344,"msg":"Read from the cache","key":"price:LAMP-02","hit":false}
+{"level":20,"time":1772644241614,"msg":"Query done","table":"prices","rows":1,"ms":185}
+{"level":30,"time":1772644241762,"msg":"Request done","method":"GET","path":"/products/desk","status":200,"ms":27,"ip":"198.51.100.226"}
+{"level":30,"time":1772644243149,"msg":"Order received","order":48281,"user":"alice","items":7}
+{"level":20,"time":1772644243158,"msg":"Stock reserved","order":48281,"sku":"CLOCK-09"}
+{"level":30,"time":1772644243760,"msg":"Payment accepted","order":48281,"amount":"415.49","ms":15}
+{"level":30,"time":1772644243946,"msg":"Order packed","order":48281,"box":"31d42d05"}
+{"level":20,"time":1772644251164,"msg":"Read from the cache","key":"cart:nils","hit":true}
+{"level":40,"time":1772644252604,"msg":"Low stock","sku":"SHELF-03","left":3}
+{"level":10,"time":1772644254258,"msg":"Timer fired","job":"tidy-carts","next":456}
+{"level":20,"time":1772644256225,"msg":"Read from the cache","key":"price:DESK-07","hit":false}
+{"level":20,"time":1772644256822,"msg":"Query done","table":"prices","rows":1,"ms":52}
+{"level":30,"time":1772644259144,"msg":"Order received","order":48283,"user":"grace","items":7}
+{"level":20,"time":1772644259866,"msg":"Stock reserved","order":48283,"sku":"RUG-20"}
+{"level":30,"time":1772644259903,"msg":"Payment accepted","order":48283,"amount":"47.99","ms":13}
+{"level":30,"time":1772644259993,"msg":"Order packed","order":48283,"box":"9ef1c767"}
+{"level":50,"time":1772644260865,"msg":"Mail not sent","to":"tomas@example.com","err":"mail.example.com did not answer","retryIn":9}
+{"level":30,"time":1772644261405,"msg":"Mail sent","to":"tomas@example.com","tries":2}
+{"level":30,"time":1772644261449,"msg":"Carts tidied","removed":102,"ms":172}
+{"level":30,"time":1772644263156,"msg":"User signed in","user":"alice","ip":"198.51.100.249"}
+{"level":30,"time":1772644264499,"msg":"Request done","method":"GET","path":"/help","status":200,"ms":57,"ip":"203.0.113.244"}
+{"level":40,"time":1772644267048,"msg":"Low stock","sku":"CHAIR-12","left":7}
+{"level":30,"time":1772644270989,"msg":"Order received","order":48286,"user":"sam","items":6}
+{"level":20,"time":1772644271337,"msg":"Stock reserved","order":48286,"sku":"SHELF-03"}
+{"level":30,"time":1772644271696,"msg":"Payment accepted","order":48286,"amount":"12.95","ms":282}
+{"level":30,"time":1772644272261,"msg":"Order packed","order":48286,"box":"4866937a"}
+{"level":30,"time":1772644273372,"msg":"Request done","method":"GET","path":"/help","status":200,"ms":17,"ip":"203.0.113.97"}
+{"level":30,"time":1772644274675,"msg":"Carts tidied","removed":86,"ms":38}
+{"level":30,"time":1772644275081,"msg":"Order received","order":48290,"user":"mei","items":6}
+{"level":20,"time":1772644275280,"msg":"Stock reserved","order":48290,"sku":"MUG-44"}
+{"level":30,"time":1772644275413,"msg":"Payment accepted","order":48290,"amount":"49.49","ms":95}
+{"level":30,"time":1772644275680,"msg":"Order packed","order":48290,"box":"b8ecdcd5"}
+{"level":30,"time":1772644277252,"msg":"Request done","method":"GET","path":"/search?q=lamp","status":200,"ms":68,"ip":"203.0.113.208"}
+{"level":40,"time":1772644278815,"msg":"Wrong password","user":"priya","ip":"198.51.100.61","triesLeft":2}
+{"level":30,"time":1772644278974,"msg":"Order received","order":48291,"user":"omar","items":8}
+{"level":20,"time":1772644279212,"msg":"Stock reserved","order":48291,"sku":"CHAIR-12"}
+{"level":30,"time":1772644279678,"msg":"Payment accepted","order":48291,"amount":"262.49","ms":10}
+{"level":30,"time":1772644280057,"msg":"Order packed","order":48291,"box":"83c6d790"}
+{"level":30,"time":1772644282614,"msg":"User signed in","user":"nils","ip":"198.51.100.94"}
+{"level":40,"time":1772644283183,"msg":"Payment was slow","order":48295,"ms":3322}
+{"level":20,"time":1772644283814,"msg":"Read from the cache","key":"cart:nils","hit":true}
+{"level":30,"time":1772644284855,"msg":"Order received","order":48297,"user":"tomas","items":2}
+{"level":20,"time":1772644285141,"msg":"Stock reserved","order":48297,"sku":"SHELF-03"}
+{"level":30,"time":1772644285926,"msg":"Payment accepted","order":48297,"amount":"125.50","ms":35}
+{"level":30,"time":1772644286003,"msg":"Order packed","order":48297,"box":"ab2c5e34"}
+{"level":30,"time":1772644288081,"msg":"Request done","method":"GET","path":"/api/stock","status":200,"ms":284,"ip":"198.51.100.179"}
+{"level":20,"time":1772644288100,"msg":"Read from the cache","key":"cart:bob","hit":true}
+{"level":50,"time":1772644288114,"msg":"Mail not sent","to":"julia@example.com","err":"mail.example.com did not answer","retryIn":6}
+{"level":30,"time":1772644288573,"msg":"Mail sent","to":"julia@example.com","tries":2}
+{"level":10,"time":1772644289220,"msg":"Timer fired","job":"tidy-carts","next":154}
+{"level":40,"time":1772644294158,"msg":"Low stock","sku":"DESK-07","left":5}
+{"level":20,"time":1772644295690,"msg":"Read from the cache","key":"cart:bob","hit":true}
+{"level":30,"time":1772644296055,"msg":"Order received","order":48299,"user":"tomas","items":4}
+{"level":20,"time":1772644296800,"msg":"Stock reserved","order":48299,"sku":"LAMP-01"}
+{"level":30,"time":1772644297210,"msg":"Payment accepted","order":48299,"amount":"18.49","ms":42}
+{"level":30,"time":1772644297312,"msg":"Order packed","order":48299,"box":"28dd7dc4"}
+{"level":40,"time":1772644297388,"msg":"Wrong password","user":"priya","ip":"198.51.100.43","triesLeft":4}
+{"level":30,"time":1772644297491,"msg":"Request done","method":"GET","path":"/orders/new","status":200,"ms":36,"ip":"198.51.100.63"}
+{"level":20,"time":1772644298009,"msg":"Memory","usedMb":554,"pct":88}
+{"level":10,"time":1772644302028,"msg":"Timer fired","job":"tidy-carts","next":393}
+{"level":30,"time":1772644302393,"msg":"Order received","order":48300,"user":"grace","items":6}
+{"level":20,"time":1772644302686,"msg":"Stock reserved","order":48300,"sku":"LAMP-01"}
+{"level":30,"time":1772644303023,"msg":"Payment accepted","order":48300,"amount":"201.95","ms":139}
+{"level":30,"time":1772644303725,"msg":"Order packed","order":48300,"box":"d5e1b058"}
+{"level":40,"time":1772644305496,"msg":"Payment was slow","order":48301,"ms":5025}
+{"level":30,"time":1772644312524,"msg":"Request done","method":"GET","path":"/api/stock","status":200,"ms":47,"ip":"198.51.100.47"}
+{"level":50,"time":1772644314062,"msg":"Checkout failed","order":48305,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":30,"time":1772644314740,"msg":"Order received","order":48309,"user":"nils","items":9}
+{"level":20,"time":1772644315491,"msg":"Stock reserved","order":48309,"sku":"RUG-20"}
+{"level":30,"time":1772644315654,"msg":"Payment accepted","order":48309,"amount":"80.50","ms":104}
+{"level":30,"time":1772644316328,"msg":"Order packed","order":48309,"box":"622fca30"}
+{"level":40,"time":1772644319488,"msg":"Payment was slow","order":48313,"ms":2950}
+{"level":20,"time":1772644322788,"msg":"Read from the cache","key":"cart:priya","hit":true}
+{"level":30,"time":1772644322807,"msg":"Request done","method":"GET","path":"/products/chair","status":200,"ms":337,"ip":"198.51.100.4"}
+{"level":30,"time":1772644325282,"msg":"User signed in","user":"tomas","ip":"198.51.100.248"}
+{"level":20,"time":1772644327378,"msg":"Read from the cache","key":"price:CHAIR-12","hit":false}
+{"level":20,"time":1772644327555,"msg":"Query done","table":"prices","rows":1,"ms":6}
+{"level":30,"time":1772644327953,"msg":"Order received","order":48314,"user":"bob","items":2}
+{"level":20,"time":1772644328340,"msg":"Stock reserved","order":48314,"sku":"CHAIR-11"}
+{"level":30,"time":1772644328601,"msg":"Payment accepted","order":48314,"amount":"7.50","ms":33}
+{"level":30,"time":1772644328737,"msg":"Order packed","order":48314,"box":4845883}
+{"level":10,"time":1772644329175,"msg":"Timer fired","job":"tidy-carts","next":57}
+{"level":30,"time":1772644330138,"msg":"User signed in","user":"tomas","ip":"192.0.2.90"}
+{"level":40,"time":1772644332075,"msg":"Payment was slow","order":48316,"ms":3442}
+{"level":30,"time":1772644332884,"msg":"Request done","method":"GET","path":"/cart","status":200,"ms":79,"ip":"192.0.2.33"}
+{"level":30,"time":1772644333274,"msg":"Order received","order":48317,"user":"julia","items":7}
+{"level":20,"time":1772644333961,"msg":"Stock reserved","order":48317,"sku":"SHELF-03"}
+{"level":30,"time":1772644334106,"msg":"Payment accepted","order":48317,"amount":"240.99","ms":79}
+{"level":30,"time":1772644334667,"msg":"Order packed","order":48317,"box":"daa4ff87"}
+{"level":20,"time":1772644336324,"msg":"Read from the cache","key":"price:CHAIR-11","hit":false}
+{"level":20,"time":1772644336978,"msg":"Query done","table":"prices","rows":1,"ms":8}
+{"level":30,"time":1772644337819,"msg":"Request done","method":"GET","path":"/products/lamp","status":200,"ms":153,"ip":"203.0.113.186"}
+{"level":50,"time":1772644339584,"msg":"Checkout failed","order":48318,"err":"An order needs an ID","stack":"Error: An order needs an ID\n    at loadOrder (src/orders.js:4:11)\n    at checkout (src/orders.js:10:17)"}
+{"level":20,"time":1772644339590,"msg":"Read from the cache","key":"price:CLOCK-09","hit":false}
+{"level":20,"time":1772644339757,"msg":"Query done","table":"prices","rows":1,"ms":73}
+{"level":30,"time":1772644341919,"msg":"Order received","order":48319,"user":"tomas","items":5}
+{"level":20,"time":1772644342116,"msg":"Stock reserved","order":48319,"sku":"LAMP-01"}
+{"level":30,"time":1772644342505,"msg":"Payment accepted","order":48319,"amount":"239.99","ms":18}
+{"level":30,"time":1772644342532,"msg":"Order packed","order":48319,"box":"9e9661f3"}
+{"level":30,"time":1772644343514,"msg":"Request done","method":"GET","path":"/search?q=lamp","status":200,"ms":37,"ip":"203.0.113.180"}
+{"level":20,"time":1772644344224,"msg":"Read from the cache","key":"price:LAMP-01","hit":false}
+{"level":20,"time":1772644344755,"msg":"Query done","table":"prices","rows":1,"ms":3}
+{"level":40,"time":1772644345214,"msg":"Payment was slow","order":48320,"ms":7705}
+{"level":30,"time":1772644347572,"msg":"Order received","order":48322,"user":"mei","items":3}
+{"level":20,"time":1772644348233,"msg":"Stock reserved","order":48322,"sku":"CHAIR-12"}
+{"level":30,"time":1772644348860,"msg":"Payment accepted","order":48322,"amount":"256.50","ms":77}
+{"level":30,"time":1772644349660,"msg":"Order packed","order":48322,"box":"a89747ea"}
+{"level":50,"time":1772644350880,"msg":"Mail not sent","to":"nils@example.com","err":"mail.example.com did not answer","retryIn":9}
+{"level":30,"time":1772644351468,"msg":"Mail sent","to":"nils@example.com","tries":2}
+{"level":30,"time":1772644351735,"msg":"Request done","method":"GET","path":"/help/returns","status":200,"ms":7,"ip":"203.0.113.54"}
+{"level":30,"time":1772644352952,"msg":"Order received","order":48323,"user":"nils","items":2}
+{"level":20,"time":1772644353331,"msg":"Stock reserved","order":48323,"sku":"CLOCK-09"}
+{"level":30,"time":1772644354172,"msg":"Payment accepted","order":48323,"amount":"319.49","ms":35}
+{"level":30,"time":1772644354819,"msg":"Order packed","order":48323,"box":"529e3c29"}

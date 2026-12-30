@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B323D"/>
+      <stop offset="1" stop-color="#14181F"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="506" height="506" rx="112" fill="url(#g)" stroke="#444D5A" stroke-width="6"/>
+  <!-- Log lines: a dot for the level and a pill for the text. The amber line is the one that matters. -->
+  <circle cx="106" cy="112" r="26" fill="#6CB2FF"/>
+  <rect x="160" y="96" width="250" height="32" rx="16" fill="#6B7685"/>
+  <rect x="56" y="168" width="400" height="128" rx="36" fill="#F2B84B"/>
+  <circle cx="122" cy="232" r="28" fill="#1A1F27"/>
+  <rect x="178" y="212" width="226" height="40" rx="20" fill="#1A1F27"/>
+  <circle cx="106" cy="352" r="26" fill="#FF85C8"/>
+  <rect x="160" y="336" width="200" height="32" rx="16" fill="#6B7685"/>
+  <circle cx="106" cy="424" r="26" fill="#6CB2FF"/>
+  <rect x="160" y="408" width="270" height="32" rx="16" fill="#6B7685"/>
+</svg>

@@ -1,0 +1,251 @@
+I, [2026-03-04T17:06:08.618278 #4182]  INFO -- shop: Mail worker 2.3.0 started with 5 threads
+D, [2026-03-04T17:06:08.860355 #4182] DEBUG -- shop: Queues: mail, receipts, reminders
+I, [2026-03-04T17:06:08.875072 #4182]  INFO -- shop: Heartbeat: 248 jobs done, 622MB used
+I, [2026-03-04T17:06:10.653398 #4182]  INFO -- shop: ReceiptMail 101 started for order 48211
+D, [2026-03-04T17:06:11.309488 #4182] DEBUG -- shop: Drew receipt.html in 69ms
+I, [2026-03-04T17:06:11.962757 #4182]  INFO -- shop: ReceiptMail 101 done in 69ms
+W, [2026-03-04T17:06:12.107389 #4182]  WARN -- shop: omar@example.com bounced, 3 in a row
+I, [2026-03-04T17:06:12.612217 #4182]  INFO -- shop: Heartbeat: 382 jobs done, 815MB used
+D, [2026-03-04T17:06:12.814450 #4182] DEBUG -- shop: Queue mail has 5 jobs, receipts has 214
+I, [2026-03-04T17:06:16.462605 #4182]  INFO -- shop: ReminderMail 102 started for bob
+I, [2026-03-04T17:06:17.254339 #4182]  INFO -- shop: ReminderMail 102 done in 16ms
+E, [2026-03-04T17:06:21.439747 #4182] ERROR -- shop: ReminderMail 103 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:403:in `perform'
+I, [2026-03-04T17:06:26.942763 #4182]  INFO -- shop: Skipped a reminder: mei asked for no mail
+I, [2026-03-04T17:06:27.135149 #4182]  INFO -- shop: ReceiptMail 104 started for order 48212
+D, [2026-03-04T17:06:27.587457 #4182] DEBUG -- shop: Drew receipt.html in 34ms
+I, [2026-03-04T17:06:27.967121 #4182]  INFO -- shop: ReceiptMail 104 done in 34ms
+E, [2026-03-04T17:06:30.622235 #4182] ERROR -- shop: ReminderMail 105 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:380:in `perform'
+W, [2026-03-04T17:06:30.902912 #4182]  WARN -- shop: grace@example.com bounced, 4 in a row
+W, [2026-03-04T17:06:30.980445 #4182]  WARN -- shop: ReceiptMail 106 has waited 25.4s for a thread
+I, [2026-03-04T17:06:32.527839 #4182]  INFO -- shop: ReceiptMail 107 started for order 48215
+D, [2026-03-04T17:06:33.289781 #4182] DEBUG -- shop: Drew receipt.html in 72ms
+I, [2026-03-04T17:06:33.370028 #4182]  INFO -- shop: ReceiptMail 107 done in 72ms
+I, [2026-03-04T17:06:34.371300 #4182]  INFO -- shop: Heartbeat: 216 jobs done, 206MB used
+W, [2026-03-04T17:06:36.250866 #4182]  WARN -- shop: omar@example.com bounced, 7 in a row
+I, [2026-03-04T17:06:36.511693 #4182]  INFO -- shop: ReceiptMail 108 started for order 48219
+D, [2026-03-04T17:06:36.756662 #4182] DEBUG -- shop: Drew receipt.html in 5ms
+I, [2026-03-04T17:06:36.852021 #4182]  INFO -- shop: ReceiptMail 108 done in 5ms
+D, [2026-03-04T17:06:38.660791 #4182] DEBUG -- shop: Queue mail has 9 jobs, receipts has 188
+E, [2026-03-04T17:06:39.289351 #4182] ERROR -- shop: ReceiptMail 109 failed: Net::ReadTimeout with mail.example.com
+app/mail/sender.rb:130:in `deliver'
+app/jobs/receipt_mail.rb:18:in `perform'
+W, [2026-03-04T17:06:39.802711 #4182]  WARN -- shop: ReceiptMail 109 goes again in 216 seconds, try 4 of 9
+I, [2026-03-04T17:06:43.880136 #4182]  INFO -- shop: ReceiptMail 110 started for order 48220
+D, [2026-03-04T17:06:43.928487 #4182] DEBUG -- shop: Drew receipt.html in 75ms
+I, [2026-03-04T17:06:44.078075 #4182]  INFO -- shop: ReceiptMail 110 done in 75ms
+I, [2026-03-04T17:06:44.104418 #4182]  INFO -- shop: Skipped a reminder: julia asked for no mail
+D, [2026-03-04T17:06:46.185700 #4182] DEBUG -- shop: Queue mail has 7 jobs, receipts has 156
+I, [2026-03-04T17:06:48.001680 #4182]  INFO -- shop: ReceiptMail 111 started for order 48221
+D, [2026-03-04T17:06:48.675238 #4182] DEBUG -- shop: Drew receipt.html in 52ms
+I, [2026-03-04T17:06:49.083316 #4182]  INFO -- shop: ReceiptMail 111 done in 52ms
+W, [2026-03-04T17:06:52.569181 #4182]  WARN -- shop: ReceiptMail 112 has waited 10.5s for a thread
+E, [2026-03-04T17:06:57.238961 #4182] ERROR -- shop: ReminderMail 113 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:36:in `perform'
+I, [2026-03-04T17:06:57.858204 #4182]  INFO -- shop: ReminderMail 114 started for alice
+I, [2026-03-04T17:06:58.006690 #4182]  INFO -- shop: ReminderMail 114 done in 13ms
+W, [2026-03-04T17:06:59.088139 #4182]  WARN -- shop: ReceiptMail 115 has waited 35.8s for a thread
+I, [2026-03-04T17:06:59.757901 #4182]  INFO -- shop: Skipped a reminder: bob asked for no mail
+D, [2026-03-04T17:07:00.570835 #4182] DEBUG -- shop: Queue mail has 3 jobs, receipts has 460
+W, [2026-03-04T17:07:01.357263 #4182]  WARN -- shop: ReceiptMail 116 has waited 14.3s for a thread
+I, [2026-03-04T17:07:04.002955 #4182]  INFO -- shop: ReceiptMail 117 started for order 48222
+D, [2026-03-04T17:07:04.445821 #4182] DEBUG -- shop: Drew receipt.html in 123ms
+I, [2026-03-04T17:07:04.474295 #4182]  INFO -- shop: ReceiptMail 117 done in 123ms
+I, [2026-03-04T17:07:05.053300 #4182]  INFO -- shop: Heartbeat: 384 jobs done, 589MB used
+I, [2026-03-04T17:07:09.643108 #4182]  INFO -- shop: Skipped a reminder: grace asked for no mail
+E, [2026-03-04T17:07:10.791613 #4182] ERROR -- shop: ReceiptMail 118 failed: Net::ReadTimeout with mail.example.com
+app/mail/sender.rb:323:in `deliver'
+app/jobs/receipt_mail.rb:18:in `perform'
+W, [2026-03-04T17:07:11.604741 #4182]  WARN -- shop: ReceiptMail 118 goes again in 58 seconds, try 9 of 9
+I, [2026-03-04T17:07:14.892344 #4182]  INFO -- shop: ReceiptMail 119 started for order 48223
+D, [2026-03-04T17:07:15.597326 #4182] DEBUG -- shop: Drew receipt.html in 32ms
+I, [2026-03-04T17:07:15.733146 #4182]  INFO -- shop: ReceiptMail 119 done in 32ms
+W, [2026-03-04T17:07:19.667891 #4182]  WARN -- shop: mei@example.com bounced, 5 in a row
+D, [2026-03-04T17:07:19.973731 #4182] DEBUG -- shop: Queue mail has 5 jobs, receipts has 66
+I, [2026-03-04T17:07:20.256153 #4182]  INFO -- shop: ReceiptMail 120 started for order 48224
+D, [2026-03-04T17:07:20.593352 #4182] DEBUG -- shop: Drew receipt.html in 152ms
+I, [2026-03-04T17:07:20.609514 #4182]  INFO -- shop: ReceiptMail 120 done in 152ms
+W, [2026-03-04T17:07:20.659086 #4182]  WARN -- shop: nils@example.com bounced, 8 in a row
+I, [2026-03-04T17:07:24.857550 #4182]  INFO -- shop: ReminderMail 121 started for priya
+I, [2026-03-04T17:07:25.434018 #4182]  INFO -- shop: ReminderMail 121 done in 21ms
+D, [2026-03-04T17:07:33.599678 #4182] DEBUG -- shop: Read template order_sent from the cache
+W, [2026-03-04T17:07:34.735319 #4182]  WARN -- shop: tomas@example.com bounced, 3 in a row
+I, [2026-03-04T17:07:36.008677 #4182]  INFO -- shop: ReceiptMail 122 started for order 48227
+D, [2026-03-04T17:07:36.452584 #4182] DEBUG -- shop: Drew receipt.html in 32ms
+I, [2026-03-04T17:07:36.725259 #4182]  INFO -- shop: ReceiptMail 122 done in 32ms
+I, [2026-03-04T17:07:38.574468 #4182]  INFO -- shop: Skipped a reminder: omar asked for no mail
+D, [2026-03-04T17:07:39.439415 #4182] DEBUG -- shop: Queue mail has 7 jobs, receipts has 289
+I, [2026-03-04T17:07:39.961434 #4182]  INFO -- shop: ReceiptMail 123 started for order 48229
+D, [2026-03-04T17:07:40.810983 #4182] DEBUG -- shop: Drew receipt.html in 22ms
+I, [2026-03-04T17:07:41.358449 #4182]  INFO -- shop: ReceiptMail 123 done in 22ms
+I, [2026-03-04T17:07:43.799500 #4182]  INFO -- shop: Heartbeat: 119 jobs done, 716MB used
+W, [2026-03-04T17:07:44.698274 #4182]  WARN -- shop: ReceiptMail 124 has waited 42.9s for a thread
+D, [2026-03-04T17:07:45.266458 #4182] DEBUG -- shop: Queue mail has 7 jobs, receipts has 402
+D, [2026-03-04T17:07:46.854614 #4182] DEBUG -- shop: Read template order_sent from the cache
+I, [2026-03-04T17:07:52.348187 #4182]  INFO -- shop: ReceiptMail 125 started for order 48230
+D, [2026-03-04T17:07:52.552049 #4182] DEBUG -- shop: Drew receipt.html in 25ms
+I, [2026-03-04T17:07:52.849805 #4182]  INFO -- shop: ReceiptMail 125 done in 25ms
+W, [2026-03-04T17:07:55.154696 #4182]  WARN -- shop: omar@example.com bounced, 4 in a row
+W, [2026-03-04T17:07:56.128619 #4182]  WARN -- shop: ReceiptMail 126 has waited 17.4s for a thread
+I, [2026-03-04T17:07:57.198449 #4182]  INFO -- shop: ReminderMail 127 started for grace
+I, [2026-03-04T17:07:57.898500 #4182]  INFO -- shop: ReminderMail 127 done in 41ms
+E, [2026-03-04T17:07:57.943706 #4182] ERROR -- shop: ReceiptMail 128 failed: Net::ReadTimeout with mail.example.com
+app/mail/sender.rb:358:in `deliver'
+app/jobs/receipt_mail.rb:18:in `perform'
+W, [2026-03-04T17:07:58.888525 #4182]  WARN -- shop: ReceiptMail 128 goes again in 12 seconds, try 5 of 9
+I, [2026-03-04T17:07:59.238160 #4182]  INFO -- shop: ReceiptMail 129 started for order 48233
+D, [2026-03-04T17:07:59.907982 #4182] DEBUG -- shop: Drew receipt.html in 109ms
+I, [2026-03-04T17:07:59.933725 #4182]  INFO -- shop: ReceiptMail 129 done in 109ms
+W, [2026-03-04T17:08:06.553084 #4182]  WARN -- shop: ReceiptMail 130 has waited 6.8s for a thread
+I, [2026-03-04T17:08:07.090287 #4182]  INFO -- shop: Heartbeat: 440 jobs done, 705MB used
+I, [2026-03-04T17:08:08.871158 #4182]  INFO -- shop: ReceiptMail 131 started for order 48236
+D, [2026-03-04T17:08:09.318812 #4182] DEBUG -- shop: Drew receipt.html in 12ms
+I, [2026-03-04T17:08:10.117500 #4182]  INFO -- shop: ReceiptMail 131 done in 12ms
+I, [2026-03-04T17:08:17.435534 #4182]  INFO -- shop: Skipped a reminder: alice asked for no mail
+I, [2026-03-04T17:08:24.756984 #4182]  INFO -- shop: Heartbeat: 467 jobs done, 366MB used
+I, [2026-03-04T17:08:25.381922 #4182]  INFO -- shop: ReminderMail 132 started for nils
+I, [2026-03-04T17:08:25.551793 #4182]  INFO -- shop: ReminderMail 132 done in 25ms
+W, [2026-03-04T17:08:25.615233 #4182]  WARN -- shop: grace@example.com bounced, 5 in a row
+I, [2026-03-04T17:08:26.526101 #4182]  INFO -- shop: Skipped a reminder: sam asked for no mail
+I, [2026-03-04T17:08:27.633899 #4182]  INFO -- shop: ReminderMail 133 started for omar
+I, [2026-03-04T17:08:28.374241 #4182]  INFO -- shop: ReminderMail 133 done in 3ms
+I, [2026-03-04T17:08:28.792475 #4182]  INFO -- shop: ReceiptMail 134 started for order 48238
+D, [2026-03-04T17:08:29.367385 #4182] DEBUG -- shop: Drew receipt.html in 40ms
+I, [2026-03-04T17:08:30.129003 #4182]  INFO -- shop: ReceiptMail 134 done in 40ms
+F, [2026-03-04T17:08:34.888723 #4182] FATAL -- shop: Lost the queue at queue.example.com:6379, stopping
+I, [2026-03-04T17:08:35.027684 #4182]  INFO -- shop: Waiting for 2 jobs to end
+I, [2026-03-04T17:08:42.131757 #4182]  INFO -- shop: Mail worker 2.3.0 started with 5 threads
+I, [2026-03-04T17:08:42.260045 #4182]  INFO -- shop: Connected to queue.example.com:6379
+W, [2026-03-04T17:08:42.694900 #4182]  WARN -- shop: 3 jobs were cut off and start again
+W, [2026-03-04T17:08:44.212715 #4182]  WARN -- shop: ReceiptMail 135 has waited 16.6s for a thread
+I, [2026-03-04T17:08:50.785545 #4182]  INFO -- shop: Skipped a reminder: nils asked for no mail
+I, [2026-03-04T17:08:51.270142 #4182]  INFO -- shop: ReceiptMail 136 started for order 48242
+D, [2026-03-04T17:08:51.552728 #4182] DEBUG -- shop: Drew receipt.html in 5ms
+I, [2026-03-04T17:08:51.783771 #4182]  INFO -- shop: ReceiptMail 136 done in 5ms
+I, [2026-03-04T17:08:52.801294 #4182]  INFO -- shop: Heartbeat: 189 jobs done, 333MB used
+W, [2026-03-04T17:08:53.186807 #4182]  WARN -- shop: ReceiptMail 137 has waited 1.3s for a thread
+E, [2026-03-04T17:08:53.705140 #4182] ERROR -- shop: ReminderMail 138 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:375:in `perform'
+D, [2026-03-04T17:08:54.855269 #4182] DEBUG -- shop: Queue mail has 3 jobs, receipts has 59
+E, [2026-03-04T17:08:57.570247 #4182] ERROR -- shop: ReceiptMail 139 failed: Net::ReadTimeout with mail.example.com
+app/mail/sender.rb:305:in `deliver'
+app/jobs/receipt_mail.rb:18:in `perform'
+W, [2026-03-04T17:08:58.635162 #4182]  WARN -- shop: ReceiptMail 139 goes again in 56 seconds, try 7 of 9
+W, [2026-03-04T17:08:59.791405 #4182]  WARN -- shop: ReceiptMail 140 has waited 34.6s for a thread
+I, [2026-03-04T17:09:00.547037 #4182]  INFO -- shop: ReminderMail 141 started for nils
+I, [2026-03-04T17:09:00.930410 #4182]  INFO -- shop: ReminderMail 141 done in 204ms
+I, [2026-03-04T17:09:01.592173 #4182]  INFO -- shop: ReceiptMail 142 started for order 48245
+D, [2026-03-04T17:09:01.653604 #4182] DEBUG -- shop: Drew receipt.html in 106ms
+I, [2026-03-04T17:09:02.311135 #4182]  INFO -- shop: ReceiptMail 142 done in 106ms
+I, [2026-03-04T17:09:05.838974 #4182]  INFO -- shop: Skipped a reminder: mei asked for no mail
+D, [2026-03-04T17:09:05.881903 #4182] DEBUG -- shop: Queue mail has 3 jobs, receipts has 210
+I, [2026-03-04T17:09:06.360114 #4182]  INFO -- shop: ReminderMail 143 started for julia
+I, [2026-03-04T17:09:06.513820 #4182]  INFO -- shop: ReminderMail 143 done in 7ms
+W, [2026-03-04T17:09:08.490370 #4182]  WARN -- shop: ReceiptMail 144 has waited 12.8s for a thread
+I, [2026-03-04T17:09:09.544592 #4182]  INFO -- shop: Skipped a reminder: sam asked for no mail
+W, [2026-03-04T17:09:09.714082 #4182]  WARN -- shop: tomas@example.com bounced, 4 in a row
+I, [2026-03-04T17:09:10.916871 #4182]  INFO -- shop: Heartbeat: 112 jobs done, 315MB used
+D, [2026-03-04T17:09:13.247762 #4182] DEBUG -- shop: Queue mail has 7 jobs, receipts has 359
+W, [2026-03-04T17:09:17.584418 #4182]  WARN -- shop: ReceiptMail 145 has waited 37.9s for a thread
+I, [2026-03-04T17:09:19.009950 #4182]  INFO -- shop: Skipped a reminder: alice asked for no mail
+D, [2026-03-04T17:09:22.321860 #4182] DEBUG -- shop: Queue mail has 7 jobs, receipts has 48
+D, [2026-03-04T17:09:22.713343 #4182] DEBUG -- shop: Read template order_sent from the cache
+W, [2026-03-04T17:09:23.070974 #4182]  WARN -- shop: ReceiptMail 146 has waited 31.7s for a thread
+I, [2026-03-04T17:09:24.967070 #4182]  INFO -- shop: Heartbeat: 371 jobs done, 294MB used
+D, [2026-03-04T17:09:26.894722 #4182] DEBUG -- shop: Queue mail has 6 jobs, receipts has 402
+W, [2026-03-04T17:09:27.604623 #4182]  WARN -- shop: ReceiptMail 147 has waited 21.9s for a thread
+E, [2026-03-04T17:09:32.345410 #4182] ERROR -- shop: ReminderMail 148 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:177:in `perform'
+I, [2026-03-04T17:09:41.677199 #4182]  INFO -- shop: ReceiptMail 149 started for order 48248
+D, [2026-03-04T17:09:41.976460 #4182] DEBUG -- shop: Drew receipt.html in 96ms
+I, [2026-03-04T17:09:42.607125 #4182]  INFO -- shop: ReceiptMail 149 done in 96ms
+W, [2026-03-04T17:09:43.393031 #4182]  WARN -- shop: ReceiptMail 150 has waited 38.7s for a thread
+D, [2026-03-04T17:09:43.551956 #4182] DEBUG -- shop: Read template order_sent from the cache
+I, [2026-03-04T17:09:44.318919 #4182]  INFO -- shop: ReceiptMail 151 started for order 48252
+D, [2026-03-04T17:09:44.779629 #4182] DEBUG -- shop: Drew receipt.html in 5ms
+I, [2026-03-04T17:09:44.888440 #4182]  INFO -- shop: ReceiptMail 151 done in 5ms
+E, [2026-03-04T17:09:49.313879 #4182] ERROR -- shop: ReminderMail 152 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:160:in `perform'
+D, [2026-03-04T17:09:50.627722 #4182] DEBUG -- shop: Read template order_sent from the cache
+I, [2026-03-04T17:09:50.829043 #4182]  INFO -- shop: ReceiptMail 153 started for order 48253
+D, [2026-03-04T17:09:50.940220 #4182] DEBUG -- shop: Drew receipt.html in 75ms
+I, [2026-03-04T17:09:51.276666 #4182]  INFO -- shop: ReceiptMail 153 done in 75ms
+E, [2026-03-04T17:09:53.742765 #4182] ERROR -- shop: ReceiptMail 154 failed: Net::ReadTimeout with mail.example.com
+app/mail/sender.rb:111:in `deliver'
+app/jobs/receipt_mail.rb:18:in `perform'
+W, [2026-03-04T17:09:55.156566 #4182]  WARN -- shop: ReceiptMail 154 goes again in 8 seconds, try 6 of 9
+I, [2026-03-04T17:09:55.518636 #4182]  INFO -- shop: ReminderMail 155 started for sam
+I, [2026-03-04T17:09:56.196297 #4182]  INFO -- shop: ReminderMail 155 done in 44ms
+W, [2026-03-04T17:09:58.213900 #4182]  WARN -- shop: ReceiptMail 156 has waited 39.7s for a thread
+D, [2026-03-04T17:10:03.381432 #4182] DEBUG -- shop: Queue mail has 4 jobs, receipts has 124
+I, [2026-03-04T17:10:07.020287 #4182]  INFO -- shop: ReminderMail 157 started for nils
+I, [2026-03-04T17:10:07.857832 #4182]  INFO -- shop: ReminderMail 157 done in 285ms
+I, [2026-03-04T17:10:10.351488 #4182]  INFO -- shop: Skipped a reminder: bob asked for no mail
+I, [2026-03-04T17:10:10.495028 #4182]  INFO -- shop: ReceiptMail 158 started for order 48255
+D, [2026-03-04T17:10:10.736977 #4182] DEBUG -- shop: Drew receipt.html in 13ms
+I, [2026-03-04T17:10:10.763252 #4182]  INFO -- shop: ReceiptMail 158 done in 13ms
+I, [2026-03-04T17:10:13.281293 #4182]  INFO -- shop: Heartbeat: 323 jobs done, 76MB used
+I, [2026-03-04T17:10:14.414736 #4182]  INFO -- shop: Skipped a reminder: tomas asked for no mail
+D, [2026-03-04T17:10:15.597201 #4182] DEBUG -- shop: Queue mail has 3 jobs, receipts has 342
+W, [2026-03-04T17:10:15.935280 #4182]  WARN -- shop: ReceiptMail 159 has waited 16.1s for a thread
+I, [2026-03-04T17:10:20.808933 #4182]  INFO -- shop: ReminderMail 160 started for grace
+I, [2026-03-04T17:10:21.391125 #4182]  INFO -- shop: ReminderMail 160 done in 15ms
+D, [2026-03-04T17:10:23.194593 #4182] DEBUG -- shop: Queue mail has 7 jobs, receipts has 438
+I, [2026-03-04T17:10:24.100579 #4182]  INFO -- shop: ReceiptMail 161 started for order 48257
+D, [2026-03-04T17:10:24.865131 #4182] DEBUG -- shop: Drew receipt.html in 8ms
+I, [2026-03-04T17:10:24.873162 #4182]  INFO -- shop: ReceiptMail 161 done in 8ms
+I, [2026-03-04T17:10:27.400215 #4182]  INFO -- shop: Heartbeat: 383 jobs done, 862MB used
+D, [2026-03-04T17:10:29.671967 #4182] DEBUG -- shop: Read template order_sent from the cache
+I, [2026-03-04T17:10:31.431723 #4182]  INFO -- shop: ReceiptMail 162 started for order 48259
+D, [2026-03-04T17:10:32.037878 #4182] DEBUG -- shop: Drew receipt.html in 20ms
+I, [2026-03-04T17:10:32.233680 #4182]  INFO -- shop: ReceiptMail 162 done in 20ms
+D, [2026-03-04T17:10:34.634715 #4182] DEBUG -- shop: Queue mail has 6 jobs, receipts has 314
+I, [2026-03-04T17:10:38.025831 #4182]  INFO -- shop: ReminderMail 163 started for tomas
+I, [2026-03-04T17:10:38.717479 #4182]  INFO -- shop: ReminderMail 163 done in 352ms
+E, [2026-03-04T17:10:41.347083 #4182] ERROR -- shop: ReminderMail 164 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:302:in `perform'
+I, [2026-03-04T17:10:41.643787 #4182]  INFO -- shop: ReceiptMail 165 started for order 48263
+D, [2026-03-04T17:10:41.650862 #4182] DEBUG -- shop: Drew receipt.html in 27ms
+I, [2026-03-04T17:10:41.826727 #4182]  INFO -- shop: ReceiptMail 165 done in 27ms
+I, [2026-03-04T17:10:43.656904 #4182]  INFO -- shop: Skipped a reminder: nils asked for no mail
+D, [2026-03-04T17:10:54.975939 #4182] DEBUG -- shop: Queue mail has 9 jobs, receipts has 313
+I, [2026-03-04T17:11:07.737469 #4182]  INFO -- shop: ReceiptMail 166 started for order 48264
+D, [2026-03-04T17:11:08.162812 #4182] DEBUG -- shop: Drew receipt.html in 17ms
+I, [2026-03-04T17:11:08.266752 #4182]  INFO -- shop: ReceiptMail 166 done in 17ms
+E, [2026-03-04T17:11:09.164805 #4182] ERROR -- shop: ReminderMail 167 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:81:in `perform'
+I, [2026-03-04T17:11:16.737513 #4182]  INFO -- shop: ReminderMail 168 started for tomas
+I, [2026-03-04T17:11:16.846803 #4182]  INFO -- shop: ReminderMail 168 done in 32ms
+D, [2026-03-04T17:11:17.960762 #4182] DEBUG -- shop: Read template order_sent from the cache
+I, [2026-03-04T17:11:21.854381 #4182]  INFO -- shop: Skipped a reminder: mei asked for no mail
+I, [2026-03-04T17:11:22.343126 #4182]  INFO -- shop: ReminderMail 169 started for bob
+I, [2026-03-04T17:11:23.115316 #4182]  INFO -- shop: ReminderMail 169 done in 93ms
+I, [2026-03-04T17:11:29.181819 #4182]  INFO -- shop: ReceiptMail 170 started for order 48268
+D, [2026-03-04T17:11:29.751597 #4182] DEBUG -- shop: Drew receipt.html in 250ms
+I, [2026-03-04T17:11:30.422895 #4182]  INFO -- shop: ReceiptMail 170 done in 250ms
+E, [2026-03-04T17:11:36.606747 #4182] ERROR -- shop: ReminderMail 171 failed: undefined method `name' for nil
+app/jobs/reminder_mail.rb:409:in `perform'
+I, [2026-03-04T17:11:37.246373 #4182]  INFO -- shop: ReminderMail 172 started for omar
+I, [2026-03-04T17:11:37.294696 #4182]  INFO -- shop: ReminderMail 172 done in 27ms
+I, [2026-03-04T17:11:38.894055 #4182]  INFO -- shop: ReceiptMail 173 started for order 48270
+D, [2026-03-04T17:11:38.913678 #4182] DEBUG -- shop: Drew receipt.html in 106ms
+I, [2026-03-04T17:11:38.960456 #4182]  INFO -- shop: ReceiptMail 173 done in 106ms
+D, [2026-03-04T17:11:39.932429 #4182] DEBUG -- shop: Queue mail has 2 jobs, receipts has 332
+E, [2026-03-04T17:11:46.144185 #4182] ERROR -- shop: ReceiptMail 174 failed: Net::ReadTimeout with mail.example.com
+app/mail/sender.rb:259:in `deliver'
+app/jobs/receipt_mail.rb:18:in `perform'
+W, [2026-03-04T17:11:46.683928 #4182]  WARN -- shop: ReceiptMail 174 goes again in 26 seconds, try 8 of 9
+I, [2026-03-04T17:11:46.827461 #4182]  INFO -- shop: Skipped a reminder: julia asked for no mail
+W, [2026-03-04T17:11:47.302512 #4182]  WARN -- shop: mei@example.com bounced, 8 in a row
+I, [2026-03-04T17:11:49.140187 #4182]  INFO -- shop: ReceiptMail 175 started for order 48271
+D, [2026-03-04T17:11:49.988027 #4182] DEBUG -- shop: Drew receipt.html in 30ms
+I, [2026-03-04T17:11:50.407295 #4182]  INFO -- shop: ReceiptMail 175 done in 30ms
+E, [2026-03-04T17:11:51.645195 #4182] ERROR -- shop: ReceiptMail 176 failed: Net::ReadTimeout with mail.example.com
+app/mail/sender.rb:406:in `deliver'
+app/jobs/receipt_mail.rb:18:in `perform'
+W, [2026-03-04T17:11:52.247853 #4182]  WARN -- shop: ReceiptMail 176 goes again in 25 seconds, try 3 of 9
+D, [2026-03-04T17:11:52.798132 #4182] DEBUG -- shop: Read template order_sent from the cache
+I, [2026-03-04T17:11:55.291149 #4182]  INFO -- shop: Heartbeat: 396 jobs done, 611MB used
+I, [2026-03-04T17:11:55.423867 #4182]  INFO -- shop: ReminderMail 177 started for alice
+I, [2026-03-04T17:11:55.875804 #4182]  INFO -- shop: ReminderMail 177 done in 179ms

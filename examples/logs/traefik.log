@@ -1,0 +1,230 @@
+2026-03-04T17:06:12Z INF Traefik 3.0.0-example started version=3.0.0-example
+2026-03-04T17:06:13Z INF Settings read from file /etc/traefik/traefik.yaml
+2026-03-04T17:06:13Z INF Starting provider *docker.Provider
+2026-03-04T17:06:14Z INF Starting provider *file.Provider
+2026-03-04T17:06:14Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=4
+2026-03-04T17:06:26Z DBG Container 68bd7159 started, reading its labels container=CHAIR-11
+2026-03-04T17:06:27Z INF New settings in use providerName=docker
+2026-03-04T17:06:31Z DBG Health check done server=http://192.0.2.5:8080 status=200 ms=16
+2026-03-04T17:06:37Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:06:44Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:06:49Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:06:50Z WRN Service reports has no healthy server serviceName=reports@docker
+2026-03-04T17:06:52Z DBG Container 8fa5c61f started, reading its labels container=SHELF-03
+2026-03-04T17:06:53Z INF New settings in use providerName=docker
+2026-03-04T17:06:55Z ERR 502 Bad Gateway error="dial tcp 192.0.2.5:8080: connect: connection refused"
+2026-03-04T17:07:07Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:07:09Z WRN Health check failed server=http://192.0.2.4:8080 status=503
+2026-03-04T17:07:14Z WRN Service reports has no healthy server serviceName=reports@docker
+2026-03-04T17:07:15Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:07:34Z INF Certificate renewed domains=["shop.example.com"] days=90
+2026-03-04T17:07:35Z DBG Health check done server=http://192.0.2.2:8080 status=200 ms=42
+2026-03-04T17:07:37Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:07:41Z TRC Forwarding the request url=/api/stock?sku=SHELF-03
+2026-03-04T17:07:48Z DBG Health check done server=http://192.0.2.8:8080 status=200 ms=22
+2026-03-04T17:07:48Z DBG Creating router entryPointName=websecure routerName=reports@docker
+2026-03-04T17:07:48Z DBG Creating middleware entryPointName=web middlewareName=mail-headers middlewareType=Headers
+2026-03-04T17:07:52Z TRC Forwarding the request url=/api/stock?sku=MUG-44
+2026-03-04T17:07:53Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:07:54Z WRN Service shop has no healthy server serviceName=shop@docker
+2026-03-04T17:07:55Z DBG Creating middleware entryPointName=web middlewareName=mail-headers middlewareType=Headers
+2026-03-04T17:07:59Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:08:07Z DBG Health check done server=http://192.0.2.8:8080 status=200 ms=54
+2026-03-04T17:08:13Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:08:17Z ERR 502 Bad Gateway error="dial tcp 192.0.2.2:8080: connect: connection refused"
+2026-03-04T17:08:30Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:08:31Z DBG Creating middleware entryPointName=web middlewareName=reports-headers middlewareType=Headers
+2026-03-04T17:08:47Z DBG Container 9f9cbc39 started, reading its labels container=SHELF-03
+2026-03-04T17:08:48Z INF New settings in use providerName=docker
+2026-03-04T17:08:48Z WRN Health check failed server=http://192.0.2.2:8080 status=503
+2026-03-04T17:08:50Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:08:52Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:08:56Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:09:06Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:09:06Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:09:06Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=4
+2026-03-04T17:09:10Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:09:11Z DBG Creating middleware entryPointName=web middlewareName=mail-headers middlewareType=Headers
+2026-03-04T17:09:11Z TRC Forwarding the request url=/api/stock?sku=CLOCK-09
+2026-03-04T17:09:17Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:09:18Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:09:19Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:09:21Z ERR 502 Bad Gateway error="dial tcp 192.0.2.9:8080: connect: connection refused"
+2026-03-04T17:09:23Z DBG Creating router entryPointName=websecure routerName=prices@docker
+2026-03-04T17:09:32Z INF Certificate renewed domains=["shop.example.com"] days=90
+2026-03-04T17:09:35Z TRC Forwarding the request url=/api/stock?sku=LAMP-01
+2026-03-04T17:09:37Z DBG Health check done server=http://192.0.2.2:8080 status=200 ms=68
+2026-03-04T17:09:52Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:09:57Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:10:01Z DBG Container c33451b8 started, reading its labels container=CHAIR-11
+2026-03-04T17:10:01Z INF New settings in use providerName=docker
+2026-03-04T17:10:07Z DBG Health check done server=http://192.0.2.3:8080 status=200 ms=138
+2026-03-04T17:10:18Z INF Certificate renewed domains=["shop.example.com"] days=90
+2026-03-04T17:10:22Z DBG Creating router entryPointName=websecure routerName=reports@docker
+2026-03-04T17:10:27Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:10:29Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:10:37Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=8
+2026-03-04T17:10:41Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:10:47Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:10:54Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:10:59Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:11:00Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=7
+2026-03-04T17:11:07Z TRC Forwarding the request url=/api/stock?sku=LAMP-01
+2026-03-04T17:11:11Z DBG Container 726d1a59 started, reading its labels container=MUG-44
+2026-03-04T17:11:11Z INF New settings in use providerName=docker
+2026-03-04T17:11:16Z DBG Health check done server=http://192.0.2.5:8080 status=200 ms=16
+2026-03-04T17:11:23Z INF Certificate renewed domains=["shop.example.com"] days=90
+2026-03-04T17:11:24Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:11:28Z DBG Container 1e600716 started, reading its labels container=DESK-07
+2026-03-04T17:11:28Z INF New settings in use providerName=docker
+2026-03-04T17:11:37Z WRN Service shop has no healthy server serviceName=shop@docker
+2026-03-04T17:11:38Z WRN Service mail has no healthy server serviceName=mail@docker
+2026-03-04T17:11:43Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:11:46Z WRN Health check failed server=http://192.0.2.9:8080 status=503
+2026-03-04T17:11:47Z DBG Container 80d4ce50 started, reading its labels container=LAMP-01
+2026-03-04T17:11:48Z INF New settings in use providerName=docker
+2026-03-04T17:11:58Z DBG Health check done server=http://192.0.2.9:8080 status=200 ms=37
+2026-03-04T17:12:01Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=7
+2026-03-04T17:12:07Z TRC Forwarding the request url=/api/stock?sku=LAMP-01
+2026-03-04T17:12:07Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:12:09Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:12:09Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:12:11Z DBG Container 1400b9ba started, reading its labels container=DESK-07
+2026-03-04T17:12:12Z INF New settings in use providerName=docker
+2026-03-04T17:12:17Z DBG Creating middleware entryPointName=web middlewareName=reports-headers middlewareType=Headers
+2026-03-04T17:12:17Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:12:18Z DBG Container c3f97194 started, reading its labels container=RUG-20
+2026-03-04T17:12:18Z INF New settings in use providerName=docker
+2026-03-04T17:12:20Z ERR 502 Bad Gateway error="dial tcp 192.0.2.9:8080: connect: connection refused"
+2026-03-04T17:12:22Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:12:22Z DBG Container 5ef8d76e started, reading its labels container=LAMP-01
+2026-03-04T17:12:23Z INF New settings in use providerName=docker
+2026-03-04T17:12:24Z WRN Service mail has no healthy server serviceName=mail@docker
+2026-03-04T17:12:30Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:12:32Z DBG Creating router entryPointName=websecure routerName=prices@docker
+2026-03-04T17:12:34Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:12:47Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=6
+2026-03-04T17:12:54Z DBG Container 462cc2ba started, reading its labels container=RUG-20
+2026-03-04T17:12:54Z INF New settings in use providerName=docker
+2026-03-04T17:12:59Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:12:59Z TRC Forwarding the request url=/api/stock?sku=RUG-20
+2026-03-04T17:13:03Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:13:07Z ERR 502 Bad Gateway error="dial tcp 192.0.2.5:8080: connect: connection refused"
+2026-03-04T17:13:11Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:13:19Z DBG Creating middleware entryPointName=web middlewareName=mail-headers middlewareType=Headers
+2026-03-04T17:13:26Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:13:29Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=5
+2026-03-04T17:13:31Z WRN Service mail has no healthy server serviceName=mail@docker
+2026-03-04T17:13:47Z ERR Bad rule in /etc/traefik/routes.yaml error="line 2: found a tab"
+2026-03-04T17:13:47Z WRN Keeping the old settings providerName=file
+2026-03-04T17:13:47Z INF New settings in use providerName=file
+2026-03-04T17:13:52Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:13:54Z DBG Creating middleware entryPointName=web middlewareName=mail-headers middlewareType=Headers
+2026-03-04T17:14:11Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:14:20Z ERR 502 Bad Gateway error="dial tcp 192.0.2.3:8080: connect: connection refused"
+2026-03-04T17:14:20Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:14:21Z WRN Service reports has no healthy server serviceName=reports@docker
+2026-03-04T17:14:24Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=9
+2026-03-04T17:14:37Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:14:38Z DBG Creating router entryPointName=websecure routerName=prices@docker
+2026-03-04T17:14:41Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:14:41Z DBG Container cd02751f started, reading its labels container=SHELF-03
+2026-03-04T17:14:42Z INF New settings in use providerName=docker
+2026-03-04T17:14:47Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=8
+2026-03-04T17:14:52Z DBG Creating middleware entryPointName=web middlewareName=reports-headers middlewareType=Headers
+2026-03-04T17:15:02Z WRN Service shop has no healthy server serviceName=shop@docker
+2026-03-04T17:15:05Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=5
+2026-03-04T17:15:07Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:15:15Z DBG Health check done server=http://192.0.2.4:8080 status=200 ms=13
+2026-03-04T17:15:20Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:15:26Z ERR 502 Bad Gateway error="dial tcp 192.0.2.2:8080: connect: connection refused"
+2026-03-04T17:15:29Z DBG Health check done server=http://192.0.2.2:8080 status=200 ms=42
+2026-03-04T17:15:45Z WRN Service help has no healthy server serviceName=help@docker
+2026-03-04T17:15:48Z DBG Creating middleware entryPointName=web middlewareName=reports-headers middlewareType=Headers
+2026-03-04T17:15:48Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:15:53Z DBG Health check done server=http://192.0.2.8:8080 status=200 ms=974
+2026-03-04T17:15:54Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=6
+2026-03-04T17:16:09Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:16:10Z DBG Container 5b8907eb started, reading its labels container=CLOCK-09
+2026-03-04T17:16:11Z INF New settings in use providerName=docker
+2026-03-04T17:16:13Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:16:14Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:16:15Z DBG Container 7a5d01ef started, reading its labels container=SHELF-03
+2026-03-04T17:16:16Z INF New settings in use providerName=docker
+2026-03-04T17:16:16Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:16:19Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:16:20Z DBG Container 9567cafe started, reading its labels container=DESK-07
+2026-03-04T17:16:21Z INF New settings in use providerName=docker
+2026-03-04T17:16:24Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:16:29Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=7
+2026-03-04T17:16:37Z TRC Forwarding the request url=/api/stock?sku=RUG-20
+2026-03-04T17:16:38Z WRN Health check failed server=http://192.0.2.4:8080 status=503
+2026-03-04T17:16:48Z DBG Health check done server=http://192.0.2.8:8080 status=200 ms=33
+2026-03-04T17:16:52Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:17:01Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:17:03Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:17:14Z DBG Container ca603cd2 started, reading its labels container=CLOCK-09
+2026-03-04T17:17:14Z INF New settings in use providerName=docker
+2026-03-04T17:17:15Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:17:15Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:17:18Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:17:21Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:17:23Z WRN Health check failed server=http://192.0.2.9:8080 status=503
+2026-03-04T17:17:26Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:17:28Z DBG Container 57d743ed started, reading its labels container=RUG-20
+2026-03-04T17:17:28Z INF New settings in use providerName=docker
+2026-03-04T17:17:29Z INF Certificate renewed domains=["shop.example.com"] days=90
+2026-03-04T17:17:33Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:17:42Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:17:46Z ERR 502 Bad Gateway error="dial tcp 192.0.2.5:8080: connect: connection refused"
+2026-03-04T17:17:47Z DBG Creating router entryPointName=websecure routerName=help@docker
+2026-03-04T17:17:47Z DBG Container 367f5bb0 started, reading its labels container=LAMP-01
+2026-03-04T17:17:48Z INF New settings in use providerName=docker
+2026-03-04T17:17:53Z WRN Service help has no healthy server serviceName=help@docker
+2026-03-04T17:17:53Z ERR 502 Bad Gateway error="dial tcp 192.0.2.9:8080: connect: connection refused"
+2026-03-04T17:17:59Z WRN Service reports has no healthy server serviceName=reports@docker
+2026-03-04T17:18:00Z DBG Creating router entryPointName=websecure routerName=shop@docker
+2026-03-04T17:18:19Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:18:23Z WRN Service reports has no healthy server serviceName=reports@docker
+2026-03-04T17:18:28Z DBG Container 7b2fad43 started, reading its labels container=CLOCK-09
+2026-03-04T17:18:28Z INF New settings in use providerName=docker
+2026-03-04T17:18:28Z TRC Forwarding the request url=/api/stock?sku=CHAIR-11
+2026-03-04T17:18:31Z DBG Health check done server=http://192.0.2.7:8080 status=200 ms=13
+2026-03-04T17:18:40Z INF Certificate renewed domains=["shop.example.com"] days=90
+2026-03-04T17:18:40Z DBG Creating middleware entryPointName=web middlewareName=prices-headers middlewareType=Headers
+2026-03-04T17:18:40Z WRN Service reports has no healthy server serviceName=reports@docker
+2026-03-04T17:18:45Z DBG Health check done server=http://192.0.2.8:8080 status=200 ms=9
+2026-03-04T17:18:49Z DBG Creating router entryPointName=websecure routerName=reports@docker
+2026-03-04T17:18:51Z WRN Health check failed server=http://192.0.2.6:8080 status=503
+2026-03-04T17:18:51Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:18:54Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=9
+2026-03-04T17:19:13Z WRN Service help has no healthy server serviceName=help@docker
+2026-03-04T17:19:13Z WRN Service mail has no healthy server serviceName=mail@docker
+2026-03-04T17:19:18Z TRC Forwarding the request url=/api/stock?sku=MUG-44
+2026-03-04T17:19:20Z INF Certificate renewed domains=["shop.example.com"] days=90
+2026-03-04T17:19:21Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:19:25Z DBG Creating router entryPointName=websecure routerName=reports@docker
+2026-03-04T17:19:27Z DBG Container 6265a795 started, reading its labels container=DESK-07
+2026-03-04T17:19:28Z INF New settings in use providerName=docker
+2026-03-04T17:19:28Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:19:30Z DBG Creating middleware entryPointName=web middlewareName=help-headers middlewareType=Headers
+2026-03-04T17:19:36Z WRN Health check failed server=http://192.0.2.6:8080 status=503
+2026-03-04T17:19:38Z WRN Service help has no healthy server serviceName=help@docker
+2026-03-04T17:19:39Z TRC Forwarding the request url=/api/stock?sku=RUG-20
+2026-03-04T17:19:43Z WRN Service reports has no healthy server serviceName=reports@docker
+2026-03-04T17:19:46Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:19:50Z WRN Service help has no healthy server serviceName=help@docker
+2026-03-04T17:19:55Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:20:03Z WRN Service shop has no healthy server serviceName=shop@docker
+2026-03-04T17:20:15Z ERR Could not renew the certificate for help.example.com error="no answer from ca.example.com" tries=3
+2026-03-04T17:20:19Z WRN Service help has no healthy server serviceName=help@docker
+2026-03-04T17:20:31Z WRN Health check failed server=http://192.0.2.9:8080 status=503
+2026-03-04T17:20:37Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:20:38Z DBG Creating middleware entryPointName=web middlewareName=shop-headers middlewareType=Headers
+2026-03-04T17:20:44Z WRN Service prices has no healthy server serviceName=prices@docker
+2026-03-04T17:20:45Z INF I have to go...
+2026-03-04T17:20:45Z INF Stopping server gracefully
+2026-03-04T17:20:46Z ERR 502 Bad Gateway error="dial tcp 192.0.2.2:8080: connect: connection refused"
+2026-03-04T17:20:58Z DBG Creating router entryPointName=websecure routerName=mail@docker
+2026-03-04T17:21:07Z DBG Creating middleware entryPointName=web middlewareName=mail-headers middlewareType=Headers
+2026-03-04T17:21:07Z WRN Service shop has no healthy server serviceName=shop@docker

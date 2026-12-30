@@ -1,0 +1,243 @@
+level=DEBUG msg="getting history for release shop"
+level=DEBUG msg="checking the new pods" total=3 limit=300s
+level=DEBUG msg="pod is still starting" namespace=shop name=web-1 kind=Pod ready=false
+level=WARN msg="this chart is out of date" chart=shop version=1.4.2
+level=ERROR msg="resource not ready" namespace=shop name=web error="no answer after 300s"
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ConfigMap
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Ingress
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Ingress
+level=WARN msg="old API in use" kind=Ingress name=shop-2 use=networking.k8s.io/v1
+level=DEBUG msg="patching" namespace=shop name=web kind=Service bytes=868
+level=INFO msg="values read" file=values/test-4.yaml keys=324
+level=DEBUG msg="waiting for resources" ready=4 total=24 left=11s
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Secret
+level=DEBUG msg="pod is still starting" namespace=shop name=cart-4 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Secret
+level=INFO msg="values read" file=values/test-2.yaml keys=242
+level=INFO msg="hook done" name=shop-migrate-8 phase=pre-upgrade seconds=8
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-9 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Service
+level=DEBUG msg="resource ready" namespace=shop name=stock kind=Deployment replicas=2
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ConfigMap
+level=DEBUG msg="patching" namespace=shop name=mail kind=Ingress bytes=349
+level=DEBUG msg="patching" namespace=shop name=stock kind=ServiceAccount bytes=120
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Secret
+level=DEBUG msg="patching" namespace=shop name=cart kind=Secret bytes=294
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Ingress
+level=DEBUG msg="pod is still starting" namespace=shop name=mail-5 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ConfigMap
+level=DEBUG msg="pod is still starting" namespace=shop name=cart-9 kind=Pod ready=false
+level=DEBUG msg="patching" namespace=shop name=mail kind=Ingress bytes=867
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Service
+level=DEBUG msg="resource ready" namespace=shop name=mail kind=Deployment replicas=7
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Service
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-4 kind=Pod ready=false
+level=DEBUG msg="waiting for resources" ready=3 total=24 left=17s
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Secret
+level=INFO msg="values read" file=values/test-5.yaml keys=271
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ServiceAccount
+level=ERROR msg="health check failed" namespace=shop name=cart-3 error="status 503 after 4000ms"
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Service
+level=DEBUG msg="pod is still starting" namespace=shop name=mail-5 kind=Pod ready=false
+level=DEBUG msg="resource ready" namespace=shop name=web kind=Deployment replicas=2
+level=DEBUG msg="resource ready" namespace=shop name=cart kind=Deployment replicas=9
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Secret
+level=DEBUG msg="patching" namespace=shop name=stock kind=CronJob bytes=517
+level=DEBUG msg="resource ready" namespace=shop name=prices kind=Deployment replicas=2
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Ingress
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Ingress
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-2 kind=Pod ready=false
+level=DEBUG msg="patching" namespace=shop name=cart kind=ServiceAccount bytes=854
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Secret
+level=DEBUG msg="waiting for resources" ready=8 total=24 left=165s
+level=ERROR msg="health check failed" namespace=shop name=cart-9 error="status 503 after 4466ms"
+level=INFO msg="hook done" name=shop-migrate-5 phase=pre-upgrade seconds=5
+level=INFO msg="values read" file=values/test-5.yaml keys=125
+level=DEBUG msg="patching" namespace=shop name=mail kind=ConfigMap bytes=305
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Service
+level=DEBUG msg="resource ready" namespace=shop name=cart kind=Deployment replicas=2
+level=DEBUG msg="patching" namespace=shop name=stock kind=ServiceAccount bytes=805
+level=DEBUG msg="resource ready" namespace=shop name=stock kind=Deployment replicas=5
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Secret
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="resource ready" namespace=shop name=stock kind=Deployment replicas=4
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ServiceAccount
+level=DEBUG msg="patching" namespace=shop name=mail kind=ConfigMap bytes=814
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Secret
+level=DEBUG msg="pod is still starting" namespace=shop name=stock-5 kind=Pod ready=false
+level=DEBUG msg="pod is still starting" namespace=shop name=web-7 kind=Pod ready=false
+level=DEBUG msg="patching" namespace=shop name=mail kind=Secret bytes=549
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ConfigMap
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="resource ready" namespace=shop name=web kind=Deployment replicas=2
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ServiceAccount
+level=DEBUG msg="waiting for resources" ready=7 total=24 left=5s
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Service
+level=WARN msg="old API in use" kind=Ingress name=shop-8 use=networking.k8s.io/v1
+level=INFO msg="values read" file=values/test-4.yaml keys=473
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-8 kind=Pod ready=false
+level=INFO msg="hook done" name=shop-migrate-6 phase=pre-upgrade seconds=6
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Secret
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ServiceAccount
+level=WARN msg="old API in use" kind=Ingress name=shop-2 use=networking.k8s.io/v1
+level=ERROR msg="health check failed" namespace=shop name=cart-2 error="status 503 after 7282ms"
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ServiceAccount
+level=DEBUG msg="patching" namespace=shop name=web kind=ServiceAccount bytes=128
+level=WARN msg="old API in use" kind=Ingress name=shop-8 use=networking.k8s.io/v1
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Ingress
+level=DEBUG msg="pod is still starting" namespace=shop name=web-9 kind=Pod ready=false
+level=DEBUG msg="resource ready" namespace=shop name=web kind=Deployment replicas=2
+level=DEBUG msg="resource ready" namespace=shop name=prices kind=Deployment replicas=8
+level=WARN msg="old API in use" kind=Ingress name=shop-6 use=networking.k8s.io/v1
+level=DEBUG msg="resource ready" namespace=shop name=cart kind=Deployment replicas=4
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Service
+level=DEBUG msg="pod is still starting" namespace=shop name=web-9 kind=Pod ready=false
+level=DEBUG msg="waiting for resources" ready=8 total=24 left=3s
+level=DEBUG msg="patching" namespace=shop name=prices kind=ServiceAccount bytes=482
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Secret
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Secret
+level=INFO msg="values read" file=values/test-4.yaml keys=366
+level=DEBUG msg="pod is still starting" namespace=shop name=cart-7 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Secret
+level=ERROR msg="health check failed" namespace=shop name=cart-6 error="status 503 after 2557ms"
+level=DEBUG msg="patching" namespace=shop name=prices kind=Secret bytes=833
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ServiceAccount
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Ingress
+level=ERROR msg="health check failed" namespace=shop name=cart-2 error="status 503 after 5988ms"
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-4 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Secret
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Service
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="patching" namespace=shop name=web kind=ConfigMap bytes=487
+level=WARN msg="old API in use" kind=Ingress name=shop-5 use=networking.k8s.io/v1
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Secret
+level=INFO msg="hook done" name=shop-migrate-6 phase=pre-upgrade seconds=6
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=ConfigMap
+level=ERROR msg="could not pull the image" namespace=shop name=stock-5 error="registry.example.com: no such host" try=5
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Secret
+level=DEBUG msg="pod is still starting" namespace=shop name=cart-7 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ServiceAccount
+level=ERROR msg="health check failed" namespace=shop name=cart-8 error="status 503 after 2272ms"
+level=DEBUG msg="patching" namespace=shop name=stock kind=CronJob bytes=395
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Ingress
+level=DEBUG msg="patching" namespace=shop name=prices kind=Service bytes=306
+level=DEBUG msg="patching" namespace=shop name=cart kind=Service bytes=584
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Secret
+level=DEBUG msg="patching" namespace=shop name=stock kind=Secret bytes=240
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Ingress
+level=DEBUG msg="pod is still starting" namespace=shop name=mail-9 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Secret
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-5 kind=Pod ready=false
+level=DEBUG msg="pod is still starting" namespace=shop name=web-6 kind=Pod ready=false
+level=WARN msg="old API in use" kind=Ingress name=shop-4 use=networking.k8s.io/v1
+level=DEBUG msg="resource ready" namespace=shop name=cart kind=Deployment replicas=6
+level=DEBUG msg="pod is still starting" namespace=shop name=stock-4 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ServiceAccount
+level=DEBUG msg="pod is still starting" namespace=shop name=web-4 kind=Pod ready=false
+level=INFO msg="values read" file=values/test-3.yaml keys=408
+level=DEBUG msg="pod is still starting" namespace=shop name=cart-8 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Secret
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Ingress
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Secret
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ServiceAccount
+level=DEBUG msg="patching" namespace=shop name=mail kind=ConfigMap bytes=368
+level=DEBUG msg="patching" namespace=shop name=stock kind=ServiceAccount bytes=803
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ConfigMap
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=Service
+level=ERROR msg="could not pull the image" namespace=shop name=stock-5 error="registry.example.com: no such host" try=5
+level=DEBUG msg="waiting for resources" ready=5 total=24 left=175s
+level=DEBUG msg="pod is still starting" namespace=shop name=stock-9 kind=Pod ready=false
+level=DEBUG msg="resource ready" namespace=shop name=web kind=Deployment replicas=8
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Secret
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ServiceAccount
+level=DEBUG msg="pod is still starting" namespace=shop name=stock-6 kind=Pod ready=false
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-5 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ConfigMap
+level=ERROR msg="could not pull the image" namespace=shop name=stock-8 error="registry.example.com: no such host" try=8
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Ingress
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Secret
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=ServiceAccount
+level=DEBUG msg="resource ready" namespace=shop name=mail kind=Deployment replicas=2
+level=DEBUG msg="resource ready" namespace=shop name=web kind=Deployment replicas=8
+level=INFO msg="values read" file=values/test-4.yaml keys=234
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Secret
+level=DEBUG msg="resource ready" namespace=shop name=web kind=Deployment replicas=3
+level=DEBUG msg="waiting for resources" ready=9 total=24 left=44s
+level=ERROR msg="could not pull the image" namespace=shop name=stock-5 error="registry.example.com: no such host" try=5
+level=DEBUG msg="pod is still starting" namespace=shop name=stock-2 kind=Pod ready=false
+level=DEBUG msg="waiting for resources" ready=8 total=24 left=17s
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Service
+level=DEBUG msg="resource ready" namespace=shop name=stock kind=Deployment replicas=4
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Ingress
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-6 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Service
+level=DEBUG msg="patching" namespace=shop name=prices kind=ServiceAccount bytes=889
+level=DEBUG msg="pod is still starting" namespace=shop name=prices-8 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Ingress
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ServiceAccount
+level=ERROR msg="health check failed" namespace=shop name=cart-8 error="status 503 after 6724ms"
+level=DEBUG msg="checking for changes" namespace=shop name=stock kind=Ingress
+level=DEBUG msg="resource ready" namespace=shop name=mail kind=Deployment replicas=5
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=Service
+level=DEBUG msg="resource ready" namespace=shop name=web kind=Deployment replicas=7
+level=DEBUG msg="patching" namespace=shop name=cart kind=Service bytes=121
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ConfigMap
+level=DEBUG msg="pod is still starting" namespace=shop name=stock-8 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ConfigMap
+level=DEBUG msg="pod is still starting" namespace=shop name=cart-6 kind=Pod ready=false
+level=DEBUG msg="pod is still starting" namespace=shop name=web-9 kind=Pod ready=false
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Ingress
+level=DEBUG msg="checking for changes" namespace=shop name=cart kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Secret
+level=DEBUG msg="resource ready" namespace=shop name=mail kind=Deployment replicas=2
+level=DEBUG msg="pod is still starting" namespace=shop name=web-6 kind=Pod ready=false
+level=INFO msg="hook done" name=shop-migrate-3 phase=pre-upgrade seconds=3
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=Service
+level=DEBUG msg="checking for changes" namespace=shop name=mail kind=ServiceAccount
+level=DEBUG msg="checking for changes" namespace=shop name=prices kind=ConfigMap
+level=DEBUG msg="resource ready" namespace=shop name=stock kind=Deployment replicas=7
+level=WARN msg="old API in use" kind=Ingress name=shop-2 use=networking.k8s.io/v1
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=ServiceAccount
+level=DEBUG msg="resource ready" namespace=shop name=mail kind=Deployment replicas=6
+level=INFO msg="values read" file=values/test-7.yaml keys=75
+level=ERROR msg="health check failed" namespace=shop name=cart-5 error="status 503 after 7503ms"
+level=ERROR msg="could not pull the image" namespace=shop name=stock-3 error="registry.example.com: no such host" try=3
+level=DEBUG msg="resource ready" namespace=shop name=prices kind=Deployment replicas=4
+level=DEBUG msg="waiting for resources" ready=4 total=24 left=102s
+level=WARN msg="image has no fixed tag" name=mail image=registry.example.com/mail:latest
+level=DEBUG msg="checking for changes" namespace=shop name=web kind=Ingress
+level=ERROR msg="upgrade failed, going back" release=shop from=43 to=42 error="stock is not ready"
+level=INFO msg="rollback done" release=shop revision=42
+level=INFO msg="release status" release=shop status=deployed

@@ -1,0 +1,300 @@
+Mar  4 17:06:07 web1 sshd[1201]: Accepted publickey for bob from 192.0.2.44 port 51522
+Mar  4 17:06:11 web1 systemd[1]: Started Daily backup.
+Mar  4 17:06:40 web1 backup[1377]: error: disk is 98% full
+Mar  4 17:07:26 web1 shop[2201]: info: 136 orders saved in the last hour
+Mar  4 17:08:31 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:08:31 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:08:43 web1 backup[18484]: error: disk is 88% full
+Mar  4 17:09:03 web1 sshd[24370]: Accepted publickey for julia from 192.0.2.49 port 59108
+Mar  4 17:09:03 web1 systemd-logind[610]: New session 101 of user julia
+Mar  4 17:09:04 web1 sshd[24370]: Disconnected from user julia 192.0.2.49 port 59108
+Mar  4 17:09:27 web1 sudo[30142]: alice : TTY=pts/8 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:09:28 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:09:29 web1 systemd[1]: Started Shop website.
+Mar  4 17:09:32 web1 CRON[18252]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:10:07 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:10:08 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:10:12 web1 backup[18119]: error: disk is 45% full
+Mar  4 17:10:17 web1 CRON[20379]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:10:30 web1 sshd[4878]: Accepted publickey for priya from 192.0.2.122 port 56633
+Mar  4 17:10:30 web1 systemd-logind[610]: New session 102 of user priya
+Mar  4 17:10:31 web1 sshd[4878]: Disconnected from user priya 192.0.2.122 port 56633
+Mar  4 17:10:43 web1 shop[2201]: warning: the mail queue holds 284 messages
+Mar  4 17:12:12 web1 backup[3488]: error: disk is 43% full
+Mar  4 17:12:30 web1 dhclient[702]: bound to 192.0.2.20, asking again in 96002 seconds
+Mar  4 17:13:07 web1 shop[2201]: info: 108 orders saved in the last hour
+Mar  4 17:13:18 web1 shop[2201]: warning: the mail queue holds 476 messages
+Mar  4 17:13:23 web1 CRON[27360]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:13:27 web1 kernel: [34327.23191] eth0: link is up, 1000 Mbps
+Mar  4 17:14:00 web1 sshd[26523]: Accepted publickey for priya from 192.0.2.65 port 52258
+Mar  4 17:14:00 web1 systemd-logind[610]: New session 103 of user priya
+Mar  4 17:14:00 web1 sshd[26523]: Disconnected from user priya 192.0.2.65 port 52258
+Mar  4 17:15:50 web1 shop[2201]: error: could not reach db.example.com, try 6
+Mar  4 17:15:51 web1 shop[2201]: info: 399 orders saved in the last hour
+Mar  4 17:16:19 web1 sshd[6373]: Failed password for invalid user test4 from 198.51.100.197 port 49676
+Mar  4 17:16:19 web1 sshd[6373]: Connection closed by 198.51.100.197 port 49676
+Mar  4 17:16:49 web1 shop[2201]: error: could not reach db.example.com, try 2
+Mar  4 17:17:37 web1 shop[2201]: info: 142 orders saved in the last hour
+Mar  4 17:17:43 web1 shop[2201]: warning: the mail queue holds 287 messages
+Mar  4 17:18:35 web1 sshd[2546]: Accepted publickey for grace from 198.51.100.76 port 51042
+Mar  4 17:18:35 web1 systemd-logind[610]: New session 104 of user grace
+Mar  4 17:18:35 web1 sshd[2546]: Disconnected from user grace 198.51.100.76 port 51042
+Mar  4 17:18:43 web1 ntpd[644]: clock moved by 0.003 s
+Mar  4 17:18:47 web1 CRON[1993]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:19:13 web1 sshd[7746]: Accepted publickey for mei from 203.0.113.109 port 57122
+Mar  4 17:19:13 web1 systemd-logind[610]: New session 105 of user mei
+Mar  4 17:19:13 web1 sshd[7746]: Disconnected from user mei 203.0.113.109 port 57122
+Mar  4 17:19:19 web1 shop[2201]: info: 256 orders saved in the last hour
+Mar  4 17:19:45 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:19:46 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:20:02 web1 sshd[31491]: Failed password for invalid user test9 from 203.0.113.216 port 57020
+Mar  4 17:20:02 web1 sshd[31491]: Connection closed by 203.0.113.216 port 57020
+Mar  4 17:20:23 web1 dhclient[702]: bound to 192.0.2.20, asking again in 52714 seconds
+Mar  4 17:20:27 web1 shop[2201]: info: 15 orders saved in the last hour
+Mar  4 17:20:31 web1 sshd[30466]: Accepted publickey for nils from 203.0.113.87 port 51168
+Mar  4 17:20:31 web1 systemd-logind[610]: New session 106 of user nils
+Mar  4 17:20:31 web1 sshd[30466]: Disconnected from user nils 203.0.113.87 port 51168
+Mar  4 17:20:36 web1 sshd[31014]: Failed password for invalid user test3 from 192.0.2.46 port 59364
+Mar  4 17:20:37 web1 sshd[31014]: Connection closed by 192.0.2.46 port 59364
+Mar  4 17:20:44 web1 ntpd[644]: clock moved by 0.005 s
+Mar  4 17:20:59 web1 shop[2201]: info: 127 orders saved in the last hour
+Mar  4 17:21:01 web1 shop[2201]: warning: the mail queue holds 51 messages
+Mar  4 17:21:12 web1 sshd[16368]: Accepted publickey for omar from 203.0.113.157 port 51119
+Mar  4 17:21:12 web1 systemd-logind[610]: New session 107 of user omar
+Mar  4 17:21:13 web1 sshd[16368]: Disconnected from user omar 203.0.113.157 port 51119
+Mar  4 17:21:32 web1 shop[2201]: info: 243 orders saved in the last hour
+Mar  4 17:21:42 web1 sudo[19835]: bob : TTY=pts/3 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:21:43 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:21:43 web1 systemd[1]: Started Shop website.
+Mar  4 17:22:04 web1 kernel: [94630.9180] eth0: link is up, 1000 Mbps
+Mar  4 17:22:07 web1 shop[2201]: warning: the mail queue holds 113 messages
+Mar  4 17:22:39 web1 shop[2201]: info: 368 orders saved in the last hour
+Mar  4 17:22:41 web1 sshd[24748]: Accepted publickey for mei from 198.51.100.109 port 60381
+Mar  4 17:22:41 web1 systemd-logind[610]: New session 108 of user mei
+Mar  4 17:22:42 web1 sshd[24748]: Disconnected from user mei 198.51.100.109 port 60381
+Mar  4 17:23:40 web1 sudo[5533]: alice : TTY=pts/8 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:23:40 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:23:41 web1 systemd[1]: Started Shop website.
+Mar  4 17:24:10 web1 shop[2201]: error: could not reach db.example.com, try 7
+Mar  4 17:24:12 web1 backup[17723]: error: disk is 71% full
+Mar  4 17:24:20 web1 shop[2201]: warning: the mail queue holds 195 messages
+Mar  4 17:24:33 web1 CRON[12317]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:24:42 web1 shop[2201]: error: could not reach db.example.com, try 9
+Mar  4 17:24:48 web1 dhclient[702]: bound to 192.0.2.20, asking again in 24592 seconds
+Mar  4 17:25:43 web1 sshd[24518]: Accepted publickey for nils from 198.51.100.132 port 54065
+Mar  4 17:25:44 web1 systemd-logind[610]: New session 109 of user nils
+Mar  4 17:25:44 web1 sshd[24518]: Disconnected from user nils 198.51.100.132 port 54065
+Mar  4 17:25:48 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:25:48 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:26:09 web1 CRON[19789]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:26:11 web1 sshd[28020]: Failed password for invalid user test7 from 203.0.113.91 port 56413
+Mar  4 17:26:11 web1 sshd[28020]: Connection closed by 203.0.113.91 port 56413
+Mar  4 17:26:28 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:26:29 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:27:08 web1 shop[2201]: info: 343 orders saved in the last hour
+Mar  4 17:27:10 web1 kernel: [33731.9197] eth0: link is up, 1000 Mbps
+Mar  4 17:27:36 web1 CRON[19411]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:27:37 web1 sudo[31685]: julia : TTY=pts/9 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:27:37 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:27:37 web1 systemd[1]: Started Shop website.
+Mar  4 17:27:44 web1 backup[17498]: error: disk is 83% full
+Mar  4 17:27:56 web1 CRON[28851]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:28:15 web1 shop[2201]: info: 136 orders saved in the last hour
+Mar  4 17:28:21 web1 sshd[25978]: Accepted publickey for julia from 203.0.113.151 port 50543
+Mar  4 17:28:22 web1 systemd-logind[610]: New session 110 of user julia
+Mar  4 17:28:23 web1 sshd[25978]: Disconnected from user julia 203.0.113.151 port 50543
+Mar  4 17:28:44 web1 backup[15455]: error: disk is 57% full
+Mar  4 17:28:46 web1 sshd[17510]: Failed password for invalid user test2 from 203.0.113.123 port 56282
+Mar  4 17:28:47 web1 sshd[17510]: Connection closed by 203.0.113.123 port 56282
+Mar  4 17:29:01 web1 kernel: [67098.22297] eth0: link is up, 1000 Mbps
+Mar  4 17:29:03 web1 sshd[23294]: Accepted publickey for julia from 203.0.113.28 port 54027
+Mar  4 17:29:04 web1 systemd-logind[610]: New session 111 of user julia
+Mar  4 17:29:04 web1 sshd[23294]: Disconnected from user julia 203.0.113.28 port 54027
+Mar  4 17:29:25 web1 shop[2201]: warning: the mail queue holds 381 messages
+Mar  4 17:29:28 web1 sshd[14360]: Failed password for invalid user test2 from 203.0.113.216 port 60714
+Mar  4 17:29:28 web1 sshd[14360]: Connection closed by 203.0.113.216 port 60714
+Mar  4 17:29:39 web1 dhclient[702]: bound to 192.0.2.20, asking again in 54739 seconds
+Mar  4 17:29:47 web1 CRON[16546]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:29:53 web1 kernel: [1432.21951] eth0: link is up, 1000 Mbps
+Mar  4 17:30:05 web1 ntpd[644]: clock moved by 0.004 s
+Mar  4 17:30:33 web1 sudo[6825]: mei : TTY=pts/8 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:30:33 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:30:34 web1 systemd[1]: Started Shop website.
+Mar  4 17:30:38 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:30:39 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:31:10 web1 shop[2201]: warning: the mail queue holds 435 messages
+Mar  4 17:33:33 web1 shop[2201]: info: 461 orders saved in the last hour
+Mar  4 17:33:51 web1 sshd[13816]: Failed password for invalid user test8 from 192.0.2.192 port 58941
+Mar  4 17:33:51 web1 sshd[13816]: Connection closed by 192.0.2.192 port 58941
+Mar  4 17:34:11 web1 CRON[27404]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:34:19 web1 shop[2201]: error: could not reach db.example.com, try 4
+Mar  4 17:34:34 web1 shop[2201]: info: 246 orders saved in the last hour
+Mar  4 17:34:57 web1 CRON[4661]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:35:25 web1 sshd[2239]: Failed password for invalid user test6 from 192.0.2.226 port 49887
+Mar  4 17:35:25 web1 sshd[2239]: Connection closed by 192.0.2.226 port 49887
+Mar  4 17:35:52 web1 shop[2201]: warning: the mail queue holds 210 messages
+Mar  4 17:36:40 web1 ntpd[644]: clock moved by 0.004 s
+Mar  4 17:36:48 web1 sshd[1974]: Failed password for invalid user test4 from 198.51.100.5 port 51141
+Mar  4 17:36:48 web1 sshd[1974]: Connection closed by 198.51.100.5 port 51141
+Mar  4 17:37:04 web1 sshd[28726]: Accepted publickey for bob from 192.0.2.167 port 50008
+Mar  4 17:37:05 web1 systemd-logind[610]: New session 112 of user bob
+Mar  4 17:37:05 web1 sshd[28726]: Disconnected from user bob 192.0.2.167 port 50008
+Mar  4 17:37:38 web1 dhclient[702]: bound to 192.0.2.20, asking again in 62300 seconds
+Mar  4 17:37:46 web1 shop[2201]: warning: the mail queue holds 270 messages
+Mar  4 17:38:20 web1 sshd[19023]: Accepted publickey for grace from 203.0.113.72 port 50195
+Mar  4 17:38:21 web1 systemd-logind[610]: New session 113 of user grace
+Mar  4 17:38:21 web1 sshd[19023]: Disconnected from user grace 203.0.113.72 port 50195
+Mar  4 17:38:45 web1 backup[27630]: error: disk is 65% full
+Mar  4 17:38:47 web1 CRON[13934]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:39:55 web1 shop[2201]: warning: the mail queue holds 287 messages
+Mar  4 17:39:59 web1 kernel: [33130.13196] eth0: link is up, 1000 Mbps
+Mar  4 17:40:11 web1 sudo[9756]: tomas : TTY=pts/3 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:40:11 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:40:11 web1 systemd[1]: Started Shop website.
+Mar  4 17:40:26 web1 kernel: [88123.500112] Out of memory: ended process 2201 (shop)
+Mar  4 17:40:26 web1 systemd[1]: shop.service: Main process ended, status=9/KILL
+Mar  4 17:40:27 web1 systemd[1]: Started Shop website.
+Mar  4 17:40:27 web1 shop[2201]: info: open for business on port 8080
+Mar  4 17:40:39 web1 backup[24971]: error: disk is 45% full
+Mar  4 17:40:47 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:40:47 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:41:10 web1 ntpd[644]: clock moved by 0.003 s
+Mar  4 17:41:24 web1 CRON[22241]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:41:38 web1 shop[2201]: error: could not reach db.example.com, try 3
+Mar  4 17:41:40 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:41:41 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:42:11 web1 sshd[20290]: Failed password for invalid user test2 from 203.0.113.246 port 60310
+Mar  4 17:42:12 web1 sshd[20290]: Connection closed by 203.0.113.246 port 60310
+Mar  4 17:42:16 web1 sshd[13032]: Accepted publickey for grace from 192.0.2.57 port 59859
+Mar  4 17:42:17 web1 systemd-logind[610]: New session 114 of user grace
+Mar  4 17:42:17 web1 sshd[13032]: Disconnected from user grace 192.0.2.57 port 59859
+Mar  4 17:42:25 web1 sudo[17571]: grace : TTY=pts/2 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:42:26 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:42:26 web1 systemd[1]: Started Shop website.
+Mar  4 17:42:44 web1 CRON[20746]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:43:55 web1 sshd[29314]: Failed password for invalid user test3 from 203.0.113.206 port 57412
+Mar  4 17:43:56 web1 sshd[29314]: Connection closed by 203.0.113.206 port 57412
+Mar  4 17:44:18 web1 shop[2201]: error: could not reach db.example.com, try 3
+Mar  4 17:44:32 web1 dhclient[702]: bound to 192.0.2.20, asking again in 18452 seconds
+Mar  4 17:46:21 web1 sshd[31694]: Failed password for invalid user test9 from 203.0.113.169 port 55911
+Mar  4 17:46:21 web1 sshd[31694]: Connection closed by 203.0.113.169 port 55911
+Mar  4 17:46:40 web1 sudo[14081]: tomas : TTY=pts/3 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:46:40 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:46:41 web1 systemd[1]: Started Shop website.
+Mar  4 17:46:56 web1 CRON[18988]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:47:13 web1 kernel: [74909.20501] eth0: link is up, 1000 Mbps
+Mar  4 17:48:15 web1 sshd[19655]: Accepted publickey for alice from 198.51.100.139 port 54527
+Mar  4 17:48:15 web1 systemd-logind[610]: New session 115 of user alice
+Mar  4 17:48:15 web1 sshd[19655]: Disconnected from user alice 198.51.100.139 port 54527
+Mar  4 17:49:01 web1 ntpd[644]: clock moved by 0.006 s
+Mar  4 17:49:30 web1 CRON[6339]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:50:24 web1 sudo[12946]: bob : TTY=pts/3 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:50:25 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:50:25 web1 systemd[1]: Started Shop website.
+Mar  4 17:50:32 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:50:32 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:50:45 web1 shop[2201]: error: could not reach db.example.com, try 2
+Mar  4 17:51:07 web1 CRON[26249]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:51:11 web1 sshd[14017]: Accepted publickey for tomas from 198.51.100.247 port 52968
+Mar  4 17:51:12 web1 systemd-logind[610]: New session 116 of user tomas
+Mar  4 17:51:12 web1 sshd[14017]: Disconnected from user tomas 198.51.100.247 port 52968
+Mar  4 17:51:41 web1 shop[2201]: error: could not reach db.example.com, try 2
+Mar  4 17:52:30 web1 sudo[23873]: mei : TTY=pts/4 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:52:31 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:52:32 web1 systemd[1]: Started Shop website.
+Mar  4 17:52:38 web1 shop[2201]: warning: the mail queue holds 333 messages
+Mar  4 17:52:57 web1 backup[14577]: error: disk is 86% full
+Mar  4 17:53:22 web1 shop[2201]: error: could not reach db.example.com, try 8
+Mar  4 17:53:35 web1 sshd[17687]: Accepted publickey for sam from 203.0.113.35 port 55060
+Mar  4 17:53:35 web1 systemd-logind[610]: New session 117 of user sam
+Mar  4 17:53:36 web1 sshd[17687]: Disconnected from user sam 203.0.113.35 port 55060
+Mar  4 17:53:42 web1 CRON[5464]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:54:46 web1 sshd[19587]: Failed password for invalid user test3 from 203.0.113.46 port 59197
+Mar  4 17:54:47 web1 sshd[19587]: Connection closed by 203.0.113.46 port 59197
+Mar  4 17:55:16 web1 shop[2201]: warning: the mail queue holds 152 messages
+Mar  4 17:55:34 web1 kernel: [42094.31677] eth0: link is up, 1000 Mbps
+Mar  4 17:55:35 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:55:35 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:55:46 web1 ntpd[644]: clock moved by 0.002 s
+Mar  4 17:55:54 web1 shop[2201]: info: 44 orders saved in the last hour
+Mar  4 17:56:24 web1 shop[2201]: error: could not reach db.example.com, try 8
+Mar  4 17:56:30 web1 sshd[27467]: Accepted publickey for mei from 203.0.113.174 port 56271
+Mar  4 17:56:30 web1 systemd-logind[610]: New session 118 of user mei
+Mar  4 17:56:31 web1 sshd[27467]: Disconnected from user mei 203.0.113.174 port 56271
+Mar  4 17:57:06 web1 systemd[1]: Starting Rotate log files...
+Mar  4 17:57:07 web1 systemd[1]: Finished Rotate log files.
+Mar  4 17:57:24 web1 dhclient[702]: bound to 192.0.2.20, asking again in 21587 seconds
+Mar  4 17:57:32 web1 backup[8806]: error: disk is 69% full
+Mar  4 17:57:32 web1 CRON[5908]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 17:57:44 web1 shop[2201]: error: could not reach db.example.com, try 6
+Mar  4 17:58:10 web1 sshd[2062]: Accepted publickey for alice from 203.0.113.31 port 58930
+Mar  4 17:58:10 web1 systemd-logind[610]: New session 119 of user alice
+Mar  4 17:58:10 web1 sshd[2062]: Disconnected from user alice 203.0.113.31 port 58930
+Mar  4 17:59:02 web1 sshd[7818]: Failed password for invalid user test3 from 198.51.100.193 port 56289
+Mar  4 17:59:02 web1 sshd[7818]: Connection closed by 198.51.100.193 port 56289
+Mar  4 17:59:18 web1 kernel: [36861.26093] eth0: link is up, 1000 Mbps
+Mar  4 17:59:29 web1 sshd[30109]: Accepted publickey for tomas from 192.0.2.130 port 49355
+Mar  4 17:59:30 web1 systemd-logind[610]: New session 120 of user tomas
+Mar  4 17:59:30 web1 sshd[30109]: Disconnected from user tomas 192.0.2.130 port 49355
+Mar  4 17:59:57 web1 sudo[31253]: priya : TTY=pts/9 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 17:59:58 web1 systemd[1]: Stopping Shop website...
+Mar  4 17:59:58 web1 systemd[1]: Started Shop website.
+Mar  4 18:00:31 web1 shop[2201]: info: 60 orders saved in the last hour
+Mar  4 18:00:43 web1 sshd[20043]: Accepted publickey for mei from 203.0.113.24 port 54981
+Mar  4 18:00:44 web1 systemd-logind[610]: New session 121 of user mei
+Mar  4 18:00:44 web1 sshd[20043]: Disconnected from user mei 203.0.113.24 port 54981
+Mar  4 18:00:54 web1 CRON[22965]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 18:00:57 web1 shop[2201]: error: could not reach db.example.com, try 9
+Mar  4 18:01:03 web1 ntpd[644]: clock moved by 0.003 s
+Mar  4 18:01:12 web1 dhclient[702]: bound to 192.0.2.20, asking again in 91427 seconds
+Mar  4 18:01:43 web1 sshd[14074]: Failed password for invalid user test7 from 203.0.113.165 port 53455
+Mar  4 18:01:44 web1 sshd[14074]: Connection closed by 203.0.113.165 port 53455
+Mar  4 18:02:13 web1 shop[2201]: info: 121 orders saved in the last hour
+Mar  4 18:02:36 web1 sshd[20308]: Accepted publickey for grace from 192.0.2.36 port 55864
+Mar  4 18:02:37 web1 systemd-logind[610]: New session 122 of user grace
+Mar  4 18:02:37 web1 sshd[20308]: Disconnected from user grace 192.0.2.36 port 55864
+Mar  4 18:03:24 web1 ntpd[644]: clock moved by 0.006 s
+Mar  4 18:04:07 web1 CRON[24629]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 18:04:18 web1 sshd[8687]: Accepted publickey for tomas from 192.0.2.6 port 58756
+Mar  4 18:04:18 web1 systemd-logind[610]: New session 123 of user tomas
+Mar  4 18:04:19 web1 sshd[8687]: Disconnected from user tomas 192.0.2.6 port 58756
+Mar  4 18:04:38 web1 systemd[1]: Starting Rotate log files...
+Mar  4 18:04:38 web1 systemd[1]: Finished Rotate log files.
+Mar  4 18:04:54 web1 CRON[10377]: (root) CMD (/usr/local/bin/tidy-carts)
+Mar  4 18:05:03 web1 sshd[16156]: Failed password for invalid user test2 from 203.0.113.45 port 53787
+Mar  4 18:05:03 web1 sshd[16156]: Connection closed by 203.0.113.45 port 53787
+Mar  4 18:05:03 web1 shop[2201]: info: 26 orders saved in the last hour
+Mar  4 18:05:17 web1 sshd[18626]: Accepted publickey for julia from 192.0.2.180 port 56826
+Mar  4 18:05:18 web1 systemd-logind[610]: New session 124 of user julia
+Mar  4 18:05:18 web1 sshd[18626]: Disconnected from user julia 192.0.2.180 port 56826
+Mar  4 18:05:21 web1 sshd[3902]: Failed password for invalid user test9 from 198.51.100.238 port 60073
+Mar  4 18:05:21 web1 sshd[3902]: Connection closed by 198.51.100.238 port 60073
+Mar  4 18:05:24 web1 shop[2201]: info: 15 orders saved in the last hour
+Mar  4 18:05:38 web1 shop[2201]: error: could not reach db.example.com, try 5
+Mar  4 18:05:55 web1 sudo[22537]: mei : TTY=pts/6 ; PWD=/srv/shop ; USER=root ; COMMAND=/usr/bin/systemctl restart shop
+Mar  4 18:05:55 web1 systemd[1]: Stopping Shop website...
+Mar  4 18:05:56 web1 systemd[1]: Started Shop website.
+Mar  4 18:06:23 web1 sshd[3704]: Accepted publickey for nils from 198.51.100.241 port 51677
+Mar  4 18:06:24 web1 systemd-logind[610]: New session 125 of user nils
+Mar  4 18:06:24 web1 sshd[3704]: Disconnected from user nils 198.51.100.241 port 51677
+Mar  4 18:06:48 web1 shop[2201]: warning: the mail queue holds 176 messages
+Mar  4 18:07:06 web1 ntpd[644]: clock moved by 0.008 s
+Mar  4 18:07:26 web1 sshd[6969]: Accepted publickey for sam from 192.0.2.101 port 57283
+Mar  4 18:07:26 web1 systemd-logind[610]: New session 126 of user sam
+Mar  4 18:07:26 web1 sshd[6969]: Disconnected from user sam 192.0.2.101 port 57283
+Mar  4 18:07:46 web1 systemd[1]: Starting Rotate log files...
+Mar  4 18:07:46 web1 systemd[1]: Finished Rotate log files.
+Mar  4 18:09:33 web1 shop[2201]: error: could not reach db.example.com, try 5
+Mar  4 18:09:52 web1 sshd[17881]: Accepted publickey for sam from 198.51.100.99 port 60326
+Mar  4 18:09:52 web1 systemd-logind[610]: New session 127 of user sam
+Mar  4 18:09:53 web1 sshd[17881]: Disconnected from user sam 198.51.100.99 port 60326
+Mar  4 18:10:53 web1 ntpd[644]: clock moved by 0.009 s
+Mar  4 18:10:57 web1 systemd[1]: Starting Rotate log files...
+Mar  4 18:10:57 web1 systemd[1]: Finished Rotate log files.
+Mar  4 18:10:59 web1 sshd[24298]: Failed password for invalid user test7 from 203.0.113.41 port 53056
+Mar  4 18:11:00 web1 sshd[24298]: Connection closed by 203.0.113.41 port 53056
+Mar  4 18:11:15 web1 sshd[9510]: Accepted publickey for bob from 198.51.100.121 port 60533
+Mar  4 18:11:15 web1 systemd-logind[610]: New session 128 of user bob
+Mar  4 18:11:16 web1 sshd[9510]: Disconnected from user bob 198.51.100.121 port 60533
+Mar  4 18:11:29 web1 kernel: [50777.28036] eth0: link is up, 1000 Mbps
+Mar  4 18:12:40 web1 shop[2201]: info: 350 orders saved in the last hour

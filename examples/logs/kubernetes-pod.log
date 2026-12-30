@@ -1,0 +1,322 @@
+2026-03-04T17:06:08.153833877Z stdout F INFO shop-web 1.4.3 is starting in pod shop-web-7d9c-x2kqp
+2026-03-04T17:06:08.847619462Z stdout F INFO reading /etc/shop/config.yaml
+2026-03-04T17:06:09.230086194Z stdout F INFO listening on :8080
+2026-03-04T17:06:09.370736487Z stdout F INFO ready check passed
+2026-03-04T17:06:11.733220145Z stdout F DEBUG cart 7253edc6 has 6 items
+2026-03-04T17:06:14.222224463Z stdout F INFO GET /orders 200 47ms
+2026-03-04T17:06:15.656347541Z stderr F WARN GET / took 8814ms
+2026-03-04T17:06:17.030148451Z stdout F DEBUG heap 478MB, 7 requests open
+2026-03-04T17:06:17.356356511Z stdout F DEBUG cart a3ea284d has 6 items
+2026-03-04T17:06:17.490255954Z stdout F INFO GET /products/chair 200 25ms
+2026-03-04T17:06:19.336102525Z stdout F DEBUG heap 779MB, 5 requests open
+2026-03-04T17:06:19.446103410Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:06:19.961816406Z stdout F INFO GET / 200 2ms
+2026-03-04T17:06:21.214921089Z stdout F INFO order 48213 placed by mei
+2026-03-04T17:06:21.238239137Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:06:21.331699458Z stdout F INFO GET /api/stock 200 10ms
+2026-03-04T17:06:27.660452659Z stdout F INFO GET /css/shop.css 304 8ms
+2026-03-04T17:06:28.414096885Z stdout F INFO order 48214 placed by tomas
+2026-03-04T17:06:30.854371215Z stdout F INFO bob signed in
+2026-03-04T17:06:39.076805624Z stdout F INFO GET /cart 200 33ms
+2026-03-04T17:06:39.604038092Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:06:39.627861130Z stdout F DEBUG cart 5f27ff08 has 9 items
+2026-03-04T17:06:40.620122887Z stdout F INFO sam signed in
+2026-03-04T17:06:42.100691255Z stdout F INFO order 48216 placed by grace
+2026-03-04T17:06:42.360146703Z stderr F WARN prices.shop.svc is slow, using prices from 5 minutes ago
+2026-03-04T17:06:45.568785080Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:06:45.733278757Z stdout F INFO order 48219 placed by priya
+2026-03-04T17:06:46.179673532Z stderr F WARN GET /api/stock took 4404ms
+2026-03-04T17:06:48.091086872Z stdout F INFO GET /checkout 200 12ms
+2026-03-04T17:06:48.206852766Z stdout F DEBUG cart ead81dcd has 5 items
+2026-03-04T17:06:49.092002180Z stdout F DEBUG live check from 192.0.2.2
+2026-03-04T17:06:54.513596912Z stdout F INFO GET /favicon.ico 304 4ms
+2026-03-04T17:06:55.117225035Z stdout F INFO order 48221 placed by grace
+2026-03-04T17:06:56.083535717Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:06:56.135323493Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:06:56.694371754Z stdout F INFO GET /orders/new 200 7ms
+2026-03-04T17:06:58.698757812Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:06:59.325790922Z stdout F INFO julia signed in
+2026-03-04T17:07:02.247226639Z stdout F INFO GET / 200 157ms
+2026-03-04T17:07:02.962301092Z stderr F WARN GET /orders/new took 2658ms
+2026-03-04T17:07:10.476649397Z stdout F DEBUG cart 6a8f1dd4 has 7 items
+2026-03-04T17:07:12.254140451Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:07:13.423552615Z stdout F INFO order 48222 placed by tomas
+2026-03-04T17:07:13.458347942Z stdout F INFO GET /cart 200 36ms
+2026-03-04T17:07:16.859818694Z stdout F INFO GET /js/shop.js 304 4ms
+2026-03-04T17:07:17.956535675Z stdout F DEBUG cart e7dd5eed has 7 items
+2026-03-04T17:07:18.991445334Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:07:19.424817901Z stdout F INFO order 48226 placed by priya
+2026-03-04T17:07:19.797639359Z stdout F INFO GET /search?q=blue+chair 200 20ms
+2026-03-04T17:07:22.631305065Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:07:23.344189115Z stdout F INFO trying stock.shop.svc:8080 again in 4s
+2026-03-04T17:07:23.827121640Z stdout F INFO order 48230 placed by omar
+2026-03-04T17:07:25.500641076Z stdout F INFO GET /robots.txt 304 7ms
+2026-03-04T17:07:25.990116042Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:07:26.499738316Z stdout F INFO trying stock.shop.svc:8080 again in 7s
+2026-03-04T17:07:27.745698465Z stderr F WARN GET /checkout took 5320ms
+2026-03-04T17:07:29.945362644Z stdout F INFO GET /products/desk 200 386ms
+2026-03-04T17:07:31.477866204Z stdout F INFO GET /img/desk.webp 304 5ms
+2026-03-04T17:07:31.922254011Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:07:32.489580183Z stdout F INFO trying stock.shop.svc:8080 again in 2s
+2026-03-04T17:07:34.751700402Z stdout F DEBUG live check from 192.0.2.4
+2026-03-04T17:07:36.556843954Z stdout F DEBUG heap 92MB, 8 requests open
+2026-03-04T17:07:37.455172563Z stdout F INFO order 48231 placed by omar
+2026-03-04T17:07:40.627917334Z stdout F INFO GET /favicon.ico 304 9ms
+2026-03-04T17:07:40.972577248Z stderr F WARN GET /cart took 3748ms
+2026-03-04T17:07:46.878379268Z stdout F DEBUG heap 552MB, 7 requests open
+2026-03-04T17:07:49.783395516Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:07:50.656102029Z stdout F INFO GET /help 200 89ms
+2026-03-04T17:07:51.496514703Z stdout F DEBUG heap 180MB, 7 requests open
+2026-03-04T17:07:51.723774922Z stderr F ERROR GET /api/prices 500: Cannot read properties of undefined
+2026-03-04T17:07:52.267862705Z stderr F     at showCart (/app/src/cart.js:359:19)
+2026-03-04T17:07:52.600006504Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:07:54.353030539Z stdout F DEBUG cart 38ae994e has 9 items
+2026-03-04T17:07:57.021808319Z stdout F INFO GET /css/shop.css 304 6ms
+2026-03-04T17:08:01.667174871Z stderr F WARN GET /products/lamp took 4495ms
+2026-03-04T17:08:02.847691515Z stdout F INFO GET /api/stock 200 12ms
+2026-03-04T17:08:04.007066820Z stdout F INFO order 48235 placed by nils
+2026-03-04T17:08:04.202207067Z stdout F INFO sam signed in
+2026-03-04T17:08:05.124473979Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:08:05.901399504Z stderr F ERROR GET /api/stock 500: Cannot read properties of undefined
+2026-03-04T17:08:05.998815537Z stderr F     at showCart (/app/src/cart.js:255:19)
+2026-03-04T17:08:06.238288429Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:08:10.129245036Z stdout F DEBUG cart b3bd4390 has 2 items
+2026-03-04T17:08:10.516666634Z stdout F INFO GET /search?q=lamp 200 22ms
+2026-03-04T17:08:11.556013734Z stdout F INFO GET /img/desk.webp 304 6ms
+2026-03-04T17:08:12.263210209Z stdout F INFO order 48237 placed by nils
+2026-03-04T17:08:13.408803871Z stdout F DEBUG heap 545MB, 5 requests open
+2026-03-04T17:08:14.734114924Z stdout F INFO GET /js/cart.js 304 7ms
+2026-03-04T17:08:16.121237265Z stdout F INFO GET /products/lamp 200 7ms
+2026-03-04T17:08:16.978057808Z stdout F INFO order 48241 placed by nils
+2026-03-04T17:08:17.314627205Z stderr F WARN GET / took 2787ms
+2026-03-04T17:08:17.979255721Z stdout F INFO GET /favicon.ico 304 3ms
+2026-03-04T17:08:19.028058822Z stderr F ERROR GET /products/lamp 500: Cannot read properties of undefined
+2026-03-04T17:08:19.082939038Z stderr F     at showCart (/app/src/cart.js:24:19)
+2026-03-04T17:08:19.655541527Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:08:20.640313188Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:08:20.924479334Z stdout F INFO GET /search?q=lamp 200 27ms
+2026-03-04T17:08:21.758691615Z stdout F INFO order 48245 placed by priya
+2026-03-04T17:08:21.821501464Z stdout F DEBUG cart 2e67a853 has 8 items
+2026-03-04T17:08:23.214418524Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:08:23.801175583Z stderr F ERROR GET /account/orders 500: Cannot read properties of undefined
+2026-03-04T17:08:24.252196349Z stderr F     at showCart (/app/src/cart.js:311:19)
+2026-03-04T17:08:24.856467286Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:08:27.114837136Z stderr F WARN prices.shop.svc is slow, using prices from 8 minutes ago
+2026-03-04T17:08:30.293964783Z stdout F DEBUG heap 381MB, 8 requests open
+2026-03-04T17:08:30.641728103Z stdout F INFO GET /orders/new 200 75ms
+2026-03-04T17:08:32.169487279Z stdout F INFO order 48246 placed by priya
+2026-03-04T17:08:33.815174221Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:08:35.080195527Z stderr F WARN GET /orders/new took 5192ms
+2026-03-04T17:08:36.622859780Z stdout F INFO alice signed in
+2026-03-04T17:08:37.906169262Z stdout F INFO order 48247 placed by priya
+2026-03-04T17:08:40.055687100Z stdout F INFO GET /fonts/shop.woff2 304 2ms
+2026-03-04T17:08:40.539844990Z stdout F DEBUG live check from 192.0.2.8
+2026-03-04T17:08:40.697740562Z stdout F DEBUG heap 831MB, 3 requests open
+2026-03-04T17:08:42.833770395Z stdout F DEBUG cart 62ec9eae has 4 items
+2026-03-04T17:08:43.112187967Z stdout F INFO order 48248 placed by omar
+2026-03-04T17:08:43.614622543Z stdout F INFO GET /js/shop.js 304 7ms
+2026-03-04T17:08:45.211998679Z stdout F DEBUG live check from 192.0.2.6
+2026-03-04T17:08:45.738564599Z stderr F WARN prices.shop.svc is slow, using prices from 5 minutes ago
+2026-03-04T17:08:45.994785407Z stdout F INFO GET /account/orders 200 11ms
+2026-03-04T17:08:50.330766439Z stdout F INFO priya signed in
+2026-03-04T17:08:50.764909046Z stderr F WARN prices.shop.svc is slow, using prices from 5 minutes ago
+2026-03-04T17:08:54.919045982Z stdout F INFO GET /robots.txt 304 4ms
+2026-03-04T17:08:56.307248051Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:08:56.776652208Z stdout F INFO trying stock.shop.svc:8080 again in 3s
+2026-03-04T17:08:57.438520453Z stdout F DEBUG heap 130MB, 7 requests open
+2026-03-04T17:08:58.248419372Z stdout F INFO GET /products/chair 200 77ms
+2026-03-04T17:08:59.383541751Z stderr F ERROR GET /search?q=lamp 500: Cannot read properties of undefined
+2026-03-04T17:08:59.482429515Z stderr F     at showCart (/app/src/cart.js:70:19)
+2026-03-04T17:09:00.152972519Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:09:00.820770648Z stdout F DEBUG cart 9c1c6a5e has 5 items
+2026-03-04T17:09:01.232287514Z stdout F DEBUG live check from 192.0.2.5
+2026-03-04T17:09:04.943638643Z stdout F INFO bob signed in
+2026-03-04T17:09:05.418071554Z stdout F INFO GET / 200 46ms
+2026-03-04T17:09:07.533584563Z stdout F DEBUG live check from 192.0.2.4
+2026-03-04T17:09:08.526447346Z stdout F INFO priya signed in
+2026-03-04T17:09:11.261899458Z stderr F WARN prices.shop.svc is slow, using prices from 3 minutes ago
+2026-03-04T17:09:12.728869787Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:09:12.890751399Z stdout F INFO trying stock.shop.svc:8080 again in 6s
+2026-03-04T17:09:14.481853561Z stdout F INFO order 48251 placed by tomas
+2026-03-04T17:09:17.106445669Z stderr F ERROR GET /help 500: Cannot read properties of undefined
+2026-03-04T17:09:17.384751896Z stderr F     at showCart (/app/src/cart.js:248:19)
+2026-03-04T17:09:17.629774085Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:09:20.163788077Z stdout F INFO GET /js/shop.js 304 2ms
+2026-03-04T17:09:23.787768711Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:09:25.564219224Z stderr F WARN prices.shop.svc is slow, using prices from 4 minutes ago
+2026-03-04T17:09:27.506402726Z stdout F INFO order 48252 placed by mei
+2026-03-04T17:09:30.997262448Z stdout F DEBUG cart e9d2f6b2 has 6 items
+2026-03-04T17:09:38.310367409Z stdout F INFO GET /favicon.ico 304 5ms
+2026-03-04T17:09:40.273716086Z stdout F INFO priya signed in
+2026-03-04T17:09:40.956617396Z stdout F INFO order 48256 placed by grace
+2026-03-04T17:09:42.970884553Z stderr F ERROR GET /account/orders 500: Cannot read properties of undefined
+2026-03-04T17:09:43.089270181Z stderr F     at showCart (/app/src/cart.js:300:19)
+2026-03-04T17:09:43.224138465Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:09:43.719951557Z stdout F DEBUG heap 229MB, 2 requests open
+2026-03-04T17:09:44.246181806Z stdout F INFO GET /help 200 7ms
+2026-03-04T17:09:44.857334086Z stdout F INFO GET /img/desk.webp 304 7ms
+2026-03-04T17:09:45.011965729Z stderr F WARN GET /help took 4011ms
+2026-03-04T17:09:47.187009345Z stdout F INFO GET /search?q=blue+chair 200 77ms
+2026-03-04T17:09:47.794521505Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:09:48.162400725Z stdout F INFO trying stock.shop.svc:8080 again in 3s
+2026-03-04T17:09:48.234191873Z stdout F DEBUG cart d383f380 has 7 items
+2026-03-04T17:09:48.946449821Z stdout F INFO GET /help/returns 200 42ms
+2026-03-04T17:09:52.654315759Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:09:54.382987435Z stdout F DEBUG cart 34513f83 has 8 items
+2026-03-04T17:09:54.864285315Z stdout F INFO GET /img/lamp.png 304 9ms
+2026-03-04T17:09:55.406974934Z stderr F WARN prices.shop.svc is slow, using prices from 4 minutes ago
+2026-03-04T17:09:56.328410222Z stdout F INFO GET /api/stock 200 16ms
+2026-03-04T17:09:57.703428452Z stdout F DEBUG cart 9843e602 has 5 items
+2026-03-04T17:09:57.988247641Z stdout F DEBUG live check from 192.0.2.6
+2026-03-04T17:10:00.537194908Z stdout F INFO GET /js/shop.js 304 9ms
+2026-03-04T17:10:05.212910883Z stdout F INFO order 48257 placed by julia
+2026-03-04T17:10:05.290358540Z stdout F INFO GET /checkout 200 84ms
+2026-03-04T17:10:07.523127673Z stderr F ERROR GET /orders 500: Cannot read properties of undefined
+2026-03-04T17:10:08.217385895Z stderr F     at showCart (/app/src/cart.js:17:19)
+2026-03-04T17:10:08.573305460Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:10:09.970852160Z stderr F WARN prices.shop.svc is slow, using prices from 8 minutes ago
+2026-03-04T17:10:13.552351054Z stdout F INFO GET /api/prices 200 55ms
+2026-03-04T17:10:13.555242841Z stderr F ERROR GET /checkout 500: Cannot read properties of undefined
+2026-03-04T17:10:13.653657629Z stderr F     at showCart (/app/src/cart.js:150:19)
+2026-03-04T17:10:14.191716911Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:10:15.141235808Z stdout F INFO order 48260 placed by bob
+2026-03-04T17:10:15.463712038Z stdout F INFO GET /orders/new 200 86ms
+2026-03-04T17:10:16.582660318Z stdout F INFO GET /js/shop.js 304 7ms
+2026-03-04T17:10:17.802355076Z stdout F INFO order 48261 placed by mei
+2026-03-04T17:10:17.970417990Z stderr F WARN GET /help/returns took 8117ms
+2026-03-04T17:10:18.165854884Z stderr F ERROR GET / 500: Cannot read properties of undefined
+2026-03-04T17:10:18.450672243Z stderr F     at showCart (/app/src/cart.js:255:19)
+2026-03-04T17:10:18.672303469Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:10:21.464776297Z stdout F DEBUG heap 214MB, 4 requests open
+2026-03-04T17:10:25.623218773Z stdout F DEBUG cart 4c5738d4 has 7 items
+2026-03-04T17:10:27.271499385Z stdout F INFO order 48263 placed by priya
+2026-03-04T17:10:27.871836576Z stderr F WARN prices.shop.svc is slow, using prices from 6 minutes ago
+2026-03-04T17:10:28.760434144Z stdout F DEBUG cart 179f4005 has 3 items
+2026-03-04T17:10:30.253588102Z stdout F INFO GET /products 200 29ms
+2026-03-04T17:10:30.510050416Z stdout F DEBUG live check from 192.0.2.8
+2026-03-04T17:10:31.137933949Z stderr F ERROR GET /help 500: Cannot read properties of undefined
+2026-03-04T17:10:31.523246785Z stderr F     at showCart (/app/src/cart.js:117:19)
+2026-03-04T17:10:31.636638395Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:10:35.450913627Z stdout F INFO GET /img/lamp.png 304 8ms
+2026-03-04T17:10:37.257083250Z stderr F WARN heap is at 91% of the limit
+2026-03-04T17:10:37.753558542Z stderr F FATAL heap is full, stopping with code 137
+2026-03-04T17:10:37.781970193Z stdout F INFO shop-web 1.4.3 is starting in pod shop-web-7d9c-x2kqp
+2026-03-04T17:10:38.040630451Z stdout F INFO listening on :8080
+2026-03-04T17:10:38.122512209Z stdout F INFO ready check passed
+2026-03-04T17:10:39.540625259Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:10:40.116901561Z stdout F INFO trying stock.shop.svc:8080 again in 6s
+2026-03-04T17:10:41.537602587Z stdout F DEBUG live check from 192.0.2.4
+2026-03-04T17:10:48.026971580Z stderr F WARN prices.shop.svc is slow, using prices from 5 minutes ago
+2026-03-04T17:10:49.506903795Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:10:49.928254951Z stdout F INFO GET /help 200 60ms
+2026-03-04T17:10:50.393371996Z stdout F DEBUG heap 130MB, 9 requests open
+2026-03-04T17:10:50.802908573Z stderr F WARN prices.shop.svc is slow, using prices from 3 minutes ago
+2026-03-04T17:10:51.080520918Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:10:52.460740956Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:10:53.079875246Z stdout F INFO trying stock.shop.svc:8080 again in 7s
+2026-03-04T17:10:53.756757611Z stderr F ERROR GET /products 500: Cannot read properties of undefined
+2026-03-04T17:10:54.168632032Z stderr F     at showCart (/app/src/cart.js:244:19)
+2026-03-04T17:10:54.473169952Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:10:56.084538774Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:10:58.092208204Z stderr F WARN GET / took 3299ms
+2026-03-04T17:10:58.143179583Z stdout F INFO order 48267 placed by alice
+2026-03-04T17:10:58.354864054Z stdout F DEBUG live check from 192.0.2.7
+2026-03-04T17:10:58.413449412Z stdout F DEBUG cart c99a2642 has 4 items
+2026-03-04T17:10:59.788717421Z stdout F INFO mei signed in
+2026-03-04T17:11:03.453030769Z stdout F DEBUG heap 779MB, 8 requests open
+2026-03-04T17:11:06.753253844Z stdout F DEBUG live check from 192.0.2.8
+2026-03-04T17:11:08.006130533Z stdout F INFO order 48270 placed by nils
+2026-03-04T17:11:08.586203303Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:11:12.042898611Z stderr F WARN prices.shop.svc is slow, using prices from 8 minutes ago
+2026-03-04T17:11:14.381686250Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:11:15.270684107Z stdout F INFO GET /account/orders 200 171ms
+2026-03-04T17:11:15.680971900Z stdout F INFO GET /fonts/shop.woff2 304 5ms
+2026-03-04T17:11:20.774765377Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:11:21.596312665Z stdout F DEBUG heap 171MB, 5 requests open
+2026-03-04T17:11:22.852083100Z stderr F WARN prices.shop.svc is slow, using prices from 3 minutes ago
+2026-03-04T17:11:23.061805303Z stdout F INFO GET /robots.txt 304 2ms
+2026-03-04T17:11:23.595581064Z stdout F DEBUG live check from 192.0.2.4
+2026-03-04T17:11:24.492984365Z stdout F INFO order 48274 placed by sam
+2026-03-04T17:11:24.886893920Z stderr F WARN GET / took 5727ms
+2026-03-04T17:11:25.475162899Z stdout F DEBUG live check from 192.0.2.9
+2026-03-04T17:11:26.001184176Z stdout F INFO GET /orders 200 22ms
+2026-03-04T17:11:27.797356196Z stdout F DEBUG cart 33b6f33f has 5 items
+2026-03-04T17:11:33.409588108Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:11:35.963652890Z stdout F DEBUG live check from 192.0.2.6
+2026-03-04T17:11:39.131773080Z stdout F INFO order 48278 placed by omar
+2026-03-04T17:11:42.097596513Z stdout F INFO GET /products/lamp 200 8ms
+2026-03-04T17:11:44.442453118Z stderr F WARN GET /api/prices took 9246ms
+2026-03-04T17:11:44.832852683Z stdout F DEBUG cart e53e5520 has 4 items
+2026-03-04T17:11:45.046821473Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:11:45.918010543Z stdout F INFO alice signed in
+2026-03-04T17:11:45.929114291Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:11:46.755730291Z stdout F INFO GET /img/desk.webp 304 4ms
+2026-03-04T17:11:47.071109751Z stdout F INFO tomas signed in
+2026-03-04T17:11:50.482026598Z stdout F INFO GET /orders 200 446ms
+2026-03-04T17:11:54.455733065Z stdout F INFO order 48279 placed by sam
+2026-03-04T17:11:56.009415801Z stdout F INFO GET /favicon.ico 304 9ms
+2026-03-04T17:11:56.527057608Z stdout F INFO GET /api/prices 200 89ms
+2026-03-04T17:11:56.798479240Z stderr F ERROR GET /help 500: Cannot read properties of undefined
+2026-03-04T17:11:57.301032262Z stderr F     at showCart (/app/src/cart.js:407:19)
+2026-03-04T17:11:57.892193738Z stderr F     at handle (/app/src/server.js:44:7)
+2026-03-04T17:11:58.899844267Z stdout F DEBUG live check from 192.0.2.9
+2026-03-04T17:12:00.263164184Z stdout F INFO GET /orders 200 97ms
+2026-03-04T17:12:01.670849740Z stdout F DEBUG cart 6f445449 has 9 items
+2026-03-04T17:12:04.074016929Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:12:05.606522435Z stdout F INFO GET /products/desk 200 45ms
+2026-03-04T17:12:06.724897090Z stdout F DEBUG cart c3ea68e8 has 9 items
+2026-03-04T17:12:07.797015163Z stderr F WARN GET /products/chair took 4033ms
+2026-03-04T17:12:09.411466323Z stdout F INFO GET /robots.txt 304 2ms
+2026-03-04T17:12:10.091515501Z stdout F INFO order 48280 placed by sam
+2026-03-04T17:12:11.468900762Z stderr F WARN prices.shop.svc is slow, using prices from 4 minutes ago
+2026-03-04T17:12:11.882690305Z stdout F INFO GET /api/prices 200 13ms
+2026-03-04T17:12:15.996858235Z stdout F INFO order 48281 placed by grace
+2026-03-04T17:12:16.187516428Z stdout F DEBUG live check from 192.0.2.5
+2026-03-04T17:12:16.866694969Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:12:18.282588412Z stdout F INFO sam signed in
+2026-03-04T17:12:26.154298473Z stdout F DEBUG cart 57dc16f8 has 4 items
+2026-03-04T17:12:30.264706800Z stdout F DEBUG heap 393MB, 8 requests open
+2026-03-04T17:12:31.078076608Z stdout F INFO GET /products 200 34ms
+2026-03-04T17:12:31.631960883Z stdout F INFO order 48285 placed by sam
+2026-03-04T17:12:32.798243707Z stdout F INFO GET /img/desk.webp 304 2ms
+2026-03-04T17:12:37.254706531Z stdout F DEBUG live check from 192.0.2.2
+2026-03-04T17:12:37.711510157Z stdout F INFO GET /products/lamp 200 19ms
+2026-03-04T17:12:39.961619740Z stderr F WARN prices.shop.svc is slow, using prices from 5 minutes ago
+2026-03-04T17:12:40.152411460Z stdout F DEBUG heap 861MB, 8 requests open
+2026-03-04T17:12:43.363272056Z stdout F INFO GET /products/chair 200 96ms
+2026-03-04T17:12:44.768195192Z stdout F DEBUG live check from 192.0.2.2
+2026-03-04T17:12:44.816950490Z stdout F DEBUG cart 69228d2f has 8 items
+2026-03-04T17:12:45.036959742Z stdout F INFO GET /js/shop.js 304 7ms
+2026-03-04T17:12:45.747658547Z stdout F INFO order 48287 placed by tomas
+2026-03-04T17:12:46.527625231Z stderr F WARN prices.shop.svc is slow, using prices from 7 minutes ago
+2026-03-04T17:12:47.222408011Z stdout F INFO GET /products/lamp 200 83ms
+2026-03-04T17:12:52.792550676Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:12:53.297019571Z stdout F INFO trying stock.shop.svc:8080 again in 5s
+2026-03-04T17:12:54.945588802Z stderr F WARN GET /account took 3922ms
+2026-03-04T17:12:55.087313504Z stdout F DEBUG cart 1eabdd26 has 8 items
+2026-03-04T17:12:55.812845162Z stdout F INFO GET /search?q=lamp 200 36ms
+2026-03-04T17:12:56.151947170Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:12:58.021286760Z stdout F DEBUG live check from 192.0.2.3
+2026-03-04T17:12:58.267061315Z stdout F INFO order 48290 placed by nils
+2026-03-04T17:12:58.302434931Z stderr F WARN GET /cart took 4985ms
+2026-03-04T17:12:59.079672480Z stdout F INFO GET /account/orders 200 35ms
+2026-03-04T17:13:02.338167036Z stderr F WARN prices.shop.svc is slow, using prices from 2 minutes ago
+2026-03-04T17:13:05.673880268Z stdout F DEBUG live check from 192.0.2.6
+2026-03-04T17:13:08.945857480Z stderr F ERROR stock.shop.svc:8080 refused the connection
+2026-03-04T17:13:09.235747031Z stdout F INFO trying stock.shop.svc:8080 again in 7s
+2026-03-04T17:13:13.517409635Z stdout F INFO GET /img/desk.webp 304 2ms
+2026-03-04T17:13:13.616092900Z stdout F DEBUG cart d460fdc2 has 9 items
+2026-03-04T17:13:18.703260699Z stdout F INFO order 48291 placed by sam
+2026-03-04T17:13:19.257201153Z stdout F INFO GET /robots.txt 304 2ms
+2026-03-04T17:13:19.729096240Z stdout F DEBUG cart ae1feb9e has 5 items
+2026-03-04T17:13:25.581615245Z stdout F INFO picked up new settings from config map shop-settings
+2026-03-04T17:13:28.417860270Z stdout F INFO GET /img/desk.webp 304 7ms
+2026-03-04T17:13:31.679899712Z stdout F DEBUG live check from 192.0.2.5
+2026-03-04T17:13:31.935237341Z stdout F INFO order 48293 placed by sam
+2026-03-04T17:13:32.947757424Z stdout F DEBUG cart 4b2e7a76 has 7 items
+2026-03-04T17:13:35.021555242Z stdout F DEBUG live check from 192.0.2.9
+2026-03-04T17:13:35.696924755Z stderr F WARN GET /products took 6209ms
+2026-03-04T17:13:35.794981869Z stdout F INFO GET /cart 200 95ms
+2026-03-04T17:13:38.013801636Z stdout F INFO order 48294 placed by sam
+2026-03-04T17:13:41.032821054Z stdout F INFO got SIGTERM, waiting for 9 open requests
+2026-03-04T17:13:41.293020519Z stdout F INFO bye

@@ -1,0 +1,270 @@
+2026-03-04 17:06:07.250 [info] Window opened for shop
+2026-03-04 17:06:08.114 [debug] Reading settings from /home/sam/.config/Code/User/settings.json
+2026-03-04 17:06:09.002 [warning] The extension example.shop was slow to start
+2026-03-04 17:06:12.430 [error] Error: Cannot find module './orders'
+    at loadOrder (/home/sam/shop/src/orders.js:4:11)
+2026-03-04 17:06:12.431 [info] Ready after 5.2s
+2026-03-04 17:06:14.421 [info] Search for "LAMP-01" found 116 results in 32ms
+2026-03-04 17:06:18.581 [warning] Extension example.spelling has used the processor for 6266ms
+2026-03-04 17:06:18.779 [debug] Saved /home/sam/shop/src/file7.js in 48ms
+2026-03-04 17:06:20.306 [info] Terminal 6 opened with /bin/zsh
+2026-03-04 17:06:23.957 [info] Extension example.spelling started in 21ms
+2026-03-04 17:06:24.901 [error] Error: Could not read /home/sam/shop/data9.json
+    at readFile (/home/sam/shop/tools/read.js:346:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:06:30.439 [info] Search for "RUG-20" found 133 results in 7ms
+2026-03-04 17:06:33.121 [error] Git: could not reach git.example.com
+2026-03-04 17:06:33.333 [error] Error: Could not read /home/sam/shop/data7.json
+    at readFile (/home/sam/shop/tools/read.js:69:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:06:35.479 [info] Extension example.colours started in 16ms
+2026-03-04 17:06:36.954 [info] Update check: this is the newest version
+2026-03-04 17:06:39.355 [warning] Extension example.spelling has used the processor for 9086ms
+2026-03-04 17:06:40.876 [info] Extension example.spelling started in 18ms
+2026-03-04 17:06:41.870 [debug] Git: status took 23ms, 3 changes
+2026-03-04 17:06:43.168 [warning] Extension example.colours has used the processor for 5200ms
+2026-03-04 17:06:44.880 [error] Error: Could not read /home/sam/shop/data5.json
+    at readFile (/home/sam/shop/tools/read.js:151:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:06:46.470 [info] Search for "MUG-44" found 470 results in 27ms
+2026-03-04 17:06:48.404 [debug] Language server answered after 80ms
+2026-03-04 17:06:57.527 [info] Extension example.colours started in 39ms
+2026-03-04 17:07:09.824 [debug] Saved /home/sam/shop/src/file4.js in 32ms
+2026-03-04 17:07:11.306 [info] Search for "CHAIR-12" found 470 results in 91ms
+2026-03-04 17:07:13.139 [trace] Watching /home/sam/shop: 4 files changed
+2026-03-04 17:07:14.115 [warning] Settings: "shop.colour5" is not a known setting
+2026-03-04 17:07:16.336 [info] Terminal 9 opened with /bin/zsh
+2026-03-04 17:07:16.645 [info] Extension example.shop started in 16ms
+2026-03-04 17:07:22.134 [info] Terminal 3 closed with code 0
+2026-03-04 17:07:22.975 [info] Update check: this is the newest version
+2026-03-04 17:07:24.095 [debug] Saved /home/sam/shop/src/file5.js in 48ms
+2026-03-04 17:07:25.018 [info] Terminal 9 closed with code 0
+2026-03-04 17:07:28.499 [trace] Drew 278 lines in 8ms
+2026-03-04 17:07:31.900 [debug] Saved /home/sam/shop/src/file6.js in 44ms
+2026-03-04 17:07:31.920 [debug] Git: status took 164ms, 5 changes
+2026-03-04 17:07:33.297 [info] Extension example.colours started in 85ms
+2026-03-04 17:07:34.677 [trace] Watching /home/sam/shop: 6 files changed
+2026-03-04 17:07:35.548 [debug] Saved /home/sam/shop/src/file6.js in 23ms
+2026-03-04 17:07:41.460 [warning] Extension example.spelling has used the processor for 5908ms
+2026-03-04 17:07:41.680 [debug] Language server answered after 243ms
+2026-03-04 17:07:45.625 [trace] Watching /home/sam/shop: 8 files changed
+2026-03-04 17:07:45.795 [info] Terminal 6 closed with code 0
+2026-03-04 17:07:46.788 [info] Extension example.shop started in 10ms
+2026-03-04 17:07:49.115 [trace] Watching /home/sam/shop: 4 files changed
+2026-03-04 17:07:51.146 [warning] Extension example.tables has used the processor for 2437ms
+2026-03-04 17:07:54.562 [info] Extension example.tables started in 26ms
+2026-03-04 17:08:00.723 [info] Update check: this is the newest version
+2026-03-04 17:08:00.764 [trace] Drew 184 lines in 5ms
+2026-03-04 17:08:04.914 [info] Search for "SHELF-03" found 456 results in 6ms
+2026-03-04 17:08:07.212 [trace] Watching /home/sam/shop: 4 files changed
+2026-03-04 17:08:11.106 [info] Extension example.spelling started in 160ms
+2026-03-04 17:08:12.175 [debug] Language server answered after 135ms
+2026-03-04 17:08:13.677 [debug] Saved /home/sam/shop/src/file4.js in 23ms
+2026-03-04 17:08:21.467 [error] Git: could not reach git.example.com
+2026-03-04 17:08:22.885 [info] Extension example.tables started in 49ms
+2026-03-04 17:08:28.892 [debug] Saved /home/sam/shop/src/file7.js in 469ms
+2026-03-04 17:08:29.345 [debug] Language server answered after 7ms
+2026-03-04 17:08:29.859 [trace] Watching /home/sam/shop: 2 files changed
+2026-03-04 17:08:30.063 [debug] Git: status took 19ms, 8 changes
+2026-03-04 17:08:37.142 [error] The language server stopped with code 2
+2026-03-04 17:08:37.301 [info] Starting the language server again, try 1 of 5
+2026-03-04 17:08:37.462 [info] The language server is ready after 27ms
+2026-03-04 17:08:38.706 [trace] Drew 214 lines in 3ms
+2026-03-04 17:08:40.080 [warning] Extension example.shop has used the processor for 4547ms
+2026-03-04 17:08:41.987 [info] Terminal 3 closed with code 0
+2026-03-04 17:08:47.932 [trace] Watching /home/sam/shop: 9 files changed
+2026-03-04 17:08:49.833 [debug] Language server answered after 28ms
+2026-03-04 17:08:53.422 [info] Search for "RUG-20" found 309 results in 17ms
+2026-03-04 17:08:53.945 [info] Update check: this is the newest version
+2026-03-04 17:08:55.223 [info] Extension example.shop started in 67ms
+2026-03-04 17:09:06.027 [info] Terminal 2 opened with /bin/zsh
+2026-03-04 17:09:06.882 [info] Extension example.tables started in 23ms
+2026-03-04 17:09:12.056 [debug] Language server answered after 12ms
+2026-03-04 17:09:13.480 [info] Extension example.shop started in 14ms
+2026-03-04 17:09:16.513 [info] Extension example.tables started in 32ms
+2026-03-04 17:09:18.192 [info] Terminal 7 opened with /bin/zsh
+2026-03-04 17:09:18.921 [info] Extension example.spelling started in 33ms
+2026-03-04 17:09:20.782 [info] Extension example.colours started in 98ms
+2026-03-04 17:09:23.190 [warning] Extension example.spelling has used the processor for 8634ms
+2026-03-04 17:09:23.943 [info] Extension example.shop started in 78ms
+2026-03-04 17:09:27.065 [info] Search for "LAMP-01" found 322 results in 14ms
+2026-03-04 17:09:31.988 [info] Extension example.spelling started in 13ms
+2026-03-04 17:09:34.755 [trace] Watching /home/sam/shop: 9 files changed
+2026-03-04 17:09:39.516 [warning] Extension example.tables has used the processor for 7128ms
+2026-03-04 17:09:40.805 [info] Extension example.spelling started in 15ms
+2026-03-04 17:09:44.515 [error] Git: could not reach git.example.com
+2026-03-04 17:09:46.099 [info] Search for "MUG-44" found 313 results in 25ms
+2026-03-04 17:09:46.694 [warning] Extension example.spelling has used the processor for 4896ms
+2026-03-04 17:09:48.763 [info] Terminal 8 opened with /bin/zsh
+2026-03-04 17:09:51.329 [info] Extension example.spelling started in 66ms
+2026-03-04 17:09:51.466 [info] Extension example.shop started in 197ms
+2026-03-04 17:09:55.210 [trace] Watching /home/sam/shop: 3 files changed
+2026-03-04 17:09:58.406 [error] Error: Could not read /home/sam/shop/data2.json
+    at readFile (/home/sam/shop/tools/read.js:199:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:10:01.781 [debug] Saved /home/sam/shop/src/file3.js in 92ms
+2026-03-04 17:10:02.120 [info] Extension example.tables started in 20ms
+2026-03-04 17:10:02.811 [error] The language server stopped with code 8
+2026-03-04 17:10:03.010 [info] Starting the language server again, try 1 of 5
+2026-03-04 17:10:03.550 [info] The language server is ready after 196ms
+2026-03-04 17:10:04.079 [debug] Git: status took 46ms, 4 changes
+2026-03-04 17:10:05.339 [info] Extension example.colours started in 78ms
+2026-03-04 17:10:05.832 [info] Extension example.shop started in 19ms
+2026-03-04 17:10:06.721 [warning] Extension example.colours has used the processor for 3270ms
+2026-03-04 17:10:08.069 [info] Extension example.colours started in 37ms
+2026-03-04 17:10:08.193 [trace] Drew 156 lines in 9ms
+2026-03-04 17:10:12.547 [info] Extension example.tables started in 101ms
+2026-03-04 17:10:14.098 [info] Extension example.colours started in 119ms
+2026-03-04 17:10:17.321 [info] Search for "MUG-44" found 471 results in 107ms
+2026-03-04 17:10:18.627 [info] Extension example.spelling started in 89ms
+2026-03-04 17:10:33.641 [info] Extension example.shop started in 46ms
+2026-03-04 17:10:35.705 [trace] Watching /home/sam/shop: 9 files changed
+2026-03-04 17:10:37.304 [info] Extension example.tables started in 33ms
+2026-03-04 17:10:43.294 [warning] Settings: "shop.colour2" is not a known setting
+2026-03-04 17:10:44.440 [info] Search for "MUG-44" found 166 results in 18ms
+2026-03-04 17:10:46.334 [debug] Language server answered after 8ms
+2026-03-04 17:10:47.907 [info] Extension example.shop started in 36ms
+2026-03-04 17:10:49.588 [info] Extension example.spelling started in 23ms
+2026-03-04 17:10:50.337 [info] Terminal 6 closed with code 0
+2026-03-04 17:10:52.989 [info] Extension example.shop started in 71ms
+2026-03-04 17:10:54.380 [warning] Extension example.tables has used the processor for 7718ms
+2026-03-04 17:10:58.668 [trace] Watching /home/sam/shop: 2 files changed
+2026-03-04 17:11:01.408 [info] Extension example.colours started in 15ms
+2026-03-04 17:11:01.589 [debug] Saved /home/sam/shop/src/file5.js in 41ms
+2026-03-04 17:11:12.184 [info] Extension example.tables started in 21ms
+2026-03-04 17:11:12.655 [warning] Settings: "shop.colour9" is not a known setting
+2026-03-04 17:11:12.975 [trace] Watching /home/sam/shop: 5 files changed
+2026-03-04 17:11:15.111 [error] Error: Could not read /home/sam/shop/data9.json
+    at readFile (/home/sam/shop/tools/read.js:293:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:11:26.101 [debug] Saved /home/sam/shop/src/file3.js in 10ms
+2026-03-04 17:11:27.399 [info] Extension example.tables started in 50ms
+2026-03-04 17:11:28.826 [info] Terminal 5 closed with code 0
+2026-03-04 17:11:29.945 [trace] Drew 375 lines in 4ms
+2026-03-04 17:11:34.067 [warning] Settings: "shop.colour2" is not a known setting
+2026-03-04 17:11:38.042 [info] Search for "LAMP-02" found 379 results in 20ms
+2026-03-04 17:11:39.788 [info] Extension example.shop started in 182ms
+2026-03-04 17:11:44.914 [error] Error: Could not read /home/sam/shop/data7.json
+    at readFile (/home/sam/shop/tools/read.js:310:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:11:50.587 [info] Extension example.tables started in 24ms
+2026-03-04 17:11:52.899 [info] Extension example.colours started in 62ms
+2026-03-04 17:11:55.912 [warning] Extension example.spelling has used the processor for 4346ms
+2026-03-04 17:12:00.168 [info] Search for "DESK-07" found 369 results in 135ms
+2026-03-04 17:12:08.076 [error] Error: Could not read /home/sam/shop/data2.json
+    at readFile (/home/sam/shop/tools/read.js:220:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:12:08.649 [info] Extension example.colours started in 116ms
+2026-03-04 17:12:14.080 [info] Terminal 2 opened with /bin/zsh
+2026-03-04 17:12:15.519 [info] Extension example.shop started in 41ms
+2026-03-04 17:12:17.822 [warning] Extension example.tables has used the processor for 4954ms
+2026-03-04 17:12:18.187 [warning] Extension example.spelling has used the processor for 4726ms
+2026-03-04 17:12:23.594 [trace] Watching /home/sam/shop: 6 files changed
+2026-03-04 17:12:26.629 [info] Terminal 3 opened with /bin/zsh
+2026-03-04 17:12:29.093 [error] The language server stopped with code 9
+2026-03-04 17:12:29.479 [info] Starting the language server again, try 1 of 5
+2026-03-04 17:12:29.728 [info] The language server is ready after 250ms
+2026-03-04 17:12:31.197 [trace] Drew 401 lines in 7ms
+2026-03-04 17:12:31.974 [debug] Saved /home/sam/shop/src/file5.js in 94ms
+2026-03-04 17:12:35.560 [info] Extension example.shop started in 207ms
+2026-03-04 17:12:37.699 [info] Extension example.spelling started in 96ms
+2026-03-04 17:12:41.515 [warning] Extension example.shop has used the processor for 3948ms
+2026-03-04 17:12:42.292 [info] Search for "CHAIR-12" found 36 results in 103ms
+2026-03-04 17:12:43.867 [info] Terminal 2 closed with code 0
+2026-03-04 17:12:45.494 [trace] Watching /home/sam/shop: 9 files changed
+2026-03-04 17:12:46.663 [error] Error: Could not read /home/sam/shop/data9.json
+    at readFile (/home/sam/shop/tools/read.js:419:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:12:48.513 [warning] Extension example.tables has used the processor for 2928ms
+2026-03-04 17:12:53.334 [info] Extension example.colours started in 13ms
+2026-03-04 17:12:56.999 [debug] Git: status took 52ms, 5 changes
+2026-03-04 17:13:06.431 [error] Error: Could not read /home/sam/shop/data3.json
+    at readFile (/home/sam/shop/tools/read.js:186:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:13:09.657 [debug] Saved /home/sam/shop/src/file4.js in 44ms
+2026-03-04 17:13:10.066 [debug] Language server answered after 20ms
+2026-03-04 17:13:11.244 [info] Extension example.tables started in 118ms
+2026-03-04 17:13:12.552 [info] Update check: this is the newest version
+2026-03-04 17:13:15.098 [info] Terminal 4 opened with /bin/zsh
+2026-03-04 17:13:16.400 [debug] Git: status took 39ms, 8 changes
+2026-03-04 17:13:18.342 [warning] Extension example.shop has used the processor for 6706ms
+2026-03-04 17:13:18.435 [trace] Drew 438 lines in 2ms
+2026-03-04 17:13:18.468 [debug] Git: status took 8ms, 9 changes
+2026-03-04 17:13:18.622 [trace] Watching /home/sam/shop: 7 files changed
+2026-03-04 17:13:21.084 [info] Terminal 5 closed with code 0
+2026-03-04 17:13:26.206 [warning] Extension example.spelling has used the processor for 6953ms
+2026-03-04 17:13:27.886 [info] Update check: this is the newest version
+2026-03-04 17:13:29.484 [debug] Git: status took 51ms, 9 changes
+2026-03-04 17:13:34.884 [warning] Extension example.spelling has used the processor for 4410ms
+2026-03-04 17:13:35.059 [info] Extension example.shop started in 38ms
+2026-03-04 17:13:37.909 [error] The language server stopped with code 4
+2026-03-04 17:13:38.027 [info] Starting the language server again, try 1 of 5
+2026-03-04 17:13:38.234 [info] The language server is ready after 131ms
+2026-03-04 17:13:44.778 [trace] Watching /home/sam/shop: 6 files changed
+2026-03-04 17:13:44.818 [error] Error: Could not read /home/sam/shop/data2.json
+    at readFile (/home/sam/shop/tools/read.js:47:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:13:50.030 [info] Terminal 2 closed with code 0
+2026-03-04 17:13:52.219 [info] Extension example.shop started in 33ms
+2026-03-04 17:13:58.320 [info] Extension example.spelling started in 62ms
+2026-03-04 17:14:04.141 [warning] Extension example.tables has used the processor for 6219ms
+2026-03-04 17:14:07.568 [warning] Extension example.spelling has used the processor for 4971ms
+2026-03-04 17:14:09.701 [info] Extension example.shop started in 86ms
+2026-03-04 17:14:09.748 [trace] Watching /home/sam/shop: 8 files changed
+2026-03-04 17:14:12.883 [error] Error: Could not read /home/sam/shop/data8.json
+    at readFile (/home/sam/shop/tools/read.js:174:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:14:14.443 [trace] Drew 108 lines in 7ms
+2026-03-04 17:14:22.250 [error] The language server stopped with code 6
+2026-03-04 17:14:22.625 [info] Starting the language server again, try 1 of 5
+2026-03-04 17:14:22.714 [info] The language server is ready after 13ms
+2026-03-04 17:14:25.511 [warning] The window did not answer for 4031ms
+2026-03-04 17:14:26.041 [info] The window answers again
+2026-03-04 17:14:26.696 [debug] Git: status took 55ms, 3 changes
+2026-03-04 17:14:26.982 [trace] Watching /home/sam/shop: 2 files changed
+2026-03-04 17:14:27.183 [error] The language server stopped with code 5
+2026-03-04 17:14:27.817 [info] Starting the language server again, try 1 of 5
+2026-03-04 17:14:28.422 [info] The language server is ready after 36ms
+2026-03-04 17:14:28.692 [info] Extension example.shop started in 46ms
+2026-03-04 17:14:32.304 [debug] Git: status took 26ms, 5 changes
+2026-03-04 17:14:36.850 [warning] Extension example.shop has used the processor for 7405ms
+2026-03-04 17:14:37.412 [warning] Settings: "shop.colour8" is not a known setting
+2026-03-04 17:14:45.432 [info] Extension example.spelling started in 54ms
+2026-03-04 17:14:46.275 [debug] Git: status took 37ms, 5 changes
+2026-03-04 17:14:49.368 [debug] Saved /home/sam/shop/src/file2.js in 10ms
+2026-03-04 17:14:49.758 [error] Git: could not reach git.example.com
+2026-03-04 17:14:50.386 [warning] Extension example.shop has used the processor for 8634ms
+2026-03-04 17:14:53.357 [debug] Git: status took 89ms, 3 changes
+2026-03-04 17:14:54.736 [error] Error: Could not read /home/sam/shop/data5.json
+    at readFile (/home/sam/shop/tools/read.js:172:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:15:00.115 [info] Search for "CHAIR-11" found 94 results in 102ms
+2026-03-04 17:15:02.491 [info] Extension example.colours started in 77ms
+2026-03-04 17:15:04.345 [error] The language server stopped with code 7
+2026-03-04 17:15:04.936 [info] Starting the language server again, try 1 of 5
+2026-03-04 17:15:05.546 [info] The language server is ready after 8ms
+2026-03-04 17:15:07.211 [trace] Watching /home/sam/shop: 8 files changed
+2026-03-04 17:15:08.317 [info] Terminal 7 closed with code 0
+2026-03-04 17:15:10.377 [info] Update check: this is the newest version
+2026-03-04 17:15:11.625 [warning] Extension example.tables has used the processor for 8191ms
+2026-03-04 17:15:13.283 [info] Terminal 2 closed with code 0
+2026-03-04 17:15:13.976 [debug] Saved /home/sam/shop/src/file4.js in 44ms
+2026-03-04 17:15:14.576 [info] Extension example.spelling started in 85ms
+2026-03-04 17:15:18.424 [info] Terminal 9 closed with code 0
+2026-03-04 17:15:21.502 [warning] Extension example.shop has used the processor for 7259ms
+2026-03-04 17:15:25.294 [info] Extension example.colours started in 36ms
+2026-03-04 17:15:28.107 [info] Terminal 5 opened with /bin/zsh
+2026-03-04 17:15:32.179 [info] Extension example.shop started in 34ms
+2026-03-04 17:15:40.301 [info] Update check: this is the newest version
+2026-03-04 17:15:43.914 [info] Extension example.tables started in 489ms
+2026-03-04 17:15:50.016 [info] Terminal 6 closed with code 0
+2026-03-04 17:15:51.754 [warning] Extension example.tables has used the processor for 5570ms
+2026-03-04 17:15:53.231 [info] Extension example.tables started in 63ms
+2026-03-04 17:15:56.871 [info] Terminal 2 opened with /bin/zsh
+2026-03-04 17:15:57.609 [warning] Extension example.colours has used the processor for 6997ms
+2026-03-04 17:15:58.504 [trace] Watching /home/sam/shop: 6 files changed
+2026-03-04 17:16:02.197 [info] Extension example.spelling started in 48ms
+2026-03-04 17:16:02.310 [error] Error: Could not read /home/sam/shop/data6.json
+    at readFile (/home/sam/shop/tools/read.js:277:15)
+    at async start (/home/sam/shop/tools/start.js:22:3)
+2026-03-04 17:16:10.693 [warning] Extension example.colours has used the processor for 7562ms

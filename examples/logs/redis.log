@@ -1,0 +1,254 @@
+1:C 04 Mar 2026 17:06:29.293 * Redis is starting
+1:C 04 Mar 2026 17:06:29.689 * Redis version=8.0.0-example, bits=64, pid=1
+1:C 04 Mar 2026 17:06:30.126 # Warning: no config file given, using the defaults
+1:M 04 Mar 2026 17:06:30.566 * Running mode=standalone, port=6379.
+1:M 04 Mar 2026 17:06:30.970 * Server initialized
+1:M 04 Mar 2026 17:06:31.629 * Ready to accept connections tcp
+1:M 04 Mar 2026 17:06:50.605 # Possible attack: a web request was sent to this port from 192.0.2.18
+1:M 04 Mar 2026 17:07:05.075 - Client closed connection id=317 addr=192.0.2.142:54772
+1:M 04 Mar 2026 17:07:06.458 - Accepted 198.51.100.246:53755
+1:M 04 Mar 2026 17:07:14.409 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:07:14.749 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:07:15.076 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:07:35.144 * 462 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:07:35.268 * Background saving started by pid 2048
+2048:C 04 Mar 2026 17:07:35.900 * DB saved on disk
+2048:C 04 Mar 2026 17:07:36.244 * Fork CoW for RDB: current 9 MB, peak 9 MB, average 9 MB
+1:M 04 Mar 2026 17:07:36.461 * Background saving terminated with success
+1:M 04 Mar 2026 17:07:45.830 - DB 0: 32032 keys (427 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:07:50.328 - Accepted 198.51.100.232:55172
+1:M 04 Mar 2026 17:07:56.111 # Client id=247 addr=198.51.100.59:55012 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:07:59.161 - Client closed connection id=40 addr=203.0.113.133:56534
+1:M 04 Mar 2026 17:08:04.758 - Accepted 198.51.100.155:54873
+1:M 04 Mar 2026 17:08:25.977 . 2 clients connected (0 replicas), 1394400 bytes in use
+1:M 04 Mar 2026 17:08:30.342 - DB 0: 53621 keys (79 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:08:33.774 - Client closed connection id=454 addr=203.0.113.151:50802
+1:M 04 Mar 2026 17:08:41.118 * 423 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:08:41.962 * Background saving started by pid 20707
+20707:C 04 Mar 2026 17:08:42.793 * DB saved on disk
+20707:C 04 Mar 2026 17:08:43.173 * Fork CoW for RDB: current 4 MB, peak 4 MB, average 4 MB
+1:M 04 Mar 2026 17:08:43.869 * Background saving terminated with success
+1:M 04 Mar 2026 17:09:00.029 . 6 clients connected (0 replicas), 1506200 bytes in use
+1:M 04 Mar 2026 17:09:14.110 - Client closed connection id=314 addr=192.0.2.43:52114
+1:M 04 Mar 2026 17:09:16.644 # Possible attack: a web request was sent to this port from 192.0.2.52
+1:M 04 Mar 2026 17:09:28.892 * 174 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:09:29.089 * Background saving started by pid 15205
+15205:C 04 Mar 2026 17:09:29.325 * DB saved on disk
+15205:C 04 Mar 2026 17:09:30.189 * Fork CoW for RDB: current 2 MB, peak 2 MB, average 2 MB
+1:M 04 Mar 2026 17:09:30.195 * Background saving terminated with success
+1:M 04 Mar 2026 17:09:33.408 . 9 clients connected (0 replicas), 4585800 bytes in use
+1:M 04 Mar 2026 17:09:48.896 - Client closed connection id=29 addr=203.0.113.102:57303
+1:M 04 Mar 2026 17:09:51.065 # Possible attack: a web request was sent to this port from 198.51.100.199
+1:M 04 Mar 2026 17:10:01.034 * 132 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:10:01.306 * Background saving started by pid 2539
+2539:C 04 Mar 2026 17:10:01.803 * DB saved on disk
+2539:C 04 Mar 2026 17:10:02.154 * Fork CoW for RDB: current 4 MB, peak 4 MB, average 4 MB
+1:M 04 Mar 2026 17:10:02.535 * Background saving terminated with success
+1:M 04 Mar 2026 17:10:21.485 - Client closed connection id=294 addr=192.0.2.103:55162
+1:M 04 Mar 2026 17:10:21.599 - DB 0: 23107 keys (423 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:10:27.643 - Accepted 203.0.113.228:53672
+1:M 04 Mar 2026 17:10:27.981 # Client id=359 addr=192.0.2.198:58519 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:10:30.084 . 6 clients connected (0 replicas), 4509700 bytes in use
+1:M 04 Mar 2026 17:10:30.645 - Client closed connection id=211 addr=203.0.113.147:57580
+1:M 04 Mar 2026 17:10:34.357 * 101 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:10:35.115 * Background saving started by pid 24280
+24280:C 04 Mar 2026 17:10:35.603 * DB saved on disk
+24280:C 04 Mar 2026 17:10:36.376 * Fork CoW for RDB: current 6 MB, peak 6 MB, average 6 MB
+1:M 04 Mar 2026 17:10:36.472 * Background saving terminated with success
+1:M 04 Mar 2026 17:10:41.429 . 4 clients connected (0 replicas), 2579000 bytes in use
+1:M 04 Mar 2026 17:10:45.867 - Accepted 198.51.100.186:53997
+1:M 04 Mar 2026 17:10:52.636 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:10:52.990 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:10:53.295 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:10:57.925 * 479 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:10:58.465 * Background saving started by pid 17172
+17172:C 04 Mar 2026 17:10:59.344 * DB saved on disk
+17172:C 04 Mar 2026 17:10:59.841 * Fork CoW for RDB: current 3 MB, peak 3 MB, average 3 MB
+1:M 04 Mar 2026 17:11:00.666 * Background saving terminated with success
+1:M 04 Mar 2026 17:11:07.143 - DB 0: 8286 keys (390 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:11:14.496 # Possible attack: a web request was sent to this port from 192.0.2.219
+1:M 04 Mar 2026 17:11:28.779 - Accepted 192.0.2.82:50654
+1:M 04 Mar 2026 17:11:29.460 . 2 clients connected (0 replicas), 2977200 bytes in use
+1:M 04 Mar 2026 17:11:35.185 * 260 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:11:36.017 * Background saving started by pid 24092
+24092:C 04 Mar 2026 17:11:36.759 * DB saved on disk
+24092:C 04 Mar 2026 17:11:37.197 * Fork CoW for RDB: current 6 MB, peak 6 MB, average 6 MB
+1:M 04 Mar 2026 17:11:37.340 * Background saving terminated with success
+1:M 04 Mar 2026 17:11:38.042 # Client id=472 addr=198.51.100.157:60747 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:11:45.522 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:11:46.380 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:11:46.763 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:11:51.523 - Accepted 192.0.2.126:54858
+1:M 04 Mar 2026 17:11:57.192 . 6 clients connected (0 replicas), 4010100 bytes in use
+1:M 04 Mar 2026 17:11:58.433 - DB 0: 41920 keys (73 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:12:00.249 * 228 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:12:00.355 * Background saving started by pid 16854
+16854:C 04 Mar 2026 17:12:00.621 * DB saved on disk
+16854:C 04 Mar 2026 17:12:01.343 * Fork CoW for RDB: current 7 MB, peak 7 MB, average 7 MB
+1:M 04 Mar 2026 17:12:02.200 * Background saving terminated with success
+1:M 04 Mar 2026 17:12:11.132 - Client closed connection id=236 addr=198.51.100.14:53085
+1:M 04 Mar 2026 17:12:26.316 - DB 0: 31812 keys (108 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:12:34.974 - Accepted 198.51.100.13:49837
+1:M 04 Mar 2026 17:12:35.570 * 66 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:12:35.902 * Background saving started by pid 21945
+21945:C 04 Mar 2026 17:12:36.433 * DB saved on disk
+21945:C 04 Mar 2026 17:12:36.950 * Fork CoW for RDB: current 6 MB, peak 6 MB, average 6 MB
+1:M 04 Mar 2026 17:12:37.188 * Background saving terminated with success
+1:M 04 Mar 2026 17:12:44.836 # Possible attack: a web request was sent to this port from 203.0.113.218
+1:M 04 Mar 2026 17:12:49.951 . 2 clients connected (0 replicas), 7787400 bytes in use
+1:M 04 Mar 2026 17:12:53.669 - Accepted 192.0.2.50:58279
+1:M 04 Mar 2026 17:13:06.004 - DB 0: 22198 keys (445 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:13:09.471 . 5 clients connected (0 replicas), 8498000 bytes in use
+1:M 04 Mar 2026 17:13:14.679 * 166 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:13:15.280 * Background saving started by pid 30477
+30477:C 04 Mar 2026 17:13:15.327 * DB saved on disk
+30477:C 04 Mar 2026 17:13:15.335 * Fork CoW for RDB: current 4 MB, peak 4 MB, average 4 MB
+1:M 04 Mar 2026 17:13:15.807 * Background saving terminated with success
+1:M 04 Mar 2026 17:13:35.770 - Accepted 192.0.2.167:50903
+1:M 04 Mar 2026 17:13:52.332 . 7 clients connected (0 replicas), 283600 bytes in use
+1:M 04 Mar 2026 17:14:10.249 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:14:11.103 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:14:11.893 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:14:20.353 - Client closed connection id=155 addr=203.0.113.142:57905
+1:M 04 Mar 2026 17:14:26.058 * 449 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:14:26.607 * Background saving started by pid 11042
+11042:C 04 Mar 2026 17:14:27.402 * DB saved on disk
+11042:C 04 Mar 2026 17:14:27.703 * Fork CoW for RDB: current 7 MB, peak 7 MB, average 7 MB
+1:M 04 Mar 2026 17:14:28.472 * Background saving terminated with success
+1:M 04 Mar 2026 17:14:29.095 # Client id=54 addr=192.0.2.106:56459 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:15:08.721 # Possible attack: a web request was sent to this port from 192.0.2.28
+1:M 04 Mar 2026 17:15:25.509 - Accepted 192.0.2.94:56951
+1:M 04 Mar 2026 17:15:28.682 * 274 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:15:29.406 * Background saving started by pid 31315
+31315:C 04 Mar 2026 17:15:29.529 * DB saved on disk
+31315:C 04 Mar 2026 17:15:29.995 * Fork CoW for RDB: current 4 MB, peak 4 MB, average 4 MB
+1:M 04 Mar 2026 17:15:30.601 * Background saving terminated with success
+1:M 04 Mar 2026 17:15:36.579 - DB 0: 51440 keys (323 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:15:46.303 . 8 clients connected (0 replicas), 9448200 bytes in use
+1:M 04 Mar 2026 17:15:53.434 - Accepted 203.0.113.88:54685
+1:M 04 Mar 2026 17:16:17.448 # Can't save in background: fork: Cannot allocate memory
+1:M 04 Mar 2026 17:16:18.192 # MISCONF: changes are refused until saving works again
+1:M 04 Mar 2026 17:16:18.221 * Background saving terminated with success
+1:M 04 Mar 2026 17:16:19.060 - Client closed connection id=272 addr=203.0.113.205:58935
+1:M 04 Mar 2026 17:16:44.723 # Possible attack: a web request was sent to this port from 198.51.100.164
+1:M 04 Mar 2026 17:16:55.283 . 6 clients connected (0 replicas), 5210500 bytes in use
+1:M 04 Mar 2026 17:17:08.841 * 176 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:17:09.015 * Background saving started by pid 9275
+9275:C 04 Mar 2026 17:17:09.285 * DB saved on disk
+9275:C 04 Mar 2026 17:17:09.611 * Fork CoW for RDB: current 4 MB, peak 4 MB, average 4 MB
+1:M 04 Mar 2026 17:17:10.327 * Background saving terminated with success
+1:M 04 Mar 2026 17:17:18.778 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:17:19.548 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:17:19.796 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:17:22.253 - Accepted 203.0.113.6:59884
+1:M 04 Mar 2026 17:17:23.890 . 8 clients connected (0 replicas), 9387700 bytes in use
+1:M 04 Mar 2026 17:17:26.919 - DB 0: 68562 keys (101 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:17:34.734 # Client id=177 addr=198.51.100.175:54900 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:17:35.560 * 212 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:17:35.698 * Background saving started by pid 10808
+10808:C 04 Mar 2026 17:17:36.380 * DB saved on disk
+10808:C 04 Mar 2026 17:17:36.648 * Fork CoW for RDB: current 3 MB, peak 3 MB, average 3 MB
+1:M 04 Mar 2026 17:17:37.151 * Background saving terminated with success
+1:M 04 Mar 2026 17:17:53.752 - Client closed connection id=282 addr=203.0.113.220:49424
+1:M 04 Mar 2026 17:18:18.964 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:18:19.221 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:18:19.558 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:18:21.537 - DB 0: 67054 keys (236 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:18:30.777 - Client closed connection id=254 addr=203.0.113.218:52416
+1:M 04 Mar 2026 17:18:51.534 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:18:51.938 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:18:52.082 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:18:52.205 - Accepted 192.0.2.243:55866
+1:M 04 Mar 2026 17:19:21.917 # Possible attack: a web request was sent to this port from 198.51.100.142
+1:M 04 Mar 2026 17:19:28.142 - Client closed connection id=441 addr=203.0.113.94:55775
+1:M 04 Mar 2026 17:19:34.627 - Accepted 198.51.100.19:50736
+1:M 04 Mar 2026 17:19:35.688 # Client id=340 addr=198.51.100.239:50514 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:19:58.717 # Possible attack: a web request was sent to this port from 203.0.113.173
+1:M 04 Mar 2026 17:20:00.083 . 2 clients connected (0 replicas), 2521600 bytes in use
+1:M 04 Mar 2026 17:20:11.962 - Accepted 198.51.100.29:58072
+1:M 04 Mar 2026 17:20:46.171 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:20:46.507 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:20:47.317 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:20:47.741 - Client closed connection id=88 addr=198.51.100.30:52004
+1:M 04 Mar 2026 17:20:50.057 - Accepted 192.0.2.9:55855
+1:M 04 Mar 2026 17:20:52.601 # Client id=109 addr=198.51.100.184:57579 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:20:58.432 . 3 clients connected (0 replicas), 282000 bytes in use
+1:M 04 Mar 2026 17:21:10.827 * 251 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:21:10.842 * Background saving started by pid 4754
+4754:C 04 Mar 2026 17:21:11.648 * DB saved on disk
+4754:C 04 Mar 2026 17:21:12.543 * Fork CoW for RDB: current 5 MB, peak 5 MB, average 5 MB
+1:M 04 Mar 2026 17:21:12.813 * Background saving terminated with success
+1:M 04 Mar 2026 17:21:13.299 - Client closed connection id=163 addr=203.0.113.249:54541
+1:M 04 Mar 2026 17:21:29.857 - Accepted 198.51.100.208:55625
+1:M 04 Mar 2026 17:21:35.064 . 2 clients connected (0 replicas), 8357100 bytes in use
+1:M 04 Mar 2026 17:21:54.842 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:21:55.105 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:21:55.445 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:21:56.362 - Client closed connection id=405 addr=198.51.100.8:58942
+1:M 04 Mar 2026 17:21:57.227 . 3 clients connected (0 replicas), 3008900 bytes in use
+1:M 04 Mar 2026 17:22:22.669 * 236 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:22:23.520 * Background saving started by pid 9638
+9638:C 04 Mar 2026 17:22:23.545 * DB saved on disk
+9638:C 04 Mar 2026 17:22:23.761 * Fork CoW for RDB: current 7 MB, peak 7 MB, average 7 MB
+1:M 04 Mar 2026 17:22:24.482 * Background saving terminated with success
+1:M 04 Mar 2026 17:22:39.112 # Client id=355 addr=192.0.2.82:51364 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:23:15.640 . 7 clients connected (0 replicas), 9654700 bytes in use
+1:M 04 Mar 2026 17:23:23.814 # Possible attack: a web request was sent to this port from 198.51.100.124
+1:M 04 Mar 2026 17:23:33.883 - Client closed connection id=407 addr=203.0.113.94:56457
+1:M 04 Mar 2026 17:23:36.167 . 7 clients connected (0 replicas), 4658400 bytes in use
+1:M 04 Mar 2026 17:23:38.917 * 168 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:23:39.550 * Background saving started by pid 12730
+12730:C 04 Mar 2026 17:23:39.789 * DB saved on disk
+12730:C 04 Mar 2026 17:23:40.557 * Fork CoW for RDB: current 7 MB, peak 7 MB, average 7 MB
+1:M 04 Mar 2026 17:23:41.298 * Background saving terminated with success
+1:M 04 Mar 2026 17:23:48.987 # Connection with replica 192.0.2.11:6379 lost.
+1:M 04 Mar 2026 17:23:59.486 - Client closed connection id=363 addr=198.51.100.76:50173
+1:M 04 Mar 2026 17:24:02.910 # Client id=236 addr=198.51.100.63:59673 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:24:10.954 - DB 0: 55425 keys (328 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:24:24.684 - Client closed connection id=15 addr=192.0.2.203:60727
+1:M 04 Mar 2026 17:24:25.638 . 4 clients connected (0 replicas), 2520300 bytes in use
+1:M 04 Mar 2026 17:24:30.256 - DB 0: 53906 keys (50 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:24:55.154 * 463 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:24:55.242 * Background saving started by pid 30316
+30316:C 04 Mar 2026 17:24:55.282 * DB saved on disk
+30316:C 04 Mar 2026 17:24:55.919 * Fork CoW for RDB: current 9 MB, peak 9 MB, average 9 MB
+1:M 04 Mar 2026 17:24:56.223 * Background saving terminated with success
+1:M 04 Mar 2026 17:25:00.266 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:25:00.689 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:25:00.878 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:25:01.561 - Accepted 203.0.113.69:50627
+1:M 04 Mar 2026 17:25:05.507 - Client closed connection id=51 addr=203.0.113.129:51232
+1:M 04 Mar 2026 17:25:05.731 # Possible attack: a web request was sent to this port from 203.0.113.48
+1:M 04 Mar 2026 17:25:26.065 * 219 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:25:26.762 * Background saving started by pid 19770
+19770:C 04 Mar 2026 17:25:27.127 * DB saved on disk
+19770:C 04 Mar 2026 17:25:27.642 * Fork CoW for RDB: current 8 MB, peak 8 MB, average 8 MB
+1:M 04 Mar 2026 17:25:28.446 * Background saving terminated with success
+1:M 04 Mar 2026 17:25:28.901 - Accepted 198.51.100.102:57005
+1:M 04 Mar 2026 17:25:29.416 - DB 0: 4410 keys (439 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:25:38.384 - Client closed connection id=244 addr=203.0.113.166:53559
+1:M 04 Mar 2026 17:25:38.820 * 185 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:25:38.972 * Background saving started by pid 9644
+9644:C 04 Mar 2026 17:25:39.163 * DB saved on disk
+9644:C 04 Mar 2026 17:25:39.333 * Fork CoW for RDB: current 5 MB, peak 5 MB, average 5 MB
+1:M 04 Mar 2026 17:25:40.054 * Background saving terminated with success
+1:M 04 Mar 2026 17:25:44.162 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:25:44.409 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:25:44.866 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:25:53.570 - Client closed connection id=116 addr=192.0.2.119:60188
+1:M 04 Mar 2026 17:26:18.143 # Client id=160 addr=203.0.113.110:52016 closed: it did not read its answers in time
+1:M 04 Mar 2026 17:26:36.395 * 94 changes in 300 seconds. Saving...
+1:M 04 Mar 2026 17:26:37.051 * Background saving started by pid 13993
+13993:C 04 Mar 2026 17:26:37.836 * DB saved on disk
+13993:C 04 Mar 2026 17:26:38.019 * Fork CoW for RDB: current 5 MB, peak 5 MB, average 5 MB
+1:M 04 Mar 2026 17:26:38.529 * Background saving terminated with success
+1:M 04 Mar 2026 17:26:43.508 # Possible attack: a web request was sent to this port from 192.0.2.197
+1:M 04 Mar 2026 17:26:51.887 * Replica 192.0.2.11:6379 asks for synchronization
+1:M 04 Mar 2026 17:26:52.362 * Starting BGSAVE for SYNC with target: replicas sockets
+1:M 04 Mar 2026 17:26:52.543 * Synchronization with replica 192.0.2.11:6379 succeeded
+1:M 04 Mar 2026 17:26:53.601 - Client closed connection id=460 addr=203.0.113.200:58563
+1:M 04 Mar 2026 17:26:56.911 - DB 0: 71006 keys (30 volatile) in 131072 slots HT.
+1:M 04 Mar 2026 17:27:11.232 * Received SIGTERM, shutting down
+1:M 04 Mar 2026 17:27:11.347 * Saving the final RDB snapshot before exiting.
+1:M 04 Mar 2026 17:27:11.565 * DB saved on disk
+1:M 04 Mar 2026 17:27:12.289 # Redis is now ready to exit, bye bye...
