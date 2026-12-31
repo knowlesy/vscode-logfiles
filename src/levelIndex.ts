@@ -27,7 +27,8 @@ export class LevelIndex implements vscode.Disposable {
   readonly onDidChange = this.changed.event;
   private readonly listeners: vscode.Disposable[];
 
-  constructor(private readonly logs: LogFiles) {
+  /** `typeAt` gives the kind of log for one line, where a document holds several. */
+  constructor(private readonly logs: LogFiles, private readonly typeAt: (document: vscode.TextDocument, line: number) => LogType | undefined = () => undefined) {
     this.listeners = [
       vscode.workspace.onDidChangeTextDocument(e => this.onEdit(e)),
       vscode.workspace.onDidCloseTextDocument(d => this.known.delete(d)),
@@ -61,7 +62,7 @@ export class LevelIndex implements vscode.Disposable {
   }
 
   private find(document: vscode.TextDocument, line: number, type = this.logs.typeOf(document)): Level | undefined {
-    return findLevel(new CleanLine(document.lineAt(line).text.slice(0, MAX_CHARS)).text, type)?.level;
+    return findLevel(new CleanLine(document.lineAt(line).text.slice(0, MAX_CHARS)).text, this.typeAt(document, line) ?? type)?.level;
   }
 
   private onEdit({ document, contentChanges }: vscode.TextDocumentChangeEvent): void {

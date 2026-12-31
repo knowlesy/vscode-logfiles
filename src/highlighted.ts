@@ -3,10 +3,12 @@
 
 import { Level } from './levels';
 
-export interface Clicked<D> { document: D; level: Level }
+/** A level, or one log of a combined tab. */
+export type Pick = Level | `log:${string}`;
+export interface Clicked<D> { document: D; level: Pick }
 
 /** After a click on a level. It takes over from any other, also in another file. A second click on the same one ends it. */
-export function afterClick<D>(now: Clicked<D> | undefined, document: D, level: Level): Clicked<D> | undefined {
+export function afterClick<D>(now: Clicked<D> | undefined, document: D, level: Pick): Clicked<D> | undefined {
   return now?.document === document && now.level === level ? undefined : { document, level };
 }
 

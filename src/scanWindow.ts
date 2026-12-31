@@ -2,6 +2,8 @@
 
 export interface Lines { first: number; last: number }
 
+/** Extra lines read around the window, to see where private keys and quoted values begin and end. */
+export const CONTEXT_LINES = 400;
 /** Lines read on each side of what is on screen, so that scrolling meets lines already read. */
 const MARGIN = 1000;
 /** A file up to this many lines is read whole, if it is within the character limit. */

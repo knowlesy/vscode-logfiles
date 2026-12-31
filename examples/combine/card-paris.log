@@ -1,0 +1,246 @@
+14/07/2026 10:30:00.210 INFO Card check for order 4381 started
+14/07/2026 10:30:00.428 INFO Card accepted for order 4381 in 218 ms
+14/07/2026 10:30:01.909 INFO Card check for order 4382 started
+14/07/2026 10:30:02.203 WARN Card network slow for order 4382
+14/07/2026 10:30:02.243 INFO Card accepted for order 4382 in 334 ms
+14/07/2026 10:30:02.847 INFO Card check for order 4383 started
+14/07/2026 10:30:03.225 INFO Card accepted for order 4383 in 378 ms
+14/07/2026 10:30:03.831 INFO Card check for order 4384 started
+14/07/2026 10:30:03.971 INFO Card accepted for order 4384 in 140 ms
+14/07/2026 10:30:04.787 INFO Card check for order 4385 started
+14/07/2026 10:30:04.974 INFO Card accepted for order 4385 in 187 ms
+14/07/2026 10:30:06.023 INFO Card check for order 4386 started
+14/07/2026 10:30:06.192 INFO Card accepted for order 4386 in 169 ms
+14/07/2026 10:30:07.928 INFO Card check for order 4387 started
+14/07/2026 10:30:08.118 INFO Card accepted for order 4387 in 190 ms
+14/07/2026 10:30:10.221 INFO Card check for order 4388 started
+14/07/2026 10:30:10.385 INFO Card accepted for order 4388 in 164 ms
+14/07/2026 10:30:11.460 INFO Card check for order 4389 started
+14/07/2026 10:30:11.770 INFO Card accepted for order 4389 in 310 ms
+14/07/2026 10:30:13.181 INFO Card check for order 4390 started
+14/07/2026 10:30:13.424 INFO Card accepted for order 4390 in 243 ms
+14/07/2026 10:30:15.152 INFO Card check for order 4391 started
+14/07/2026 10:30:15.468 INFO Card accepted for order 4391 in 316 ms
+14/07/2026 10:30:16.426 INFO Card check for order 4392 started
+14/07/2026 10:30:16.673 INFO Card accepted for order 4392 in 247 ms
+14/07/2026 10:30:18.292 INFO Card check for order 4393 started
+14/07/2026 10:30:18.441 INFO Card accepted for order 4393 in 149 ms
+14/07/2026 10:30:19.392 INFO Card check for order 4394 started
+14/07/2026 10:30:19.783 INFO Card accepted for order 4394 in 391 ms
+14/07/2026 10:30:21.166 INFO Card check for order 4395 started
+14/07/2026 10:30:21.559 INFO Card accepted for order 4395 in 393 ms
+14/07/2026 10:30:23.389 INFO Card check for order 4396 started
+14/07/2026 10:30:23.475 WARN Card network slow for order 4396
+14/07/2026 10:30:23.515 INFO Card accepted for order 4396 in 126 ms
+14/07/2026 10:30:24.358 INFO Card check for order 4397 started
+14/07/2026 10:30:24.526 INFO Card accepted for order 4397 in 168 ms
+14/07/2026 10:30:26.637 INFO Card check for order 4398 started
+14/07/2026 10:30:26.891 WARN Card network slow for order 4398
+14/07/2026 10:30:26.931 INFO Card accepted for order 4398 in 294 ms
+14/07/2026 10:30:28.283 INFO Card check for order 4399 started
+14/07/2026 10:30:28.578 INFO Card accepted for order 4399 in 295 ms
+14/07/2026 10:30:30.327 INFO Card check for order 4400 started
+14/07/2026 10:30:30.443 INFO Card accepted for order 4400 in 116 ms
+14/07/2026 10:30:31.904 INFO Card check for order 4401 started
+14/07/2026 10:30:32.154 INFO Card accepted for order 4401 in 250 ms
+14/07/2026 10:30:33.762 INFO Card check for order 4402 started
+14/07/2026 10:30:34.129 INFO Card accepted for order 4402 in 367 ms
+14/07/2026 10:30:34.866 INFO Card check for order 4403 started
+14/07/2026 10:30:35.118 INFO Card accepted for order 4403 in 252 ms
+14/07/2026 10:30:36.320 INFO Card check for order 4404 started
+14/07/2026 10:30:36.662 INFO Card accepted for order 4404 in 342 ms
+14/07/2026 10:30:38.534 INFO Card check for order 4405 started
+14/07/2026 10:30:38.799 INFO Card accepted for order 4405 in 265 ms
+14/07/2026 10:30:40.095 INFO Card check for order 4406 started
+14/07/2026 10:30:40.416 INFO Card accepted for order 4406 in 321 ms
+14/07/2026 10:30:41.127 INFO Card check for order 4407 started
+14/07/2026 10:30:41.423 INFO Card accepted for order 4407 in 296 ms
+14/07/2026 10:30:43.390 INFO Card check for order 4408 started
+14/07/2026 10:30:43.576 INFO Card accepted for order 4408 in 186 ms
+14/07/2026 10:30:44.895 INFO Card check for order 4409 started
+14/07/2026 10:30:45.277 INFO Card accepted for order 4409 in 382 ms
+14/07/2026 10:30:46.509 INFO Card check for order 4410 started
+14/07/2026 10:30:46.812 WARN Card network slow for order 4410
+14/07/2026 10:30:46.852 INFO Card accepted for order 4410 in 343 ms
+14/07/2026 10:30:49.157 INFO Card check for order 4412 started
+14/07/2026 10:30:49.294 INFO Card accepted for order 4412 in 137 ms
+14/07/2026 10:30:50.726 INFO Card check for order 4413 started
+14/07/2026 10:30:50.869 WARN Card network slow for order 4413
+14/07/2026 10:30:50.909 INFO Card accepted for order 4413 in 183 ms
+14/07/2026 10:30:52.685 INFO Card check for order 4414 started
+14/07/2026 10:30:52.963 INFO Card accepted for order 4414 in 278 ms
+14/07/2026 10:30:54.310 INFO Card check for order 4415 started
+14/07/2026 10:30:54.582 INFO Card accepted for order 4415 in 272 ms
+14/07/2026 10:30:56.522 INFO Card check for order 4416 started
+14/07/2026 10:30:56.823 INFO Card accepted for order 4416 in 301 ms
+14/07/2026 10:30:57.489 INFO Card check for order 4417 started
+14/07/2026 10:30:57.847 WARN Card network slow for order 4417
+14/07/2026 10:30:57.887 INFO Card accepted for order 4417 in 398 ms
+14/07/2026 10:30:59.735 INFO Card check for order 4418 started
+14/07/2026 10:30:59.994 INFO Card accepted for order 4418 in 259 ms
+14/07/2026 10:31:00.752 INFO Card check for order 4419 started
+14/07/2026 10:31:00.975 INFO Card accepted for order 4419 in 223 ms
+14/07/2026 10:31:02.683 INFO Card check for order 4420 started
+14/07/2026 10:31:02.989 INFO Card accepted for order 4420 in 306 ms
+14/07/2026 10:31:03.716 INFO Card check for order 4421 started
+14/07/2026 10:31:03.922 INFO Card accepted for order 4421 in 206 ms
+14/07/2026 10:31:05.729 INFO Card check for order 4422 started
+14/07/2026 10:31:05.854 WARN Card network slow for order 4422
+14/07/2026 10:31:05.894 INFO Card accepted for order 4422 in 165 ms
+14/07/2026 10:31:07.480 WARN Card check is slow for order 4411
+14/07/2026 10:31:07.523 INFO Card check for order 4423 started
+14/07/2026 10:31:07.738 INFO Card accepted for order 4423 in 215 ms
+14/07/2026 10:31:09.316 INFO Card check for order 4424 started
+14/07/2026 10:31:09.480 ERROR Card network did not answer for order 4411 after 2000 ms
+14/07/2026 10:31:09.518 INFO Card accepted for order 4424 in 202 ms
+14/07/2026 10:31:11.599 INFO Card check for order 4425 started
+14/07/2026 10:31:11.845 INFO Card accepted for order 4425 in 246 ms
+14/07/2026 10:31:12.608 INFO Card check for order 4426 started
+14/07/2026 10:31:12.884 INFO Card accepted for order 4426 in 276 ms
+14/07/2026 10:31:14.595 INFO Card check for order 4427 started
+14/07/2026 10:31:14.880 INFO Card accepted for order 4427 in 285 ms
+14/07/2026 10:31:16.793 INFO Card check for order 4428 started
+14/07/2026 10:31:17.097 INFO Card accepted for order 4428 in 304 ms
+14/07/2026 10:31:18.346 INFO Card check for order 4429 started
+14/07/2026 10:31:18.451 WARN Card network slow for order 4429
+14/07/2026 10:31:18.491 INFO Card accepted for order 4429 in 145 ms
+14/07/2026 10:31:19.543 INFO Card check for order 4430 started
+14/07/2026 10:31:19.769 INFO Card accepted for order 4430 in 226 ms
+14/07/2026 10:31:20.789 INFO Card check for order 4431 started
+14/07/2026 10:31:21.030 INFO Card accepted for order 4431 in 241 ms
+14/07/2026 10:31:22.305 INFO Card check for order 4432 started
+14/07/2026 10:31:22.693 INFO Card accepted for order 4432 in 388 ms
+14/07/2026 10:31:24.539 INFO Card check for order 4433 started
+14/07/2026 10:31:24.613 WARN Card network slow for order 4433
+14/07/2026 10:31:24.653 INFO Card accepted for order 4433 in 114 ms
+14/07/2026 10:31:25.459 INFO Card check for order 4434 started
+14/07/2026 10:31:25.677 INFO Card accepted for order 4434 in 218 ms
+14/07/2026 10:31:27.655 INFO Card check for order 4435 started
+14/07/2026 10:31:27.796 INFO Card accepted for order 4435 in 141 ms
+14/07/2026 10:31:29.126 INFO Card check for order 4436 started
+14/07/2026 10:31:29.250 WARN Card network slow for order 4436
+14/07/2026 10:31:29.290 INFO Card accepted for order 4436 in 164 ms
+14/07/2026 10:31:30.759 INFO Card check for order 4437 started
+14/07/2026 10:31:31.055 INFO Card accepted for order 4437 in 296 ms
+14/07/2026 10:31:32.996 INFO Card check for order 4438 started
+14/07/2026 10:31:33.253 INFO Card accepted for order 4438 in 257 ms
+14/07/2026 10:31:34.708 INFO Card check for order 4439 started
+14/07/2026 10:31:34.841 INFO Card accepted for order 4439 in 133 ms
+14/07/2026 10:31:35.982 INFO Card check for order 4440 started
+14/07/2026 10:31:36.186 INFO Card accepted for order 4440 in 204 ms
+14/07/2026 10:31:37.576 INFO Card check for order 4441 started
+14/07/2026 10:31:37.707 INFO Card accepted for order 4441 in 131 ms
+14/07/2026 10:31:39.106 INFO Card check for order 4442 started
+14/07/2026 10:31:39.216 INFO Card accepted for order 4442 in 110 ms
+14/07/2026 10:31:40.917 INFO Card check for order 4443 started
+14/07/2026 10:31:41.093 INFO Card accepted for order 4443 in 176 ms
+14/07/2026 10:31:42.689 INFO Card check for order 4444 started
+14/07/2026 10:31:43.036 INFO Card accepted for order 4444 in 347 ms
+14/07/2026 10:31:44.882 INFO Card check for order 4445 started
+14/07/2026 10:31:45.216 INFO Card accepted for order 4445 in 334 ms
+14/07/2026 10:31:46.244 INFO Card check for order 4446 started
+14/07/2026 10:31:46.328 WARN Card network slow for order 4446
+14/07/2026 10:31:46.368 INFO Card accepted for order 4446 in 124 ms
+14/07/2026 10:31:47.600 INFO Card check for order 4447 started
+14/07/2026 10:31:47.840 INFO Card accepted for order 4447 in 240 ms
+14/07/2026 10:31:49.556 INFO Card check for order 4448 started
+14/07/2026 10:31:49.902 INFO Card accepted for order 4448 in 346 ms
+14/07/2026 10:31:51.763 INFO Card check for order 4449 started
+14/07/2026 10:31:51.959 INFO Card accepted for order 4449 in 196 ms
+14/07/2026 10:31:53.787 INFO Card check for order 4450 started
+14/07/2026 10:31:54.188 INFO Card accepted for order 4450 in 401 ms
+14/07/2026 10:31:54.783 INFO Card check for order 4451 started
+14/07/2026 10:31:54.898 INFO Card accepted for order 4451 in 115 ms
+14/07/2026 10:31:56.841 INFO Card check for order 4452 started
+14/07/2026 10:31:57.135 INFO Card accepted for order 4452 in 294 ms
+14/07/2026 10:31:58.646 INFO Card check for order 4453 started
+14/07/2026 10:31:58.759 INFO Card accepted for order 4453 in 113 ms
+14/07/2026 10:31:59.773 INFO Card check for order 4454 started
+14/07/2026 10:32:00.100 INFO Card accepted for order 4454 in 327 ms
+14/07/2026 10:32:01.438 INFO Card check for order 4455 started
+14/07/2026 10:32:01.794 INFO Card accepted for order 4455 in 356 ms
+14/07/2026 10:32:03.084 INFO Card check for order 4456 started
+14/07/2026 10:32:03.308 INFO Card accepted for order 4456 in 224 ms
+14/07/2026 10:32:04.791 INFO Card check for order 4457 started
+14/07/2026 10:32:05.117 INFO Card accepted for order 4457 in 326 ms
+14/07/2026 10:32:05.793 INFO Card check for order 4458 started
+14/07/2026 10:32:06.033 INFO Card accepted for order 4458 in 240 ms
+14/07/2026 10:32:07.064 INFO Card check for order 4459 started
+14/07/2026 10:32:07.380 INFO Card accepted for order 4459 in 316 ms
+14/07/2026 10:32:09.119 INFO Card check for order 4460 started
+14/07/2026 10:32:09.290 INFO Card accepted for order 4460 in 171 ms
+14/07/2026 10:32:10.114 INFO Card check for order 4461 started
+14/07/2026 10:32:10.225 INFO Card accepted for order 4461 in 111 ms
+14/07/2026 10:32:11.360 INFO Card check for order 4462 started
+14/07/2026 10:32:11.752 INFO Card accepted for order 4462 in 392 ms
+14/07/2026 10:32:13.390 INFO Card check for order 4463 started
+14/07/2026 10:32:13.796 INFO Card accepted for order 4463 in 406 ms
+14/07/2026 10:32:15.019 INFO Card check for order 4464 started
+14/07/2026 10:32:15.148 INFO Card accepted for order 4464 in 129 ms
+14/07/2026 10:32:16.627 INFO Card check for order 4465 started
+14/07/2026 10:32:16.939 INFO Card accepted for order 4465 in 312 ms
+14/07/2026 10:32:18.827 INFO Card check for order 4466 started
+14/07/2026 10:32:19.108 INFO Card accepted for order 4466 in 281 ms
+14/07/2026 10:32:20.318 INFO Card check for order 4467 started
+14/07/2026 10:32:20.442 INFO Card accepted for order 4467 in 124 ms
+14/07/2026 10:32:21.681 INFO Card check for order 4468 started
+14/07/2026 10:32:21.877 INFO Card accepted for order 4468 in 196 ms
+14/07/2026 10:32:23.795 INFO Card check for order 4469 started
+14/07/2026 10:32:23.931 INFO Card accepted for order 4469 in 136 ms
+14/07/2026 10:32:25.971 INFO Card check for order 4470 started
+14/07/2026 10:32:26.266 INFO Card accepted for order 4470 in 295 ms
+14/07/2026 10:32:27.889 INFO Card check for order 4471 started
+14/07/2026 10:32:28.152 INFO Card accepted for order 4471 in 263 ms
+14/07/2026 10:32:29.241 INFO Card check for order 4472 started
+14/07/2026 10:32:29.581 WARN Card network slow for order 4472
+14/07/2026 10:32:29.621 INFO Card accepted for order 4472 in 380 ms
+14/07/2026 10:32:30.242 INFO Card check for order 4473 started
+14/07/2026 10:32:30.489 INFO Card accepted for order 4473 in 247 ms
+14/07/2026 10:32:31.550 INFO Card check for order 4474 started
+14/07/2026 10:32:31.920 INFO Card accepted for order 4474 in 370 ms
+14/07/2026 10:32:33.000 INFO Card check for order 4475 started
+14/07/2026 10:32:33.153 INFO Card accepted for order 4475 in 153 ms
+14/07/2026 10:32:34.826 INFO Card check for order 4476 started
+14/07/2026 10:32:35.182 INFO Card accepted for order 4476 in 356 ms
+14/07/2026 10:32:36.786 INFO Card check for order 4477 started
+14/07/2026 10:32:37.175 INFO Card accepted for order 4477 in 389 ms
+14/07/2026 10:32:38.205 INFO Card check for order 4478 started
+14/07/2026 10:32:38.593 INFO Card accepted for order 4478 in 388 ms
+14/07/2026 10:32:40.213 INFO Card check for order 4479 started
+14/07/2026 10:32:40.388 WARN Card network slow for order 4479
+14/07/2026 10:32:40.428 INFO Card accepted for order 4479 in 215 ms
+14/07/2026 10:32:41.985 INFO Card check for order 4480 started
+14/07/2026 10:32:42.376 INFO Card accepted for order 4480 in 391 ms
+14/07/2026 10:32:43.392 INFO Card check for order 4481 started
+14/07/2026 10:32:43.677 INFO Card accepted for order 4481 in 285 ms
+14/07/2026 10:32:45.447 INFO Card check for order 4482 started
+14/07/2026 10:32:45.844 INFO Card accepted for order 4482 in 397 ms
+14/07/2026 10:32:47.008 INFO Card check for order 4483 started
+14/07/2026 10:32:47.366 WARN Card network slow for order 4483
+14/07/2026 10:32:47.406 INFO Card accepted for order 4483 in 398 ms
+14/07/2026 10:32:48.161 INFO Card check for order 4484 started
+14/07/2026 10:32:48.505 INFO Card accepted for order 4484 in 344 ms
+14/07/2026 10:32:49.772 INFO Card check for order 4485 started
+14/07/2026 10:32:50.168 INFO Card accepted for order 4485 in 396 ms
+14/07/2026 10:32:50.840 INFO Card check for order 4486 started
+14/07/2026 10:32:51.116 INFO Card accepted for order 4486 in 276 ms
+14/07/2026 10:32:51.795 INFO Card check for order 4487 started
+14/07/2026 10:32:51.938 INFO Card accepted for order 4487 in 143 ms
+14/07/2026 10:32:52.828 INFO Card check for order 4488 started
+14/07/2026 10:32:52.951 INFO Card accepted for order 4488 in 123 ms
+14/07/2026 10:32:54.645 INFO Card check for order 4489 started
+14/07/2026 10:32:55.041 INFO Card accepted for order 4489 in 396 ms
+14/07/2026 10:32:55.833 INFO Card check for order 4490 started
+14/07/2026 10:32:56.063 INFO Card accepted for order 4490 in 230 ms
+14/07/2026 10:32:56.820 INFO Card check for order 4491 started
+14/07/2026 10:32:57.218 INFO Card accepted for order 4491 in 398 ms
+14/07/2026 10:32:58.359 INFO Card check for order 4492 started
+14/07/2026 10:32:58.693 INFO Card accepted for order 4492 in 334 ms
+14/07/2026 10:32:59.857 INFO Card check for order 4493 started
+14/07/2026 10:33:00.025 INFO Card accepted for order 4493 in 168 ms
+14/07/2026 10:33:01.837 INFO Card check for order 4494 started
+14/07/2026 10:33:02.128 INFO Card accepted for order 4494 in 291 ms
+14/07/2026 10:33:02.775 INFO Card check for order 4495 started
+14/07/2026 10:33:03.184 INFO Card accepted for order 4495 in 409 ms
+14/07/2026 10:33:03.896 INFO Card check for order 4496 started
+14/07/2026 10:33:04.253 INFO Card accepted for order 4496 in 357 ms

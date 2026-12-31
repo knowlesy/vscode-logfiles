@@ -1,15 +1,16 @@
 // Hides secrets on screen. Lines that haven't been read yet are covered whole, so scrolling can't show a secret first.
 
 import * as vscode from 'vscode';
+import { SCHEME } from './combinedAddress';
+import { Block, readWindow } from './combinedSecrets';
+import type { Combined, View } from './combined';
 import { any, Ticks } from './hiding';
 import { Pattern, PatternRunner } from './patterns';
 import { Revealed } from './reveal';
-import { Lines, linesToRead } from './scanWindow';
+import { CONTEXT_LINES, Lines, linesToRead } from './scanWindow';
 import { MAX_LINE, SecretFinder } from './secrets';
 import { Span } from './spans';
 
-/** Extra lines read around the window, to see where private keys and quoted values begin and end. */
-const CONTEXT_LINES = 400;
 /** Long enough to tell a click from the start of a drag or a double-click. */
 const CLICK_MS = 200;
 /** Far past the end of any file. VS Code cuts it back to the real end, including lines added a moment ago. */
@@ -20,7 +21,9 @@ interface Reading {
   version: number;
   windows: Lines[];
   values: Map<number, Span[]>;
-  blocks: { first: number; last: number }[];
+  blocks: (Block | { first: number; last: number; lines?: undefined })[];
+  /** In a combined tab, what was on each line. Undefined there if that isn't known, and then all is covered. */
+  view?: View;
 }
 
 export class Mask implements vscode.Disposable {
@@ -47,6 +50,9 @@ export class Mask implements vscode.Disposable {
   readonly onDidChange = this.changed.event;
   private readonly listeners: vscode.Disposable[];
   private clickTimer: NodeJS.Timeout | undefined;
+  private combined: Combined | undefined;
+  /** Combined tabs whose newest text isn't there yet, with the first line that will change. */
+  private readonly changing = new WeakMap<vscode.TextDocument, number>();
 
   /** `onPatternFailure` is told once about each of the user's patterns that took too long, by its place in the list. */
   constructor(private readonly onPatternFailure: (position: number) => void) {
@@ -57,6 +63,47 @@ export class Mask implements vscode.Disposable {
       vscode.workspace.onDidCloseTextDocument(d => this.shown.delete(d.uri.toString())),
       vscode.window.onDidChangeTextEditorSelection(e => this.onSelection(e)),
     ];
+  }
+
+  /** Where to ask what is on the lines of a combined tab. */
+  knows(combined: Combined): void { this.combined = combined; }
+
+  /** What finds the hidden things now, or undefined while nothing is hidden. */
+  reader(): SecretFinder | undefined { return this.on ? this.finder : undefined; }
+
+  /**
+   * One finder for each kind of thing that can be hidden, for a copy that may be hidden later. Secrets, emails and the
+   * user's patterns count whether ticked now or not. IP addresses only if ticked, or every one in the copy could go.
+   */
+  everything(ticks: Ticks, patterns: readonly Pattern[]): SecretFinder[] {
+    const none = { secrets: false, emails: false, ips: false };
+    return [
+      new SecretFinder({ ...none, secrets: true }), new SecretFinder({ ...none, emails: true }),
+      ...(ticks.ipAddresses ? [new SecretFinder({ ...none, ips: true })] : []),
+      ...(patterns.length ? [new SecretFinder(none, patterns.map(p => new PatternRunner(p, MAX_LINE)))] : []),
+    ];
+  }
+
+  /**
+   * A combined tab is about to get new text: cover it from the first line that changes, before the change arrives.
+   * Without such a line only what is on each line has changed. Either way, values shown by a click are hidden again.
+   */
+  coverFrom(document: vscode.TextDocument, from: number | undefined): void {
+    this.shown.delete(document.uri.toString());
+    if (!this.on) { return; }
+    const editors = vscode.window.visibleTextEditors.filter(e => e.document === document);
+    // After two changes in a row the cover starts at the earlier of their lines.
+    if (from !== undefined) { this.changing.set(document, Math.min(from, this.changing.get(document) ?? from)); }
+    for (const editor of editors) {
+      if (from === undefined) {
+        this.readings.delete(editor);
+        this.update(editor);
+      } else {
+        const reading = this.readings.get(editor);
+        editor.setDecorations(this.cover, [...coverRanges(document, reading?.windows ?? []), coveredFrom(this.changing.get(document)!)]);
+      }
+    }
+    this.changed.fire();
   }
 
   /** Takes what to hide from now on. Values shown by a click are hidden again. */
@@ -112,6 +159,8 @@ export class Mask implements vscode.Disposable {
 
   private onEdit({ document, contentChanges }: vscode.TextDocumentChangeEvent): void {
     if (!this.on || !contentChanges.length) { return; }
+    // A tab built again hides what was shown.
+    if (document.uri.scheme === SCHEME) { this.shown.delete(document.uri.toString()); }
     const shown = this.shown.get(document.uri.toString());
     for (const c of contentChanges) { shown?.onChange({ offset: c.rangeOffset, removed: c.rangeLength, added: c.text.length }); }
     this.updateAll(document);
@@ -132,18 +181,29 @@ export class Mask implements vscode.Disposable {
     }
     const before = this.readings.get(editor);
     const visible = editor.visibleRanges.map(r => ({ first: r.start.line, last: r.end.line }));
-    const covered = before?.version === document.version && visible.length > 0
+    const view = this.combined?.view(document);
+    const covered = before?.version === document.version && before.view === view && visible.length > 0
       && visible.every(v => before.windows.some(w => (w.first === 0 || w.first <= v.first - 200) && (w.last >= document.lineCount - 1 || w.last >= v.last + 200)));
     if (covered) { return; }
-    this.readings.set(editor, this.read(document, visible));
+    this.readings.set(editor, this.read(document, visible, view));
     this.draw(editor);
   }
 
-  private read(document: vscode.TextDocument, visible: Lines[]): Reading {
+  private read(document: vscode.TextDocument, visible: Lines[], view: View | undefined): Reading {
+    const combined = document.uri.scheme === SCHEME;
+    // A combined tab whose lines aren't known stays covered.
+    if (combined && !view) { return { version: document.version, windows: [], values: new Map(), blocks: [] }; }
     const windows = linesToRead(visible, document.lineCount, line => document.lineAt(line).text.length);
     const values: Reading['values'] = new Map(), blocks: Reading['blocks'] = [];
     const working = this.patterns.filter(p => !p.broken);
     for (const { first, last } of windows) {
+      if (view) {
+        // Each log is read by itself, never with the lines of the others around.
+        const found = readWindow(this.finder, view.build.lines, view.logs, { first, last });
+        for (let line = first; line <= last; line++) { values.set(line, found.spans.get(line) ?? []); }
+        blocks.push(...found.blocks);
+        continue;
+      }
       const from = Math.max(0, first - CONTEXT_LINES), to = Math.min(document.lineCount - 1, last + CONTEXT_LINES);
       const lines = Array.from({ length: to - from + 1 }, (_, i) => document.lineAt(from + i).text);
       const open = this.finder.blockBefore(line => document.lineAt(line).text, document.lineCount, from);
@@ -152,7 +212,7 @@ export class Mask implements vscode.Disposable {
       blocks.push(...found.blocks.map(b => ({ first: Math.max(first, b.first + from), last: Math.min(last, b.last + from) })));
     }
     working.filter(p => p.broken).forEach(p => this.onPatternFailure(p.pattern.position));
-    return { version: document.version, windows, values, blocks };
+    return { version: document.version, windows, values, blocks, view };
   }
 
   private draw(editor: vscode.TextEditor): void {
@@ -165,13 +225,18 @@ export class Mask implements vscode.Disposable {
       }
     }
     editor.setDecorations(this.hidden, ranges);
-    editor.setDecorations(this.cover, coverRanges(document, reading.windows));
+    const cover = coverRanges(document, reading.windows);
+    const coming = this.changing.get(document);
+    // Until the newest text is there, its cover stays.
+    if (coming !== undefined && this.combined?.isNewest(document)) { this.changing.delete(document); }
+    else if (coming !== undefined) { cover.push(coveredFrom(coming)); }
+    editor.setDecorations(this.cover, cover);
     this.drawn.add(editor);
   }
 
   /** The offsets of a whole value. For a line in a block, such as a private key, that is the block. */
   private whole(document: vscode.TextDocument, reading: Reading, line: number, value: Span): Span {
-    const block = reading.blocks.find(b => b.first <= line && line <= b.last);
+    const block = reading.blocks.find(b => (b.lines ? b.lines.has(line) : b.first <= line && line <= b.last));
     if (!block) { return { start: document.offsetAt(new vscode.Position(line, value.start)), end: document.offsetAt(new vscode.Position(line, value.end)) }; }
     return { start: document.offsetAt(new vscode.Position(block.first, 0)), end: document.offsetAt(new vscode.Position(block.last, BEYOND)) };
   }
@@ -204,12 +269,20 @@ export class Mask implements vscode.Disposable {
     clearTimeout(this.clickTimer);
     const [click] = selections;
     if (kind !== vscode.TextEditorSelectionChangeKind.Mouse || selections.length !== 1 || !click.isEmpty) { return; }
+    // In a combined tab a click on a name lands here too, and must not show a value.
+    if (textEditor.document.uri.scheme === SCHEME && click.active.character === 0) { return; }
     this.clickTimer = setTimeout(() => {
       if (!textEditor.selection.isEqual(click)) { return; }
       this.toggle(textEditor, click.active, (v, column) => (v.end - v.start === 1 ? column === v.start : v.start < column && column < v.end));
     }, CLICK_MS);
   }
 }
+
+/**
+ * A cover for all text from a line on, while new text arrives. It starts a line early: VS Code's change can begin at the
+ * end of the line before the first one that differs, which would push a cover that starts there past what is put in.
+ */
+const coveredFrom = (line: number): vscode.Range => new vscode.Range(Math.max(0, line - 1), 0, BEYOND, 0);
 
 /** Everything outside the lines that were read. The last stretch also covers lines that are added at the end later. */
 function coverRanges(document: vscode.TextDocument, windows: readonly Lines[]): vscode.Range[] {

@@ -21,3 +21,10 @@ export const levelColor = (level: Level, palette: Palette, own: string | undefin
 
 export const levelStyle = (level: Level, palette: Palette): LevelStyle =>
   palette === 'brightness' ? BRIGHTNESS[level] : level === 'error' || level === 'fatal' ? BOLD : {};
+
+/** How many colours the names of combined logs have. */
+export const LOG_COLOURS = 8;
+
+/** The ID of the theme colour for a log in a combined tab, counted from 0. */
+export const logColor = (n: number, palette: Palette): string =>
+  `simpleLogViewer.${palette === 'standard' ? '' : `${palette}.`}log${(n % LOG_COLOURS) + 1}`;

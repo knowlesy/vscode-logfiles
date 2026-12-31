@@ -7,6 +7,12 @@ import { findDates, guessOrder } from '../dates';
 import { findLevel } from '../levels';
 import { LOG_TYPES, LogType, recognise } from '../logTypes';
 import { SecretFinder } from '../secrets';
+import { combine, Member } from '../combine';
+import { readWindow } from '../combinedSecrets';
+import { findEntries } from '../entries';
+import { nameLogs } from '../logNames';
+import { splitLines } from '../sources';
+import { ZoneChoice } from '../zones';
 
 const FOLDER = join(__dirname, '../../examples/logs');
 const read = (name: string): string[] => readFileSync(join(FOLDER, name), 'utf8').trimEnd().split('\n');
@@ -54,4 +60,31 @@ test('the examples still show what they are for', () => {
     const [spans] = finder.find([line]).spans;
     assert.ok(!/made[-.]up/.test([...spans].reverse().reduce((text, { start, end }) => text.slice(0, start) + text.slice(end), line)), line);
   }
+});
+
+test('the logs to combine tell one story, in the right order only with Paris time for the Paris log', async () => {
+  const folder = join(__dirname, '../../examples/combine');
+  const files = readdirSync(folder).filter(f => f.endsWith('.log'));
+  const names = nameLogs(files.map(f => join(folder, f)));
+  assert.deepEqual([...names].sort(), ['access', 'card-paris', 'checkout-uk', 'payments-api']);
+  const members: Member[] = [];
+  for (const [i, file] of files.entries()) {
+    const lines = splitLines(readFileSync(join(folder, file), 'utf8'));
+    assert.ok(lines.length >= 200 && lines.length <= 600, `${file}: ${lines.length} lines`);
+    const found = (await findEntries(lines, new Date('2026-07-14T12:00:00Z'), undefined))!;
+    assert.equal(found.leftOut, undefined);
+    members.push({ name: names[i], colour: i, hidden: false, lines, starts: [0], entries: found.entries, guessedYear: found.guessedYear });
+  }
+  const story = (choice?: ZoneChoice): string[] => {
+    const built = combine(members.map(m => (m.name === 'card-paris' ? { ...m, choice } : m)), 'Europe/London');
+    return built.text.split('\n').flatMap((text, i) => (/4411/.test(text) && !/^\s|^Caused/.test(text) ? [members[built.lines[i].log].name] : []));
+  };
+  assert.deepEqual(story({ zone: 'Europe/Paris' }), ['checkout-uk', 'access', 'payments-api', 'card-paris', 'card-paris', 'payments-api', 'checkout-uk']);
+  assert.equal(story().slice(-2).join(), 'card-paris,card-paris');
+  const built = combine(members, 'Europe/London');
+  const found = readWindow(new SecretFinder({ secrets: true, emails: true, ips: false }), built.lines, members, { first: 0, last: built.lines.length - 1 });
+  const shown = built.text.split('\n').map((text, i) => [...found.spans.get(i)!].reverse().reduce((t, s) => t.slice(0, s.start) + '***' + t.slice(s.end), text)).join('\n');
+  assert.doesNotMatch(shown, /made-up|TUFERS|QUxTTy/);
+  const dated = readFileSync(join(folder, 'no-dates/router.log'), 'utf8');
+  assert.equal((await findEntries(splitLines(dated), new Date(), undefined))!.leftOut, 'no date in its times');
 });

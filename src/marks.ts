@@ -2,7 +2,7 @@
 // that the user clicked. A click never changes the scroll bar or the minimap.
 
 import * as vscode from 'vscode';
-import { afterArrow, afterClick, Clicked } from './highlighted';
+import { afterArrow, afterClick, Clicked, Pick } from './highlighted';
 import { Landing } from './landing';
 import { BAD, Level, LEVELS } from './levels';
 import { LevelIndex } from './levelIndex';
@@ -34,7 +34,11 @@ export class Marks implements vscode.Disposable {
   private readonly marked = new WeakSet<vscode.TextEditor>();
   private readonly listeners: vscode.Disposable[];
 
-  constructor(private settings: Settings, private readonly logs: LogFiles, private readonly index: LevelIndex, private readonly landing: Landing) {
+  /** `logAt` names the log that a line of a combined tab is from. */
+  constructor(
+    private settings: Settings, private readonly logs: LogFiles, private readonly index: LevelIndex, private readonly landing: Landing,
+    private readonly logAt: (document: vscode.TextDocument, line: number) => Pick | undefined = () => undefined,
+  ) {
     this.makeTypes();
     this.listeners = [
       vscode.window.onDidChangeVisibleTextEditors(() => this.markSoon()),
@@ -61,10 +65,10 @@ export class Marks implements vscode.Disposable {
   }
 
   /** The level the user clicked, if it was in this file. */
-  picked(document: vscode.TextDocument): Level | undefined { return this.pick?.document === document ? this.pick.level : undefined; }
+  picked(document: vscode.TextDocument): Pick | undefined { return this.pick?.document === document ? this.pick.level : undefined; }
 
   /** Highlights a level, instead of any other, or stops if it is that one. */
-  toggle(document: vscode.TextDocument, level: Level): void { this.set(afterClick(this.pick, document, level)); }
+  toggle(document: vscode.TextDocument, level: Pick): void { this.set(afterClick(this.pick, document, level)); }
 
   /** Stops highlighting in a file. */
   clear(document: vscode.TextDocument): void {
@@ -78,6 +82,9 @@ export class Marks implements vscode.Disposable {
     vscode.window.visibleTextEditors.filter(e => e.document === before?.document || e.document === pick?.document).forEach(e => this.highlight(e));
     this.picking.fire();
   }
+
+  /** The lines on screen changed without the text changing. */
+  again(): void { this.markSoon(); }
 
   dispose(): void {
     clearTimeout(this.timer);
@@ -104,7 +111,8 @@ export class Marks implements vscode.Disposable {
     if (pick) {
       for (const { start, end } of editor.visibleRanges) {
         for (let line = Math.max(0, start.line - MARGIN); line <= Math.min(document.lineCount - 1, end.line + MARGIN); line++) {
-          if (line !== this.landing.lineIn(editor) && this.index.at(document, line) === pick) { ranges.push(new vscode.Range(line, 0, line, 0)); }
+          const own: Pick | undefined = pick.startsWith('log:') ? this.logAt(document, line) : this.index.at(document, line);
+          if (line !== this.landing.lineIn(editor) && own === pick) { ranges.push(new vscode.Range(line, 0, line, 0)); }
         }
       }
     }

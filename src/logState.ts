@@ -4,6 +4,8 @@ import * as vscode from 'vscode';
 import { CleanLine } from './ansi';
 import { formatDate, PRESETS } from './dateFormat';
 import { DateReading, findDates, LogDate } from './dates';
+import type { Combined } from './combined';
+import { SCHEME } from './combinedAddress';
 import { frontEditor } from './frontEditor';
 import { buttonWords, Hiding, list } from './hiding';
 import { LogFiles } from './logFiles';
@@ -58,6 +60,11 @@ export class LogStates implements vscode.Disposable {
     ];
   }
 
+  private combined: Combined | undefined;
+
+  /** Where to ask for the times of the lines of a combined tab. */
+  knows(combined: Combined): void { this.combined = combined; }
+
   update(): void {
     clearTimeout(this.timer);
     this.timer = undefined;
@@ -77,7 +84,9 @@ export class LogStates implements vscode.Disposable {
     if (!editor || !type) { return { file: editor !== undefined, secrets }; }
     return {
       file: true, secrets, tail: this.tail(editor.document), span: this.span(editor),
-      type: { text: LOG_TYPES[type], tooltip: 'Kind of log. Click to choose another.' },
+      type: editor.document.uri.scheme === SCHEME
+        ? { text: "each log's own", tooltip: 'Each log in this tab keeps its own kind.' }
+        : { text: LOG_TYPES[type], tooltip: 'Kind of log. Click to choose another.' },
       dates: this.painter.standardDates
         ? { text: this.dateFormatName(), tooltip: 'Dates are shown in this format. The file is not changed. Click to choose another format, or your own.' }
         : { text: 'as written', tooltip: 'Dates are shown as written. Click to choose a format.' },
@@ -107,11 +116,24 @@ export class LogStates implements vscode.Disposable {
     const { start, end } = selections[0];
     // A selection that ends at the start of a line doesn't include that line.
     const last = end.character === 0 && end.line > start.line ? end.line - 1 : end.line;
+    const show = (d: LogDate): string => formatDate(d, PRESETS.isoWithSpace, 'asWritten');
+    if (document.uri.scheme === SCHEME) {
+      const from = this.combined?.entryAt(document, start.line), to = this.combined?.entryAt(document, last);
+      if (!from || !to || from.instant === to.instant) { return undefined; }
+      const utc = (instant: number): LogDate => {
+        const at = new Date(instant);
+        return {
+          start: 0, end: 0, offset: 0, fraction: '', year: at.getUTCFullYear(), month: at.getUTCMonth() + 1, day: at.getUTCDate(),
+          hour: at.getUTCHours(), minute: at.getUTCMinutes(), second: at.getUTCSeconds(),
+        };
+      };
+      const [a, b] = [from.instant, to.instant].sort((x, y) => x - y).map(utc);
+      return { text: describeTime(timeBetween(a, b)!), tooltip: `Time covered by the selected lines, from ${show(a)} to ${show(b)}` };
+    }
     const reading = this.logs.dateReading(document);
     const from = findDate(document, start.line, last, 1, reading), to = findDate(document, last, start.line, -1, reading);
     const time = from && to && from.line !== to.line ? timeBetween(from.date, to.date) : undefined;
     if (!from || !to || time === undefined) { return undefined; }
-    const show = (d: LogDate): string => formatDate(d, PRESETS.isoWithSpace, 'asWritten');
     return { text: describeTime(time), tooltip: `Time covered by the selected lines, from ${show(from.date)} to ${show(to.date)}` };
   }
 }

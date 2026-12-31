@@ -66,3 +66,10 @@ test('the settings are in groups, in order, and the arrow line colours can be se
   assert.ok('arrivedLineBackground' in colors.properties && 'arrivedLineBorder' in colors.properties);
   assert.deepEqual(readSettings(name => (name === 'colors' ? { arrivedLineBorder: '#ff0000' } : undefined)).colors, { arrivedLineBorder: '#ff0000' });
 });
+
+test('Combine Logs is in the Explorer only for what looks like a log or a data file', () => {
+  const [byLanguage, byName] = contributes.menus['explorer/context'] as { when: string }[];
+  assert.ok(byLanguage.when.endsWith('resourceLangId =~ /^(log|plaintext|json|jsonl)$/'));
+  const name = new RegExp(/resourceFilename =~ \/(.*)\/$/.exec(byName.when)![1]);
+  assert.deepEqual(['app.log', 'app.log.1', 'syslog.2', 'run.out', 'main.ts', 'photo.png', 'notes.1'].filter(f => name.test(f)), ['app.log', 'app.log.1', 'syslog.2', 'run.out']);
+});

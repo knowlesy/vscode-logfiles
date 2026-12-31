@@ -1,6 +1,8 @@
 // Colours the lines on screen in open logs, and shows their dates in the standard format.
 
 import * as vscode from 'vscode';
+import type { Combined, View } from './combined';
+import { SCHEME } from './combinedAddress';
 import { AnsiStyle, CleanLine, hasAnsi, readAnsi } from './ansi';
 import { formatDate } from './dateFormat';
 import { Doubt, findDates } from './dates';
@@ -48,6 +50,7 @@ export class Painter implements vscode.Disposable {
   private readonly painted = new WeakSet<vscode.TextEditor>();
   private readonly timers = new Map<vscode.TextEditor, NodeJS.Timeout>();
   private readonly listeners: vscode.Disposable[];
+  private combined: Combined | undefined;
 
   constructor(
     private settings: Settings, private readonly logs: LogFiles, private readonly mask: Mask,
@@ -68,6 +71,9 @@ export class Painter implements vscode.Disposable {
       mask.onDidChange(() => this.paintAll()),
     ];
   }
+
+  /** Where to ask what is on the lines of a combined tab. */
+  knows(combined: Combined): void { this.combined = combined; }
 
   use(settings: Settings): void {
     if (settings.standardDates !== this.settings.standardDates) { this.standardDates = settings.standardDates; }
@@ -126,7 +132,10 @@ export class Painter implements vscode.Disposable {
     const texts = clean.map(l => l.text);
     const own = this.runners.map(({ runner }) => this.runPattern(runner, texts));
     const type = this.logs.typeOf(editor.document);
+    const view = this.combined?.view(editor.document);
     let style = this.styleBefore(editor.document, first);
+    /** In a combined tab, the terminal style that each log has left on. */
+    const styles = new Map<number, AnsiStyle>();
 
     lines.forEach((raw, i) => {
       const line = first + i;
@@ -138,13 +147,19 @@ export class Painter implements vscode.Disposable {
         drawing.set(key, list);
       };
 
+      const from = view?.build.lines[line];
+      if (from) { style = styles.get(from.log) ?? this.styleInLog(view!, from.log, from.line); }
       const ansi = readAnsi(raw, style);
       style = ansi.end;
+      if (from) { styles.set(from.log, style); }
+      // In a combined tab the column shows the time, so the line's own is squeezed away, and other dates are left alone.
+      const own_entry = from?.entry === undefined ? undefined : view!.logs[from.log].entries[from.entry];
+      if (this.standardDates && own_entry?.collapse) { add('collapsed', own_entry.collapse); }
       ansi.codes.forEach(code => add('code', code));
       ansi.styled.forEach(part => add(this.ansiKey(part.style), part));
 
       const taken: Span[] = [...ansi.styled];
-      for (const date of findDates(texts[i], reading)) {
+      for (const date of editor.document.uri.scheme === SCHEME ? [] : findDates(texts[i], reading)) {
         const span = clean[i].toRaw(date);
         const written = texts[i].slice(date.start, date.end);
         if (date.doubt) {
@@ -163,7 +178,7 @@ export class Painter implements vscode.Disposable {
         }
       });
       if (this.settings.highlight) {
-        for (const part of findParts(texts[i], type)) {
+        for (const part of findParts(texts[i], from ? view!.logs[from.log].type : type)) {
           const span = clean[i].toRaw(part);
           for (const free of without(span, taken)) { add(part.kind, free); }
         }
@@ -182,6 +197,16 @@ export class Painter implements vscode.Disposable {
     const found = runner.match(texts);
     if (runner.broken && !wasBroken) { this.onPatternFailure(runner.pattern.position); }
     return found;
+  }
+
+  /** The terminal style that the earlier lines of one log left on. Other logs have no say. */
+  private styleInLog(view: View, log: number, line: number): AnsiStyle {
+    let style: AnsiStyle = {};
+    const { lines } = view.logs[log];
+    for (let i = Math.max(0, line - ANSI_LOOK_BACK); i < line; i++) {
+      if (hasAnsi(lines[i])) { style = readAnsi(lines[i].slice(0, MAX_CHARS), style).end; }
+    }
+    return style;
   }
 
   /** The terminal style that earlier lines left on. */
@@ -214,6 +239,7 @@ export class Painter implements vscode.Disposable {
     }
     make('hoverOnly', {});
     make('code', REMOVED);
+    make('collapsed', COLLAPSED);
     make('date shown', { ...COLLAPSED, before: { color: toColor(this.settings.colors.date) ?? new vscode.ThemeColor('simpleLogViewer.date') } });
     this.runners = this.settings.customHighlights.map((pattern, i) => {
       make(`own ${i}`, patternOptions(pattern));
