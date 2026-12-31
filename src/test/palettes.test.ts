@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { Level, LEVELS } from '../levels';
-import { levelColor, levelStyle, Palette, PALETTES } from '../palettes';
+import { LOG_COLOURS, levelColor, levelStyle, logColor, Palette, PALETTES } from '../palettes';
 
 type Triple = [number, number, number];
 type Theme = 'dark' | 'light' | 'highContrast' | 'highContrastLight';
@@ -133,3 +133,28 @@ test('everything can be read on a highlighted level line, which differs from the
     }
   }
 });
+
+/** Eight colours can't be as far apart as six. The name is always there too, so colour is never the only sign. */
+const NAMES_APART: Record<Palette, number> = { standard: 12, redGreen: 8, blueYellow: 10, brightness: 2 };
+
+for (const palette of PALETTES) {
+  for (const theme of Object.keys(THEMES) as Theme[]) {
+    test(`${palette} log name colours are readable, different, and unlike errors and warnings on ${theme}`, () => {
+      const [background, needed] = THEMES[theme], [eyes] = PROMISES[palette];
+      const found = Array.from({ length: LOG_COLOURS }, (_, n) => manifest.contributes.colors.find(c => c.id === logColor(n, palette))!.defaults[theme]);
+      found.forEach((color, i) => {
+        assert.ok(contrast(color, background) >= needed, `log ${i + 1} ${color}: contrast ${contrast(color, background).toFixed(2)}`);
+        for (const other of found.slice(0, i)) {
+          for (const eye of eyes) {
+            const apart = difference(lab(color, eye), lab(other, eye));
+            assert.ok(apart >= NAMES_APART[palette], `log ${i + 1} ${color} and ${other} with ${eye}: ${apart.toFixed(1)}`);
+          }
+        }
+        if (palette === 'brightness') { return; }
+        for (const level of ['error', 'warning'] as const) {
+          assert.ok(difference(lab(color, 'usual'), lab(colorOf(palette, level, theme), 'usual')) >= 19, `log ${i + 1} ${color} looks like ${level}`);
+        }
+      });
+    });
+  }
+}

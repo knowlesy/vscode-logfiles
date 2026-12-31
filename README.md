@@ -1,10 +1,41 @@
 # Simple Log Viewer
 
-Colours log files, shows their dates in one format, follows them as they grow, and hides secrets while you share your screen.
+Colours log files, combines several into one list in time order, follows them as they grow, and hides secrets while you share your screen.
 
 ![A log file with coloured levels, dates in ISO format and an error with its stack trace](images/screenshots/log.png)
 
 It never changes your files. It only changes how they look in the editor.
+
+## Combine logs
+
+Select two or more logs in the Explorer, right-click and choose **Combine Logs**. A read-only tab opens with every line in time order: the log's name, the time in one time zone, then the line as that service wrote it.
+
+![Four logs combined in one tab, each line with its log's name and time, and the list of logs in Log Counts](images/screenshots/combine.png)
+
+**Combine Logs** shows when the file you right-click looks like a log or a data file. Or run **Combine Logs...** from the Command Palette, which lists the open logs and can choose other files.
+
+- **The list of logs** is in **Log Counts**, above **Log Options**, with a few words on each log's times, such as `from the log` or `London assumed`. Point at a row for the rest. Untick a log to hide it. Click it to highlight its lines. Right-click it for **Show Only This Log**, **Show All Logs**, **Open File** and **Remove from Combined Logs**. **Add Log...** brings in another, and **Refresh** reads the files again. With **Tail** ticked the tab follows the files by itself, also through a rotation.
+- **Time zones.** A time that says its zone is exact. Without one it is read as this computer's zone, and a `?` after the name says that this is assumed. Where the log doesn't settle it, the row has a globe (**Set Time Zone**). Choose a zone and the `?` goes; the same list takes the choice back. It is remembered for that file, and applies to every combined tab that holds it. A chosen zone never moves a time whose zone is written.
+- **Point at a name or time** to see the file, the line number, the time as written and what was assumed. **Open Original Line** is there and in the right-click menu.
+- **Copy with Log Names**, in the right-click menu, copies the selected lines with their names and times, for a ticket. While something is hidden, hidden values are copied as `***`.
+- **Open Copy with Standard Dates** does that for all of it, in an unsaved tab.
+- The time column shows up to three digits of a second. The order uses them all.
+- Rotated files (`app.log`, `app.log.1`) are one log. Files such as `web.1` and `web.2` whose times overlap are two.
+
+To try it, open this repository's `examples/combine` folder, select the four `.log` files and choose **Combine Logs**. Then set `card-paris` to `Europe/Paris`: order 4411 now reads in the order it happened. Before that its Paris lines are an hour out (if your computer is on UK time).
+
+Limits:
+
+- **An assumed zone can be wrong,** and then so is the order. Look for the `?`.
+- **Times without a date**, such as `17:06:07 INF`, can't be put in order, so that log is left out and its row says why. So is a log that writes its dates in a way that isn't read.
+- A time counts only where the log usually writes it. The other lines stay with the entry above, and the row says `times not read` when there are many such dates. One file's lines never change places, even if their times are out of order.
+- On the night the clocks go back, a log without a zone that starts inside the repeated hour can't be placed for certain, and gets a `?`.
+- Up to 40 MB and 500,000 lines together.
+- The names and the time column are drawn, not text. **Copy** doesn't take them: use **Copy with Log Names**. **Find** searches the lines as written, not the names or the time column.
+- **With word wrap on, part of a long line's first row is off the right edge**, behind the names and times.
+- Indent guides can show inside the time column.
+- In an unsaved copy, some values are `***` even while nothing is hidden, because they could not be found again once names stand in front of them. Text you paste from **Copy with Log Names** into another file can't be relied on to hide a value that spans several lines.
+- A combined tab comes back after **Reload Window**, built from the files as they are then. Only the last 20 are remembered; an older one asks you to combine again.
 
 ## Features
 
@@ -30,6 +61,7 @@ Files named like a log (`.log`, `.log.1`, `.out`, `.err`, `syslog`) are treated 
 | Choose the kind of log, or say it isn't one | **Choose Log Type**, or click **Log type** in **Log Options**. You can type a product, such as Ansible. |
 | Change how dates look | Click **Date format** in **Log Options**, or run **Choose Date Format**. Pick one or type your own. |
 | Switch between standard dates and dates as written | **Toggle Standard Dates** |
+| Read several logs together | **Combine Logs...** |
 | Get a copy with the dates really changed | **Open Copy with Standard Dates** opens a new unsaved tab, named such as `app (standard dates).log`. Saving it puts it beside the original |
 | Follow a growing file | **Toggle Tail Mode**. Scroll up to pause, and to the bottom to go on. |
 | See how much time some lines cover | Select them. **Log Options** shows it. |

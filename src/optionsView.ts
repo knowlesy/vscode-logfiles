@@ -55,7 +55,8 @@ export function runTicked({ items }: vscode.TreeCheckboxChangeEvent<vscode.TreeI
 export function optionRows({ secrets, tail, type, dates, span }: LogState): vscode.TreeItem[] {
   const list = [
     tick('Hide for sharing', secrets.on, secrets.tooBig ? 'NOT hidden in a file on screen' : secrets.what && `hidden: ${secrets.what}`, secrets.tooltip, 'toggleHideSecrets'),
-    row('Log type', type?.text ?? 'Not a log', type?.tooltip ?? 'Click to choose a kind of log.', 'chooseLogType'),
+    // A combined tab has no kind of its own to choose.
+    row('Log type', type?.text ?? 'Not a log', type?.tooltip ?? 'Click to choose a kind of log.', type?.text === "each log's own" ? undefined : 'chooseLogType'),
   ];
   if (tail && dates) {
     list.splice(1, 0, tick('Tail', tail.on, tail.on && !tail.running ? tail.text : '', tail.tooltip, 'toggleTail'));

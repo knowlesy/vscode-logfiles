@@ -3,6 +3,7 @@
 import { open, stat } from 'node:fs/promises';
 import * as vscode from 'vscode';
 import { CleanLine } from './ansi';
+import { SCHEME } from './combinedAddress';
 import { LogFiles } from './logFiles';
 import { Mask } from './mask';
 import { candidates, findPaths, PathRef } from './paths';
@@ -13,7 +14,7 @@ const MARGIN = 100;
 const MAX_CHARS = 5000;
 /** How long an answer about a file is trusted. */
 const CACHE_MS = 10_000;
-const SELECTOR: vscode.DocumentSelector = [{ scheme: 'file' }, { scheme: 'untitled' }];
+const SELECTOR: vscode.DocumentSelector = [{ scheme: 'file' }, { scheme: 'untitled' }, { scheme: SCHEME }];
 
 export class Links implements vscode.Disposable, vscode.DocumentLinkProvider {
   private registration = vscode.languages.registerDocumentLinkProvider(SELECTOR, this);

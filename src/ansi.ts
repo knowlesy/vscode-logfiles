@@ -59,6 +59,17 @@ export class CleanLine {
     this.columns = columns;
   }
 
+  /** Where a column of the original line is once the codes are gone. */
+  fromRaw(column: number): number {
+    if (!this.columns) { return column; }
+    let low = 0, high = this.columns.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (this.columns[middle] < column) { low = middle + 1; } else { high = middle; }
+    }
+    return low;
+  }
+
   /** The same stretch in the original line. */
   toRaw({ start, end }: Span): Span {
     if (!this.columns || end <= start) { return { start, end }; }

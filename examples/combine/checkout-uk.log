@@ -1,0 +1,246 @@
+2026-07-14 09:30:00.000 BST INFO [web-1] Order 4381 received, total 26.80 GBP
+2026-07-14 09:30:00.498 BST INFO [web-1] Order 4381 paid
+2026-07-14 09:30:01.699 BST INFO [web-4] Order 4382 received, total 36.20 GBP
+2026-07-14 09:30:02.313 BST INFO [web-4] Order 4382 paid
+2026-07-14 09:30:02.637 BST INFO [web-2] Order 4383 received, total 45.31 GBP
+2026-07-14 09:30:03.295 BST INFO [web-2] Order 4383 paid
+2026-07-14 09:30:03.621 BST INFO [web-3] Order 4384 received, total 89.99 GBP
+2026-07-14 09:30:04.041 BST INFO [web-3] Order 4384 paid
+2026-07-14 09:30:04.577 BST INFO [web-4] Order 4385 received, total 39.46 GBP
+2026-07-14 09:30:05.044 BST INFO [web-4] Order 4385 paid
+2026-07-14 09:30:05.813 BST INFO [web-3] Order 4386 received, total 50.08 GBP
+2026-07-14 09:30:06.262 BST INFO [web-3] Order 4386 paid
+2026-07-14 09:30:07.718 BST INFO [web-1] Order 4387 received, total 69.84 GBP
+2026-07-14 09:30:08.188 BST INFO [web-1] Order 4387 paid
+2026-07-14 09:30:10.011 BST INFO [web-3] Order 4388 received, total 30.03 GBP
+2026-07-14 09:30:10.455 BST INFO [web-3] Order 4388 paid
+2026-07-14 09:30:11.250 BST INFO [web-1] Order 4389 received, total 46.43 GBP
+2026-07-14 09:30:11.840 BST INFO [web-1] Order 4389 paid
+2026-07-14 09:30:12.971 BST INFO [web-4] Order 4390 received, total 68.21 GBP
+2026-07-14 09:30:13.494 BST INFO [web-4] Order 4390 paid
+2026-07-14 09:30:14.942 BST INFO [web-4] Order 4391 received, total 63.04 GBP
+2026-07-14 09:30:15.538 BST INFO [web-4] Order 4391 paid
+2026-07-14 09:30:16.216 BST INFO [web-2] Order 4392 received, total 12.47 GBP
+2026-07-14 09:30:16.743 BST INFO [web-2] Order 4392 paid
+2026-07-14 09:30:18.082 BST INFO [web-2] Order 4393 received, total 33.08 GBP
+2026-07-14 09:30:18.511 BST INFO [web-2] Order 4393 paid
+2026-07-14 09:30:19.182 BST INFO [web-1] Order 4394 received, total 32.15 GBP
+2026-07-14 09:30:19.853 BST INFO [web-1] Order 4394 paid
+2026-07-14 09:30:20.956 BST INFO [web-4] Order 4395 received, total 38.26 GBP
+2026-07-14 09:30:21.629 BST INFO [web-4] Order 4395 paid
+2026-07-14 09:30:23.179 BST INFO [web-1] Order 4396 received, total 80.97 GBP
+2026-07-14 09:30:23.585 BST INFO [web-1] Order 4396 paid
+2026-07-14 09:30:24.148 BST INFO [web-2] Order 4397 received, total 96.88 GBP
+2026-07-14 09:30:24.596 BST INFO [web-2] Order 4397 paid
+2026-07-14 09:30:26.427 BST INFO [web-4] Order 4398 received, total 46.74 GBP
+2026-07-14 09:30:27.001 BST INFO [web-4] Order 4398 paid
+2026-07-14 09:30:28.073 BST INFO [web-4] Order 4399 received, total 79.07 GBP
+2026-07-14 09:30:28.648 BST INFO [web-4] Order 4399 paid
+2026-07-14 09:30:30.117 BST INFO [web-3] Order 4400 received, total 46.16 GBP
+2026-07-14 09:30:30.513 BST INFO [web-3] Order 4400 paid
+2026-07-14 09:30:31.694 BST INFO [web-4] Order 4401 received, total 25.74 GBP
+2026-07-14 09:30:32.224 BST INFO [web-4] Order 4401 paid
+2026-07-14 09:30:33.552 BST INFO [web-1] Order 4402 received, total 79.80 GBP
+2026-07-14 09:30:34.199 BST INFO [web-1] Order 4402 paid
+2026-07-14 09:30:34.656 BST INFO [web-2] Order 4403 received, total 47.01 GBP
+2026-07-14 09:30:35.188 BST INFO [web-2] Order 4403 paid
+2026-07-14 09:30:36.110 BST INFO [web-1] Order 4404 received, total 74.45 GBP
+2026-07-14 09:30:36.732 BST INFO [web-1] Order 4404 paid
+2026-07-14 09:30:38.324 BST INFO [web-1] Order 4405 received, total 87.67 GBP
+2026-07-14 09:30:38.869 BST INFO [web-1] Order 4405 paid
+2026-07-14 09:30:39.885 BST INFO [web-1] Order 4406 received, total 97.45 GBP
+2026-07-14 09:30:40.486 BST INFO [web-1] Order 4406 paid
+2026-07-14 09:30:40.917 BST INFO [web-2] Order 4407 received, total 59.94 GBP
+2026-07-14 09:30:41.493 BST INFO [web-2] Order 4407 paid
+2026-07-14 09:30:43.180 BST INFO [web-4] Order 4408 received, total 67.70 GBP
+2026-07-14 09:30:43.646 BST INFO [web-4] Order 4408 paid
+2026-07-14 09:30:44.685 BST INFO [web-3] Order 4409 received, total 45.28 GBP
+2026-07-14 09:30:45.347 BST INFO [web-3] Order 4409 paid
+2026-07-14 09:30:46.299 BST INFO [web-4] Order 4410 received, total 52.63 GBP
+2026-07-14 09:30:46.922 BST INFO [web-4] Order 4410 paid
+2026-07-14 09:30:48.947 BST INFO [web-3] Order 4412 received, total 32.40 GBP
+2026-07-14 09:30:49.364 BST INFO [web-3] Order 4412 paid
+2026-07-14 09:30:50.516 BST INFO [web-1] Order 4413 received, total 93.56 GBP
+2026-07-14 09:30:50.979 BST INFO [web-1] Order 4413 paid
+2026-07-14 09:30:52.475 BST INFO [web-1] Order 4414 received, total 86.19 GBP
+2026-07-14 09:30:53.033 BST INFO [web-1] Order 4414 paid
+2026-07-14 09:30:54.100 BST INFO [web-1] Order 4415 received, total 63.76 GBP
+2026-07-14 09:30:54.652 BST INFO [web-1] Order 4415 paid
+2026-07-14 09:30:56.312 BST INFO [web-1] Order 4416 received, total 75.11 GBP
+2026-07-14 09:30:56.893 BST INFO [web-1] Order 4416 paid
+2026-07-14 09:30:57.279 BST INFO [web-2] Order 4417 received, total 53.87 GBP
+2026-07-14 09:30:57.957 BST INFO [web-2] Order 4417 paid
+2026-07-14 09:30:59.525 BST INFO [web-2] Order 4418 received, total 60.81 GBP
+2026-07-14 09:31:00.064 BST INFO [web-2] Order 4418 paid
+2026-07-14 09:31:00.542 BST INFO [web-2] Order 4419 received, total 51.01 GBP
+2026-07-14 09:31:01.045 BST INFO [web-2] Order 4419 paid
+2026-07-14 09:31:02.473 BST INFO [web-4] Order 4420 received, total 10.83 GBP
+2026-07-14 09:31:03.000 BST DEBUG [web-3] Card client settings:
+card_client:
+  api_key: |
+    made-up-card-key-first-half
+    made-up-card-key-second-half
+  password: "made-up pass phrase that goes
+    on to a second line"
+  retries: 2
+2026-07-14 09:31:03.059 BST INFO [web-4] Order 4420 paid
+2026-07-14 09:31:03.506 BST INFO [web-1] Order 4421 received, total 98.02 GBP
+2026-07-14 09:31:03.992 BST INFO [web-1] Order 4421 paid
+2026-07-14 09:31:04.500 BST DEBUG [web-3] -----BEGIN PRIVATE KEY-----
+2026-07-14 09:31:05.100 BST DEBUG [web-3] TUFERS1VUC1FWEFNUExFLUtFWS1OT1QtUkVBTA
+2026-07-14 09:31:05.700 BST DEBUG [web-3] QUxTTy1NQURFLVVQLU5PVEhJTkctSEVSRQ
+2026-07-14 09:31:06.300 BST DEBUG [web-3] -----END PRIVATE KEY-----
+2026-07-14 09:31:06.880 BST INFO [web-3] Order 4411 received, total 42.00 GBP
+2026-07-14 09:31:07.313 BST INFO [web-1] Order 4423 received, total 34.08 GBP
+2026-07-14 09:31:07.808 BST INFO [web-1] Order 4423 paid
+2026-07-14 09:31:09.106 BST INFO [web-4] Order 4424 received, total 94.55 GBP
+2026-07-14 09:31:09.588 BST INFO [web-4] Order 4424 paid
+2026-07-14 09:31:09.900 BST ERROR [web-3] Order 4411 failed: payment service returned 502
+    at PaymentClient.pay (src/payments/client.js:88:11)
+    at async placeOrder (src/orders/place.js:41:5)
+Caused by: CardTokenRefreshError: the stored card token ran out at 2025-01-01 00:00:00
+    at TokenStore.refresh (src/payments/tokens.js:23:9)
+2026-07-14 09:31:11.389 BST INFO [web-3] Order 4425 received, total 56.65 GBP
+2026-07-14 09:31:11.915 BST INFO [web-3] Order 4425 paid
+2026-07-14 09:31:12.398 BST INFO [web-4] Order 4426 received, total 43.60 GBP
+2026-07-14 09:31:12.954 BST INFO [web-4] Order 4426 paid
+2026-07-14 09:31:14.385 BST INFO [web-2] Order 4427 received, total 66.52 GBP
+2026-07-14 09:31:14.950 BST INFO [web-2] Order 4427 paid
+2026-07-14 09:31:16.583 BST INFO [web-1] Order 4428 received, total 63.64 GBP
+2026-07-14 09:31:17.167 BST INFO [web-1] Order 4428 paid
+2026-07-14 09:31:18.136 BST INFO [web-1] Order 4429 received, total 66.46 GBP
+2026-07-14 09:31:18.561 BST INFO [web-1] Order 4429 paid
+2026-07-14 09:31:19.333 BST INFO [web-1] Order 4430 received, total 47.66 GBP
+2026-07-14 09:31:19.839 BST INFO [web-1] Order 4430 paid
+2026-07-14 09:31:20.579 BST INFO [web-2] Order 4431 received, total 37.02 GBP
+2026-07-14 09:31:21.100 BST INFO [web-2] Order 4431 paid
+2026-07-14 09:31:22.095 BST INFO [web-2] Order 4432 received, total 65.14 GBP
+2026-07-14 09:31:22.763 BST INFO [web-2] Order 4432 paid
+2026-07-14 09:31:24.329 BST INFO [web-3] Order 4433 received, total 70.35 GBP
+2026-07-14 09:31:24.723 BST INFO [web-3] Order 4433 paid
+2026-07-14 09:31:25.249 BST INFO [web-3] Order 4434 received, total 33.45 GBP
+2026-07-14 09:31:25.747 BST INFO [web-3] Order 4434 paid
+2026-07-14 09:31:27.445 BST INFO [web-4] Order 4435 received, total 95.19 GBP
+2026-07-14 09:31:27.866 BST INFO [web-4] Order 4435 paid
+2026-07-14 09:31:28.916 BST INFO [web-4] Order 4436 received, total 92.06 GBP
+2026-07-14 09:31:29.360 BST INFO [web-4] Order 4436 paid
+2026-07-14 09:31:30.549 BST INFO [web-1] Order 4437 received, total 37.98 GBP
+2026-07-14 09:31:31.125 BST INFO [web-1] Order 4437 paid
+2026-07-14 09:31:32.786 BST INFO [web-1] Order 4438 received, total 78.74 GBP
+2026-07-14 09:31:33.323 BST INFO [web-1] Order 4438 paid
+2026-07-14 09:31:34.498 BST INFO [web-4] Order 4439 received, total 9.01 GBP
+2026-07-14 09:31:34.911 BST INFO [web-4] Order 4439 paid
+2026-07-14 09:31:35.772 BST INFO [web-1] Order 4440 received, total 52.68 GBP
+2026-07-14 09:31:36.256 BST INFO [web-1] Order 4440 paid
+2026-07-14 09:31:37.366 BST INFO [web-2] Order 4441 received, total 34.40 GBP
+2026-07-14 09:31:37.777 BST INFO [web-2] Order 4441 paid
+2026-07-14 09:31:38.896 BST INFO [web-3] Order 4442 received, total 90.21 GBP
+2026-07-14 09:31:39.286 BST INFO [web-3] Order 4442 paid
+2026-07-14 09:31:40.707 BST INFO [web-2] Order 4443 received, total 68.59 GBP
+2026-07-14 09:31:41.163 BST INFO [web-2] Order 4443 paid
+2026-07-14 09:31:42.479 BST INFO [web-4] Order 4444 received, total 64.17 GBP
+2026-07-14 09:31:43.106 BST INFO [web-4] Order 4444 paid
+2026-07-14 09:31:44.672 BST INFO [web-4] Order 4445 received, total 54.83 GBP
+2026-07-14 09:31:45.286 BST INFO [web-4] Order 4445 paid
+2026-07-14 09:31:46.034 BST INFO [web-4] Order 4446 received, total 95.60 GBP
+2026-07-14 09:31:46.438 BST INFO [web-4] Order 4446 paid
+2026-07-14 09:31:47.390 BST INFO [web-2] Order 4447 received, total 58.79 GBP
+2026-07-14 09:31:47.910 BST INFO [web-2] Order 4447 paid
+2026-07-14 09:31:49.346 BST INFO [web-3] Order 4448 received, total 21.11 GBP
+2026-07-14 09:31:49.972 BST INFO [web-3] Order 4448 paid
+2026-07-14 09:31:51.553 BST INFO [web-1] Order 4449 received, total 65.86 GBP
+2026-07-14 09:31:52.029 BST INFO [web-1] Order 4449 paid
+2026-07-14 09:31:53.577 BST INFO [web-1] Order 4450 received, total 95.34 GBP
+2026-07-14 09:31:54.258 BST INFO [web-1] Order 4450 paid
+2026-07-14 09:31:54.573 BST INFO [web-3] Order 4451 received, total 41.93 GBP
+2026-07-14 09:31:54.968 BST INFO [web-3] Order 4451 paid
+2026-07-14 09:31:56.631 BST INFO [web-1] Order 4452 received, total 85.99 GBP
+2026-07-14 09:31:57.205 BST INFO [web-1] Order 4452 paid
+2026-07-14 09:31:58.436 BST INFO [web-3] Order 4453 received, total 36.03 GBP
+2026-07-14 09:31:58.829 BST INFO [web-3] Order 4453 paid
+2026-07-14 09:31:59.563 BST INFO [web-4] Order 4454 received, total 82.29 GBP
+2026-07-14 09:32:00.170 BST INFO [web-4] Order 4454 paid
+2026-07-14 09:32:01.228 BST INFO [web-4] Order 4455 received, total 35.26 GBP
+2026-07-14 09:32:01.864 BST INFO [web-4] Order 4455 paid
+2026-07-14 09:32:02.874 BST INFO [web-3] Order 4456 received, total 97.15 GBP
+2026-07-14 09:32:03.378 BST INFO [web-3] Order 4456 paid
+2026-07-14 09:32:04.581 BST INFO [web-4] Order 4457 received, total 47.87 GBP
+2026-07-14 09:32:05.187 BST INFO [web-4] Order 4457 paid
+2026-07-14 09:32:05.583 BST INFO [web-1] Order 4458 received, total 9.90 GBP
+2026-07-14 09:32:06.103 BST INFO [web-1] Order 4458 paid
+2026-07-14 09:32:06.854 BST INFO [web-1] Order 4459 received, total 46.77 GBP
+2026-07-14 09:32:07.450 BST INFO [web-1] Order 4459 paid
+2026-07-14 09:32:08.909 BST INFO [web-3] Order 4460 received, total 36.14 GBP
+2026-07-14 09:32:09.360 BST INFO [web-3] Order 4460 paid
+2026-07-14 09:32:09.904 BST INFO [web-4] Order 4461 received, total 45.84 GBP
+2026-07-14 09:32:10.295 BST INFO [web-4] Order 4461 paid
+2026-07-14 09:32:11.150 BST INFO [web-3] Order 4462 received, total 55.22 GBP
+2026-07-14 09:32:11.822 BST INFO [web-3] Order 4462 paid
+2026-07-14 09:32:13.180 BST INFO [web-3] Order 4463 received, total 29.15 GBP
+2026-07-14 09:32:13.866 BST INFO [web-3] Order 4463 paid
+2026-07-14 09:32:14.809 BST INFO [web-3] Order 4464 received, total 60.71 GBP
+2026-07-14 09:32:15.218 BST INFO [web-3] Order 4464 paid
+2026-07-14 09:32:16.417 BST INFO [web-2] Order 4465 received, total 13.46 GBP
+2026-07-14 09:32:17.009 BST INFO [web-2] Order 4465 paid
+2026-07-14 09:32:18.617 BST INFO [web-1] Order 4466 received, total 78.45 GBP
+2026-07-14 09:32:19.178 BST INFO [web-1] Order 4466 paid
+2026-07-14 09:32:20.108 BST INFO [web-2] Order 4467 received, total 30.22 GBP
+2026-07-14 09:32:20.512 BST INFO [web-2] Order 4467 paid
+2026-07-14 09:32:21.471 BST INFO [web-4] Order 4468 received, total 86.72 GBP
+2026-07-14 09:32:21.947 BST INFO [web-4] Order 4468 paid
+2026-07-14 09:32:23.585 BST INFO [web-2] Order 4469 received, total 76.77 GBP
+2026-07-14 09:32:24.001 BST INFO [web-2] Order 4469 paid
+2026-07-14 09:32:25.761 BST INFO [web-1] Order 4470 received, total 85.38 GBP
+2026-07-14 09:32:26.336 BST INFO [web-1] Order 4470 paid
+2026-07-14 09:32:27.679 BST INFO [web-4] Order 4471 received, total 11.04 GBP
+2026-07-14 09:32:28.222 BST INFO [web-4] Order 4471 paid
+2026-07-14 09:32:29.031 BST INFO [web-2] Order 4472 received, total 12.16 GBP
+2026-07-14 09:32:29.691 BST INFO [web-2] Order 4472 paid
+2026-07-14 09:32:30.032 BST INFO [web-4] Order 4473 received, total 73.51 GBP
+2026-07-14 09:32:30.559 BST INFO [web-4] Order 4473 paid
+2026-07-14 09:32:31.340 BST INFO [web-1] Order 4474 received, total 21.08 GBP
+2026-07-14 09:32:31.990 BST INFO [web-1] Order 4474 paid
+2026-07-14 09:32:32.790 BST INFO [web-3] Order 4475 received, total 48.08 GBP
+2026-07-14 09:32:33.223 BST INFO [web-3] Order 4475 paid
+2026-07-14 09:32:34.616 BST INFO [web-3] Order 4476 received, total 62.92 GBP
+2026-07-14 09:32:35.252 BST INFO [web-3] Order 4476 paid
+2026-07-14 09:32:36.576 BST INFO [web-2] Order 4477 received, total 78.72 GBP
+2026-07-14 09:32:37.245 BST INFO [web-2] Order 4477 paid
+2026-07-14 09:32:37.995 BST INFO [web-3] Order 4478 received, total 20.69 GBP
+2026-07-14 09:32:38.663 BST INFO [web-3] Order 4478 paid
+2026-07-14 09:32:40.003 BST INFO [web-3] Order 4479 received, total 21.35 GBP
+2026-07-14 09:32:40.498 BST INFO [web-3] Order 4479 paid
+2026-07-14 09:32:41.775 BST INFO [web-4] Order 4480 received, total 9.59 GBP
+2026-07-14 09:32:42.446 BST INFO [web-4] Order 4480 paid
+2026-07-14 09:32:43.182 BST INFO [web-1] Order 4481 received, total 23.81 GBP
+2026-07-14 09:32:43.747 BST INFO [web-1] Order 4481 paid
+2026-07-14 09:32:45.237 BST INFO [web-2] Order 4482 received, total 45.33 GBP
+2026-07-14 09:32:45.914 BST INFO [web-2] Order 4482 paid
+2026-07-14 09:32:46.798 BST INFO [web-4] Order 4483 received, total 87.84 GBP
+2026-07-14 09:32:47.476 BST INFO [web-4] Order 4483 paid
+2026-07-14 09:32:47.951 BST INFO [web-1] Order 4484 received, total 15.70 GBP
+2026-07-14 09:32:48.575 BST INFO [web-1] Order 4484 paid
+2026-07-14 09:32:49.562 BST INFO [web-3] Order 4485 received, total 45.26 GBP
+2026-07-14 09:32:50.238 BST INFO [web-3] Order 4485 paid
+2026-07-14 09:32:50.630 BST INFO [web-2] Order 4486 received, total 74.79 GBP
+2026-07-14 09:32:51.186 BST INFO [web-2] Order 4486 paid
+2026-07-14 09:32:51.585 BST INFO [web-1] Order 4487 received, total 89.26 GBP
+2026-07-14 09:32:52.008 BST INFO [web-1] Order 4487 paid
+2026-07-14 09:32:52.618 BST INFO [web-3] Order 4488 received, total 35.94 GBP
+2026-07-14 09:32:53.021 BST INFO [web-3] Order 4488 paid
+2026-07-14 09:32:54.435 BST INFO [web-4] Order 4489 received, total 34.90 GBP
+2026-07-14 09:32:55.111 BST INFO [web-4] Order 4489 paid
+2026-07-14 09:32:55.623 BST INFO [web-4] Order 4490 received, total 24.61 GBP
+2026-07-14 09:32:56.133 BST INFO [web-4] Order 4490 paid
+2026-07-14 09:32:56.610 BST INFO [web-3] Order 4491 received, total 77.75 GBP
+2026-07-14 09:32:57.288 BST INFO [web-3] Order 4491 paid
+2026-07-14 09:32:58.149 BST INFO [web-3] Order 4492 received, total 13.45 GBP
+2026-07-14 09:32:58.763 BST INFO [web-3] Order 4492 paid
+2026-07-14 09:32:59.647 BST INFO [web-4] Order 4493 received, total 17.22 GBP
+2026-07-14 09:33:00.095 BST INFO [web-4] Order 4493 paid
+2026-07-14 09:33:01.627 BST INFO [web-4] Order 4494 received, total 9.81 GBP
+2026-07-14 09:33:02.198 BST INFO [web-4] Order 4494 paid
+2026-07-14 09:33:02.565 BST INFO [web-4] Order 4495 received, total 38.64 GBP
+2026-07-14 09:33:03.254 BST INFO [web-4] Order 4495 paid
+2026-07-14 09:33:03.686 BST INFO [web-4] Order 4496 received, total 13.68 GBP
+2026-07-14 09:33:04.323 BST INFO [web-4] Order 4496 paid

@@ -15,6 +15,9 @@ flowchart LR
   index --> lines[lineLevels.ts, levels.ts]
   index --> landing[landing.ts<br>line after an arrow]
   events --> icon[activityBar.ts, iconTick.ts<br>filesView.ts]
+  events --> combined[combined.ts, combinedCommands.ts<br>combinedDraw.ts, combinedRows.ts<br>combined tabs]
+  combined --> order[entries.ts, combine.ts<br>zones.ts, logNames.ts<br>sources.ts, combinedAddress.ts]
+  mask --> perlog[combinedSecrets.ts]
   mask --> secrets[secrets.ts<br>secretNames.ts]
   mask --> window[scanWindow.ts<br>reveal.ts]
   painter --> text[highlight.ts, palettes.ts<br>dates.ts, dateFormat.ts<br>ansi.ts, patterns.ts]
@@ -81,3 +84,17 @@ A regular expression can run for minutes on the wrong text. `patterns.ts` runs e
 ## File links
 
 VS Code asks for links once per document, not per screen. To cover only the lines on screen, `links.ts` registers its provider again after a scroll. That is the only way to make VS Code ask again.
+
+## Combined logs
+
+A combined tab is a read-only file of our own (`FileSystemProvider`), not a text document provider, so that VS Code changes only what differs when it is built again. Its text is the logs' own lines, merged. The name and time are drawn before the first column, and a line's own time at the start is squeezed to no width.
+
+- **Entries** (`entries.ts`): a log's time counts only where its dated lines usually write it (the commonest way, and others with a fair share), or under its JSON or logfmt key. Everything else belongs to the entry above. A few more ways of writing a date are read here than in `dates.ts`, which ordinary logs use.
+- **Order** (`combine.ts`): the files are merged by time and no file is reordered. Up to five stamps far ahead of those after them are placed by the entry before. A chosen zone applies only where the log doesn't settle it.
+- **Secrets** (`combinedSecrets.ts`): each log is read on its own lines and the result is carried to where those lines stand, so another log's line can't end a block or close a quote early. A block owns a set of lines, not a range. Before the text changes, the mask covers from a line before the first that will differ, and keeps that cover until the newest text is there.
+- **A copy that stays open** is checked against its own reading, column by column and one kind of hiding at a time: what a log hides and the copy would not is `***`.
+- **A tab's text and what is known about it** can differ for a moment. `combined.ts` only answers for the text that the editor has; if neither the newest nor the one before matches, everything is covered.
+- **Tail** looks at the files once a second, which also works outside the open folder.
+- **After a reload** the tab is built from what was remembered for the ID in its address, and from nothing else. Only ordinary files are read.
+- **The list's rows** are redrawn one at a time, as VS Code loses a tick made while it reads the whole list again.
+

@@ -1,8 +1,8 @@
 {
   "name": "simple-log-viewer",
   "displayName": "Simple Log Viewer",
-  "description": "Colours log files, shows their dates in one format, follows them as they grow, and hides secrets while you share your screen.",
-  "version": "0.1.0",
+  "description": "Colours log files, combines several into one list in time order, follows them as they grow, and hides secrets while you share your screen.",
+  "version": "0.2.0",
   "publisher": "knowlesy",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -26,12 +26,15 @@
     "ansi",
     "hide secrets",
     "redact",
-    "screen sharing"
+    "screen sharing",
+    "merge logs",
+    "time zone"
   ],
   "main": "./out/extension.js",
   "activationEvents": [
     "onLanguage",
-    "onStartupFinished"
+    "onStartupFinished",
+    "onFileSystem:simplelogviewer-combined"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -189,6 +192,56 @@
         "command": "simpleLogViewer.next.trace",
         "title": "Next Trace",
         "icon": "$(arrow-down)"
+      },
+      {
+        "command": "simpleLogViewer.combineLogs",
+        "title": "Combine Logs...",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.copyWithNames",
+        "title": "Copy with Log Names",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.openOriginalLine",
+        "title": "Open Original Line",
+        "category": "Simple Log Viewer"
+      },
+      {
+        "command": "simpleLogViewer.combineSelected",
+        "title": "Combine Logs"
+      },
+      {
+        "command": "simpleLogViewer.addLog",
+        "title": "Add Log...",
+        "icon": "$(add)"
+      },
+      {
+        "command": "simpleLogViewer.refreshCombined",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "simpleLogViewer.setLogZone",
+        "title": "Set Time Zone",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "simpleLogViewer.showOnlyLog",
+        "title": "Show Only This Log"
+      },
+      {
+        "command": "simpleLogViewer.openLogFile",
+        "title": "Open File"
+      },
+      {
+        "command": "simpleLogViewer.removeLog",
+        "title": "Remove from Combined Logs"
+      },
+      {
+        "command": "simpleLogViewer.showAllLogs",
+        "title": "Show All Logs"
       }
     ],
     "menus": {
@@ -272,6 +325,46 @@
         {
           "command": "simpleLogViewer.next.trace",
           "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.copyWithNames",
+          "when": "resourceScheme == simplelogviewer-combined"
+        },
+        {
+          "command": "simpleLogViewer.openOriginalLine",
+          "when": "resourceScheme == simplelogviewer-combined"
+        },
+        {
+          "command": "simpleLogViewer.combineSelected",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.addLog",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.refreshCombined",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.setLogZone",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.showOnlyLog",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.openLogFile",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.removeLog",
+          "when": "false"
+        },
+        {
+          "command": "simpleLogViewer.showAllLogs",
+          "when": "false"
         }
       ],
       "view/title": [
@@ -346,6 +439,41 @@
           "command": "simpleLogViewer.next.trace",
           "when": "view == simpleLogViewer.counts && viewItem == trace",
           "group": "inline@2"
+        },
+        {
+          "command": "simpleLogViewer.addLog",
+          "when": "view == simpleLogViewer.counts && viewItem =~ /^combinedLogs/",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.refreshCombined",
+          "when": "view == simpleLogViewer.counts && viewItem == combinedLogs",
+          "group": "inline@2"
+        },
+        {
+          "command": "simpleLogViewer.setLogZone",
+          "when": "view == simpleLogViewer.counts && viewItem =~ /^combinedLog(Shown|Hidden)Zone$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "simpleLogViewer.showOnlyLog",
+          "when": "view == simpleLogViewer.counts && viewItem =~ /^combinedLog(Shown|Hidden)/",
+          "group": "1_log@1"
+        },
+        {
+          "command": "simpleLogViewer.openLogFile",
+          "when": "view == simpleLogViewer.counts && viewItem =~ /^combinedLog(Shown|Hidden|Out)/",
+          "group": "1_log@2"
+        },
+        {
+          "command": "simpleLogViewer.removeLog",
+          "when": "view == simpleLogViewer.counts && viewItem =~ /^combinedLog(Shown|Hidden|Out)/",
+          "group": "2_remove@1"
+        },
+        {
+          "command": "simpleLogViewer.showAllLogs",
+          "when": "view == simpleLogViewer.counts && viewItem =~ /^combinedLog/ && simpleLogViewer.someLogHidden",
+          "group": "1_log@0"
         }
       ],
       "editor/title": [
@@ -358,6 +486,30 @@
           "command": "simpleLogViewer.nextError",
           "when": "simpleLogViewer.isLog",
           "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "simpleLogViewer.combineSelected",
+          "when": "listMultiSelection && !explorerResourceIsFolder && resourceLangId =~ /^(log|plaintext|json|jsonl)$/",
+          "group": "3_compare@9"
+        },
+        {
+          "command": "simpleLogViewer.combineSelected",
+          "when": "listMultiSelection && !explorerResourceIsFolder && resourceLangId != log && resourceLangId != plaintext && resourceLangId != json && resourceLangId != jsonl && resourceFilename =~ /(\\.(log|out|err)(\\.\\d+)?|^(syslog|messages)(\\.\\d+)?)$/",
+          "group": "3_compare@9"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "simpleLogViewer.openOriginalLine",
+          "when": "resourceScheme == simplelogviewer-combined",
+          "group": "navigation@1"
+        },
+        {
+          "command": "simpleLogViewer.copyWithNames",
+          "when": "resourceScheme == simplelogviewer-combined",
+          "group": "9_cutcopypaste@9"
         }
       ]
     },
@@ -793,6 +945,326 @@
           "light": "#000000",
           "highContrast": "#ffffff",
           "highContrastLight": "#000000"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log1",
+        "description": "Name of log 1 in a combined tab.",
+        "defaults": {
+          "dark": "#4182f7",
+          "light": "#b627f7",
+          "highContrast": "#00a9a9",
+          "highContrastLight": "#753475"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log2",
+        "description": "Name of log 2 in a combined tab.",
+        "defaults": {
+          "dark": "#8ff700",
+          "light": "#4e820d",
+          "highContrast": "#f741f7",
+          "highContrastLight": "#006800"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log3",
+        "description": "Name of log 3 in a combined tab.",
+        "defaults": {
+          "dark": "#f7b6f7",
+          "light": "#004e5b",
+          "highContrast": "#8ff700",
+          "highContrastLight": "#005b8f"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log4",
+        "description": "Name of log 4 in a combined tab.",
+        "defaults": {
+          "dark": "#009c9c",
+          "light": "#753475",
+          "highContrast": "#1a9cf7",
+          "highContrastLight": "#8200c3"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log5",
+        "description": "Name of log 5 in a combined tab.",
+        "defaults": {
+          "dark": "#1a9c34",
+          "light": "#1a75dd",
+          "highContrast": "#b6eaf7",
+          "highContrastLight": "#004e34"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log6",
+        "description": "Name of log 6 in a combined tab.",
+        "defaults": {
+          "dark": "#ea00f7",
+          "light": "#004e27",
+          "highContrast": "#82a968",
+          "highContrastLight": "#004e5b"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log7",
+        "description": "Name of log 7 in a combined tab.",
+        "defaults": {
+          "dark": "#b6ddf7",
+          "light": "#000ddd",
+          "highContrast": "#1af7c3",
+          "highContrastLight": "#0d41ea"
+        }
+      },
+      {
+        "id": "simpleLogViewer.log8",
+        "description": "Name of log 8 in a combined tab.",
+        "defaults": {
+          "dark": "#4ef7d0",
+          "light": "#348275",
+          "highContrast": "#c3b6f7",
+          "highContrastLight": "#414182"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log1",
+        "description": "Name of log 1 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#8ff71a",
+          "light": "#1a75dd",
+          "highContrast": "#00b682",
+          "highContrastLight": "#006800"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log2",
+        "description": "Name of log 2 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#4182f7",
+          "light": "#4e820d",
+          "highContrast": "#758ff7",
+          "highContrastLight": "#0000f7"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log3",
+        "description": "Name of log 3 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#b6f7f7",
+          "light": "#004e41",
+          "highContrast": "#b6f7f7",
+          "highContrastLight": "#0d4e4e"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log4",
+        "description": "Name of log 4 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#68a91a",
+          "light": "#0d0dea",
+          "highContrast": "#68b600",
+          "highContrastLight": "#0d4e1a"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log5",
+        "description": "Name of log 5 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#5b8f9c",
+          "light": "#418268",
+          "highContrast": "#68a9a9",
+          "highContrastLight": "#414eb6"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log6",
+        "description": "Name of log 6 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#9cdda9",
+          "light": "#274e00",
+          "highContrast": "#b6f7c3",
+          "highContrastLight": "#345b75"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log7",
+        "description": "Name of log 7 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#75c3f7",
+          "light": "#274175",
+          "highContrast": "#9cf734",
+          "highContrastLight": "#005b41"
+        }
+      },
+      {
+        "id": "simpleLogViewer.redGreen.log8",
+        "description": "Name of log 8 in a combined tab, redGreen palette.",
+        "defaults": {
+          "dark": "#009c75",
+          "light": "#417582",
+          "highContrast": "#68d0f7",
+          "highContrastLight": "#274175"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log1",
+        "description": "Name of log 1 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#00f700",
+          "light": "#4e820d",
+          "highContrast": "#41a95b",
+          "highContrastLight": "#683475"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log2",
+        "description": "Name of log 2 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#f700f7",
+          "light": "#d01ac3",
+          "highContrast": "#f741f7",
+          "highContrastLight": "#004e41"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log3",
+        "description": "Name of log 3 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#d0b6f7",
+          "light": "#1a34a9",
+          "highContrast": "#c3b6f7",
+          "highContrastLight": "#3434f7"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log4",
+        "description": "Name of log 4 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#009c27",
+          "light": "#753475",
+          "highContrast": "#00f700",
+          "highContrastLight": "#9c009c"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log5",
+        "description": "Name of log 5 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#d0f7a9",
+          "light": "#0068f7",
+          "highContrast": "#d0f7a9",
+          "highContrastLight": "#5b4e8f"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log6",
+        "description": "Name of log 6 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#a975b6",
+          "light": "#0d4e00",
+          "highContrast": "#b682d0",
+          "highContrastLight": "#005b9c"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log7",
+        "description": "Name of log 7 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#8fb6f7",
+          "light": "#8200ea",
+          "highContrast": "#8fc3f7",
+          "highContrastLight": "#6800b6"
+        }
+      },
+      {
+        "id": "simpleLogViewer.blueYellow.log8",
+        "description": "Name of log 8 in a combined tab, blueYellow palette.",
+        "defaults": {
+          "dark": "#8275f7",
+          "light": "#7568a9",
+          "highContrast": "#8f8ff7",
+          "highContrastLight": "#34349c"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log1",
+        "description": "Name of log 1 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#868686",
+          "light": "#000000",
+          "highContrast": "#969696",
+          "highContrastLight": "#000000"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log2",
+        "description": "Name of log 2 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#ffffff",
+          "light": "#767676",
+          "highContrast": "#ffffff",
+          "highContrastLight": "#585858"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log3",
+        "description": "Name of log 3 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#bababa",
+          "light": "#434343",
+          "highContrast": "#c3c3c3",
+          "highContrastLight": "#323232"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log4",
+        "description": "Name of log 4 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#979797",
+          "light": "#111111",
+          "highContrast": "#a5a5a5",
+          "highContrastLight": "#0d0d0d"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log5",
+        "description": "Name of log 5 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#eeeeee",
+          "light": "#656565",
+          "highContrast": "#f0f0f0",
+          "highContrastLight": "#4b4b4b"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log6",
+        "description": "Name of log 6 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#cbcbcb",
+          "light": "#333333",
+          "highContrast": "#d2d2d2",
+          "highContrastLight": "#262626"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log7",
+        "description": "Name of log 7 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#a9a9a9",
+          "light": "#545454",
+          "highContrast": "#b4b4b4",
+          "highContrastLight": "#191919"
+        }
+      },
+      {
+        "id": "simpleLogViewer.brightness.log8",
+        "description": "Name of log 8 in a combined tab, brightness palette.",
+        "defaults": {
+          "dark": "#dcdcdc",
+          "light": "#222222",
+          "highContrast": "#e1e1e1",
+          "highContrastLight": "#3f3f3f"
         }
       }
     ],

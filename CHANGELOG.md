@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 - 2026-12-31
+
+- **Combine Logs:** select two or more logs and read every line in time order, with each log's name and the time in one time zone. Times without a zone are marked with a `?` until you choose one.
+- Hide, highlight, add and remove logs from the list in **Log Counts**, follow them with **Tail**, and go to the original line.
+- **Copy with Log Names** copies lines for a ticket. While something is hidden, hidden values are copied as `***`.
+- Ordinary logs look and behave as before.
+
 ## 0.1.0 - 2026-12-26
 
 - First release.

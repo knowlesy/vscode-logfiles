@@ -2,6 +2,7 @@
 
 import * as vscode from 'vscode';
 import { CleanLine } from './ansi';
+import { SCHEME } from './combinedAddress';
 import { DateReading, DayOrder, guessOrder } from './dates';
 import { LogType, looksLikeLog, recognise, SAMPLE_LINES } from './logTypes';
 import { Settings } from './settings';
@@ -63,6 +64,8 @@ export class LogFiles implements vscode.Disposable {
 
   /** The kind of log a document is, or undefined if it isn't one. */
   typeOf(document: vscode.TextDocument): LogType | undefined {
+    // A combined tab is a log. Each of its lines keeps the kind of the log it is from.
+    if (document.uri.scheme === SCHEME) { return 'plain'; }
     const key = document.uri.toString();
     if (this.chosen.has(key)) { return this.chosen.get(key); }
     const known = this.read(document);
@@ -80,6 +83,8 @@ export class LogFiles implements vscode.Disposable {
 
   /** What is needed to read this document's dates. */
   dateReading(document: vscode.TextDocument): DateReading {
+    // Each log of a combined tab is read on its own, when it is built.
+    if (document.uri.scheme === SCHEME) { return {}; }
     const known = this.read(document);
     const { dateOrder, guessYear } = this.settings;
     if (!known.order && known.orderLines < Math.min(ORDER_LINES, document.lineCount)) {

@@ -1,18 +1,23 @@
 import * as vscode from 'vscode';
 import { ActivityBar } from './activityBar';
+import { Combined, isCombined } from './combined';
+import { SCHEME } from './combinedAddress';
+import { combinedCommands, openCombinedCopy } from './combinedCommands';
+import { CombinedDraw } from './combinedDraw';
+import { LogType } from './logTypes';
 import { goToEntry, goToLevel, openConvertedCopy } from './commands';
 import { CountsPane } from './countsPane';
 import { chooseDateFormat, FORMAT_NAMES, saveSetting } from './dateMenu';
 import { FilesView } from './filesView';
 import { frontEditor } from './frontEditor';
-import { any, Hiding, hiding, nothingToShare } from './hiding';
+import { any, Hiding, hiding, nothingToShare, Ticks } from './hiding';
 import { Landing } from './landing';
 import { LevelIndex } from './levelIndex';
 import { BAD, LEVELS } from './levels';
 import { Links } from './links';
 import { LogFiles } from './logFiles';
 import { findDate, LogStates } from './logState';
-import { LOG_TYPES, LogType, SEEN_IN } from './logTypes';
+import { LOG_TYPES, SEEN_IN } from './logTypes';
 import { Marks } from './marks';
 import { Mask } from './mask';
 import { guardMinimap, minimapShowsLetters } from './minimap';
@@ -43,17 +48,26 @@ export function activate(context: vscode.ExtensionContext): void {
   mask.use(hidden().now, settings.hidePatterns);
   void sharing.tidy().then(undefined, () => undefined);
   const logs = new LogFiles(settings);
-  const index = new LevelIndex(logs);
+  const tailer = new Tailer();
+  const combined = new Combined(context.workspaceState, context.globalState, () => settings, document => tailer.of(document) !== undefined);
+  mask.knows(combined);
+  const typeAt = (document: vscode.TextDocument, line: number): LogType | undefined => combined.logAt(document, line)?.type;
+  const index = new LevelIndex(logs, typeAt);
   const painter = new Painter(settings, logs, mask, position => void vscode.window.showWarningMessage(
     `${NAME}: pattern ${position} in simpleLogViewer.customHighlights took too long and is switched off.`));
-  const tailer = new Tailer();
+  painter.knows(combined);
   const links = new Links(logs, mask);
   const states = new LogStates(logs, mask, painter, tailer,
     () => FORMAT_NAMES[config().get('dateFormat', 'iso')] ?? FORMAT_NAMES.iso, () => settings.secretsButtonInAllFiles, hidden);
+  states.knows(combined);
   const status = new StatusBar(states, () => settings.statusBar, () => settings.secretsButton);
   const options = new OptionsView(states), files = new FilesView();
-  const landing = new Landing(settings.colors), marks = new Marks(settings, logs, index, landing);
-  const counts = new CountsPane(logs, index, marks, states, context.globalState, context.workspaceState, () => settings);
+  const landing = new Landing(settings.colors), marks = new Marks(settings, logs, index, landing, (document, line) => {
+    const log = combined.logAt(document, line);
+    return log && `log:${log.key}`;
+  });
+  const counts = new CountsPane(logs, index, marks, states, context.globalState, context.workspaceState, () => settings, combined);
+  const draw = new CombinedDraw(combined, mask, () => settings);
   const activityBar = new ActivityBar(context.globalState, context.workspaceState);
   states.update();
 
@@ -116,6 +130,10 @@ export function activate(context: vscode.ExtensionContext): void {
   }
 
   async function chooseLogType(editor: vscode.TextEditor): Promise<void> {
+    if (isCombined(editor.document)) {
+      void vscode.window.showInformationMessage('Each log in a combined tab keeps its own kind.');
+      return;
+    }
     const current = logs.typeOf(editor.document);
     const types = (Object.keys(LOG_TYPES) as LogType[]).map(type => ({
       label: LOG_TYPES[type], description: type === current ? 'now' : '', detail: SEEN_IN[type], run: () => logs.choose(editor.document, type),
@@ -179,7 +197,15 @@ export function activate(context: vscode.ExtensionContext): void {
   });
 
   context.subscriptions.push(
-    mask, logs, index, painter, tailer, links, states, status, options, files, marks, landing, counts,
+    mask, logs, index, painter, tailer, links, states, status, options, files, marks, landing, counts, combined, draw,
+    vscode.workspace.registerFileSystemProvider(SCHEME, combined, { isCaseSensitive: true, isReadonly: true }),
+    ...combinedCommands(combined, logs, mask, marks, landing, tailer, () => settings),
+    combined.onDidChange(() => {
+      painter.paintAll();
+      marks.again();
+      links.refreshSoon();
+      states.update();
+    }),
     vscode.workspace.onDidChangeConfiguration(e => {
       if (e.affectsConfiguration('editor.minimap')) { checkMinimap(); }
       if (!e.affectsConfiguration('simpleLogViewer')) { return; }
@@ -192,6 +218,8 @@ export function activate(context: vscode.ExtensionContext): void {
       marks.use(settings);
       landing.use(settings.colors);
       counts.updateSoon();
+      draw.use();
+      if (before.dateOrder !== settings.dateOrder) { void combined.reread(); }
       activityBar.onChange(e.affectsConfiguration('simpleLogViewer.activityBar'));
       reportProblems();
     }),
@@ -200,7 +228,9 @@ export function activate(context: vscode.ExtensionContext): void {
     inEditor('chooseLogType', chooseLogType, false),
     inEditor('toggleStandardDates', () => showDates(!painter.standardDates)),
     inEditor('chooseDateFormat', pickDateFormat),
-    inEditor('openConvertedCopy', ({ document }) => openConvertedCopy(document, logs.dateReading(document), settings)),
+    inEditor('openConvertedCopy', ({ document }) => (isCombined(document)
+      ? openCombinedCopy(combined, document, mask, mask.everything(everyTick(settings), settings.hidePatterns), settings.timeZone === 'utc')
+      : openConvertedCopy(document, logs.dateReading(document), settings))),
     inEditor('toggleTail', ({ document }) => tailer.toggle(document)),
     inEditor('nextError', editor => nextError(editor, 1)),
     inEditor('previousError', editor => nextError(editor, -1)),
@@ -229,3 +259,8 @@ export function activate(context: vscode.ExtensionContext): void {
   if (mask.on || context.globalState.get('minimapBefore')) { applyHiding(); }
   reportProblems();
 }
+
+/** What either set of ticks hides. */
+const everyTick = ({ alwaysHide: a, hideWhenSharing: b }: Settings): Ticks => ({
+  secrets: a.secrets || b.secrets, emails: a.emails || b.emails, ipAddresses: a.ipAddresses || b.ipAddresses, patterns: a.patterns || b.patterns,
+});
